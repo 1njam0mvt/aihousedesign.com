@@ -1,0 +1,1447 @@
+/* ==========================================================================================================
+   sohnne.css: the site's visual design, built from DESIGN.md (gallery-like, near-monochrome, editorial serif).
+   Loaded LAST so it restyles every page. Features and content are unchanged; only the look changes.
+   Tokens: ink #000 / #555 / #616161, surface #fff, surface-warm #F5FCFF, borders #ddd / #d5d5d5 / #333,
+   canvas-dark #1b1b1b, canvas-darker #060809. PT Serif 400 for display, Inter for everything else.
+   Shapes: pill buttons, 8px cards, no shadows. Spacing: 2px base unit, 60px sections, 20px card padding.
+   ========================================================================================================== */
+:root {
+    --ds-ink: #000;
+    --ds-ink-2: #555;
+    --ds-ink-3: #616161;
+    --ds-surface: #fff;
+    --ds-warm: #F5FCFF;
+    --ds-border: #ddd;
+    --ds-border-l: #d5d5d5;
+    --ds-border-d: #333;
+    --ds-dark: #1b1b1b;
+    --ds-darker: #060809;
+    --ds-btn: #000;
+    --ds-btn-h: #333;
+    --ds-btn-ink: #fff;
+    --ds-line-dark: #333;
+    --ds-soft: #bbb;
+    --ds-serif: 'PT Serif', Georgia, 'Times New Roman', serif;
+    --ds-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* site tokens used by the older stylesheets */
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #F5FCFF;
+    --ink: #000;
+    --muted: #555;
+    --line: #ddd;
+    --brand: #000;
+    --brand-ink: #fff;
+    --accent: #000;
+    --shadow: none;
+    --polish-page: #fff;
+    --polish-card: #fff;
+    --polish-stroke: #ddd;
+    --rf-green: #000;
+    --rf-ink: #000;
+    --rf-card: #fff;
+    --rf-border: #ddd;
+    /* tokens used by the newer sections */
+    --mv-card: #fff;
+    --mv-sect: #fff;
+    --mv-soft: #F5FCFF;
+    --mv-line: #ddd;
+    --mv-ink: #000;
+    --mv-mute: #555;
+    --mv-dim: #616161;
+    --mv-btn: #000;
+    --mv-btn-h: #333;
+    --mv-em: #000;
+    --mv-pill-bg: #F5FCFF;
+    --mv-pill-bd: #ddd;
+    --mv-sky: #555;
+    --mv-amber: #555;
+    --mv-purple: #555;
+}
+
+html[data-theme="dark"] {
+    --ds-ink: #fff;
+    --ds-ink-2: #b5b5b5;
+    --ds-ink-3: #9a9a9a;
+    --ds-surface: #060809;
+    --ds-warm: #1b1b1b;
+    --ds-border: #333;
+    --ds-border-l: #2a2a2a;
+    --ds-border-d: #ddd;
+    --ds-btn: #2b2b2b;
+    --ds-btn-h: #3a3a3a;
+    --ds-btn-ink: #fff;
+    --ds-line-dark: #ddd;
+    --ds-soft: #ddd;
+    --bg: #060809;
+    --surface: #1b1b1b;
+    --surface-2: #222;
+    --ink: #fff;
+    --muted: #b5b5b5;
+    --line: #333;
+    --brand: #fff;
+    --brand-ink: #000;
+    --accent: #fff;
+    --polish-page: #060809;
+    --polish-card: #1b1b1b;
+    --polish-stroke: #333;
+    --rf-green: #fff;
+    --rf-ink: #fff;
+    --rf-card: #1b1b1b;
+    --rf-border: #333;
+    --mv-card: #1b1b1b;
+    --mv-sect: #060809;
+    --mv-soft: #222;
+    --mv-line: #333;
+    --mv-ink: #fff;
+    --mv-mute: #b5b5b5;
+    --mv-dim: #9a9a9a;
+    --mv-btn: #2b2b2b;
+    --mv-btn-h: #3a3a3a;
+    --mv-em: #fff;
+    --mv-pill-bg: #222;
+    --mv-pill-bd: #333;
+    --mv-sky: #bbb;
+    --mv-amber: #bbb;
+    --mv-purple: #bbb;
+    color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- base type */
+html {
+    font-size: 100%
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--ds-sans)
+}
+
+body {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink);
+    font-size: .9375rem;
+    line-height: 1.7;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2 {
+    font-family: var(--ds-serif);
+    font-weight: 400 !important;
+    letter-spacing: 0;
+    color: var(--ds-ink)
+}
+
+h1 {
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    line-height: 1.1
+}
+
+h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.2
+}
+
+h3 {
+    font-size: 1.25rem;
+    line-height: 1.3
+}
+
+h4,
+h5,
+h6 {
+    font-family: var(--ds-sans);
+    font-weight: 600
+}
+
+p {
+    color: var(--ds-ink-2)
+}
+
+a {
+    color: var(--ds-ink)
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--ds-ink) !important;
+    outline-offset: 3px !important;
+    box-shadow: none
+}
+
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible {
+    outline-color: #fff !important
+}
+
+.muted,
+.lead {
+    color: var(--ds-ink-2)
+}
+
+.lead {
+    font-size: 1.0625rem;
+    line-height: 1.7
+}
+
+.eyebrow,
+.vh-pill,
+.pill,
+.badge {
+    font-family: var(--ds-sans);
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    color: var(--ds-ink);
+    background: var(--ds-warm);
+    border: 1px solid var(--ds-border);
+    border-radius: 999px
+}
+
+.vh-pill .ic {
+    color: var(--ds-ink)
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important
+    }
+}
+
+/* ---------------------------------------------------------------- promotional banner */
+.promo-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ds-darker);
+    color: #fff;
+    padding: 4px 44px;
+    min-height: 32px;
+    text-align: center
+}
+
+.promo-bar[hidden] {
+    display: none
+}
+
+.promo-bar p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    font-size: .75rem;
+    line-height: 1.5;
+    color: #fff
+}
+
+.promo-label {
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    font-weight: 600
+}
+
+.promo-bar a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600
+}
+
+.promo-x {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 999px
+}
+
+.promo-x:hover {
+    background: rgba(255, 255, 255, .14)
+}
+
+.promo-bar :focus-visible {
+    outline-color: #fff !important
+}
+
+@media(max-width:700px) {
+    .promo-msg {
+        display: none
+    }
+}
+
+/* ---------------------------------------------------------------- header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--ds-surface) !important;
+    border-bottom: 1px solid var(--ds-border) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important
+}
+
+.site-header .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-block: 12px;
+    min-height: 68px
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ds-ink)
+}
+
+.brand .logo {
+    border-radius: 8px
+}
+
+.brand-text {
+    font-family: var(--ds-serif) !important;
+    font-size: 1.25rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    color: var(--ds-ink) !important
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2vw, 32px);
+    flex: 1
+}
+
+.nav a {
+    padding: 6px 0;
+    font-size: .875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.7;
+    color: var(--ds-ink) !important;
+    text-decoration: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important
+}
+
+.nav a:hover,
+.nav a.active,
+.nav a[aria-current] {
+    border-bottom-color: var(--ds-ink) !important
+}
+
+.site-header .tools {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--ds-ink);
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1.05rem
+}
+
+.icon-btn:hover {
+    background: var(--ds-warm)
+}
+
+.site-header .lang-toggle {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--ds-ink) !important;
+    font-size: .75rem;
+    font-weight: 600
+}
+
+.site-header .lang-toggle .lang-globe,
+.site-header .lang-toggle .lang-caret {
+    color: var(--ds-ink-2);
+    stroke: currentColor
+}
+
+.site-header .lang-toggle:hover {
+    background: var(--ds-warm) !important
+}
+
+.lang-menu {
+    background: var(--ds-surface) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important
+}
+
+.lang-btn {
+    color: var(--ds-ink) !important;
+    border-radius: 6px !important;
+    font-size: .875rem
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+    background: var(--ds-warm) !important
+}
+
+.site-header .theme-switch-v4 {
+    width: 62px !important;
+    min-width: 62px;
+    height: 34px !important;
+    border: 1px solid var(--ds-border) !important;
+    background: transparent !important;
+    border-radius: 999px !important
+}
+
+.site-header .theme-switch-v4 .sun,
+.site-header .theme-switch-v4 .moon {
+    color: var(--ds-ink-3) !important;
+    background: transparent !important;
+    box-shadow: none !important
+}
+
+html[data-theme="light"] .site-header .theme-switch-v4 .sun {
+    background: var(--ds-ink) !important;
+    color: #fff !important
+}
+
+html[data-theme="dark"] .site-header .theme-switch-v4 .moon {
+    background: #fff !important;
+    color: #000 !important
+}
+
+.header-start-v4,
+.site-header .header-start-v4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 22px;
+    border-radius: 999px !important;
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-decoration: none;
+    border: 1px solid var(--ds-ink) !important;
+    box-shadow: none !important;
+    white-space: nowrap
+}
+
+.header-start-v4:hover {
+    background: var(--ds-ink-2) !important;
+    border-color: var(--ds-ink-2) !important
+}
+
+/* ---------------------------------------------------------------- buttons (primary = black pill, secondary = outline) */
+.btn,
+.button,
+button.btn,
+a.btn {
+    font-family: var(--ds-sans);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    border-radius: 999px !important;
+    padding: 12px 28px;
+    box-shadow: none !important;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s
+}
+
+.btn.primary,
+.btn-primary,
+button.primary,
+a.primary {
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    border: 1px solid var(--ds-ink) !important
+}
+
+.btn.primary:hover,
+.btn-primary:hover,
+a.primary:hover {
+    background: var(--ds-ink-2) !important;
+    border-color: var(--ds-ink-2) !important
+}
+
+.btn:not(.primary) {
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    border: 1px solid var(--ds-ink)
+}
+
+.btn:not(.primary):hover {
+    background: var(--ds-warm)
+}
+
+/* ---------------------------------------------------------------- hero: full-bleed photo, centered overlay text */
+html:root[data-theme] .reference-final-hero {
+    position: relative;
+    display: block !important;
+    width: 100vw !important;
+    max-width: none !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    padding: 0 !important;
+    min-height: clamp(640px, 80vh, 740px) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--ds-darker) !important;
+    overflow: hidden;
+    isolation: isolate
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-backdrop {
+    display: none !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-experience {
+    position: absolute !important;
+    inset: 0 !important;
+    left: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 1
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    background: var(--ds-darker) !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-scene-shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .5) 50%, rgba(0, 0, 0, .72) 100%) !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-copy {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 4;
+    width: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 40px 24px 230px !important;
+    text-align: center;
+    background: transparent !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-eyebrow {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 6px 16px;
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .14) !important;
+    border: 1px solid rgba(255, 255, 255, .45) !important;
+    border-radius: 999px !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px)
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-eyebrow .ic {
+    color: #fff !important
+}
+
+html:root[data-theme] .reference-final-hero h1 {
+    margin: 0 0 16px;
+    max-width: 900px;
+    font-family: var(--ds-serif) !important;
+    font-size: clamp(2.4rem, 5vw, 3.5rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0 !important;
+    color: #fff !important;
+    text-shadow: none
+}
+
+html:root[data-theme] .reference-final-hero h1 .h1-a,
+html:root[data-theme] .reference-final-hero h1 em {
+    display: block;
+    font-style: normal;
+    font-weight: 400 !important;
+    color: #fff !important;
+    letter-spacing: 0 !important;
+    white-space: normal
+}
+
+html:root[data-theme] .reference-final-hero .lead {
+    max-width: 560px;
+    margin: 0 0 28px;
+    font-size: 1.0625rem !important;
+    line-height: 1.7 !important;
+    color: rgba(255, 255, 255, .92) !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0;
+    padding: 6px 6px 6px 22px !important;
+    background: #fff !important;
+    border: 1px solid #fff !important;
+    border-radius: 999px !important;
+    box-shadow: none !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form input {
+    flex: 1;
+    min-width: 0;
+    border: 0 !important;
+    background: transparent !important;
+    color: #000 !important;
+    font-size: .9375rem;
+    box-shadow: none !important;
+    outline: 0
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form input::placeholder {
+    color: #616161
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #000 !important;
+    color: #fff !important;
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    box-shadow: none !important;
+    cursor: pointer
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form button:hover {
+    background: #333 !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form .spark,
+html:root[data-theme] .reference-final-hero .hero-v4-form svg {
+    color: #000
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-trust {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px !important;
+    margin: 20px 0 0
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 !important;
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    color: #fff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-trust .ic {
+    width: 16px;
+    height: 16px;
+    color: #fff !important
+}
+
+/* stage menu: a centred row of pills */
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu {
+    position: absolute !important;
+    z-index: 6;
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: 132px !important;
+    transform: translateX(-50%);
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px !important;
+    width: max-content;
+    max-width: 94%;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px 7px 8px !important;
+    font-size: .875rem;
+    font-weight: 400;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .12) !important;
+    border: 1px solid rgba(255, 255, 255, .5) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transform: none !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button:hover {
+    background: rgba(255, 255, 255, .26) !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.is-active,
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.on,
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #fff !important;
+    font-weight: 600
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.is-active span,
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.on span,
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span {
+    background: #000 !important;
+    color: #fff !important
+}
+
+/* thumbnails: a white card at the bottom */
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs {
+    position: absolute !important;
+    z-index: 6;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 34px !important;
+    transform: translateX(-50%);
+    width: min(94%, 920px) !important;
+    margin: 0 !important;
+    padding: 10px 12px 8px !important;
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs button {
+    color: #000 !important;
+    font-size: .75rem;
+    background: transparent !important;
+    border: 0 !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs button:not(:last-child)::after {
+    color: #616161 !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs .thumb-photo {
+    border-radius: 6px;
+    border: 1px solid #ddd
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs button.is-active .thumb-photo,
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs button.on .thumb-photo,
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs button[aria-current="true"] .thumb-photo {
+    border: 2px solid #000;
+    box-shadow: none
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-progress {
+    position: absolute !important;
+    z-index: 7;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 18px !important;
+    transform: translateX(-50%);
+    width: min(94%, 920px) !important;
+    height: 3px;
+    margin: 0 !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .3) !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-progress span,
+html:root[data-theme] .reference-final-hero .hero-v4-progress i,
+html:root[data-theme] .reference-final-hero .hero-v4-progress>* {
+    background: #fff !important
+}
+
+/* corner controls */
+html:root[data-theme] .reference-final-hero .hero-v4-play {
+    position: absolute !important;
+    z-index: 7;
+    top: 22px !important;
+    right: 24px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    max-width: 260px;
+    padding: 6px 18px 6px 6px !important;
+    font-size: .8125rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25;
+    text-align: left;
+    color: #fff !important;
+    background: rgba(0, 0, 0, .45) !important;
+    border: 1px solid rgba(255, 255, 255, .6) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px)
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-play::before {
+    width: 32px;
+    height: 32px;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: .65rem
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-badge {
+    position: absolute !important;
+    z-index: 7;
+    top: 68px !important;
+    right: 24px !important;
+    padding: 8px 18px;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: #000 !important;
+    background: #fff !important;
+    border: 1px solid #fff !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    text-decoration: none
+}
+
+@media(max-width:1000px) {
+    html:root[data-theme] .reference-final-hero {
+        min-height: 760px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-copy {
+        padding: 90px 18px 250px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-stage-menu {
+        bottom: 168px !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        max-width: 96%;
+        scrollbar-width: none
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button {
+        flex: none
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-form {
+        flex-direction: column;
+        border-radius: 20px !important;
+        padding: 12px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-form input {
+        width: 100%;
+        padding: 8px 6px
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-form button {
+        width: 100%;
+        justify-content: center
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-play {
+        top: 14px !important;
+        right: 14px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-stage-badge {
+        top: 58px !important;
+        right: 14px !important
+    }
+}
+
+/* hero fixes */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form {
+    width: min(100%, 640px) !important;
+    max-width: 640px !important;
+    flex: none
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-form>span {
+    color: #000 !important;
+    font-size: 1rem
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu {
+    width: max-content !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button {
+    padding: 6px 14px 6px 7px !important;
+    font-size: .8125rem !important;
+    white-space: nowrap
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-3d {
+    position: absolute !important;
+    z-index: 7;
+    top: 68px !important;
+    right: 24px !important;
+    padding: 8px 18px;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: #000 !important;
+    background: #fff !important;
+    border: 1px solid #fff !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    cursor: pointer
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-3d:hover {
+    background: #ddd !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-badge {
+    top: 28px !important;
+    right: auto !important;
+    left: 24px !important;
+    padding: 5px 14px;
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    color: #fff !important;
+    background: rgba(0, 0, 0, .45) !important;
+    border: 1px solid rgba(255, 255, 255, .5) !important
+}
+
+@media(max-width:1000px) {
+    html:root[data-theme] .reference-final-hero .hero-v4-3d {
+        top: 58px !important;
+        right: 14px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-stage-badge {
+        top: 20px !important;
+        left: 14px !important
+    }
+}
+
+html:root[data-theme] .reference-final-hero {
+    min-height: clamp(700px, 86vh, 780px) !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-copy {
+    padding: 40px 24px 292px !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu {
+    bottom: 178px !important
+}
+
+@media(max-width:1000px) {
+    html:root[data-theme] .reference-final-hero {
+        min-height: 820px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-copy {
+        padding: 90px 18px 300px !important
+    }
+
+    html:root[data-theme] .reference-final-hero .hero-v4-stage-menu {
+        bottom: 184px !important
+    }
+}
+
+/* ---------------------------------------------------------------- flat surfaces: 8px radius, border-defined, no shadows */
+html:root[data-theme] :is(.sh-card, .vh, .vh-kpi, .vh-lc, .vh-stage, .vh-fig, .vh-mile li, .vh-specs, .ce-panel, .ce-result, .ce-btns3 button, .ce-addons label, .bdp, .bdp-art, .bg-item, .bg-take, .bd-panel, .bd-cost, .bd-export, .bd-info, .bd-view, .bd-insp, .bd-card, .bd-modal-box, .data-wrap, .cite, .style-choice, .collection-item, .explore-card, .card, .cinema-home, .video-exp-wrapper, .hd-search-box, .hd-search-item, .ast-box, .ast-panel, .ast-steps>div, .ast-steps-i, .lang-menu, .faq details, details.faq-item, .cookie, .cookie-banner, .consent, .hero-v4-thumbs, .sh-media, .sh-card-ai .sh-styles button) {
+    border-radius: 8px !important;
+    box-shadow: none !important
+}
+
+html:root[data-theme] :is(.sh-card, .vh-lc, .style-choice, .collection-item, .explore-card, .card, .bg-item):hover {
+    box-shadow: none !important;
+    transform: none !important;
+    border-color: var(--ds-ink) !important
+}
+
+html:root[data-theme] :is(.vh, .bdp) {
+    background: transparent !important;
+    border: 0 !important;
+    padding-inline: 0 !important
+}
+
+html:root[data-theme] .bdp {
+    border-top: 1px solid var(--ds-border) !important;
+    border-radius: 0 !important;
+    padding-block: 60px !important
+}
+
+html:root[data-theme] :is(.cinema-home) {
+    background: transparent !important;
+    border: 0 !important;
+    padding-inline: 0 !important
+}
+
+/* section rhythm: 60px */
+html:root[data-theme] main>section:not(.reference-final-hero) {
+    margin-block: 0;
+    padding-block: 60px
+}
+
+html:root[data-theme] main>section.reference-final-hero {
+    margin-bottom: 0
+}
+
+html:root[data-theme] :is(.interactive-section, .vh, .ce, .bg, .cinema-home, .tools-v4, .doc) {
+    padding-block: 60px
+}
+
+.section-intro {
+    margin-bottom: 28px
+}
+
+.section-kicker,
+.kicker {
+    display: block;
+    margin: 0 0 8px;
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    color: var(--ds-ink-2) !important
+}
+
+.section-link,
+.section-intro a {
+    font-size: .875rem;
+    font-weight: 700;
+    color: var(--ds-ink) !important;
+    text-decoration: underline;
+    text-underline-offset: 4px
+}
+
+.tools-v4-heading h2,
+.tools-v4 h2 {
+    margin-bottom: 8px
+}
+
+.tools-v4-heading h2::after,
+.tools-v4 h2::after,
+.doc h2::after,
+.explore-head::after,
+h2.underline::after {
+    display: none !important
+}
+
+.tools-v4-heading div::after,
+.tools-v4-heading::after {
+    display: none !important
+}
+
+/* filters and chips are pills */
+.collection-filter,
+.collection-filters button {
+    padding: 8px 20px;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: 999px !important;
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+    font-size: .875rem;
+    font-weight: 400;
+    box-shadow: none !important
+}
+
+.collection-filter:hover {
+    border-color: var(--ds-ink) !important
+}
+
+.collection-filter.active,
+.collection-filter[aria-pressed="true"] {
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    border-color: var(--ds-ink) !important;
+    font-weight: 600
+}
+
+.badge,
+.collection-tag,
+.preset-link {
+    font-size: .75rem;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--ds-ink-2) !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0
+}
+
+.preset-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    letter-spacing: .04em
+}
+
+/* product-card pattern: image first, quiet centered text */
+.style-choice,
+.collection-item,
+.card {
+    background: var(--ds-surface) !important;
+    border: 1px solid var(--ds-border) !important;
+    overflow: hidden
+}
+
+.style-choice-main,
+.collection-item h3,
+.card .name {
+    color: var(--ds-ink) !important
+}
+
+.style-choice-art,
+.collection-photo,
+.card .thumb {
+    background: var(--ds-warm) !important;
+    border-radius: 8px 8px 0 0
+}
+
+.style-choice strong,
+.collection-item h3 {
+    font-family: var(--ds-sans) !important;
+    font-size: .9375rem !important;
+    font-weight: 600 !important;
+    text-align: center
+}
+
+.explore-card {
+    background: var(--ds-surface) !important;
+    border: 1px solid var(--ds-border) !important;
+    padding: 20px
+}
+
+.explore-card strong {
+    font-family: var(--ds-serif);
+    font-weight: 400;
+    font-size: 1.125rem;
+    color: var(--ds-ink)
+}
+
+.explore-card span {
+    color: var(--ds-ink-2)
+}
+
+/* arrows are quiet icons, not filled circles */
+.sh-go,
+.style-choice-arrow {
+    background: transparent !important;
+    border: 1px solid var(--ds-border) !important;
+    color: var(--ds-ink) !important;
+    box-shadow: none !important
+}
+
+.sh-card:hover .sh-go {
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    border-color: var(--ds-ink) !important;
+    transform: none
+}
+
+.sh-txt h3 {
+    font-family: var(--ds-serif);
+    font-size: 1.125rem;
+    font-weight: 400
+}
+
+/* primary buttons everywhere = black pill; dark mode inverts */
+html:root[data-theme] :is(.vh-btn, .bdp-cta, .bd-btn, .ce-save button, .ast-go, .vh-tabs button.on, .ce-btns3 button.on, .bd-steps button.on, .bd-tabs button[aria-selected="true"], .bd-seg button[aria-pressed="true"], .ast-grid4 button.on, .ast-grid3 button.on, .ast-grid2 button.on, .bd-modal-box button[type=submit]) {
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    border: 1px solid var(--ds-ink) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important
+}
+
+html:root[data-theme] :is(.vh-btn, .bdp-cta, .bd-btn, .ce-save button, .ast-go) .ic {
+    color: var(--ds-surface) !important
+}
+
+html:root[data-theme] :is(.vh-btn, .bdp-cta, .bd-btn, .ce-save button, .ast-go):hover {
+    background: var(--ds-ink-2) !important;
+    border-color: var(--ds-ink-2) !important
+}
+
+html:root[data-theme] .ce-save button {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #fff !important
+}
+
+html:root[data-theme] .ce-save button .ic {
+    color: #000 !important
+}
+
+html:root[data-theme] .ce-save button:hover {
+    background: #ddd !important;
+    border-color: #ddd !important
+}
+
+html:root[data-theme] :is(.vh-tabs button, .bd-tabs button, .bd-seg button, .ce-btns3 button) {
+    border-radius: 999px !important;
+    box-shadow: none !important
+}
+
+html:root[data-theme] .ce-btns3 button {
+    border-radius: 8px !important
+}
+
+html:root[data-theme] .bd-btn-ghost,
+html:root[data-theme] .bd-btn.bd-btn-ghost {
+    background: transparent !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-ink) !important
+}
+
+html:root[data-theme] .bd-btn-pdf {
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    border-color: var(--ds-ink) !important
+}
+
+/* ---------------------------------------------------------------- footer: near-black with white text */
+.site-footer {
+    background: var(--ds-darker) !important;
+    color: #fff !important;
+    border-top: 1px solid var(--ds-border) !important;
+    margin-top: 0 !important
+}
+
+.site-footer,
+.site-footer p,
+.site-footer li,
+.site-footer span {
+    color: rgba(255, 255, 255, .78)
+}
+
+.site-footer a {
+    color: #fff !important;
+    text-decoration: none;
+    font-size: .875rem
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.site-footer h3,
+.site-footer h4,
+.site-footer .foot-title {
+    font-family: var(--ds-sans) !important;
+    font-size: .75rem !important;
+    font-weight: 400 !important;
+    letter-spacing: .083em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .6) !important
+}
+
+.site-footer .brand-text {
+    color: #fff !important
+}
+
+.site-footer hr,
+.site-footer .foot-bottom {
+    border-color: rgba(255, 255, 255, .18) !important
+}
+
+.site-footer button,
+.site-footer .link-btn {
+    color: #fff !important
+}
+
+/* small corrections */
+.vh-mile .ic,
+.bg-take .ic,
+.bdp li .ic,
+.ast-rep li .ic,
+.bd-howto strong {
+    color: var(--ds-ink) !important
+}
+
+.vh-tabs button {
+    background: var(--ds-warm) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important
+}
+
+.vh-tabs button.on {
+    background: var(--ds-ink) !important;
+    color: var(--ds-surface) !important;
+    border-color: var(--ds-ink) !important
+}
+
+@media(max-width:700px) {
+
+    html:root[data-theme] main>section:not(.reference-final-hero),
+    html:root[data-theme] :is(.interactive-section, .vh, .ce, .bg, .cinema-home, .tools-v4, .doc) {
+        padding-block: 40px
+    }
+}
+
+/* header layout on all widths: logo left, links centre, tools right */
+html:root[data-theme] .site-header .bar {
+    display: flex !important;
+    align-items: center;
+    gap: 20px
+}
+
+html:root[data-theme] .site-header .brand {
+    flex: none
+}
+
+html:root[data-theme] .site-header .tools {
+    margin-left: auto
+}
+
+@media(min-width:1000px) {
+    html:root[data-theme] .site-header .tools {
+        margin-left: 0
+    }
+}
+
+@media(max-width:1000px) {
+    html:root[data-theme] .reference-final-hero .hero-v4-copy {
+        padding-top: 150px !important
+    }
+}
+
+@media(max-width:760px) {
+    html:root[data-theme] .site-header .header-start-v4 {
+        display: none !important
+    }
+
+    html:root[data-theme] .site-header .bar {
+        gap: 12px
+    }
+
+    html:root[data-theme] .site-header .tools {
+        gap: 6px
+    }
+}

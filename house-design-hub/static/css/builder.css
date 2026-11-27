@@ -45,8 +45,8 @@
 }
 
 html[data-theme="dark"] .bd-panel {
-    background: #0f172a;
-    border-color: #1e293b
+    background: #1b1b1b;
+    border-color: #262626
 }
 
 .bd-steps {
@@ -78,8 +78,8 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-steps button.on {
-    background: #064e3b;
-    border-color: #064e3b;
+    background: var(--ds-btn);
+    border-color: var(--ds-btn);
     color: #fff
 }
 
@@ -135,14 +135,14 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-card:hover {
-    border-color: #10b981;
+    border-color: var(--ds-line-dark);
     transform: translateY(-2px)
 }
 
 .bd-card.on {
-    border-color: #10b981;
+    border-color: var(--ds-line-dark);
     background: var(--mv-pill-bg);
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, .25)
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .25)
 }
 
 .bd-card canvas {
@@ -150,7 +150,7 @@ html[data-theme="dark"] .bd-panel {
     width: 100%;
     height: auto;
     border-radius: 9px;
-    background: rgba(148, 163, 184, .12)
+    background: rgba(160, 160, 160, .12)
 }
 
 .bd-card b {
@@ -180,8 +180,8 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-sw.on {
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, .3)
+    border-color: var(--ds-line-dark);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .3)
 }
 
 .bd-custom {
@@ -226,8 +226,8 @@ html[data-theme="dark"] .bd-panel {
 
 .bd-tabs button[aria-selected="true"],
 .bd-seg button[aria-pressed="true"] {
-    background: #064e3b;
-    border-color: #064e3b;
+    background: var(--ds-btn);
+    border-color: var(--ds-btn);
     color: #fff
 }
 
@@ -273,7 +273,7 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-placed li.on {
-    border-color: #10b981
+    border-color: var(--ds-line-dark)
 }
 
 .bd-placed li button {
@@ -299,7 +299,7 @@ html[data-theme="dark"] .bd-panel {
     margin-top: 3px;
     width: 16px;
     height: 16px;
-    accent-color: #10b981;
+    accent-color: var(--ds-line-dark);
     flex: none
 }
 
@@ -332,7 +332,7 @@ html[data-theme="dark"] .bd-panel {
 
 .bd-drop.over,
 .bd-drop:hover {
-    border-color: #10b981
+    border-color: var(--ds-line-dark)
 }
 
 .bd-drop .ic {
@@ -364,9 +364,9 @@ html[data-theme="dark"] .bd-panel {
     gap: 8px;
     flex: 1;
     padding: 11px 16px;
-    border: 1px solid #064e3b;
+    border: 1px solid var(--ds-btn);
     border-radius: 12px;
-    background: #064e3b;
+    background: var(--ds-btn);
     color: #fff;
     font: inherit;
     font-size: .84rem;
@@ -376,7 +376,7 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-btn:hover {
-    background: #047857
+    background: var(--ds-btn-h)
 }
 
 .bd-btn:disabled {
@@ -385,7 +385,7 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-btn .ic {
-    color: #6ee7b7
+    color: var(--ds-soft)
 }
 
 .bd-btn-ghost {
@@ -396,21 +396,21 @@ html[data-theme="dark"] .bd-panel {
 
 .bd-btn-ghost:hover {
     background: var(--mv-soft);
-    border-color: #10b981
+    border-color: var(--ds-line-dark)
 }
 
 .bd-btn-pdf {
-    background: #10b981;
-    border-color: #10b981;
-    color: #022c22
+    background: var(--ds-line-dark);
+    border-color: var(--ds-line-dark);
+    color: var(--ds-btn-ink)
 }
 
 .bd-btn-pdf:hover {
-    background: #34d399
+    background: var(--ds-soft)
 }
 
 .bd-btn-pdf .ic {
-    color: #022c22
+    color: var(--ds-btn-ink)
 }
 
 .bd-stage {
@@ -438,7 +438,7 @@ html[data-theme="dark"] .bd-panel {
 }
 
 .bd-toolbar button:hover:not(:disabled) {
-    border-color: #10b981
+    border-color: var(--ds-line-dark)
 }
 
 .bd-toolbar button:disabled {
@@ -447,8 +447,8 @@ html[data-theme="dark"] .bd-panel {
 }
 
 html[data-theme="dark"] .bd-toolbar button {
-    background: #1e293b;
-    border-color: #334155
+    background: #262626;
+    border-color: #333333
 }
 
 .bd-toolbar-hint {
@@ -462,12 +462,12 @@ html[data-theme="dark"] .bd-toolbar button {
     border: 1px solid var(--mv-line);
     border-radius: 22px;
     background: #dbeafe;
-    box-shadow: 0 14px 40px rgba(15, 23, 42, .12)
+    box-shadow: 0 14px 40px rgba(27, 27, 27, .12)
 }
 
 html[data-theme="dark"] .bd-view {
-    border-color: #1e293b;
-    background: #0b1530;
+    border-color: #262626;
+    background: #060809;
     box-shadow: none
 }
 
@@ -481,7 +481,7 @@ html[data-theme="dark"] .bd-view {
 }
 
 .bd-view canvas:focus-visible {
-    box-shadow: inset 0 0 0 3px #10b981
+    box-shadow: inset 0 0 0 3px var(--ds-line-dark)
 }
 
 .bd-insp {
@@ -524,8 +524,8 @@ html[data-theme="dark"] .bd-view {
 
 html[data-theme="dark"] .bd-cost,
 html[data-theme="dark"] .bd-export {
-    background: #0f172a;
-    border-color: #1e293b
+    background: #1b1b1b;
+    border-color: #262626
 }
 
 .bd-cost h3,
@@ -613,7 +613,7 @@ html[data-theme="dark"] .bd-export {
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(2, 6, 23, .72);
+    background: rgba(6, 8, 9, .72);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px)
 }
@@ -635,12 +635,12 @@ html[data-theme="dark"] .bd-export {
     color: var(--mv-ink);
     border: 1px solid var(--mv-line);
     border-radius: 22px;
-    box-shadow: 0 30px 80px rgba(2, 6, 23, .5)
+    box-shadow: 0 30px 80px rgba(6, 8, 9, .5)
 }
 
 html[data-theme="dark"] .bd-modal-box {
-    background: #0f172a;
-    border-color: #1e293b
+    background: #1b1b1b;
+    border-color: #262626
 }
 
 .bd-modal-box h2 {
@@ -694,8 +694,8 @@ html[data-theme="dark"] .bd-modal-box {
 
 .bd-modal-box input:focus {
     outline: 0;
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, .22)
+    border-color: var(--ds-line-dark);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .22)
 }
 
 .bd-modal-box input.bad {
