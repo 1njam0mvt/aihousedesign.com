@@ -118,7 +118,7 @@ def inject():
                 SITE_URL=seo.SITE_URL, canonical=seo.SITE_URL + request.path, site_ld=seo.site_ld(SITE_NAME),
                 SEO_LINKS=[(v["nav"], v["path"]) for v in seo.ALL_PAGES.values() if v["kind"] == "landing"],
                 BUILD_STAGES=BUILD_STAGES, BUILD_TOTAL_BUDGET=BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS=BUILD_TOTAL_DAYS,
-                FIRST_DESIGN_ID=catalog.DESIGNS[0]["id"], SITE_UPDATED=seo.UPDATED)
+                FIRST_DESIGN_ID=catalog.DESIGNS[0]["id"], SITE_UPDATED=seo.UPDATED, photo_for=collection_photo)
 
 
 def _int(name, default=None, lo=None, hi=None):
@@ -296,6 +296,15 @@ def _ck_verify(token):
         return data if time.time() - data["t"] < _CK_TTL else None
     except Exception:
         return None
+
+
+def collection_photo(key):
+    """Own photo for a collection or style: drop static/img/collections/<slug>.webp (or .jpg/.png) and it is used automatically."""
+    base = os.path.join(app.static_folder, "img", "collections")
+    for ext in ("webp", "jpg", "jpeg", "png", "avif"):
+        if os.path.isfile(os.path.join(base, f"{key}.{ext}")):
+            return url_for("static", filename=f"img/collections/{key}.{ext}")
+    return None
 
 
 @app.route("/builder")
@@ -544,11 +553,6 @@ def robots():
         out.append(f"User-agent: {bot}\n{rule}\n")
     out.append(f"Sitemap: {seo.SITE_URL}/sitemap.xml\n")
     return Response("\n".join(out), mimetype="text/plain", headers={"Cache-Control": "public, max-age=3600"})
-
-
-@app.route("/ads.txt")
-def ads_txt():
-    return Response("google.com, pub-7898637148411541, DIRECT, f08c47fec0942fa0\n", mimetype="text/plain", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.route("/favicon.ico")

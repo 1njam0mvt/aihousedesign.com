@@ -1445,3 +1445,30 @@ html:root[data-theme] .site-header .tools {
         gap: 6px
     }
 }
+
+/* hero: the text layer must never swallow clicks meant for the stage pills, thumbnails and buttons */
+html:root[data-theme] .reference-final-hero .hero-v4-experience {
+    z-index: auto !important
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-copy {
+    pointer-events: none
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-copy :is(a, button, input, select, textarea, label, form, .hero-v4-form, .hero-v4-eyebrow, .hero-v4-trust) {
+    pointer-events: auto
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu,
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs,
+html:root[data-theme] .reference-final-hero .hero-v4-play,
+html:root[data-theme] .reference-final-hero .hero-v4-3d {
+    pointer-events: auto
+}
+
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button,
+html:root[data-theme] .reference-final-hero .hero-v4-thumbs button,
+html:root[data-theme] .reference-final-hero .hero-v4-play,
+html:root[data-theme] .reference-final-hero .hero-v4-3d {
+    cursor: pointer
+}
