@@ -21,7 +21,7 @@
     function fill(t) { return light ? (LIGHT[t] || '#eee') : 'var(--r-' + t + ')'; }
     var out = [];
     var vb = (-pad) + ' ' + (-pad) + ' ' + (W + 2 * pad) + ' ' + (D + 2 * pad);
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" role="img" aria-label="Floor plan">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" role="img" aria-label="' + esc(opts.label || 'Floor plan') + '">');
     if (light) out.push('<rect x="' + (-pad) + '" y="' + (-pad) + '" width="' + (W + 2 * pad) + '" height="' + (D + 2 * pad) + '" fill="#ffffff"/>');
     // road strip (front side)
     out.push('<rect x="' + (-pad) + '" y="' + (-pad) + '" width="' + (W + 2 * pad) + '" height="' + pad + '" style="fill:' + (light ? '#cfd4d1' : 'var(--road)') + '"/>');

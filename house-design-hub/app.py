@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 from markupsafe import Markup, escape
 from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
 
-from core import ai, catalog, seo, topics
+from core import ai, catalog, seo, topics, real_photos
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
 from core import pdfmini, insights
 import base64, hashlib, hmac
@@ -114,6 +114,7 @@ def inject():
     return dict(T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
                 total=len(catalog.DESIGNS), style_en=lambda k: EN["style." + k],
                 SITE_NAME=SITE_NAME, CONTACT_EMAIL=CONTACT_EMAIL, LEGAL_UPDATED=LEGAL_UPDATED,
+                REAL_PHOTOS_BY_DESIGN=real_photos.BY_DESIGN,
                 YEAR=time.localtime().tm_year, IMG=img_manifest(), ASSET_BASE=ASSET_BASE_URL, art_img=art_img,
                 SITE_URL=seo.SITE_URL, canonical=seo.SITE_URL + request.path, site_ld=seo.site_ld(SITE_NAME),
                 SEO_LINKS=[(v["nav"], v["path"]) for v in seo.ALL_PAGES.values() if v["kind"] == "landing"],
@@ -137,13 +138,19 @@ def _int(name, default=None, lo=None, hi=None):
 @app.route("/")
 def index():
     featured = [catalog.card(d) for d in catalog.DESIGNS[:8]]
+    for c in featured:  # real photo on the card where one is assigned (else the drawn plan stays)
+        c["photo"] = real_photos.BY_DESIGN.get(c["id"])
     return render_template("index.html", featured=featured, stats=catalog.stats(), faqs=seo.HOME_FAQS, hero_photos=hero_photos(),
+                           real_photos=real_photos.REAL_PHOTOS, room_cards=real_photos.ROOM_CARDS,
+                           renders=real_photos.RENDERS, before_after=real_photos.BEFORE_AFTER,
+                           use_cases=real_photos.USE_CASES,
                            ld=[seo.faq_ld(seo.HOME_FAQS)], explore=[v for v in seo.ALL_PAGES.values()])
 
 
 @app.route("/gallery")
 def gallery():
-    return render_template("gallery.html", ld=[seo.breadcrumb([("Home", "/"), ("Gallery", "/gallery")])])
+    return render_template("gallery.html", real_photos=real_photos.REAL_PHOTOS,
+                           ld=[seo.breadcrumb([("Home", "/"), ("Gallery", "/gallery")])])
 
 
 @app.route("/design/<int:design_id>")
@@ -241,9 +248,11 @@ FAQS = [
     ("What happens to what I type in the AI designer?",
      "It is used to generate your plan and is not stored by us. See the Privacy page for details."),
     ("Do the designs show real photos?",
-     "Cards show an illustrated 2D plan or, where available, a photo or render of that style. The 3D model and the 4D "
-     "construction timeline open only on the design page, so the gallery stays fast. Photos are examples of a style, not a "
-     "guarantee of what your finished house will look like."),
+     "Yes. The homepage Gallery cards and the Real designs section show 35 real photos and renders supplied by us, each "
+     "with its own description. Cards without a photo show a drawn 2D concept plan instead -- those are the concept "
+     "previews, and the full set is on the Gallery page. The 3D model and the 4D construction timeline open only on the "
+     "design page, so the gallery stays fast. Photos are examples of a style, not a guarantee of what your finished "
+     "house will look like."),
     ("Which plot sizes and house types are covered?",
      "Plots from 20x30 ft up to 80x100 ft, in single-floor, duplex and triple-floor homes with 1 to 6 bedrooms, in styles "
      "such as modern, village, Assam type, luxury villa, low cost, passive eco and compact. You can filter by "
