@@ -119,7 +119,7 @@ def inject():
                 SITE_URL=seo.SITE_URL, canonical=seo.SITE_URL + request.path, site_ld=seo.site_ld(SITE_NAME),
                 SEO_LINKS=[(v["nav"], v["path"]) for v in seo.ALL_PAGES.values() if v["kind"] == "landing"],
                 BUILD_STAGES=BUILD_STAGES, BUILD_TOTAL_BUDGET=BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS=BUILD_TOTAL_DAYS,
-                FIRST_DESIGN_ID=catalog.DESIGNS[0]["id"], SITE_UPDATED=seo.UPDATED, photo_for=collection_photo)
+                FIRST_DESIGN_ID=catalog.DESIGNS[0]["id"], SITE_UPDATED=seo.UPDATED, photo_for=collection_photo, style_photo=STYLE_PHOTO)
 
 
 def _int(name, default=None, lo=None, hi=None):
@@ -314,6 +314,33 @@ def collection_photo(key):
         if os.path.isfile(os.path.join(base, f"{key}.{ext}")):
             return url_for("static", filename=f"img/collections/{key}.{ext}")
     return None
+
+
+# Style key -> collection slug used for the "Explore architectural styles"
+# cards (see tools/import_photos.py STYLE_PHOTOS for the same mapping).
+# Style-card photos live in static/img/collections/ under these slugs, so
+# a card shows the site's own collection file (a real photo once one is
+# dropped in; the site's own 3D render until then) instead of the Unsplash
+# hotlink that was the fallback before. "compact" and "loft" have no
+# dedicated collection: both use the small-house exterior, the closest
+# match (the small-house collection already covers compact and loft).
+STYLE_PHOTO = {
+    "modern": "modern-house-design",
+    "minimalist": "minimalist-house-design",
+    "contemporary": "contemporary-house-design",
+    "village": "village-house-design",
+    "assam": "assam-type-house-design",
+    "traditional": "traditional-house-design",
+    "duplex": "duplex-house-design",
+    "passive": "passive-house-design",
+    "loft": "small-house-design",
+    "farmhouse": "farmhouse-design",
+    "bungalow": "bungalow-design",
+    "villa": "villa-design",
+    "lowcost": "low-cost-village-house-design",
+    "compact": "small-house-design",
+    "mansion": "mansion-design",
+}
 
 
 @app.route("/builder")

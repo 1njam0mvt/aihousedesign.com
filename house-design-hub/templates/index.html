@@ -420,7 +420,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     {% for k in STYLE_KEYS %}
     <article class="style-choice" data-style="{{ k }}">
       <a class="style-choice-main" href="{{ url_for('gallery') }}?style={{ k }}">
-        <div class="style-choice-art"><img class="architecture-photo" src="{{ photo_for(k) or architecture_photos[k] }}"
+        <div class="style-choice-art"><img class="architecture-photo" src="{{ photo_for(style_photo[k]) or architecture_photos[k] }}"
             alt="{{ style_en(k) }} house design example" title="{{ style_en(k) }} house design" width="1000"
             height="620" loading="lazy" decoding="async"
             data-fallback="{{ url_for('static', filename='img/feature-3d.webp') }}"></div><strong>{{ style_en(k)
