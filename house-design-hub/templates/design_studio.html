@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Floor plan tracing and finish studio | {{ SITE_NAME }}{% endblock %}
+{% block desc %}Trace walls over a sketch, arrange furniture, test paint colours on a photo and export your plan as DXF or PNG.{% endblock %}
+{% block content %}
+<article class="doc" id="planStudio">
+  <h1>Plan and finish studio</h1>
+  <p>Start with a blank plan or add a reference photo. Choose a tool and click two corners to place an item. For a wall, click its two ends.</p>
+  <p><label>Reference image <input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp"></label></p>
+  <p><button type="button" class="btn" id="detectWalls" disabled>Trace horizontal and vertical ink lines</button></p>
+  <p><label>Canvas width (metres) <input id="planWidth" type="number" required value="12" min="0.1" max="1000" step="any"></label>
+    <label>Tool <select id="drawTool">
+      <option value="wall">Trace a wall</option><option value="finish">Paint an area</option>
+      <option value="sofa">Sofa</option><option value="table">Dining table</option>
+      <option value="bed">Bed</option><option value="desk">Desk</option><option value="planting">Garden bed</option>
+    </select></label>
+    <label>Colour <input type="color" id="finishColour" value="#789687"></label></p>
+  <canvas id="planCanvas" width="960" height="640" style="display:block;width:100%;height:auto;border:1px solid #a5aaa5;cursor:crosshair" aria-label="Design drawing area"></canvas>
+  <p>For precise placement, enter coordinates measured from the lower left of the canvas.</p>
+  <form id="pointForm"><label>X (metres) <input type="number" required min="0" step="any" id="pointX"></label>
+    <label>Y (metres) <input type="number" required min="0" step="any" id="pointY"></label>
+    <button class="btn">Place point</button></form>
+  <p><button type="button" class="btn" id="undoPoint">Undo</button>
+    <button type="button" class="btn" id="exportPng">Download image</button>
+    <button type="button" class="btn" id="exportDxf">Download DXF</button>
+    <button type="button" class="btn" id="exportDwg" data-url="{{ url_for('studio_dwg') }}">Download DWG</button></p>
+  <p><button type="button" class="btn" id="saveDrawing">Save project file</button>
+    <label>Open project <input type="file" id="openDrawing" accept=".json,application/json"></label></p>
+  <p role="status" id="drawStatus"></p>
+  <details id="studioModel"><summary>View this layout in 3D</summary>
+    <label>View angle <input type="range" min="-180" max="180" value="35" id="studioAngle"></label>
+    <canvas width="800" height="480" id="studioPreview" style="width:100%;height:auto" aria-label="3D projection of your traced walls and furniture"></canvas>
+  </details>
+</article>
+<section class="doc" id="photo-studio" aria-labelledby="photoTitle">
+  <h2 id="photoTitle">AI photo studio</h2>
+  <p>Describe a room or exterior, redesign a reference photo, or remove an object. Submitting sends the description and selected photo to Pollinations.</p>
+  <form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}">
+    <p><label>Operation <select name="mode"><option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option><option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option><option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option></select></label></p>
+    <p><label>Reference photo <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label></p>
+    <p><label>Describe the result <textarea name="prompt" required maxlength="1000">{{ photo_prompt }}</textarea></label></p>
+    <button class="btn">Create image</button>
+  </form>
+  <p id="photoStatus" role="status"></p>
+  <img hidden id="photoResult" alt="Result of your requested image operation" style="max-width:100%">
+  <a hidden id="photoDownload" download="house-design.jpg">Download image</a>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/plan-studio.js') }}"></script>
+<script src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endblock %}

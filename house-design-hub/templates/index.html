@@ -574,6 +574,12 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   </div>
 </section>
 
+<section id="design-resources" aria-labelledby="resources-title">
+  <h2 id="resources-title">Design tools and project resources</h2>
+  {% include "_design_directory.html" %}
+  <p><a class="section-link" href="{{ url_for('design_resources') }}">Browse all design resources →</a></p>
+</section>
+
 <section id="testimonials" aria-labelledby="teTitle">
   <h2 id="teTitle">Homeowner stories</h2>
   <p>Have you used a plan for your home? <a href="{{ url_for('contact') }}">Share your project</a>. We’ll publish homeowner stories here with each contributor’s permission.</p>

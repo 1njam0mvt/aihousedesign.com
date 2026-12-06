@@ -8,15 +8,17 @@
     <article class="doc" data-toc>
         <h1>Privacy Policy</h1>
         <p class="muted">Last updated: {{ LEGAL_UPDATED }}</p>
-        <p class="lead">Short version: no accounts and no ads. Analytics only run if you accept them. We only keep what
+        <p class="lead">Design tools work without signing in. Design challenges use optional participant accounts. Analytics only run if you accept them. We only keep what
             you send us
-            through the contact form or the 3D house builder check-in.</p>
+            through the contact form, design challenges or the 3D house builder check-in.</p>
 
         <h2>1. Who we are</h2>
         <p>{{ SITE_NAME }} runs this website. You can reach us at <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL
                 }}</a>.</p>
 
         <h2>2. What we collect</h2>
+        <h3>Design studio and challenges</h3>
+        <p>Design challenges store a digest of your private participant code and your nominations and votes in Postgres. A session cookie remembers your sign-in. The tracing canvas processes reference photos in your browser. DWG export sends drawing coordinates to the server. Submitting the AI photo studio form sends your description and selected photo to Pollinations to create your result.</p>
         <h3>Contact form</h3>
         <p>If you write to us we receive your name, email address and message. We use them only to answer you, and keep
             them

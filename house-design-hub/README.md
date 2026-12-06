@@ -49,3 +49,13 @@ static/js/             app (theme, language), plan2d (SVG), viewer3d (three.js),
 - 3D loads three.js from cdnjs, so the browser needs internet access for the 3D/4D tabs.
 - Plans are concept layouts with rough cost estimates (INR per sq ft by style). Have an architect/engineer verify
   structure, local bylaws and costs before building.
+
+### Design studio and weekly challenges
+
+Open `/design-resources/` for the directory, `/design-studio/` for the tracing and photo tools, and `/design-challenges/` for the current round. The studio exports metre-based DXF and DWG drawings. Saved project JSON includes the reference image when one was supplied.
+
+Set these variables privately in the Flask process environment:
+
+- `POLLINATIONS_API_KEY`: a server key restricted to Quest balance. The image routes verify the restriction and the model's eligibility before submitting generation, redesign or removal requests. They return an availability message when free capacity is exhausted.
+- `DATABASE_URL`: a PostgreSQL connection string. The challenge tables are created on first access. Use a persistent database. A participant code signs the same account in on another device. The database permits one nomination and one active vote per account per weekly round.
+- `SECRET_KEY`: use the same private Flask signing key across production workers and restarts. A local installation can reuse its generated instance key.

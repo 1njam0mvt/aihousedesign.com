@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title if section else 'Design tools and project resources' }} | {{ SITE_NAME }}{% endblock %}
+{% block desc %}{{ section.intro if section else 'Browse floor planning, room design, outdoor layouts, visualization and self-guided design challenges. Find a workflow and open the house design tool that fits it.' }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ url_for('index') }}">Home</a> ›
+  {% if section %}<a href="{{ url_for('design_resources') }}">Design resources</a> › <span aria-current="page">{{ section.title }}</span>
+  {% else %}<span aria-current="page">Design resources</span>{% endif %}
+</nav>
+{% if section %}
+<article class="doc">
+  <h1>{{ section.title }}</h1>
+  <p class="lead">{{ section.intro }}</p>
+  {% if photo_tasks %}
+  <h2>Photo design tools</h2>
+  <ul>{% for task in photo_tasks %}<li><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">{{ task }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
+  {% for heading, description in section.topics %}
+  <h2>{{ heading }}</h2>
+  <p>{{ description }}</p>
+  {% if slug == 'challenges' and not loop.last %}
+  <p><a href="{{ url_for('designer', prompt=description) }}">Start this brief in the designer</a></p>
+  {% endif %}
+  {% endfor %}
+  <h2>Tools and references</h2>
+  <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
+  <ul>{% for label, href in section.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+</article>
+{% else %}
+<h1>Design tools and project resources</h1>
+<p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
+<p class="lead">Choose the part of your project you’re working on to find planning steps, examples and tools.</p>
+{% include "_design_directory.html" %}
+{% endif %}
+{% endblock %}

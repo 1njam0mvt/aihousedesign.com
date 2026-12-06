@@ -1,0 +1,7 @@
+<div class="explore">
+  {% for slug, entry in design_sections.items() %}
+  <a class="explore-card" href="{{ url_for('design_resources', slug=slug) }}">
+    <strong>{{ entry.title }}</strong><span>{{ entry.intro }}</span>
+  </a>
+  {% endfor %}
+</div>

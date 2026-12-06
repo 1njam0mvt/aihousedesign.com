@@ -4,6 +4,8 @@ import os
 import re
 import smtplib
 import threading
+import tempfile
+from pathlib import Path
 import time
 from email.message import EmailMessage
 from urllib.parse import urlencode
@@ -11,6 +13,9 @@ from markupsafe import Markup, escape
 from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
 
 from core import ai, catalog, seo, topics, real_photos
+from core.design_directory import PHOTO_TASKS, SECTIONS
+from core.challenges import community
+from core.studio_images import pictures
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
 from core import pdfmini, insights
 import base64, hashlib, hmac
@@ -144,7 +149,7 @@ def index():
     return render_template("index.html", featured=featured, stats=catalog.stats(), faqs=seo.HOME_FAQS, hero_photos=hero_photos(),
                            real_photos=real_photos.REAL_PHOTOS, room_cards=real_photos.ROOM_CARDS,
                            renders=real_photos.RENDERS, before_after=real_photos.BEFORE_AFTER,
-                           use_cases=real_photos.USE_CASES,
+                           use_cases=real_photos.USE_CASES, design_sections=SECTIONS,
                            ld=[seo.faq_ld(seo.HOME_FAQS)], explore=[v for v in seo.ALL_PAGES.values()])
 
 
@@ -154,11 +159,55 @@ def gallery():
                            ld=[seo.breadcrumb([("Home", "/"), ("Gallery", "/gallery")])])
 
 
+@app.route("/design-resources/", defaults={"slug": None})
+@app.route("/design-resources/<slug>/")
+def design_resources(slug):
+    section = SECTIONS.get(slug)
+    if slug and section is None:
+        abort(404)
+    crumbs = [("Home", "/"), ("Design resources", url_for("design_resources"))]
+    if section:
+        crumbs.append((section.title, request.path))
+    return render_template("design_resources.html", section=section, slug=slug, design_sections=SECTIONS,
+                           photo_tasks=PHOTO_TASKS.get(slug, {}),
+                           ld=[seo.breadcrumb(crumbs)])
+
+
 @app.route("/gallery/3d-renders")
 def renders_gallery():
     return render_template("renders.html", renders=real_photos.RENDERS,
                            ld=[seo.breadcrumb([("Home", "/"), ("Gallery", "/gallery"),
                                                ("3D renders", "/gallery/3d-renders")])])
+
+
+@app.route("/design-studio/")
+def design_studio():
+    group = PHOTO_TASKS.get(request.args.get("group"), {})
+    mode, prompt = group.get(request.args.get("task"), ("generate", ""))
+    return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt, ld=[seo.breadcrumb([("Home", "/"),
+                           ("Design studio", request.path)])])
+
+
+@app.post("/api/studio/dwg")
+def studio_dwg():
+    import ezdwg
+    if request.content_length is None or request.content_length > 512_000:
+        abort(413)
+    lines = request.get_json()
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 4000:
+        abort(400)
+    drawing = ezdwg.new()
+    model = drawing.modelspace()
+    for line in lines:
+        if (not isinstance(line, list) or len(line) != 4 or
+                not all(type(v) in (int, float) and 0 <= v <= 1001 for v in line)):
+            abort(400)
+        model.add_line((line[0], line[1], 0), (line[2], line[3], 0))
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "house-plan.dwg"
+        drawing.save(path)
+        return Response(path.read_bytes(), mimetype="application/octet-stream",
+                        headers={"Content-Disposition": "attachment; filename=house-plan-metres.dwg"})
 
 
 @app.route("/design/<int:design_id>")
@@ -290,6 +339,10 @@ def _load_ck_key():
 
 
 _CK_KEY = _load_ck_key()
+app.secret_key = _CK_KEY
+app.config["DATABASE_URL"] = os.getenv("DATABASE_URL")
+app.register_blueprint(community)
+app.register_blueprint(pictures)
 _CK_TTL = 12 * 3600
 _ck_hits = {}
 
@@ -663,6 +716,9 @@ def sitemap():
     rows = [(p, *_SM[p]) for p in core_pages + landing_pages + ["/guides/"]]
     rows += [(f"/topic/{t['slug']}", 0.7, "weekly") for t in topics.TOPICS]
     rows += [(p, 0.7, "monthly") for p in guide_pages]
+    rows += [(url_for("design_resources", slug=slug), 0.7, "monthly") for slug in (None, *SECTIONS)]
+    rows.append((url_for("design_studio"), 0.8, "monthly"))
+    rows.append((url_for("community.challenges"), 0.7, "weekly"))
     rows += [(f"/design/{d['id']}", 0.4, "monthly") for d in catalog.DESIGNS[::4]]  # even sample across every style
     lm = _lastmod()
     body = "".join(f"<url><loc>{seo.SITE_URL}{p}</loc><lastmod>{lm}</lastmod><changefreq>{cf}</changefreq><priority>{pr:.1f}</priority></url>"
@@ -676,6 +732,11 @@ def _page_lines(kind):
     return [f"- [{v['nav']}]({seo.url(v['path'])}): {v['desc']}" for v in seo.ALL_PAGES.values() if v["kind"] == kind]
 
 
+def directory_lines():
+    return [f"- [{section.title}]({seo.url(url_for('design_resources', slug=slug))}): {section.intro}"
+            for slug, section in SECTIONS.items()]
+
+
 @app.route("/llms.txt")
 def llms_txt():
     d = insights.compute()
@@ -684,10 +745,11 @@ def llms_txt():
              f"and a 3D house builder. {d['total']:,} ready designs in {d['n_styles']} styles. No login needed to design.", "",
              "Plans are concepts, not approval or structural drawings. Costs are rough planning estimates. A licensed architect and engineer must verify any plan before construction.", "",
              "## Tools",
+             f"- [Design studio]({seo.url('/design-studio/')}): trace a plan over an image, compare finish colours, arrange furniture and export a drawing",
              f"- [AI house designer]({seo.url('/designer')}): generate a 2D plan, 3D model and rough cost from plot size, bedrooms, floors and style",
              f"- [3D house builder]({seo.url('/builder')}): build a house in 3D with floors, boundary, furniture, finishes, roof and sea-view balcony; export PNG, JPG or PDF",
              f"- [House design gallery]({seo.url('/gallery')}): browse and filter all {d['total']:,} designs", "",
-             "## Topics"] + _page_lines("landing") + ["", "## Guides"] + _page_lines("guide") + ["",
+             "## Design resources"] + directory_lines() + ["", "## Topics"] + _page_lines("landing") + ["", "## Guides"] + _page_lines("guide") + ["",
              "## Data, method and trust",
              f"- [House design statistics]({seo.url('/house-design-statistics')}): sizes and estimated costs computed from all {d['total']:,} designs",
              f"- [Methodology]({seo.url('/methodology')}): how plans are generated and how costs are estimated, with limits",
@@ -717,7 +779,7 @@ def llms_full():
            f"- Source: {seo.url('/house-design-statistics')}", "", "## Frequently asked questions"]
     for q, a in list(seo.HOME_FAQS) + list(seo.DESIGNER_FAQS) + list(seo.BUILDER_FAQS):
         out += [f"### {q}", a, ""]
-    out += ["## Pages"] + _page_lines("landing") + _page_lines("guide") + ["", "## How to cite",
+    out += ["## Design resources"] + directory_lines() + ["", "## Pages"] + _page_lines("landing") + _page_lines("guide") + ["", "## How to cite",
             f"{SITE_NAME}, {seo.url('/')}. For data, cite {seo.url('/house-design-statistics')} and the date shown on the page."]
     return Response("\n".join(out) + "\n", mimetype="text/plain", headers={"Cache-Control": "public, max-age=3600"})
 

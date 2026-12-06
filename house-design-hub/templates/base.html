@@ -271,6 +271,7 @@
         <a href="{{ url_for('styles') if false else url_for('gallery') }}#styles">Styles</a>
         <a href="{{ url_for('index') }}#cost-estimator">Cost Estimator</a>
         <a href="{{ url_for('index') }}#guides">Guides</a>
+        <a href="{{ url_for('design_resources') }}">Design resources</a>
         <a href="{{ url_for('index') }}#about">About</a>
       </nav>
       <div class="tools">
@@ -389,6 +390,7 @@
             {% for label, path in SEO_LINKS %}<li><a href="{{ path }}">{{ label }}</a></li>
             {% endfor %}
             <li><a href="{{ url_for('guides') }}">Guides &amp; Prompts</a></li>
+            <li><a href="{{ url_for('design_resources') }}">Design tools and resources</a></li>
           </ul>
         </nav>
         <nav class="foot-col" aria-label="Company and legal">

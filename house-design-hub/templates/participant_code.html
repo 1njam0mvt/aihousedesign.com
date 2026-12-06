@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Your private challenge code{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<article class="doc"><h1>Save your private challenge code</h1>
+<p>Use this code to sign in on another device and manage your vote. Store it privately. Anyone with the code can use this account.</p>
+<p><input aria-label="Private sign-in code" readonly value="{{ code }}"></p>
+<p><a href="{{ url_for('community.challenges') }}">Continue to the challenge</a></p></article>
+{% endblock %}
