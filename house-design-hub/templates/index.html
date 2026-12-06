@@ -435,6 +435,21 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 </section>
 
 
+<section id="real-photos" aria-labelledby="rpTitle">
+  <h2 id="rpTitle">Community design gallery</h2>
+  <p class="muted">Explore floor plans and cutaways from the site owner’s collection. Choose an image to start a design brief.</p>
+  <div class="grid">
+    {% for p in real_photos[:16] %}
+    <a class="card" href="{{ url_for('designer') }}?prompt={{ ('Design a house like ' ~ p.caption)|urlencode }}">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">{{ p.caption }}</div>
+      <div class="facts"><span>{{ p.kind|title }}</span></div></div>
+    </a>
+    {% endfor %}
+  </div>
+  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">See all {{ real_photos|length }} design references →</a></p>
+</section>
+
 <section id="styles" class="interactive-section">
   <div class="section-intro">
     <div><span class="section-kicker">FIND YOUR AESTHETIC</span>
@@ -516,21 +531,6 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <h2 data-i18n="nav_gallery">{{ T('nav_gallery') }}</h2>
   <div class="grid" id="featured" data-cards='{{ featured|tojson|forceescape }}'></div>
   <p class="muted">Featured images illustrate design ideas. Open a plan for its dimensions and 3D model, or <a href="{{ url_for('gallery') }}">browse all concept plans</a>.</p>
-</section>
-
-<section id="real-photos" aria-labelledby="rpTitle">
-  <h2 id="rpTitle">Community design gallery</h2>
-  <p class="muted">Explore floor plans and cutaways from the site owner’s collection. Choose an image to start a design brief.</p>
-  <div class="grid">
-    {% for p in real_photos[:16] %}
-    <a class="card" href="{{ url_for('designer') }}?prompt={{ ('Design a house like ' ~ p.caption)|urlencode }}">
-      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">{{ p.caption }}</div>
-      <div class="facts"><span>{{ p.kind|title }}</span></div></div>
-    </a>
-    {% endfor %}
-  </div>
-  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">See all {{ real_photos|length }} design references →</a></p>
 </section>
 
 <section id="interior-rooms" aria-labelledby="irTitle">
