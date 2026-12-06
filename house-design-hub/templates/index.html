@@ -287,6 +287,25 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <div id="videoExpMaster"></div>
 </section>
 
+<section id="before-after" aria-labelledby="baTitle">
+  <h2 id="baTitle">Before &amp; after</h2>
+  <div class="grid comparison-grid">
+    {% for p in before_after %}
+    <figure class="card">
+      <img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" loading="lazy">
+      <figcaption class="body">{{ p.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+    <figure class="card">
+      <div class="stage-pair">
+        <img src="{{ url_for('static', filename='img/build-stage-5.webp') }}" alt="Villa Horizon with its glazing installed and scaffolding still up" loading="lazy">
+        <img src="{{ url_for('static', filename='img/build-stage-6.webp') }}" alt="Villa Horizon with the scaffolding removed, garden planted and lights on" loading="lazy">
+      </div>
+      <figcaption class="body">Villa Horizon from exterior finishing to the completed, landscaped house.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="ce" id="cost-estimator" aria-labelledby="ceTitle">
   <div class="ce-head">
     <span class="vh-pill"><svg class="ic" aria-hidden="true">
@@ -473,21 +492,22 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 <section>
   <h2 data-i18n="nav_gallery">{{ T('nav_gallery') }}</h2>
   <div class="grid" id="featured" data-cards='{{ featured|tojson|forceescape }}'></div>
-  <p class="muted">Cards with a photo show a real design photo. Cards without one show a drawn 2D concept floor plan — the concept previews live on the <a href="{{ url_for('gallery') }}">full gallery page</a>, and every real photo is in the Real designs section below.</p>
+  <p class="muted">Featured images illustrate design ideas. Open a plan for its dimensions and 3D model, or <a href="{{ url_for('gallery') }}">browse all concept plans</a>.</p>
 </section>
 
 <section id="real-photos" aria-labelledby="rpTitle">
-  <h2 id="rpTitle">Real house designs — 35 real photos</h2>
-  <p class="muted">Real photos and renders of house designs, not drawn plans. Each photo is an example of a style or room — open the AI designer to build one like it for your own plot.</p>
+  <h2 id="rpTitle">Community design gallery</h2>
+  <p class="muted">Explore floor plans and cutaways from the site owner’s collection. Choose an image to start a design brief.</p>
   <div class="grid">
-    {% for p in real_photos %}
+    {% for p in real_photos[:16] %}
     <a class="card" href="{{ url_for('designer') }}?prompt={{ ('Design a house like ' ~ p.caption)|urlencode }}">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
       <div class="body"><div class="name">{{ p.caption }}</div>
-      <div class="facts"><span>{{ p.kind|title }}</span><span>Real photo</span></div></div>
+      <div class="facts"><span>{{ p.kind|title }}</span></div></div>
     </a>
     {% endfor %}
   </div>
+  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">See all {{ real_photos|length }} design references →</a></p>
 </section>
 
 <section id="interior-rooms" aria-labelledby="irTitle">
@@ -509,25 +529,14 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <p class="muted">Exteriors, cutaways and night renders in 3D. Every design on this site also opens as a rotatable 3D model.</p>
   <div class="grid">
     {% for p in renders[:8] %}
-    <a class="card" href="{{ url_for('gallery') }}">
+    <a class="card" href="{{ url_for('renders_gallery') }}#{{ p.file.split('.')[0] }}">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
       <div class="body"><div class="name">{{ p.caption }}</div>
       <div class="facts"><span>3D render</span></div></div>
     </a>
     {% endfor %}
   </div>
-  <div><a class="section-link" href="{{ url_for('gallery') }}">Browse all designs →</a></div>
-</section>
-
-<section id="before-after" aria-labelledby="baTitle">
-  <h2 id="baTitle">Before &amp; after</h2>
-  <p class="muted">From a grey sketch to a finished, furnished room — the same living room, before and after design.</p>
-  {% for p in before_after %}
-  <figure>
-    <img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="900" height="900" loading="lazy" decoding="async">
-    <figcaption>{{ p.caption }}. Try the interactive version in “See your home come to life” above — blueprint to finished home, morning to night.</figcaption>
-  </figure>
-  {% endfor %}
+  <div><a class="section-link" href="{{ url_for('renders_gallery') }}">Explore all 3D renders →</a></div>
 </section>
 
 <section id="use-cases" aria-labelledby="ucTitle">
@@ -543,9 +552,13 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 </section>
 
 <section id="testimonials" aria-labelledby="teTitle">
-  <h2 id="teTitle">Built with AI House Design</h2>
-  <p class="muted">{{ '{:,}'.format(stats.total) }} designs, 15 styles, free with no login. Homeowners are building with these plans right now — and we are collecting their stories here.</p>
-  <p>Built your home with a plan from this site? <a href="{{ url_for('contact') }}">Tell us about it</a> and your story could appear here, with your name and what you built. No reviews are published yet — nothing here is invented, and no star rating is shown until real homeowners share theirs.</p>
+  <h2 id="teTitle">Homeowner stories</h2>
+  <p>Have you used a plan for your home? <a href="{{ url_for('contact') }}">Share your project</a>. We’ll publish homeowner stories here with each contributor’s permission.</p>
+  <ul class="trust-band" aria-label="Design library facts">
+    <li><strong>{{ '{:,}'.format(stats.total) }}</strong> house designs</li>
+    <li><strong>{{ STYLE_KEYS|length }}</strong> architectural styles</li>
+    <li>Free to use</li><li>No login required</li>
+  </ul>
 </section>
 
 <section class="doc seo-text" id="about">

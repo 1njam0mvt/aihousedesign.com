@@ -71,12 +71,42 @@ overwrites the first. `lowcost.jpg` maps to
 
 ## Real design photos (static/img/real-photos/)
 
-The 35 real photos supplied by the site owner on 2026-12-05 (floor
-plans, 3D cutaways, interiors, villas) are catalogued in
-`core/real_photos.py`. The owner states they were downloaded with no
-copyright; the per-photo source and licence still need to be recorded
-here, one row per photo, before they are relied on commercially.
+The site owner supplied these 35 images in `Images_for_real_look.zip` and confirmed ownership and full rights. Original download dates were not supplied.
 
-| File | Photographer / source link | Licence | Date downloaded |
-|---|---|---|---|
-| (35 files — see core/real_photos.py for the full list) | Supplied by site owner, 2026-12-05 | Owner states no copyright — verify per photo | 2026-12-05 |
+| Installed filename | Original archive entry |
+|---|---|
+| aerial-3d-floor-plan-modern-house-garden.jpg | images.jpg |
+| modern-two-storey-house-wood-facade.jpg | images (1).jpg |
+| isometric-3d-interior-kitchen-living-room.jpg | images (2).jpg |
+| 2d-floor-plan-two-bedroom-house.jpg | images (3).jpg |
+| 2d-floor-plan-house-garage-garden.jpg | images (4).jpg |
+| dollhouse-cutaway-two-storey-house-garden.jpg | images (5).jpg |
+| 3d-floor-plan-top-view-three-bedroom-house.jpg | images (6).jpg |
+| luxury-villa-exterior-night.jpg | images (7).jpg |
+| 3d-isometric-apartment-floor-plan.jpg | images (8).jpg |
+| modern-villa-swimming-pool-terrace-3d.jpg | images (9).jpg |
+| modern-glass-two-storey-house-cutaway.jpg | images (10).jpg |
+| modern-house-cross-section-night-living-kitchen.jpg | images (11).jpg |
+| three-storey-house-cutaway-bedrooms.jpg | images (12).jpg |
+| apartment-building-cutaway-night.jpg | images (13).jpg |
+| two-storey-dollhouse-house-bedrooms-living.jpg | images (14).jpg |
+| white-minimalist-apartment-3d-plan.jpg | images (15).jpg |
+| small-apartment-3d-bedroom-kitchen-living.jpg | images (16).jpg |
+| top-down-apartment-plan-dining-living.jpg | images (17).jpg |
+| labelled-single-storey-dollhouse-house.jpg | images (18).jpg |
+| two-storey-isometric-house-labelled-floors.jpg | images (19).jpg |
+| luxury-modern-villa-pool-multi-level-cutaway.jpg | images (20).jpg |
+| labelled-two-storey-glass-house.jpg | images (21).jpg |
+| futuristic-curved-pod-house.jpg | images (22).jpg |
+| top-down-three-bedroom-apartment-plan.jpg | images (23).jpg |
+| 3d-apartment-living-dining-bedrooms.jpg | images (24).jpg |
+| top-down-3d-house-plan-bedrooms-garden.jpg | images (25).jpg |
+| 3d-floor-plan-dark-background-blueprint.jpg | images (26).jpg |
+| small-top-down-apartment-plan.jpg | images (27).jpg |
+| angular-modern-house-trees-top-view.jpg | images (28).jpg |
+| large-house-pool-top-down-cutaway-garden.jpg | images (29).jpg |
+| before-after-living-room-sketch-furnished.jpg | images (30).jpg |
+| modern-two-storey-loft-house-glass.jpg | images (31).jpg |
+| 2d-floor-plan-3d-interior-split-view.jpg | images (32).jpg |
+| realistic-3d-apartment-cutaway-visualisation.webp | Realistic3DVisualization.webp |
+| modern-house-exterior-pool-3d-render.webp | plan7-src-p03-edited.webp |

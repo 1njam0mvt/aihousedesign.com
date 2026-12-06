@@ -13,11 +13,8 @@
   // Baseline thumbnail = a plain static image looked up by ID (designs/<id>, else designs/<style>-<N>bhk). It never loads 3D or layers;
   // those open only on the design page. No image => the drawn plan thumbnail.
   function realImage(m) {
-    /* Owner-supplied real photo for this design (Dec 2026): unique alt text, real file. */
-    var rp = (window.HD_REAL_PHOTOS || {})[m.id];
-    if (rp) {
-      var rbase = window.HD_ASSET ? window.HD_ASSET + '/real-photos/' : '/static/img/real-photos/';
-      return '<img src="' + rbase + rp.file + '" alt="' + String(rp.alt).replace(/"/g, '') +
+    if (m.photo) {
+      return '<img src="' + m.photo.src + '" alt="' + m.photo.alt.replace(/"/g, '&quot;') +
         '" width="400" height="300" loading="lazy" decoding="async">';
     }
     var have = (window.HD_IMG && window.HD_IMG.designs) || {};

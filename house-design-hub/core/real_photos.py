@@ -1,15 +1,6 @@
-"""Real design photos supplied by the site owner (Dec 2026).
+"""Owner-supplied design references. Filenames and archive entries follow Section 8.
 
-35 real photos (no copyright, per the owner) to use in the gallery instead of the
-drawn plan thumbnails. The drawn thumbnails are kept as "concept previews" on the
-/gallery page. Photos are examples of a style/room, not renders of one specific
-parametric design -- see the FAQ answer "Do the designs show real photos?".
-
-Files live in static/img/real-photos/ under the descriptive filenames below.
-They are NOT uploaded by the GitHub MCP tools (those store text, not binary images);
-drop the renamed files into static/img/real-photos/ with git/GitHub web upload.
-Each entry: file, alt (unique), caption, room, kind, design_id (homepage featured
-card the photo illustrates, or None).
+Assigned catalog IDs link to related concept plans.
 """
 
 REAL_PHOTOS = [
@@ -53,17 +44,17 @@ REAL_PHOTOS = [
 BY_DESIGN = {p["design_id"]: p for p in REAL_PHOTOS if p["design_id"]}
 INTERIOR = [p for p in REAL_PHOTOS if p["kind"] == "interior" or p["room"] in ("kitchen", "bedroom", "bathroom", "dining")]
 RENDERS = [p for p in REAL_PHOTOS if p["kind"] == "render"]
-BEFORE_AFTER = [p for p in REAL_PHOTOS if p["kind"] == "before-after"]
+BEFORE_AFTER = [p for p in REAL_PHOTOS if p["kind"] == "before-after" or p["file"] == "2d-floor-plan-3d-interior-split-view.jpg"]
 
 
 # One card per room for the "Design every room inside" section.
 ROOM_CARDS = [
-    {"room": "Living Room", "file": "top-down-apartment-plan-dining-living.jpg", "alt": "Top-down view of an apartment floor plan with dining table, living room, kitchen and stairs", "caption": "Living room — open plan with dining space", "prompt": "Design a modern living room with an open dining space"},
-    {"room": "Kitchen", "file": "isometric-3d-interior-kitchen-living-room.jpg", "alt": "Isometric 3D interior of a house showing kitchen, living room and dining area with autumn trees outside", "caption": "Kitchen — open plan, island and dining", "prompt": "Design a modern open kitchen with an island"},
-    {"room": "Bedroom", "file": "three-storey-house-cutaway-bedrooms.jpg", "alt": "Cutaway 3D view of a three-storey house with bedrooms, living rooms and staircase", "caption": "Bedroom — calm, light-filled sleeping space", "prompt": "Design a calm modern bedroom"},
-    {"room": "Bathroom", "file": "small-top-down-apartment-plan.jpg", "alt": "Small top-down apartment floor plan with living room, kitchen, bedroom and bathroom", "caption": "Bathroom — compact, bright and practical", "prompt": "Design a compact modern bathroom"},
-    {"room": "Dining Room", "file": "3d-apartment-living-dining-bedrooms.jpg", "alt": "3D apartment view with living room, dining area and bedrooms on a dark background", "caption": "Dining room — made for family meals", "prompt": "Design a warm dining room for family meals"},
-    {"room": "Home Office", "file": "labelled-single-storey-dollhouse-house.jpg", "alt": "Labelled dollhouse view of a single-storey house with kitchen, bedrooms, office and living room", "caption": "Home office — a quiet corner to work", "prompt": "Design a small home office with built-in shelves"},
+    {"room": "Living Room", "file": "top-down-apartment-plan-dining-living.jpg", "alt": "Seating and a dining table share the long central space in this overhead apartment view", "caption": "Modern open plan", "prompt": "Design a modern living room with an open dining space"},
+    {"room": "Kitchen", "file": "isometric-3d-interior-kitchen-living-room.jpg", "alt": "A green kitchen wall and long island face the dining area in an isometric interior", "caption": "Contemporary open kitchen", "prompt": "Design a modern open kitchen with an island"},
+    {"room": "Bedroom", "file": "three-storey-house-cutaway-bedrooms.jpg", "alt": "Bedroom furniture and the stairs between levels are visible through the open side of the house model", "caption": "Modern multi-level", "prompt": "Design a calm modern bedroom"},
+    {"room": "Bathroom", "file": "small-top-down-apartment-plan.jpg", "alt": "Overhead apartment layout showing the bathroom alongside the sleeping and living spaces", "caption": "Compact apartment", "prompt": "Design a compact modern bathroom"},
+    {"room": "Dining Room", "file": "3d-apartment-living-dining-bedrooms.jpg", "alt": "A dining table sits beside the lounge in a furnished apartment cutaway", "caption": "Contemporary apartment", "prompt": "Design a warm dining room for family meals"},
+    {"room": "Home Office", "file": "labelled-single-storey-dollhouse-house.jpg", "alt": "Overhead house cutaway showing a workspace among the furnished rooms", "caption": "Single-storey home", "prompt": "Design a small home office with built-in shelves"},
 ]
 
 # "Who it's for" strip — all links are existing pages on this site.
@@ -72,6 +63,6 @@ USE_CASES = [
     {"title": "Small & compact plots", "text": "Smart plans for 20x30 and 30x40 plots.", "href": "/topic/small-house-design"},
     {"title": "Village & low-cost homes", "text": "Budget-friendly plans that still feel like home.", "href": "/topic/low-cost-village-house-design"},
     {"title": "Duplex & multi-floor homes", "text": "Two and three floors, planned around the stairs.", "href": "/topic/duplex-house-design"},
-    {"title": "Vastu & facing-led planning", "text": "North, east, south or west facing — your call.", "href": "/topic/village-house-design"},
+    {"title": "Vastu & facing-led planning", "text": "North, east, south or west facing — your call.", "href": "/topic/north-facing-house-design"},
     {"title": "Architects & contractors", "text": "A fast concept stage before the drawings.", "href": "/builder"},
 ]

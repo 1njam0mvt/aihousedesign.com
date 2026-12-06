@@ -8,7 +8,7 @@ model and 4D construction timeline instantly.{% endblock %}
   <section class="panel chat">
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
     <form id="chatForm" class="chat-form">
-      <input id="chatInput" type="text" maxlength="300" autocomplete="off" data-i18n-ph="ai_ph"
+      <input id="chatInput" value="{{ request.args.get('prompt', '')[:300] }}" type="text" maxlength="300" autocomplete="off" data-i18n-ph="ai_ph"
         placeholder="{{ T('ai_ph') }}">
       <button class="btn primary" type="submit" data-i18n="ai_send">{{ T('ai_send') }}</button>
     </form>

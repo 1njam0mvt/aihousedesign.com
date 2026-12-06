@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}3D House Renders Gallery | AI House Design{% endblock %}
+{% block desc %}Explore house cutaways, pool villas and apartment interiors in 3D. Open any render to inspect the full view.{% endblock %}
+{% block content %}
+<h1>3D house renders gallery</h1>
+<p>Open a render to inspect its rooms, exterior or landscaping. Explore the <a href="{{ url_for('gallery') }}">plan gallery</a> for dimensions and interactive models.</p>
+<div class="grid">
+  {% for p in renders %}
+  <figure class="card reference-card" id="{{ p.file.split('.')[0] }}">
+    <a href="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy"></div>
+    </a>
+    <figcaption class="body">{{ p.alt }}.</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% endblock %}

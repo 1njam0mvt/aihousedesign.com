@@ -4,17 +4,7 @@
 Every plan has a 2D floor plan, 3D model and cost estimate.{% endblock %}
 {% block content %}
 <h1 data-i18n="nav_gallery">{{ T('nav_gallery') }}</h1>
-<p class="muted">Design cards below show drawn 2D concept floor plans — the concept previews. Real photos live in the <a href="{{ url_for('index') }}#real-photos">Real designs section on the homepage</a>.</p>
-<div class="grid">
-  {% for p in real_photos[:8] %}
-  <a class="card" href="{{ url_for('index') }}#real-photos">
-    <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
-    <div class="body"><div class="name">{{ p.caption }}</div>
-    <div class="facts"><span>Real photo</span></div></div>
-  </a>
-  {% endfor %}
-</div>
-
+<p>Browse drawn concept plans by style, bedrooms and facing, or explore the <a href="#design-references">35 design references</a> and <a href="{{ url_for('renders_gallery') }}">3D renders gallery</a>.</p>
 <div class="gallery-toolbar">
   <div class="quick-filter-bar" role="group" aria-label="Quick filters">
     <button type="button" class="quick-filter active" data-quick="all" aria-pressed="true">All</button>
@@ -55,6 +45,19 @@ Every plan has a 2D floor plan, 3D model and cost estimate.{% endblock %}
 <div class="grid" id="grid"></div>
 <p class="center"><button class="btn" id="more" hidden data-i18n="load_more">{{ T('load_more') }}</button></p>
 <p class="muted center" id="empty" hidden data-i18n="no_results">{{ T('no_results') }}</p>
+<section id="design-references" aria-labelledby="references-title">
+  <h2 id="references-title">Design references</h2>
+  <div class="grid">
+    {% for p in real_photos %}
+    <figure class="card reference-card">
+      <a href="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}">
+        <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy"></div>
+      </a>
+      <figcaption class="body">{{ p.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/plan2d.js') }}"></script>

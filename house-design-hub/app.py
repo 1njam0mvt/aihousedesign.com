@@ -114,7 +114,6 @@ def inject():
     return dict(T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
                 total=len(catalog.DESIGNS), style_en=lambda k: EN["style." + k],
                 SITE_NAME=SITE_NAME, CONTACT_EMAIL=CONTACT_EMAIL, LEGAL_UPDATED=LEGAL_UPDATED,
-                REAL_PHOTOS_BY_DESIGN=real_photos.BY_DESIGN,
                 YEAR=time.localtime().tm_year, IMG=img_manifest(), ASSET_BASE=ASSET_BASE_URL, art_img=art_img,
                 SITE_URL=seo.SITE_URL, canonical=seo.SITE_URL + request.path, site_ld=seo.site_ld(SITE_NAME),
                 SEO_LINKS=[(v["nav"], v["path"]) for v in seo.ALL_PAGES.values() if v["kind"] == "landing"],
@@ -137,9 +136,11 @@ def _int(name, default=None, lo=None, hi=None):
 # ---------- pages ----------
 @app.route("/")
 def index():
-    featured = [catalog.card(d) for d in catalog.DESIGNS[:8]]
+    featured = [catalog.card(d) for d in catalog.DESIGNS[:12]]
     for c in featured:  # real photo on the card where one is assigned (else the drawn plan stays)
-        c["photo"] = real_photos.BY_DESIGN.get(c["id"])
+        photo = real_photos.BY_DESIGN.get(c["id"])
+        if photo:
+            c["photo"] = {"src": url_for("static", filename="img/real-photos/" + photo["file"]), "alt": photo["alt"]}
     return render_template("index.html", featured=featured, stats=catalog.stats(), faqs=seo.HOME_FAQS, hero_photos=hero_photos(),
                            real_photos=real_photos.REAL_PHOTOS, room_cards=real_photos.ROOM_CARDS,
                            renders=real_photos.RENDERS, before_after=real_photos.BEFORE_AFTER,
@@ -151,6 +152,13 @@ def index():
 def gallery():
     return render_template("gallery.html", real_photos=real_photos.REAL_PHOTOS,
                            ld=[seo.breadcrumb([("Home", "/"), ("Gallery", "/gallery")])])
+
+
+@app.route("/gallery/3d-renders")
+def renders_gallery():
+    return render_template("renders.html", renders=real_photos.RENDERS,
+                           ld=[seo.breadcrumb([("Home", "/"), ("Gallery", "/gallery"),
+                                               ("3D renders", "/gallery/3d-renders")])])
 
 
 @app.route("/design/<int:design_id>")
@@ -248,11 +256,8 @@ FAQS = [
     ("What happens to what I type in the AI designer?",
      "It is used to generate your plan and is not stored by us. See the Privacy page for details."),
     ("Do the designs show real photos?",
-     "Yes. The homepage Gallery cards and the Real designs section show 35 real photos and renders supplied by us, each "
-     "with its own description. Cards without a photo show a drawn 2D concept plan instead -- those are the concept "
-     "previews, and the full set is on the Gallery page. The 3D model and the 4D construction timeline open only on the "
-     "design page, so the gallery stays fast. Photos are examples of a style, not a guarantee of what your finished "
-     "house will look like."),
+     "The gallery includes 35 owner-supplied floor plans, cutaways and renders for inspiration. Featured plans link to "
+     "catalog designs with their own 2D concept plans, rotatable models and construction timelines."),
     ("Which plot sizes and house types are covered?",
      "Plots from 20x30 ft up to 80x100 ft, in single-floor, duplex and triple-floor homes with 1 to 6 bedrooms, in styles "
      "such as modern, village, Assam type, luxury villa, low cost, passive eco and compact. You can filter by "
@@ -639,6 +644,7 @@ def _lastmod():
 
 # path -> (priority, changefreq).  Google ignores priority and changefreq but other crawlers read them; lastmod is the one that counts.
 _SM = {
+    "/gallery/3d-renders": (0.8, "weekly"),
     "/": (1.0, "daily"), "/designer": (0.9, "weekly"), "/builder": (0.8, "weekly"), "/gallery": (0.8, "weekly"), "/faq": (0.8, "weekly"), "/contact": (0.5, "monthly"),
     "/free-ai-house-design/": (0.9, "weekly"), "/floor-plan-creator/": (0.9, "weekly"),
     "/modern-houses-design/": (0.8, "weekly"), "/elevation-design/": (0.8, "weekly"), "/small-houses-design/": (0.8, "weekly"),
@@ -653,7 +659,7 @@ _SM = {
 def sitemap():
     guide_pages = [v["path"] for v in seo.ALL_PAGES.values() if v["kind"] == "guide"]
     landing_pages = [v["path"] for v in seo.ALL_PAGES.values() if v["kind"] == "landing"]
-    core_pages = ["/", "/gallery", "/designer", "/builder", "/house-design-statistics", "/methodology", "/faq", "/contact"]
+    core_pages = ["/", "/gallery", "/gallery/3d-renders", "/designer", "/builder", "/house-design-statistics", "/methodology", "/faq", "/contact"]
     rows = [(p, *_SM[p]) for p in core_pages + landing_pages + ["/guides/"]]
     rows += [(f"/topic/{t['slug']}", 0.7, "weekly") for t in topics.TOPICS]
     rows += [(p, 0.7, "monthly") for p in guide_pages]

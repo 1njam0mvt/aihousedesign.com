@@ -61,6 +61,9 @@ HOME_FAQS = [
      "In India a duplex is a two-storey house for one family, with the living areas usually downstairs and the bedrooms upstairs "
      "connected by an internal staircase. It lets you use a small plot well. In some countries the word means two separate units "
      "in one building."),
+    ("How can I plan furniture in a room?", "Open the 3D house builder, choose a layout and place furniture to explore how the room fits together."),
+    ("Can I use a house photo as a reference?", "Yes. Upload an inspiration image in the 3D builder to compare it with your model and include it in your downloads."),
+    ("Can I download a 3D model as a GLB file?", "The builder offers PNG and JPG images and a PDF report. The rotatable model is available in the browser."),
 ]
 
 # ---------------------------------------------------------------- /faq search-intent section (also in FAQPage JSON-LD)
