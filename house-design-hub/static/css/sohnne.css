@@ -1489,45 +1489,36 @@ html:root[data-theme] .reference-final-hero .hero-build-actions > button {
     width: fit-content;
     white-space: nowrap;
 }
-.build-model {
-    width: min(920px, 94vw);
-    max-width: 94vw;
-    max-height: 92dvh;
-    box-sizing: border-box;
-    margin: auto;
-    padding: 0;
-    border: 1px solid #b8b9ac;
-    border-radius: 16px;
-    background: #f7f6f0;
-    color: #202b28;
-    box-shadow: 0 24px 80px #1119;
+html:root[data-theme] .reference-final-hero .hero-build-actions > a.hero-v4-3d {
+    position: static !important;
+    pointer-events: auto;
+    text-decoration: none;
 }
-.build-model::backdrop { background: rgba(18, 26, 24, .78); }
-.build-model header, .build-model footer {
-    position: static;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 14px clamp(14px, 3vw, 30px);
-    background: #f7f6f0;
-    color: #202b28;
+#buildModel { scroll-margin-top: 6rem; }
+#constructionFilm { display: block; width: 100%; height: clamp(220px, 50vh, 560px); background: #ecece7; object-fit: contain; }
+.film-stages { display: flex; list-style: none; margin: 0; padding: 0; }
+.film-stages li { flex: 1; padding: .6rem .2rem; text-align: center; font-size: clamp(.62rem, 1.1vw, .95rem); border-top: 3px solid #aaa; }
+.film-stages [aria-current] { border-color: currentColor; font-weight: 700; }
+#before-after .comparison-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1vw, 20px); }
+#before-after .card { display: flex; flex-direction: column; }
+#before-after .comparison-grid figure > img, #before-after .stage-pair { width: 100%; height: auto; aspect-ratio: 1 / 1.04; object-fit: contain; }
+#before-after .stage-pair { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+#before-after .stage-pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1000px) {
+    #before-after .comparison-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.build-model h2 { margin: 0; font: 500 clamp(22px, 3vw, 34px)/1.2 Georgia, serif; color: inherit; }
-.build-model button, .build-model select {
-    background: white; color: #202b28; border: 1px solid #a9b0a6;
-    border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer;
+@media (max-width: 640px) {
+    #before-after .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.build-model label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: 14px; }
-.build-model input { accent-color: #386252; }
-.model-viewport { position: relative; height: clamp(190px, 52vh, 470px); background: #d8ded9; }
-.model-viewport canvas, .model-still { display: block; width: 100%; height: 100%; object-fit: contain; }
-.model-viewport canvas { touch-action: none; cursor: grab; }
-.model-viewport canvas:active { cursor: grabbing; }
-.build-model [hidden] { display: none; }
 @media (max-width: 360px) {
     html:root[data-theme] .reference-final-hero .hero-v4-copy {
         padding-top: 194px !important;
+    }
+}
+@media (min-width: 1520px) {
+    main.wrap > #before-after {
+        width: calc(100vw - 80px);
+        max-width: none;
+        margin-inline-start: calc(50% - 50vw + 40px);
     }
 }

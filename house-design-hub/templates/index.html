@@ -42,8 +42,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       <div class="hero-build-actions">
         <button type="button" class="hero-v4-play" id="buildToggle" data-state="play"
         aria-label="Pause construction preview">Watch the Construction Process</button>
-        <button type="button" class="hero-v4-3d" id="openBuildModel" aria-haspopup="dialog"
-          aria-controls="buildModel">View 3D build</button>
+        <a class="hero-v4-3d" id="openBuildModel" href="#buildModel">View 3D build</a>
       </div>
     </div>
     <div class="hero-v4-thumbs" aria-label="Choose construction stage">
@@ -58,25 +57,18 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   </div>
 </section>
 
-<dialog class="build-model" id="buildModel" aria-labelledby="modelTitle">
-  <header>
-    <h2 id="modelTitle">Courtyard House</h2>
-    <button type="button" id="closeBuildModel" autofocus>Close</button>
-  </header>
-  <div class="model-viewport">
-    <img class="model-still" hidden alt="Modern house exterior with a pool, patio and lawn"
-      data-src="{{ url_for('static', filename='img/real-photos/modern-house-exterior-pool-3d-render.webp') }}">
-  </div>
-  <footer>
-    <label>Construction stage
-      <select id="modelStage">
-        {% for stage in BUILD_STAGES %}<option value="{{ loop.index0 }}"{% if loop.last %} selected{% endif %}>{{ stage.name }}</option>{% endfor %}
-      </select>
-    </label>
-    <label>Rotate view <input type="range" id="modelOrbit" min="-180" max="180" value="32" aria-label="Rotate view in degrees"></label>
-    <p class="model-fallback" hidden>Showing an exterior render because interactive 3D is unavailable on this device.</p>
-  </footer>
-</dialog>
+<section id="buildModel" aria-labelledby="modelTitle">
+  <h2 id="modelTitle">Courtyard House in six stages</h2>
+  <video id="constructionFilm" controls muted loop playsinline preload="metadata"
+    poster="{{ url_for('static', filename='img/courtyard-foundation.jpg') }}"
+    width="1120" height="630" aria-label="Rotating 3D construction sequence from foundation to completed Courtyard House">
+    <source src="{{ url_for('static', filename='video/courtyard-construction.mp4') }}" type="video/mp4">
+    <a href="{{ url_for('static', filename='video/courtyard-construction.mp4') }}">Watch the construction film</a>
+  </video>
+  <ol class="film-stages" aria-label="Construction sequence">
+    {% for stage in BUILD_STAGES %}<li>{{ stage.name }}</li>{% endfor %}
+  </ol>
+</section>
 <section class="tools-v4">
   <div class="tools-v4-heading">
     <div>
@@ -319,13 +311,19 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       <figcaption class="body">{{ p.caption }}</figcaption>
     </figure>
     {% endfor %}
+    {% for first, second, caption in [(1, 2, 'From foundation footings to a concrete frame'),
+                                      (3, 4, 'From brick walls to the roof structure'),
+                                      (5, 6, 'From exterior finishing to the landscaped house')] %}
     <figure class="card">
       <div class="stage-pair">
-        <img src="{{ url_for('static', filename='img/build-stage-5.webp') }}" alt="Villa Horizon with its glazing installed and scaffolding still up" loading="lazy">
-        <img src="{{ url_for('static', filename='img/build-stage-6.webp') }}" alt="Villa Horizon with the scaffolding removed, garden planted and lights on" loading="lazy">
+        {% for number in [first, second] %}
+        <img src="{{ url_for('static', filename='img/build-stage-' ~ number ~ '-hd.webp') }}"
+          alt="Villa Horizon at the {{ BUILD_STAGES[number - 1].name|lower }} stage" loading="lazy">
+        {% endfor %}
       </div>
-      <figcaption class="body">Villa Horizon from exterior finishing to the completed, landscaped house.</figcaption>
+      <figcaption class="body">{{ caption }}</figcaption>
     </figure>
+    {% endfor %}
   </div>
 </section>
 
