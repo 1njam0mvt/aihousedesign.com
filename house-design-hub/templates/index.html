@@ -39,8 +39,12 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       <div class="hero-v6-stage-picture" aria-hidden="true"></div>
       <div class="hero-v4-scene-shade" aria-hidden="true"></div>
       <div class="hero-v4-stage-badge" id="buildStageText" aria-live="polite">01 / Foundation</div>
-      <button type="button" class="hero-v4-play" id="buildToggle" data-state="play"
+      <div class="hero-build-actions">
+        <button type="button" class="hero-v4-play" id="buildToggle" data-state="play"
         aria-label="Pause construction preview">Watch the Construction Process</button>
+        <button type="button" class="hero-v4-3d" id="openBuildModel" aria-haspopup="dialog"
+          aria-controls="buildModel">View 3D build</button>
+      </div>
     </div>
     <div class="hero-v4-thumbs" aria-label="Choose construction stage">
       {% for label in ['Foundation','Structure','Walls','Roof','Finishing','Completed'] %}
@@ -54,6 +58,25 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   </div>
 </section>
 
+<dialog class="build-model" id="buildModel" aria-labelledby="modelTitle">
+  <header>
+    <h2 id="modelTitle">Courtyard House</h2>
+    <button type="button" id="closeBuildModel" autofocus>Close</button>
+  </header>
+  <div class="model-viewport">
+    <img class="model-still" hidden alt="Modern house exterior with a pool, patio and lawn"
+      data-src="{{ url_for('static', filename='img/real-photos/modern-house-exterior-pool-3d-render.webp') }}">
+  </div>
+  <footer>
+    <label>Construction stage
+      <select id="modelStage">
+        {% for stage in BUILD_STAGES %}<option value="{{ loop.index0 }}"{% if loop.last %} selected{% endif %}>{{ stage.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Rotate view <input type="range" id="modelOrbit" min="-180" max="180" value="32" aria-label="Rotate view in degrees"></label>
+    <p class="model-fallback" hidden>Showing an exterior render because interactive 3D is unavailable on this device.</p>
+  </footer>
+</dialog>
 <section class="tools-v4">
   <div class="tools-v4-heading">
     <div>

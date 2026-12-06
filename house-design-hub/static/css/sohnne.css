@@ -1472,3 +1472,62 @@ html:root[data-theme] .reference-final-hero .hero-v4-play,
 html:root[data-theme] .reference-final-hero .hero-v4-3d {
     cursor: pointer
 }
+.reference-final-hero .hero-build-actions {
+    position: absolute;
+    z-index: 8;
+    top: clamp(10px, 2vw, 24px);
+    right: clamp(12px, 2vw, 24px);
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+    pointer-events: none;
+}
+html:root[data-theme] .reference-final-hero .hero-build-actions > button {
+    position: static !important;
+    margin: 0;
+    transform: none;
+    width: fit-content;
+    white-space: nowrap;
+}
+.build-model {
+    width: min(920px, 94vw);
+    max-width: 94vw;
+    max-height: 92dvh;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #b8b9ac;
+    border-radius: 16px;
+    background: #f7f6f0;
+    color: #202b28;
+    box-shadow: 0 24px 80px #1119;
+}
+.build-model::backdrop { background: rgba(18, 26, 24, .78); }
+.build-model header, .build-model footer {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px clamp(14px, 3vw, 30px);
+    background: #f7f6f0;
+    color: #202b28;
+}
+.build-model h2 { margin: 0; font: 500 clamp(22px, 3vw, 34px)/1.2 Georgia, serif; color: inherit; }
+.build-model button, .build-model select {
+    background: white; color: #202b28; border: 1px solid #a9b0a6;
+    border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer;
+}
+.build-model label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: 14px; }
+.build-model input { accent-color: #386252; }
+.model-viewport { position: relative; height: clamp(190px, 52vh, 470px); background: #d8ded9; }
+.model-viewport canvas, .model-still { display: block; width: 100%; height: 100%; object-fit: contain; }
+.model-viewport canvas { touch-action: none; cursor: grab; }
+.model-viewport canvas:active { cursor: grabbing; }
+.build-model [hidden] { display: none; }
+@media (max-width: 360px) {
+    html:root[data-theme] .reference-final-hero .hero-v4-copy {
+        padding-top: 194px !important;
+    }
+}
