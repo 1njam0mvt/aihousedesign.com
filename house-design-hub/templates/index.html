@@ -33,22 +33,20 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       {% endfor %}
     </div>
     <div class="hero-v4-scene">
-      <img src="{{ url_for('static', filename='img/build-stage-3-hd.webp') }}"
-        alt="Modern two-storey house under construction" width="1376" height="768" fetchpriority="high"
-        decoding="async">
-      <div class="hero-v6-stage-picture" aria-hidden="true"></div>
+      <video id="heroConstructionFilm" autoplay muted loop playsinline aria-hidden="true"
+        poster="{{ url_for('static', filename='img/courtyard-foundation.jpg') }}"
+        src="{{ url_for('static', filename='video/courtyard-construction.mp4') }}"></video>
       <div class="hero-v4-scene-shade" aria-hidden="true"></div>
-      <div class="hero-v4-stage-badge" id="buildStageText" aria-live="polite">01 / Foundation</div>
+      <div class="hero-v4-stage-badge" id="buildStageText">01 / Foundation</div>
       <div class="hero-build-actions">
-        <button type="button" class="hero-v4-play" id="buildToggle" data-state="play"
-        aria-label="Pause construction preview">Watch the Construction Process</button>
+        <button type="button" class="hero-v4-play" id="buildToggle" data-state="pause"
+        aria-label="Pause construction preview">Pause construction</button>
         <a class="hero-v4-3d" id="openBuildModel" href="#buildModel">View 3D build</a>
       </div>
     </div>
     <div class="hero-v4-thumbs" aria-label="Choose construction stage">
       {% for label in ['Foundation','Structure','Walls','Roof','Finishing','Completed'] %}
-      <button type="button" data-build-step="{{ loop.index0 }}"
-        data-build-image="{{ url_for('static', filename='img/build-stage-' ~ loop.index ~ '-hd.webp') }}"><span
+      <button type="button" data-build-step="{{ loop.index0 }}"><span
           class="thumb-photo"><img src="{{ url_for('static', filename='img/build-stage-' ~ loop.index ~ '.webp') }}"
             alt="{{ BUILD_STAGES[loop.index0].image_alt }}" loading="lazy" decoding="async"></span><span>{{ label }}</span></button>
       {% endfor %}
