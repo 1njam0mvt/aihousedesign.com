@@ -1498,6 +1498,9 @@ html:root[data-theme] .reference-final-hero .hero-build-actions > a.hero-v4-3d {
 #constructionFilmSlot { height: clamp(220px, 50vh, 560px); background: #ecece7; }
 .construction-player, #constructionFilm { width: 100%; height: 100%; }
 #constructionFilm { display: block; background: #ecece7; object-fit: contain; }
+.construction-player { position: relative; transform-origin: bottom right; }
+.film-loop:not([hidden]) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ecece7; }
+.loop-pause:not([hidden]) { position: absolute; bottom: 8px; left: 8px; background: #171717; color: white; border-radius: 4px; padding: 4px 8px; }
 .construction-player.is-mini {
     position: fixed;
     right: max(12px, env(safe-area-inset-right));

@@ -15,12 +15,13 @@
     var isFilmPlaying = false;
 
     var stagesData = [
-      { num: "STAGE 00", title: "Blueprint CAD", desc: "Every home starts as lines on paper. Scroll to watch this one come to life.", tag: "CAD WIREFRAME" },
-      { num: "STAGE 01", title: "Foundation", desc: "Poured footers and a sealed crawl space set the stage for what goes up.", tag: "SOLID FOOTING" },
-      { num: "STAGE 02", title: "Framing", desc: "Every wall, floor, joist and truss built to blueprint plan. Solid lumber as good as it gets.", tag: "TIMBER SKELETON" },
-      { num: "STAGE 03", title: "Dried in", desc: "Weather-tight. Fully house-wrapped and roof-sealed before the weather gets a say.", tag: "WEATHER SHIELD" },
-      { num: "STAGE 04", title: "Exterior", desc: "Architectural shingles, board-and-batten siding and hand-laid stone.", tag: "FACADE & STONE" },
-      { num: "STAGE 05", title: "Welcome Home", desc: "4,200 sq ft, five bedrooms, five bathrooms. Built to picture.", tag: "COMPLETED RESIDENCE" }
+      {"num": "STAGE 00", "title": "Blueprint CAD", "desc": "Room layout, openings and circulation in plan.", "image": "collections/house-design-plan.webp", "tag": "FLOOR PLAN"},
+      {"num": "STAGE 01", "title": "Foundation", "desc": "Steel reinforcement in the excavated footing.", "image": "build-stage-1-hd.webp", "tag": "CONSTRUCTION"},
+      {"num": "STAGE 02", "title": "Structure", "desc": "Concrete columns and floor slabs define the frame.", "image": "build-stage-2-hd.webp", "tag": "CONSTRUCTION"},
+      {"num": "STAGE 03", "title": "Walls", "desc": "Brick infill takes shape between the columns.", "image": "build-stage-3-hd.webp", "tag": "CONSTRUCTION"},
+      {"num": "STAGE 04", "title": "Roof", "desc": "Timber framing spans the upper floor.", "image": "build-stage-4-hd.webp", "tag": "CONSTRUCTION"},
+      {"num": "STAGE 05", "title": "Finishing", "desc": "Exterior cladding and glazing enclose the house.", "image": "build-stage-5-hd.webp", "tag": "CONSTRUCTION"},
+      {"num": "STAGE 06", "title": "Completed", "desc": "Warm light opens onto the landscaped pool terrace.", "image": "build-stage-6-hd.webp", "tag": "CONSTRUCTION"}
     ];
 
     var layersData = [
@@ -33,16 +34,16 @@
     ];
 
     var roomsData = [
-      { name: "EXTERIOR", sub: "Architectural Facade & Landscaping", lens: "24mm F/2.8", iso: "ISO 100", tc: "00:00:14:02" },
-      { name: "FOYER", sub: "Grand High-Ceiling Reception Gallery", lens: "35mm F/1.8", iso: "ISO 200", tc: "00:01:04:18" },
-      { name: "DINING ROOM", sub: "Coffered Ceiling Formal Dining Space", lens: "50mm F/1.4", iso: "ISO 320", tc: "00:02:18:09" },
-      { name: "KITCHEN", sub: "Chef's Island with Quartz Countertops", lens: "35mm F/1.8", iso: "ISO 400", tc: "00:03:45:12" },
-      { name: "LOWER LEVEL", sub: "Entertainment Billiards & Private Wet Bar", lens: "24mm F/2.8", iso: "ISO 500", tc: "00:04:30:20" },
-      { name: "GREAT ROOM", sub: "Double-Height Natural Stone Fireplace", lens: "50mm F/1.4", iso: "ISO 250", tc: "00:05:12:04" },
-      { name: "HOME OFFICE", sub: "Bespoke Built-in Oak Shelving & Library", lens: "35mm F/2.0", iso: "ISO 200", tc: "00:06:05:15" },
-      { name: "PRIMARY SUITE", sub: "Master Retreat with Private Balcony", lens: "50mm F/1.4", iso: "ISO 160", tc: "00:07:22:19" },
-      { name: "PRIMARY BATH", sub: "Freestanding Soaking Tub & Dual Vanities", lens: "24mm F/2.8", iso: "ISO 320", tc: "00:08:40:02" },
-      { name: "BACKYARD", sub: "Outdoor Pool, Stone Patio & Covered Verandah", lens: "18mm F/2.8", iso: "ISO 100", tc: "00:09:55:23" }
+      {"name": "EXTERIOR", "sub": "Timber detail on a two-storey street facade", "image": "real-photos/modern-two-storey-house-wood-facade.jpg"},
+      {"name": "STAIR HALL", "sub": "Open staircase behind floor-to-ceiling glass", "image": "real-photos/labelled-two-storey-glass-house.jpg"},
+      {"name": "DINING", "sub": "Dining table beside an open living area", "image": "real-photos/top-down-apartment-plan-dining-living.jpg"},
+      {"name": "KITCHEN", "sub": "Kitchen island opening onto the living space", "image": "real-photos/isometric-3d-interior-kitchen-living-room.jpg"},
+      {"name": "GROUND FLOOR", "sub": "Cutaway view across a furnished ground floor", "image": "real-photos/dollhouse-cutaway-two-storey-house-garden.jpg"},
+      {"name": "LIVING ROOM", "sub": "Double-height loft with a glazed facade", "image": "real-photos/modern-two-storey-loft-house-glass.jpg"},
+      {"name": "APARTMENT", "sub": "Living and sleeping spaces around an open hallway", "image": "real-photos/3d-apartment-living-dining-bedrooms.jpg"},
+      {"name": "BEDROOM", "sub": "Bedroom opening onto a timber terrace", "image": "real-photos/angular-modern-house-trees-top-view.jpg"},
+      {"name": "EVENING INTERIOR", "sub": "Illuminated rooms across two floors", "image": "real-photos/modern-house-cross-section-night-living-kitchen.jpg"},
+      {"name": "POOL TERRACE", "sub": "Outdoor seating along the edge of the pool", "image": "real-photos/modern-villa-swimming-pool-terrace-3d.jpg"}
     ];
 
     mountEl.innerHTML = `
@@ -84,8 +85,7 @@
           </div>
 
           <div class="viewport-layer active" id="layerBlueprint">
-            <div class="bp-stage-img" id="bpStageImg"></div>
-            <canvas class="bp-wireframe-canvas" id="bpCanvas"></canvas>
+            <div role="img" class="bp-stage-img" id="bpStageImg"></div>
             <div class="bp-stage-card" id="bpStageCard">
               <div class="bp-stage-pill" id="bpCardPill">STAGE 00</div>
               <h3 id="bpCardTitle">Built from the blueprint up.</h3>
@@ -109,7 +109,7 @@
           <div class="viewport-layer" id="layerMorningNight">
             <div class="slider-split-host" id="splitHost">
               <div class="split-side night" id="splitNight">
-                <div class="side-label night-tag">NIGHT EXTERIOR</div>
+                <div class="side-label night-tag">DUSK EXTERIOR</div>
               </div>
               <div class="split-side morning" id="splitMorning">
                 <div class="side-label morning-tag">MORNING LIGHT</div>
@@ -121,7 +121,7 @@
           </div>
 
           <div class="viewport-layer" id="layerFilmWalk">
-            <div class="film-room-visual" id="filmRoomVisual"></div>
+            <div role="img" class="film-room-visual" id="filmRoomVisual"></div>
           </div>
         </div>
 
@@ -140,7 +140,7 @@
 
           <div class="ctrl-subpanel" id="ctrlMorningNight">
             <div class="split-instructions">
-              <span><strong>Drag the slider handle:</strong> Compare stormy morning ambient daylight with finished warm interior lighting at dusk.</span>
+              <span><strong>Drag the slider handle:</strong> Compare the daylight facade with warm window and terrace lighting at dusk.</span>
             </div>
           </div>
 
@@ -171,7 +171,6 @@
     var ctrlMorningNight = document.getElementById("ctrlMorningNight");
     var ctrlFilm = document.getElementById("ctrlFilm");
 
-    var bpCanvas = document.getElementById("bpCanvas");
     var bpStageImg = document.getElementById("bpStageImg");
     var bpCardPill = document.getElementById("bpCardPill");
     var bpCardTitle = document.getElementById("bpCardTitle");
@@ -197,44 +196,6 @@
       bpTimelineBar.appendChild(btn);
     });
 
-    function drawBlueprintWireframe() {
-      bpCanvas.width = bpCanvas.clientWidth || 800;
-      bpCanvas.height = bpCanvas.clientHeight || 500;
-      var ctx = bpCanvas.getContext("2d");
-      ctx.clearRect(0, 0, bpCanvas.width, bpCanvas.height);
-
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.25)";
-      ctx.lineWidth = 1;
-      var step = 32;
-      for (var x = 0; x < bpCanvas.width; x += step) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, bpCanvas.height); ctx.stroke();
-      }
-      for (var y = 0; y < bpCanvas.height; y += step) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(bpCanvas.width, y); ctx.stroke();
-      }
-
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.9)";
-      ctx.lineWidth = 2;
-      var cx = bpCanvas.width * 0.5;
-      var cy = bpCanvas.height * 0.55;
-      var w = bpCanvas.width * 0.5;
-      var h = bpCanvas.height * 0.35;
-
-      ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
-      ctx.beginPath();
-      ctx.moveTo(cx - w / 2, cy - h / 2);
-      ctx.lineTo(cx, cy - h * 0.85);
-      ctx.lineTo(cx + w / 2, cy - h / 2);
-      ctx.stroke();
-
-      for (var rx = -w / 2 + 30; rx < w / 2; rx += 35) {
-        ctx.beginPath();
-        ctx.moveTo(cx + rx, cy - h / 2);
-        ctx.lineTo(cx + rx * 0.6, cy - h * 0.7);
-        ctx.stroke();
-      }
-    }
-
     function setBlueprintStage(idx) {
       currentStage = idx;
       var st = stagesData[idx];
@@ -250,18 +211,8 @@
         b.classList.toggle("active", i === idx);
       });
 
-      if (idx === 0) {
-        bpCanvas.style.display = "block";
-        drawBlueprintWireframe();
-        bpStageImg.style.filter = "invert(0.9) hue-rotate(180deg) brightness(0.6)";
-      } else {
-        bpCanvas.style.display = "none";
-        if (idx === 1) bpStageImg.style.filter = "sepia(0.85) contrast(1.2) brightness(0.7)";
-        if (idx === 2) bpStageImg.style.filter = "sepia(0.65) saturate(1.8) brightness(0.85)";
-        if (idx === 3) bpStageImg.style.filter = "contrast(1.25) brightness(0.95)";
-        if (idx === 4) bpStageImg.style.filter = "contrast(1.1) brightness(1.05)";
-        if (idx === 5) bpStageImg.style.filter = "none";
-      }
+      bpStageImg.setAttribute("aria-label", st.desc);
+      bpStageImg.style.backgroundImage = 'url("/static/img/' + st.image + '")';
     }
 
     layersData.forEach(function (layer, idx) {
@@ -307,7 +258,7 @@
       var rect = splitHost.getBoundingClientRect();
       var pos = Math.max(0, Math.min(clientX - rect.left, rect.width));
       var pct = (pos / rect.width) * 100;
-      splitMorning.style.width = pct + "%";
+      splitMorning.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
       splitDivider.style.left = pct + "%";
     }
 
@@ -344,9 +295,12 @@
 
       hudBigTitle.textContent = target.name;
       hudSubTitle.textContent = target.sub;
-      hudOptics.textContent = target.lens + " · " + target.iso;
-      hudTc.textContent = target.tc;
-      hudBadgeRight.textContent = "4K RAW FILM";
+      var visual = document.getElementById("filmRoomVisual");
+      visual.setAttribute("aria-label", target.sub);
+      visual.style.backgroundImage = 'url("/static/img/' + target.image + '")';
+      hudOptics.textContent = "";
+      hudTc.textContent = String(idx + 1).padStart(2, "0") + " / " + roomsData.length;
+      hudBadgeRight.textContent = "DESIGN GALLERY";
 
       Array.from(filmChipsScroll.children).forEach(function (b, i) {
         b.classList.toggle("active", i === idx);

@@ -1711,7 +1711,7 @@ a.feat:hover,
   inset: 0;
   background-size: cover;
   background-position: center;
-  background-image: url('/static/img/cinema-house.svg');
+
   transition: filter 0.4s ease;
 }
 
@@ -1892,19 +1892,17 @@ a.feat:hover,
   inset: 0;
   background-size: cover;
   background-position: center;
-  background-image: url('/static/img/cinema-house.svg');
+
 }
 
 .split-side.night {
-  width: 100%;
-  filter: brightness(0.55) contrast(1.25) hue-rotate(210deg);
+  background-image: url('../img/house-dusk.webp');
 }
 
 .split-side.morning {
-  width: 50%;
+  background-image: url('../img/house-white.webp');
+  clip-path: inset(0 50% 0 0);
   z-index: 2;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.7);
-  filter: brightness(1.1) contrast(1.05) saturate(1.15);
 }
 
 .side-label {
