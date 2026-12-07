@@ -1495,7 +1495,35 @@ html:root[data-theme] .reference-final-hero .hero-build-actions > a.hero-v4-3d {
     text-decoration: none;
 }
 #buildModel { scroll-margin-top: 6rem; }
-#constructionFilm { display: block; width: 100%; height: clamp(220px, 50vh, 560px); background: #ecece7; object-fit: contain; }
+#constructionFilmSlot { height: clamp(220px, 50vh, 560px); background: #ecece7; }
+.construction-player, #constructionFilm { width: 100%; height: 100%; }
+#constructionFilm { display: block; background: #ecece7; object-fit: contain; }
+.construction-player.is-mini {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(320px, 46vw);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    z-index: 80;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px #0005;
+}
+.construction-player .dismiss-mini {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #161616;
+    color: white;
+    font: 22px/1 sans-serif;
+    cursor: pointer;
+}
+
 .film-stages { display: flex; list-style: none; margin: 0; padding: 0; }
 .film-stages li { flex: 1; padding: .6rem .2rem; text-align: center; font-size: clamp(.62rem, 1.1vw, .95rem); border-top: 3px solid #aaa; }
 .film-stages [aria-current] { border-color: currentColor; font-weight: 700; }
@@ -1521,4 +1549,9 @@ html:root[data-theme] .reference-final-hero .hero-build-actions > a.hero-v4-3d {
         max-width: none;
         margin-inline-start: calc(50% - 50vw + 40px);
     }
+}
+
+body:has(.cc.show) .construction-player.is-mini {
+    top: max(100px, env(safe-area-inset-top));
+    bottom: auto;
 }
