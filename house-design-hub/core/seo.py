@@ -672,11 +672,11 @@ def webapp_ld(name):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}
 
 
-def article_ld(page, name):
+def article_ld(page, name, image_path):
     author = {"@id": url("/#author")} if AUTHOR["name"] else {"@type": "Organization", "name": name, "url": url("/")}
     return {"@context": "https://schema.org", "@type": "Article", "headline": page["h1"], "description": page["desc"], "inLanguage": "en",
             "mainEntityOfPage": url(page["path"]), "datePublished": PUBLISHED, "dateModified": UPDATED, "author": author,
-            "publisher": {"@id": url("/#org")}, "isPartOf": {"@id": url("/#website")}, "image": url("/static/img/og-default.png")}
+            "publisher": {"@id": url("/#org")}, "isPartOf": {"@id": url("/#website")}, "image": url(image_path)}
 
 
 def itemlist_ld(designs):

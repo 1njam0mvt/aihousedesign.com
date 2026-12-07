@@ -24,14 +24,14 @@
   <meta property="og:title" content="{{ self.title()|striptags|trim }}">
   <meta property="og:description" content="{{ self.desc()|striptags|trim }}">
   <meta property="og:url" content="{{ canonical }}">
-  <meta property="og:image" content="{{ SITE_URL }}/static/img/og-default.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AI house design: illustrated houses with 2D plans and 3D models">
+  {% set preview = preview|default((url_for('static', filename='img/build-stage-6-hd.webp'), 'Completed Villa Horizon with illuminated windows and landscaped grounds')) %}
+  <meta property="og:image" content="{{ SITE_URL }}{{ preview[0] }}">
+  <meta property="og:image:alt" content="{{ preview[1] }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ self.title()|striptags|trim }}">
   <meta name="twitter:description" content="{{ self.desc()|striptags|trim }}">
-  <meta name="twitter:image" content="{{ SITE_URL }}/static/img/og-default.png">
+  <meta name="twitter:image:alt" content="{{ preview[1] }}">
+  <meta name="twitter:image" content="{{ SITE_URL }}{{ preview[0] }}">
   <link rel="icon" href="{{ url_for('favicon') }}" sizes="48x48">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml" sizes="any">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon-96x96.png') }}" type="image/png" sizes="96x96">
@@ -320,7 +320,7 @@
         <p class="hd-search-h" data-group="show">Core architectural showcases</p>
         <a class="hd-search-item" data-group="show" data-text="2d plan floor plan layout dimensions drawing"
           href="{{ url_for('design', design_id=FIRST_DESIGN_ID) }}#plan">
-          <img src="{{ url_for('static', filename='img/feature-2d.webp') }}" alt="" width="64" height="64"
+          <img src="{{ url_for('static', filename='img/feature-2d.webp') }}" alt="Colour floor plan with room dimensions" width="64" height="64"
             loading="lazy" decoding="async">
           <span class="hd-search-tag">2D</span><span class="hd-search-t"><strong>2D Plan</strong><small>Detailed floor
               layout with dimensions</small></span><svg class="ic hd-search-go" aria-hidden="true">
@@ -329,7 +329,7 @@
         </a>
         <a class="hd-search-item" data-group="show" data-text="3d model interactive rotation 360 view"
           href="{{ url_for('design', design_id=FIRST_DESIGN_ID) }}#model">
-          <img src="{{ url_for('static', filename='img/feature-3d.webp') }}" alt="" width="64" height="64"
+          <img src="{{ url_for('static', filename='img/feature-3d.webp') }}" alt="Rendered exterior of a two-storey house" width="64" height="64"
             loading="lazy" decoding="async">
           <span class="hd-search-tag">3D</span><span class="hd-search-t"><strong>3D Model</strong><small>Interactive 3D
               view with full rotation</small></span><svg class="ic hd-search-go" aria-hidden="true">
@@ -338,7 +338,7 @@
         </a>
         <a class="hd-search-item" data-group="show" data-text="4d timeline construction animation step by step"
           href="{{ url_for('design', design_id=FIRST_DESIGN_ID) }}#timeline">
-          <img src="{{ url_for('static', filename='img/feature-4d.webp') }}" alt="" width="64" height="64"
+          <img src="{{ url_for('static', filename='img/feature-4d.webp') }}" alt="House construction from foundations to final finishes" width="64" height="64"
             loading="lazy" decoding="async">
           <span class="hd-search-tag">4D</span><span class="hd-search-t"><strong>4D Timeline</strong><small>Step-by-step
               construction animation</small></span><svg class="ic hd-search-go" aria-hidden="true">
@@ -348,7 +348,7 @@
         <a class="hd-search-item" data-group="show"
           data-text="ai house designer generate customize styles modern traditional minimalist luxury"
           href="{{ url_for('designer') }}">
-          <img src="{{ url_for('static', filename='img/feature-ai.webp') }}" alt="" width="64" height="64"
+          <img src="{{ url_for('static', filename='img/feature-ai.webp') }}" alt="Modern house exterior design concept" width="64" height="64"
             loading="lazy" decoding="async">
           <span class="hd-search-tag">AI</span><span class="hd-search-t"><strong>AI House
               Designer</strong><small>Generate &amp; customize your house</small></span><svg class="ic hd-search-go"
@@ -361,7 +361,7 @@
         <a class="hd-search-item" data-group="stage" data-sstage="{{ st.id }}"
           data-text="{{ (st.name ~ ' ' ~ st.subtitle ~ ' ' ~ st.materials|join(' '))|lower|forceescape }}"
           href="{{ url_for('index') }}?stage={{ st.id }}#villa-horizon">
-          <img src="{{ url_for('static', filename='img/build-stage-' ~ st.id ~ '.webp') }}" alt="" width="64"
+          <img src="{{ url_for('static', filename='img/build-stage-' ~ st.id ~ '.webp') }}" alt="{{ st.image_alt }}" width="64"
             height="64" loading="lazy" decoding="async">
           <span class="hd-search-num">{{ st.id }}</span><span class="hd-search-t"><strong>{{ st.name }} ({{ st.phase
               }})</strong><small>{{ st.subtitle }}</small></span><span class="hd-search-cost">{{ st.cost }}</span>

@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 import time
 from email.message import EmailMessage
+from functools import lru_cache
 from urllib.parse import urlencode
 from markupsafe import Markup, escape
 from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
@@ -28,12 +29,19 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 30  # long browser cach
 EN = get_dict("en")["t"]
 
 
+@lru_cache(maxsize=1024)
+def _asset_fingerprint(path, mtime_ns, size):
+    # Build systems can normalize timestamps. Only the bytes identify a release's asset.
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
 @app.url_defaults
 def _static_version(endpoint, values):
-    """Append ?v=<file mtime> to every /static URL so browsers never keep serving an old CSS/JS file after an update."""
     if endpoint == "static" and values.get("filename"):
         try:
-            values["v"] = int(os.path.getmtime(os.path.join(app.static_folder, values["filename"])))
+            path = Path(app.static_folder) / values["filename"]
+            stat = path.stat()
+            values["v"] = _asset_fingerprint(path, stat.st_mtime_ns, stat.st_size)
         except OSError:
             pass
 
@@ -238,7 +246,7 @@ def topic(slug):
     items = _topic_items(t)
     cards = [catalog.card(d) for d in items[:12]]
     crumbs = [("Home", "/"), ("Gallery", "/gallery"), (t["title"], f"/topic/{slug}")]
-    return render_template("topic.html", t=t, count=len(items), cards=cards,
+    return render_template("topic.html", t=t, count=len(items), cards=cards, preview=_design_preview(t),
                            ld=[seo.breadcrumb(crumbs), seo.itemlist_ld(cards)])
 
 
@@ -248,6 +256,14 @@ def _topic_items(t):
 
 
 # ---------- SEO landing pages and guides (one search intent per URL) ----------
+def _design_preview(topic):
+    if topic:
+        photo = collection_photo(topic["slug"])
+        if photo:
+            return photo, topic["title"] + " collection"
+    return url_for("static", filename="img/feature-ai.webp"), "Modern house exterior design concept"
+
+
 def _landing_view(key):
     def view():
         p = seo.ALL_PAGES[key]
@@ -257,10 +273,11 @@ def _landing_view(key):
             items = _topic_items(t)
             count, cards = len(items), [catalog.card(d) for d in items[:8]]
         crumbs = [("Home", "/")] + ([("Guides", "/guides/")] if p["kind"] == "guide" else []) + [(p["nav"], p["path"])]
+        preview = _design_preview(t)
         ld = [seo.breadcrumb(crumbs)] + ([seo.faq_ld(p["faqs"])] if p.get("faqs") else []) + \
-             ([seo.article_ld(p, SITE_NAME)] if p["kind"] == "guide" else [])
+             ([seo.article_ld(p, SITE_NAME, preview[0])] if p["kind"] == "guide" else [])
         related = [(seo.ALL_PAGES[r]["nav"], seo.ALL_PAGES[r]["path"]) for r in p["related"]]
-        return render_template("landing.html", p=p, cards=cards, count=count, topic=t, crumbs=crumbs, ld=ld, related=related,
+        return render_template("landing.html", p=p, cards=cards, count=count, topic=t, preview=preview, crumbs=crumbs, ld=ld, related=related,
                                designer_url=p.get("cta_url") or url_for("designer") + "?" + urlencode(p["cta"]))
     return view
 

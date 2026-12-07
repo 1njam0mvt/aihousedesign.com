@@ -50,7 +50,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       <button type="button" data-build-step="{{ loop.index0 }}"
         data-build-image="{{ url_for('static', filename='img/build-stage-' ~ loop.index ~ '-hd.webp') }}"><span
           class="thumb-photo"><img src="{{ url_for('static', filename='img/build-stage-' ~ loop.index ~ '.webp') }}"
-            alt="" loading="lazy" decoding="async"></span><span>{{ label }}</span></button>
+            alt="{{ BUILD_STAGES[loop.index0].image_alt }}" loading="lazy" decoding="async"></span><span>{{ label }}</span></button>
       {% endfor %}
     </div>
     <div class="hero-v4-progress" aria-hidden="true"><span id="buildProgress"></span></div>
@@ -59,7 +59,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 
 <section id="buildModel" aria-labelledby="modelTitle">
   <h2 id="modelTitle">Courtyard House in six stages</h2>
-  <video id="constructionFilm" controls muted loop playsinline preload="metadata"
+  <video id="constructionFilm" controls autoplay muted loop playsinline
     poster="{{ url_for('static', filename='img/courtyard-foundation.jpg') }}"
     width="1120" height="630" aria-label="Rotating 3D construction sequence from foundation to completed Courtyard House">
     <source src="{{ url_for('static', filename='video/courtyard-construction.mp4') }}" type="video/mp4">
