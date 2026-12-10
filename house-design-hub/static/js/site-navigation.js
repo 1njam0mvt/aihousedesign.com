@@ -1,0 +1,47 @@
+(() => {
+    const nav = document.getElementById('nav');
+    const menus = [...nav.querySelectorAll('.site-menu')];
+    const picker = nav.querySelector('.feature-picker');
+    const categoryButtons = [...picker.querySelectorAll('button')];
+    const groups = categoryButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+
+    function selectCategory(selected) {
+        categoryButtons.forEach((button, index) => {
+            const active = button === selected;
+            button.setAttribute('aria-pressed', String(active));
+            groups[index].hidden = !active;
+        });
+    }
+
+    categoryButtons.forEach(button => button.addEventListener('click', () => selectCategory(button)));
+    selectCategory(categoryButtons[0]);
+    picker.hidden = false;
+
+    function closeMenus(except) {
+        menus.forEach(menu => {
+            if (menu !== except) menu.open = false;
+        });
+    }
+
+    menus.forEach(menu => menu.addEventListener('toggle', () => {
+        if (menu.open) closeMenus(menu);
+    }));
+    document.addEventListener('click', event => {
+        if (!nav.contains(event.target) || event.target.closest('a[href]')) {
+            closeMenus();
+            if (nav.classList.contains('open') && nav.contains(event.target)) document.getElementById('menuBtn').click();
+        }
+    });
+    nav.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const open = menus.find(menu => menu.open);
+        if (open) {
+            open.open = false;
+            open.querySelector('summary').focus();
+        } else if (nav.classList.contains('open')) {
+            const toggle = document.getElementById('menuBtn');
+            toggle.click();
+            toggle.focus();
+        }
+    });
+})();

@@ -14,7 +14,7 @@ from markupsafe import Markup, escape
 from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
 
 from core import ai, catalog, seo, topics, real_photos
-from core.design_directory import PHOTO_TASKS, SECTIONS
+from core.design_directory import COMPARISONS, FEATURE_GROUPS, PHOTO_TASKS, RESOURCE_LINKS, SECTIONS, SOLUTIONS
 from core.challenges import community
 from core.studio_images import pictures
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
@@ -124,7 +124,8 @@ def art_img(style, hero=False):
 
 @app.context_processor
 def inject():
-    return dict(T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
+    return dict(FEATURE_GROUPS=FEATURE_GROUPS, SOLUTIONS=SOLUTIONS,
+                RESOURCE_LINKS=RESOURCE_LINKS, COMPARISONS=COMPARISONS, T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
                 total=len(catalog.DESIGNS), style_en=lambda k: EN["style." + k],
                 SITE_NAME=SITE_NAME, CONTACT_EMAIL=CONTACT_EMAIL, LEGAL_UPDATED=LEGAL_UPDATED,
                 YEAR=time.localtime().tm_year, IMG=img_manifest(), ASSET_BASE=ASSET_BASE_URL, art_img=art_img,

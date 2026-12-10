@@ -1,5 +1,6 @@
 """Editorial sections for the design directory. Links identify the actual next action."""
 from dataclasses import dataclass
+from urllib.parse import urlencode
 
 
 @dataclass(frozen=True)
@@ -130,3 +131,111 @@ PHOTO_TASKS = {
 for room in ("Kitchen", "Living room", "Bedroom", "Bathroom", "Office", "Classroom", "Restaurant",
              "Laundry room", "Gym", "Kids' room"):
     PHOTO_TASKS["interiors"][room + " design"] = ("redesign", f"Redesign this {room.lower()} to improve circulation, storage and task lighting.")
+
+
+PHOTO_TASKS["interiors"].update({
+    "Room design concept": ("generate", "Create an interior design concept with practical circulation, storage and layered lighting."),
+    "Home decor ideas": ("generate", "Create a home decor concept with a coordinated palette, lighting and furnishings."),
+    "Window design": ("redesign", "Update the window frames and treatments while preserving the existing openings."),
+    "Ceiling design": ("redesign", "Propose ceiling finishes and layered lighting while preserving the room proportions."),
+    "Wall design": ("redesign", "Explore wall panelling and paint finishes. Preserve the openings and original perspective."),
+})
+PHOTO_TASKS["visualization"].update({
+    "Photo enhancer": ("redesign", "Improve exposure, colour balance and fine detail while preserving the composition."),
+    "Sketch to render": ("redesign", "Create an architectural concept rendering from this sketch. Retain the layout and openings."),
+})
+
+SOLUTIONS = (
+    ("interior-designers", "Interior designers", "Compare two finish directions using a photo from the same viewpoint for a client review.", "/design-resources/interiors/"),
+    ("homeowners", "Homeowners", "Try new finishes on a photo and use the cost estimator to start a remodel budget.", "/#cost-estimator"),
+    ("real-estate", "Real estate", "Explore furniture layouts for vacant rooms and disclose conceptual staging when sharing listing imagery.", "/design-resources/visualization/"),
+    ("architects", "Architects", "Trace a measured sketch, inspect the layout in 3D and export a CAD drawing for review.", "/design-studio/#planStudio"),
+    ("students", "Students", "Turn a studio brief into a plan and explain how circulation, daylight and privacy shaped it.", "/design-resources/teams/"),
+    ("design-enthusiasts", "Design enthusiasts", "Collect room references and build a concept around a finish palette you want to explore.", "/gallery#design-references"),
+)
+
+COMPARISONS = (
+    ("Twinmotion", "Compare real-time scene presentation with browser-based early layout exploration.", "/builder"),
+    ("Magnific", "Compare dedicated image upscaling with AI editing for exposure, colour and composition.", "/design-resources/enhancement/"),
+    ("Enscape", "Compare model-linked rendering with an independent 3D concept builder.", "/builder"),
+    ("Topaz", "Compare dedicated photo restoration and upscaling with a workflow for generating design concepts from photos.", "/design-resources/enhancement/"),
+    ("V-Ray", "Compare detailed material and lighting control with rapid image-based concept exploration.", "/design-resources/visualization/"),
+    ("Lumion", "Compare full scene rendering and animation with a quick planning and presentation workflow.", "/design-resources/visualization/"),
+)
+
+SECTIONS.update({
+    "solutions": Section("Design solutions by role", "Choose a workflow for your project and open the tools that support it.", (), ()),
+    "comparisons": Section("Design software comparisons", "Compare which workflows suit a concept, a client presentation or final rendering.", (), ()),
+    "enhancement": Section("Photo enhancement and image upscaling", "Prepare architectural images for presentations and review.", (
+        ("Image upscaling", "Start with the original export. Use a dedicated upscaler when you need a larger pixel size, then check window edges, material textures and text at full size."),
+        ("Photo enhancement", "Use the photo studio to explore changes to lighting and colour, then compare the result against the source to catch unwanted changes."),
+    ), (("Open the photo studio", "/design-studio/#photo-studio"),)),
+})
+
+
+def photo_link(label, task, group="interiors"):
+    return label, "/design-studio/?" + urlencode({"group": group, "task": task}) + "#photo-studio"
+
+
+PLAN_STUDIO = "/design-studio/#planStudio"
+FEATURE_GROUPS = (
+    ("Interior design", (
+        photo_link("Interior remodel", "Interior style transfer"),
+        photo_link("AI room design", "Room design concept"),
+        ("Room planner", "/builder"),
+        photo_link("Kitchen design", "Kitchen design"),
+        photo_link("Bathroom design", "Bathroom design"),
+        photo_link("Bedroom design", "Bedroom design"),
+        photo_link("Home decor ideas", "Home decor ideas"),
+        photo_link("Window design", "Window design"),
+        photo_link("Flooring design", "Flooring design"),
+        photo_link("Ceiling design", "Ceiling design"),
+        photo_link("Wall design", "Wall design"),
+    )),
+    ("Exterior design", (
+        photo_link("Exterior renovator", "House exterior", "outdoor-design"),
+        photo_link("Landscaping", "Landscape design", "outdoor-design"),
+        photo_link("Garden design", "Garden planner", "outdoor-design"),
+        photo_link("Backyard design", "Backyard design", "outdoor-design"),
+    )),
+    ("Floor plans", (
+        ("Floor plan creator", PLAN_STUDIO), ("Floor plan editor", PLAN_STUDIO),
+        ("AI floor plan generator", "/designer"), ("House plan generator", "/designer"),
+        ("Plan visualizer", "/gallery"), ("Floor plan to 3D", "/design-studio/#studioPreview"),
+        ("3D room planner", "/builder"), ("Sketch to floor plan", PLAN_STUDIO),
+        ("Image to CAD", PLAN_STUDIO), ("Floor plan guide", "/floor-plan-creator/"),
+        ("Floor plan gallery", "/gallery"),
+    )),
+    ("Furniture and staging", (
+        photo_link("Virtual staging", "Virtual staging", "visualization"),
+        photo_link("Furniture design", "Furniture generator"),
+        photo_link("Furniture try-on", "Furniture visualizer"),
+        photo_link("Furniture removal", "Furniture removal"),
+    )),
+    ("Visualization", (
+        photo_link("Sketch to render", "Sketch to render", "visualization"),
+        photo_link("Paint color visualizer", "Exterior paint", "outdoor-design"),
+        photo_link("Room perspective", "Room perspective", "visualization"),
+    )),
+    ("3D", (("3D model generator", "/designer"), ("3D renders gallery", "/gallery/3d-renders"))),
+    ("Video", (("Home construction film", "/#buildModel"), ("Video planning guide", "/design-resources/visualization/#video-planning"))),
+    ("Image enhancement", (
+        ("Image upscaling guide", "/design-resources/enhancement/"),
+        photo_link("Photo enhancer", "Photo enhancer", "visualization"),
+        photo_link("Object removal", "Room cleaner"),
+    )),
+)
+
+RESOURCE_LINKS = (
+    ("Inspiration", "Browse house, room and floor plan references.", "/gallery#design-references"),
+    ("Blog & guides", "Read design articles, planning tips and prompt examples.", "/guides/"),
+    ("User guide", "Learn how to start a design, build in 3D and export your work.", "/design-resources/user-guide/"),
+)
+
+SECTIONS["user-guide"] = Section("AI House Design user guide", "Follow the design workflow from a project brief to an export.", (
+    ("Write a brief", "Record plot dimensions, entrance direction and the rooms you need. List furniture or fixed openings that must stay."),
+    ("Generate a starting plan", "Open the designer and enter your dimensions and room preferences. Compare the suggestions before selecting a direction."),
+    ("Inspect the layout in 3D", "Use the builder to check room relationships, roof and furniture options from multiple angles."),
+    ("Test finishes and furnishings", "Upload a reference photo in the design studio and describe what should change and what should stay."),
+    ("Export and review", "Save a project or export a traced plan. Check all measurements and have a qualified professional review drawings for construction."),
+), (("Open the designer", "/designer"), ("Open the plan studio", PLAN_STUDIO), ("Visit help and FAQ", "/faq")))

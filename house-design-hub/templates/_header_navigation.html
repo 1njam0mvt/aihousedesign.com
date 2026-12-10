@@ -1,0 +1,45 @@
+<details class="site-menu">
+  <summary>Features</summary>
+  <div class="site-menu-panel features-panel">
+    <div class="feature-picker" aria-label="Feature categories" hidden>
+      {% for category, links in FEATURE_GROUPS %}
+      <button type="button" aria-controls="feature-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>
+      {% endfor %}
+    </div>
+    <div class="feature-content">
+      {% for category, links in FEATURE_GROUPS %}
+      <section id="feature-{{ loop.index }}" class="feature-group">
+        <h2>{{ category }}</h2>
+        <ul class="menu-link-grid">
+          {% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+      <a class="menu-all" href="{{ url_for('design_resources') }}">View all features</a>
+    </div>
+  </div>
+</details>
+<details class="site-menu">
+  <summary>Solutions</summary>
+  <div class="site-menu-panel solutions-panel">
+    <ul class="menu-link-grid">
+      {% for id, label, description, href in SOLUTIONS %}
+      <li><a href="{{ url_for('design_resources', slug='solutions', _anchor=id) }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
+      {% endfor %}
+    </ul>
+    <a class="menu-all" href="{{ url_for('design_resources', slug='solutions') }}">View all solutions</a>
+  </div>
+</details>
+<details class="site-menu">
+  <summary>Resources</summary>
+  <div class="site-menu-panel resources-panel">
+    <ul>
+      {% for label, description, href in RESOURCE_LINKS %}
+      <li><a href="{{ href }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
+      {% endfor %}
+      <li><a href="{{ url_for('design_resources') }}">Design resources</a></li>
+      <li><a href="{{ url_for('index', _anchor='cost-estimator') }}">Construction cost estimator</a></li>
+    </ul>
+  </div>
+</details>
+<a href="{{ url_for('design_resources', slug='access', _anchor='pricing') }}">Pricing</a>

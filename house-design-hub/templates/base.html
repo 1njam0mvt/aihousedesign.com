@@ -72,6 +72,8 @@
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/sohnne-recolor.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/sohnne.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site-navigation.css') }}">
+  <script defer src="{{ url_for('static', filename='js/site-navigation.js') }}"></script>
 </head>
 
 <body>
@@ -266,13 +268,7 @@
           class="brand-text">{{ SITE_NAME }}</span></a>
       <nav class="nav" id="nav" aria-label="Primary navigation">
         <a href="{{ url_for('index') }}" data-i18n="nav_home">{{ T('nav_home') }}</a>
-        <a href="{{ url_for('gallery') }}" data-i18n="nav_gallery">{{ T('nav_gallery') }}</a>
-        <a href="{{ url_for('designer') }}" data-i18n="nav_designer">{{ T('nav_designer') }}</a>
-        <a href="{{ url_for('styles') if false else url_for('gallery') }}#styles">Styles</a>
-        <a href="{{ url_for('index') }}#cost-estimator">Cost Estimator</a>
-        <a href="{{ url_for('index') }}#guides">Guides</a>
-        <a href="{{ url_for('design_resources') }}">Design resources</a>
-        <a href="{{ url_for('index') }}#about">About</a>
+        {% include "_header_navigation.html" %}
       </nav>
       <div class="tools">
         <button class="icon-btn header-search" id="headerSearchBtn" type="button" aria-label="Search house designs"
@@ -376,6 +372,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      {% include "_footer_navigation.html" %}
       <div class="foot-grid">
         <nav class="foot-col" aria-label="House collections">
           <h2 class="foot-h" data-i18n="collections">{{ T('collections') }}</h2>

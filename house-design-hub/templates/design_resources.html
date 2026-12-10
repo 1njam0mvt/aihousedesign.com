@@ -17,20 +17,37 @@
   {% endif %}
   {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
   {% for heading, description in section.topics %}
-  <h2>{{ heading }}</h2>
+  <h2{% if slug == 'visualization' and loop.index == 3 %} id="video-planning"{% elif slug == 'access' and loop.index == 2 %} id="pricing"{% endif %}>{{ heading }}</h2>
   <p>{{ description }}</p>
   {% if slug == 'challenges' and not loop.last %}
   <p><a href="{{ url_for('designer', prompt=description) }}">Start this brief in the designer</a></p>
   {% endif %}
   {% endfor %}
+  {% if slug == 'solutions' %}
+  {% for id, label, description, href in SOLUTIONS %}
+  <h2 id="{{ id }}">{{ label }}</h2><p>{{ description }}</p><p><a href="{{ href }}">Open workflow</a></p>
+  {% endfor %}
+  {% elif slug == 'comparisons' %}
+  {% for label, description, href in COMPARISONS %}
+  <h2 id="{{ label|lower }}">AI House Design vs {{ label }}</h2><p>{{ description }}</p><p><a href="{{ href }}">Explore the related workflow</a></p>
+  {% endfor %}
+  {% else %}
   <h2>Tools and references</h2>
   <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
   <ul>{% for label, href in section.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  {% endif %}
 </article>
 {% else %}
 <h1>Design tools and project resources</h1>
 <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
 <p class="lead">Choose the part of your project you’re working on to find planning steps, examples and tools.</p>
 {% include "_design_directory.html" %}
+<section class="doc" aria-labelledby="feature-directory-title">
+  <h2 id="feature-directory-title">All features</h2>
+  {% for category, links in FEATURE_GROUPS %}
+  <h3>{{ category }}</h3>
+  <ul>{% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  {% endfor %}
+</section>
 {% endif %}
 {% endblock %}

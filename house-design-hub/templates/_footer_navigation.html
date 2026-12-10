@@ -1,0 +1,27 @@
+<div class="footer-directory">
+  {% set columns = [
+    ('Interior and furnishing', FEATURE_GROUPS[0][1][:7] + FEATURE_GROUPS[3][1]),
+    ('Floor plans and 3D', FEATURE_GROUPS[2][1][:7]),
+    ('Exterior, rendering and enhancement', FEATURE_GROUPS[1][1] + FEATURE_GROUPS[4][1][:2] + FEATURE_GROUPS[5][1][:1] + FEATURE_GROUPS[6][1][:1] + FEATURE_GROUPS[7][1][:2]),
+  ] %}
+  {% for heading, links in columns %}
+  <nav class="foot-col" aria-label="{{ heading }}">
+    <h2 class="foot-h">{{ heading }}</h2>
+    <ul>{% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  </nav>
+  {% endfor %}
+  <nav class="foot-col" aria-label="Software comparisons">
+    <h2 class="foot-h">Software comparisons</h2>
+    <ul>{% for label, description, href in COMPARISONS %}<li><a href="{{ url_for('design_resources', slug='comparisons', _anchor=label|lower) }}">vs {{ label }}</a></li>{% endfor %}</ul>
+  </nav>
+  <nav class="foot-col" aria-label="Design resources">
+    <h2 class="foot-h">Resources</h2>
+    <ul>
+      <li><a href="{{ url_for('design_resources') }}">All design tools</a></li>
+      <li><a href="{{ url_for('design_resources', slug='solutions') }}">Solutions</a></li>
+      {% for label, description, href in RESOURCE_LINKS %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+      <li><a href="{{ url_for('design_resources', slug='access', _anchor='pricing') }}">Pricing</a></li>
+      {% for label, href in FEATURE_GROUPS[6][1] %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+</div>
