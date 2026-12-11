@@ -239,3 +239,64 @@ SECTIONS["user-guide"] = Section("AI House Design user guide", "Follow the desig
     ("Test finishes and furnishings", "Upload a reference photo in the design studio and describe what should change and what should stay."),
     ("Export and review", "Save a project or export a traced plan. Check all measurements and have a qualified professional review drawings for construction."),
 ), (("Open the designer", "/designer"), ("Open the plan studio", PLAN_STUDIO), ("Visit help and FAQ", "/faq")))
+
+# Search topics are addressed in visible guides on the matching resource pages.
+SEARCH_GUIDES = {
+    "interiors": (
+        ("Interior design ideas for each room", "Good home interior design starts with the room's daily use. For bedroom interior design and master bedroom interior updates, leave space around the bed and test wardrobe design against the door swing. Compare living room designs with the sofa facing a window or TV unit. For interior design in a living room, keep a clear path between doors even when guests are seated."),
+        ("Kitchen, bathroom and dining room design", "For interior design in a kitchen, compare a straight run with a modular kitchen design around existing plumbing. In bathroom interior design, sketch the shower, basin and door swing together. For dining room design, allow room for chairs to pull out. In kids bedroom design, reserve a clear play area and make storage reachable."),
+        ("Home decor ideas, lighting and finishes", "Start with wall paint color ideas and view swatches in morning and evening light. Match wall decor to the furniture below it. Choose home lighting ideas for tasks before accents, then sketch any false ceiling design around the fixtures. For aesthetic room decor, repeat one material and leave a clear focal point. For home office setup ideas, place the screen to reduce window glare and test the reach to outlets before deciding where the desk goes."),
+        ("Interior design styles to compare", "Scandinavian interior design uses soft light and pale timber. Japandi interior design pairs pared-back forms with natural texture. For boho home decor, layer woven textiles. Farmhouse decor can use timber and linen, while a mid-century modern interior can use tapered furniture and warm wood. Industrial interior design can balance metal and concrete with softer finishes. For traditional Indian home decor or contemporary Indian interiors, choose textiles and craft details that suit the room's light."),
+        ("Apartment, villa and renovation ideas", "In apartment interior design, measure walking space before adding storage. For 1BHK interior design, plan furniture that can serve two purposes. For 2BHK interior design and 3BHK interior design, compare how bedrooms connect to common rooms. For villa interior design, coordinate materials across levels. For home renovation ideas or a home makeover, separate furniture and decor changes from structural work."),
+        ("Working with a home designer or decorator", "If you searched for an interior designer near me, assemble a measured plan, room photos and a budget before contacting a local professional. A home decorator can help with furnishings and finishes. A home designer can help you explore layouts. Ask what drawings, revisions and site visits their fee covers."),
+    ),
+    "floor-plans": (
+        ("Choose a 2D or 3D house plan", "Use a 2D house plan to check room dimensions, door swings and circulation. A 3D house plan helps explain stairs, ceiling heights and room connections. Compare a 2BHK house plan or 2 bedroom house plan against a 3BHK house plan, 3 bedroom house plan or 4BHK house plan using the same plot dimensions. In a small house floor plan, compare an open concept floor plan with enclosed rooms for noise, privacy and storage."),
+        ("Orientation and Vastu house plans", "Mark the street and north arrow before comparing an east facing house plan, north facing house plan, west facing house plan or south facing house plan. If your brief includes a Vastu house plan, list the preferences alongside daylight, ventilation and street access. Check how each option affects the daily route through the house."),
+        ("From a floor plan to a construction brief", "Collect architectural house plans that match the site width and access. Mark assumptions on each concept, including window positions and stair clearance. A house construction plan needs verified site dimensions and professional review before it can be used on site."),
+    ),
+    "outdoor-design": (
+        ("House front design and elevations", "For normal house front elevation designs, align windows and doors with the floor plan. A modern house exterior can use shaded glazing and simple volumes, while a contemporary house exterior can combine several materials. In a modern villa elevation, test roof overhangs and privacy before choosing finishes."),
+        ("Home design by scale, material and budget", "Compare a simple house design or budget home design using a compact footprint and repeatable openings. For small home design or tiny house design, check storage and furniture clearances. In a simple home design, use a short route from the entrance to the kitchen and keep the roof shape easy to understand. For luxury home design or luxury house design, compare arrival, daylight and outdoor connections. Try modern home design, contemporary home design and minimalist home design with the same footprint to see how the facade and material palette change."),
+        ("House types and exterior materials", "For a duplex house design or two floor house design, line up the stairs and plumbing between levels. A single floor house design or bungalow design can simplify circulation. For a village house design, farmhouse design or kothi design, match the entrance and outdoor space to the plot. Wooden house design and container house design call for different insulation, moisture and structural checks."),
+        ("Garden and boundary design", "Coordinate house gate design and boundary wall design with the pedestrian route and vehicle turning space. For front yard design and backyard landscaping ideas, map sun, shade and drainage first. Balcony garden ideas can use movable planters. For terrace garden design, check waterproofing, drainage and roof loads before placing soil or large containers."),
+    ),
+    "visualization": (
+        ("AI interior design from a photo", "Use an AI room designer for a room makeover and an AI room planner to test a layout. A useful ?redesign my room? AI prompt starts with the change you want, such as adding storage, and lists the features the result should preserve. For an AI interior design from photo workflow, photograph the room once, specify what should stay and compare concepts from the same angle. For AI virtual staging or AI furniture placement, give the tool furniture dimensions and check doors and walking routes in the result."),
+        ("AI room design for kitchens, bedrooms and offices", "Give an AI kitchen designer the locations of plumbing and appliances. Ask an AI bedroom designer to keep the windows and wardrobe clear. In an AI living room designer brief, describe the seating and TV position. For AI office design, mention daylight and screen placement. An AI wall color visualizer can compare palettes before you check paint samples in the room."),
+        ("AI house plans, exteriors and sketch rendering", "Use an AI floor plan generator or AI house plan generator to explore a brief, then compare the layout in 2D and 3D. For AI exterior house design or AI home exterior design, describe which openings and rooflines should stay. An AI garden design or AI landscape design brief should include existing paths and shade. For sketch to render AI workflows, mark one measured dimension and review the output from an AI architecture generator against the original sketch."),
+        ("How to choose a free AI home design workflow", "For free AI home design online, start with the public plan designer. If you are comparing free AI interior design options or looking for the best AI interior design app for your project, run the same room brief in each tool and check output limits, export formats and how accurately the AI room makeover preserves fixed features. For 3D home design AI concepts, compare room relationships in the builder. For a home design AI or house design AI comparison, ask each tool to work with the same plot, room count and orientation."),
+    ),
+}
+
+SECTIONS["design-by-language"] = Section(
+    "Home design and floor plan resources by language",
+    "Find a short introduction to house plans and AI room-design workflows in your language.",
+    (),
+    (("Browse house plans", "/gallery"), ("Start in the AI house designer", "/designer"), ("Open the AI photo studio", "/design-studio/#photo-studio")),
+)
+
+LANGUAGE_DESIGN_GUIDES = (
+    ("hi-Latn", "ltr", "Ghar ka naksha aur ghar ka design",
+     "Makan ka design banane ke liye plot ka naap aur sadak ki disha likhen. Chhota ghar ka design sochte waqt kamre ka design, roshni aur chalne ki jagah dekhen. Modern ghar ka naksha banane ke liye pehle 2D plan aur phir 3D view dekhen."),
+    ("es", "ltr", "Diseño de casas y diseño de interiores",
+     "Compara planos de casas según las medidas del terreno. Para la decoración de interiores, parte de una foto y conserva puertas y ventanas. El diseño de casas con IA y el diseño de interiores con IA ayudan a explorar ideas antes de revisar las medidas."),
+    ("pt", "ltr", "Design de interiores e projetos de casas",
+     "Compare projetos de casas pela largura do terreno. Para a decoração de casa, use uma foto com boa luz. A inteligência artificial na arquitetura ajuda a explorar acabamentos e volumes antes da revisão técnica."),
+    ("fr", "ltr", "Design d’intérieur et plan de maison",
+     "Commencez par un plan de maison coté. Pour la décoration maison, comparez les matériaux sous le même éclairage. En architecture intérieure, l’IA permet de tester des idées à partir d’une photo."),
+    ("de", "ltr", "Inneneinrichtung und Hausbau-Planung",
+     "Beim Hausbau zuerst den Grundriss planen und Laufwege prüfen. Ein KI-Raumplaner kann Einrichtungsideen aus einem Foto ableiten. Vergleichen Sie die Vorschläge mit den tatsächlichen Raummaßen."),
+    ("ar", "rtl", "تصميم داخلي وتصميم منازل",
+     "قارن مخططات منازل حسب مساحة الأرض واتجاه المدخل. يساعد تصميم منازل بالذكاء الاصطناعي على تجربة توزيع الغرف والمواد، ثم راجع الأبعاد الفعلية قبل التنفيذ."),
+)
+
+SECTIONS["ai-design-tool-comparison"] = Section(
+    "How to compare AI home design tools",
+    "Use the same house brief, room photo or measured sketch to compare tools on a task you actually need.",
+    (
+        ("Room makeover benchmark", "If you are comparing Planner 5D AI, Homestyler AI, RoomGPT, Interior AI, Spacely AI, MNML AI, Reimagine Home AI, Collov AI or Decorilla AI, check which workflow each offers for your project. Compare the same room viewpoint and record whether openings stay in place, what file exports are available, and whether professional services are part of the workflow."),
+        ("Prompts and concept images", "For a Canva AI interior design or Adobe Firefly room design comparison, use the same photo and note which editing controls each workflow gives you. For Midjourney interior design prompts and Midjourney architecture prompts, name the room or exterior, give the camera angle and list the materials you want to test. Compare the result with the measurements in your brief."),
+    ),
+    (("Read the house design prompt guide", "/guides/prompts-for-ai-house-design/"), ("Try a photo workflow", "/design-studio/#photo-studio"), ("Compare software workflows", "/design-resources/comparisons/")),
+)

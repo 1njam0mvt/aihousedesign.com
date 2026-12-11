@@ -23,6 +23,16 @@
   <p><a href="{{ url_for('designer', prompt=description) }}">Start this brief in the designer</a></p>
   {% endif %}
   {% endfor %}
+  {% for heading, description in search_guides %}
+  <h2>{{ heading }}</h2>
+  <p>{{ description }}</p>
+  {% endfor %}
+  {% for lang, direction, heading, description in language_guides %}
+  <section lang="{{ lang }}" dir="{{ direction }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ description }}</p>
+  </section>
+  {% endfor %}
   {% if slug == 'solutions' %}
   {% for id, label, description, href in SOLUTIONS %}
   <h2 id="{{ id }}">{{ label }}</h2><p>{{ description }}</p><p><a href="{{ href }}">Open workflow</a></p>

@@ -14,7 +14,10 @@ from markupsafe import Markup, escape
 from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
 
 from core import ai, catalog, seo, topics, real_photos
-from core.design_directory import COMPARISONS, FEATURE_GROUPS, PHOTO_TASKS, RESOURCE_LINKS, SECTIONS, SOLUTIONS
+from core.design_directory import (
+    COMPARISONS, FEATURE_GROUPS, LANGUAGE_DESIGN_GUIDES, PHOTO_TASKS, RESOURCE_LINKS,
+    SEARCH_GUIDES, SECTIONS, SOLUTIONS,
+)
 from core.challenges import community
 from core.studio_images import pictures
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
@@ -178,7 +181,8 @@ def design_resources(slug):
     if section:
         crumbs.append((section.title, request.path))
     return render_template("design_resources.html", section=section, slug=slug, design_sections=SECTIONS,
-                           photo_tasks=PHOTO_TASKS.get(slug, {}),
+                           photo_tasks=PHOTO_TASKS.get(slug, {}), search_guides=SEARCH_GUIDES.get(slug, ()),
+                           language_guides=LANGUAGE_DESIGN_GUIDES if slug == "design-by-language" else (),
                            ld=[seo.breadcrumb(crumbs)])
 
 
