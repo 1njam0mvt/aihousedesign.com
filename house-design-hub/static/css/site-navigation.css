@@ -228,3 +228,22 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
 @media (min-width: 390px) and (max-width: 400px) {
     .site-header .brand-text { display: inline; }
 }
+
+@media (min-width: 1024px) {
+    #layerBlueprint .bp-stage-card {
+        background: rgb(15 21 25 / 72%);
+        backdrop-filter: blur(4px);
+        border-color: rgb(255 255 255 / 30%);
+    }
+    #videoExpMaster .video-screen:has(#layerBlueprint.active) .hud-bottom-bar > div {
+        padding: .45rem .7rem;
+        border: 1px solid rgb(255 255 255 / 25%);
+        border-radius: .45rem;
+        background: rgb(12 19 24 / 77%);
+        color: #fff;
+    }
+    #videoExpMaster .video-screen:has(#layerBlueprint.active) .hud-big-title {
+        -webkit-text-stroke: 1px #0b1116;
+        paint-order: stroke fill;
+    }
+}
