@@ -102,3 +102,7 @@
     .feature-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); border-inline-end: 0; padding: 0; }
     .solutions-panel .menu-link-grid { grid-template-columns: 1fr; }
 }
+
+@media (min-width: 1321px) {
+    .site-header #nav { column-gap: 1.25rem; }
+}
