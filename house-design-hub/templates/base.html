@@ -372,8 +372,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      {% include "_footer_navigation.html" %}
       <div class="foot-grid">
+        {% include "_footer_navigation.html" %}
         <nav class="foot-col" aria-label="House collections">
           <h2 class="foot-h" data-i18n="collections">{{ T('collections') }}</h2>
           <ul>
@@ -403,6 +403,8 @@
             <li><a href="#" data-cookie-settings>Cookie settings</a></li>
           </ul>
         </nav>
+      </div>
+      <div class="foot-bottom">
         <div class="foot-col foot-brand">
           <a class="foot-logo" href="{{ url_for('index') }}" aria-label="{{ SITE_NAME }} home">
             <img src="{{ url_for('static', filename='img/favicon-96x96.png') }}" alt="" width="44" height="44"
@@ -412,8 +414,6 @@
           <p class="foot-tagline" lang="en" dir="ltr">Empowering your dream home journey with instant 2D/3D layouts and
             AI-powered architectural concepts.</p>
         </div>
-      </div>
-      <div class="foot-bottom">
         <p class="foot-disclaimer" data-i18n="footer">{{ T('footer') }}</p>
         <p class="foot-copy" lang="en" dir="ltr">&copy; {{ YEAR }} {{ SITE_NAME }}. All rights reserved.</p>
       </div>
