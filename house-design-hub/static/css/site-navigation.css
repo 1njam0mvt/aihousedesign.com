@@ -105,4 +105,7 @@
 
 @media (min-width: 1321px) {
     .site-header #nav { column-gap: 1.25rem; }
+    .site-footer .foot-copy { order: -1; }
+    .site-footer .foot-disclaimer { flex-basis: 0; }
+    .site-footer .foot-brand { order: 1; }
 }
