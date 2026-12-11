@@ -51,8 +51,14 @@
 .site-menu-panel h2 { margin: 0 0 .65rem; font-size: 1.05rem; }
 .site-menu-panel ul { list-style: none; padding: 0; margin: 0; }
 .menu-link-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem .7rem; }
-.site-header .site-menu-panel a { display: block !important; padding: .55rem; line-height: 1.4; }
-.site-menu-panel a span { display: block; margin-top: .25rem; opacity: .8; }
+.site-header .site-menu-panel a {
+    display: block !important;
+    padding: .55rem;
+    line-height: 1.4;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+.site-menu-panel a span { display: block; margin-top: .25rem; opacity: .8; white-space: normal; }
 .site-menu-panel .menu-all { margin-top: .75rem; border-top: 1px solid var(--ds-border) !important; }
 .site-header .bar,
 .site-header #nav,

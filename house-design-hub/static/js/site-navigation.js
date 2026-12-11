@@ -23,22 +23,42 @@
         });
     }
 
-    menus.forEach(menu => menu.addEventListener('toggle', () => {
-        if (menu.open) closeMenus(menu);
-    }));
+    // Give the mouse time to cross the gap between the header and its panel.
+    let hoverClose;
+    const desktopHover = matchMedia('(min-width: 1321px) and (any-hover: hover)');
+    menus.forEach(menu => {
+        menu.addEventListener('toggle', () => {
+            if (menu.open) closeMenus(menu);
+        });
+        menu.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'mouse' || !desktopHover.matches) return;
+            clearTimeout(hoverClose);
+            closeMenus(menu);
+            menu.open = true;
+        });
+        menu.addEventListener('pointerleave', event => {
+            if (event.pointerType !== 'mouse' || !desktopHover.matches) return;
+            clearTimeout(hoverClose);
+            hoverClose = setTimeout(() => {
+                if (!menu.matches(':hover') && !menu.querySelector('.site-menu-panel').contains(document.activeElement)) {
+                    menu.open = false;
+                }
+            }, 240);
+        });
+    });
     document.addEventListener('click', event => {
         if (!nav.contains(event.target) || event.target.closest('a[href]')) {
             closeMenus();
             if (nav.classList.contains('open') && nav.contains(event.target)) document.getElementById('menuBtn').click();
         }
     });
-    nav.addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         const open = menus.find(menu => menu.open);
         if (open) {
             open.open = false;
             open.querySelector('summary').focus();
-        } else if (nav.classList.contains('open')) {
+        } else if (nav.classList.contains('open') && nav.contains(event.target)) {
             const toggle = document.getElementById('menuBtn');
             toggle.click();
             toggle.focus();
