@@ -105,7 +105,13 @@
 
 @media (min-width: 1321px) {
     .site-header #nav { column-gap: 1.25rem; }
-    .site-footer .foot-copy { order: -1; }
-    .site-footer .foot-disclaimer { flex-basis: 0; }
-    .site-footer .foot-brand { order: 1; }
+    .site-footer .foot-bottom {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "copyright brand" "disclaimer brand";
+        align-items: start;
+    }
+    .site-footer .foot-copy { grid-area: copyright; }
+    .site-footer .foot-disclaimer { grid-area: disclaimer; align-self: end; }
+    .site-footer .foot-brand { grid-area: brand; align-self: start; }
 }
