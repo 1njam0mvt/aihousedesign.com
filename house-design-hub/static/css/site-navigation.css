@@ -116,7 +116,15 @@
     .site-footer .foot-brand { grid-area: brand; align-self: start; }
 }
 
-/* Compact phone layouts keep the page scrollable without visible scroll rails. */
+html:root[data-theme="dark"] #ceSave {
+    background: #242a2d !important;
+    border-color: #667078 !important;
+    color: #fff !important;
+}
+html:root[data-theme="dark"] #ceSave:hover { background: #323a40 !important; }
+html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
+
+ /* Compact phone layouts keep the page scrollable without visible scroll rails. */
 @media (max-width: 760px) {
     html, body, .site-header #nav, .site-menu-panel,
     .hero-v4-thumbs, .hero-v4-stage-menu, .film-chips-scroll,
@@ -196,11 +204,15 @@
     #videoExpMaster .hud-sub-title { font-size: .7rem; }
     #videoExpMaster .xray-split-layout { height: auto; overflow: visible; gap: .65rem; padding: .85rem; }
     #videoExpMaster .xray-3d-visual {
-        height: 220px;
+        height: 450px;
+        margin-top: .75rem;
+        padding-top: 160px;
+        perspective: 1350px;
+        --roof-explode-gap: 49px;
         overflow: hidden;
         background: #090e11;
     }
-    #videoExpMaster .exploded-deck-stack { width: min(65%, 220px); height: 128px; }
+    #videoExpMaster .exploded-deck-stack { width: min(58%, 220px); height: 110px; }
     #videoExpMaster .layers-action-row .muted { color: #c4cbce; }
     #videoExpMaster .video-exp-controls { padding: .85rem; }
     #videoExpMaster .bp-timeline-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }

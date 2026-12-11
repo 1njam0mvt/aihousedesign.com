@@ -243,7 +243,7 @@
 
     document.getElementById("btnExplodeAll").onclick = function () {
       Array.from(explodedStack.children).forEach(function (el, i) {
-        el.style.transform = "translateZ(" + ((5 - i) * 70) + "px) translateY(" + ((i - 2.5) * 15) + "px)";
+        el.style.transform = "translateZ(calc(var(--roof-explode-gap, 70px) * " + (5 - i) + ")) translateY(" + ((i - 2.5) * 15) + "px)";
       });
     };
 
