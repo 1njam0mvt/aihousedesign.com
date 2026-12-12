@@ -411,3 +411,31 @@ SOLUTION_DESTINATIONS = {
     "students": "/solutions/design-enthusiasts",
     "design-enthusiasts": "/solutions/design-enthusiasts",
 }
+
+# The same reference is available from the original interior resources and the feature page.
+INTERIOR_REFERENCES = (
+    ("2d-floor-plan-3d-interior-split-view.jpg", "Floor plan above a furnished three-dimensional interior view",
+     "Start with the plan to identify fixed openings. Use the rendered view to compare how the furniture relates to circulation."),
+    ("isometric-3d-interior-kitchen-living-room.jpg", "Isometric kitchen and living room with a seating area",
+     "Check the routes between the kitchen and seating. Compare the furniture footprints before choosing a larger table or sofa."),
+    ("before-after-living-room-sketch-furnished.jpg", "Living room sketch alongside a furnished interior concept",
+     "Keep the sketch with the concept. Compare the window position and main furniture layout before treating the image as a brief."),
+)
+
+PHOTO_REVIEW = {
+    "generate": ("Describe the room or object, include a measured width if available, and name two materials you want to compare.",
+                 "Check whether doorways, furniture and apparent scale make sense. Use the image as a visual reference and confirm any purchase against real measurements."),
+    "redesign": ("Choose a level photo that shows the openings and fixed items you want to preserve. Add those details to the preset before submitting.",
+                 "Compare the result with your original photo at the same viewpoint. Check window edges, lighting and any objects that should have stayed in place."),
+    "remove": ("Use an image you have permission to edit. Identify the items to remove and describe which surfaces and fixtures should remain.",
+               "Inspect the floor and wall area behind the removed object. Keep the unedited photo for listing or condition records."),
+}
+
+SOLUTION_CATALOG_FILTERS = {
+    "homeowners": {"beds": 3, "floors": 1},
+    "interior-designers": {"beds": 2, "floors": 1},
+    "real-estate": {"beds": 3, "floors": 2},
+    "architects": {"beds": 4, "floors": 2},
+    "students": {"beds": 2, "floors": 1, "w": 30, "d": 40},
+    "design-enthusiasts": {"beds": 3, "floors": 1, "w": 40, "d": 60},
+}

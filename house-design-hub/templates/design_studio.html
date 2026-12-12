@@ -55,6 +55,13 @@
 <section class="doc" id="photo-studio" aria-labelledby="photoTitle">
   <h2 id="photoTitle">AI photo studio</h2>
   <p>Describe a room or exterior, redesign a reference photo, or remove an object. Submitting sends the description and selected photo to Pollinations.</p>
+  {% if photo_task %}
+  <section aria-labelledby="photoPresetTitle">
+    <h3 id="photoPresetTitle">{{ photo_task }}</h3>
+    <p>{{ photo_review[0] }}</p>
+    <p>{{ photo_review[1] }}</p>
+  </section>
+  {% endif %}
   <form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}">
     <p><label>Operation <select name="mode"><option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option><option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option><option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option></select></label></p>
     <p><label>Reference photo <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label></p>

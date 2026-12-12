@@ -188,7 +188,20 @@ def design_resources(slug):
                            detail_path=site_sections.LEGACY_RESOURCES.get(slug),
                            detail_page=site_sections.PAGES.get(site_sections.LEGACY_RESOURCES.get(slug)),
                            interior_page=site_sections.PAGES["/features/interior-design"],
+                           interior_references=[(name, alt, caption, resource_image_size("real-photos/" + name))
+                                                for name, alt, caption in site_sections.INTERIOR_REFERENCES] if slug == "interiors" else (),
+                           solution_examples=resource_solution_examples() if slug == "solutions" else {},
                            ld=[seo.breadcrumb(crumbs)])
+
+
+@lru_cache(maxsize=1)
+def resource_solution_examples():
+    examples = {}
+    for role, filters in site_sections.SOLUTION_CATALOG_FILTERS.items():
+        design = next((d for d in catalog.DESIGNS if all(d[key] == value for key, value in filters.items())), None)
+        if design:
+            examples[role] = catalog.meta(design)
+    return examples
 
 
 @app.route("/gallery/3d-renders")
@@ -203,8 +216,11 @@ def design_studio():
     group_key = request.args.get("group")
     old_task = request.args.get("task")
     group = PHOTO_TASKS.get(group_key, {})
-    mode, prompt = group.get(request.args.get("preset", old_task), ("generate", ""))
-    return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt, ld=[seo.breadcrumb([("Home", "/"),
+    task_name = request.args.get("preset", old_task)
+    mode, prompt = group.get(task_name, ("generate", ""))
+    return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt,
+                           photo_task=task_name if task_name in group else None,
+                           photo_review=site_sections.PHOTO_REVIEW[mode], ld=[seo.breadcrumb([("Home", "/"),
                            ("Design studio", request.path)])])
 
 

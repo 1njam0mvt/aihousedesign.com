@@ -45,7 +45,15 @@
     {% for heading, body in interior_page.sections %}
     <h3>{{ heading }}</h3><p>{{ body }}</p>
     {% endfor %}
-    <p><a href="{{ interior_page.action[1] }}">{{ interior_page.action[0] }}</a></p>
+      <h3>Interior reference examples</h3>
+    {% for filename, alt, caption, size in interior_references %}
+    <figure>
+      <img src="{{ url_for('static', filename='img/real-photos/' ~ filename) }}" width="{{ size[0] }}" height="{{ size[1] }}"
+           loading="lazy" decoding="async" alt="{{ alt }}" style="max-width:100%;height:auto">
+      <figcaption>{{ caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  <p><a href="{{ interior_page.action[1] }}">{{ interior_page.action[0] }}</a></p>
   </section>
   {% elif detail_page and slug not in ('solutions', 'comparisons') %}
   <section aria-labelledby="expanded-workflow">
@@ -59,6 +67,12 @@
   {% set solution = SECTION_NAV.PAGES.get(SECTION_NAV.SOLUTION_DESTINATIONS[id]) %}
   {% if solution %}
   {% for heading, body in solution.sections %}<h3>{{ heading }}</h3><p>{{ body }}</p>{% endfor %}
+  {% endif %}
+  {% set example = solution_examples.get(id) %}
+  {% if example %}
+  <p><a href="{{ url_for('design', design_id=example.id) }}">Open catalogue example {{ example.id }}</a>.
+    {{ example.w }} ? {{ example.d }} ft plot, {{ example.beds }} bedrooms, {{ example.floors }} {{ 'storey' if example.floors == 1 else 'storeys' }}.
+    The concept has {{ '{:,}'.format(example.built_area) }} sq ft of estimated built area. Open it to compare the labelled floor plan, 3D model, and front elevation.</p>
   {% endif %}
   <p><a href="{{ href }}">Open workflow</a></p>
   {% endfor %}
