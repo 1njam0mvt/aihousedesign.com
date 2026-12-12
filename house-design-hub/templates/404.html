@@ -3,13 +3,8 @@
 {% block title %}Page not found | {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <section class="hero">
-    <h1>Page not found</h1>
+    <h1>404</h1>
     <p class="lead">This page does not exist.</p>
-    <form action="{{ url_for('gallery') }}" method="get">
-        <label>Search house designs <input name="q" type="search"></label>
-        <button class="btn" type="submit">Search</button>
-    </form>
-    <p><a href="/features">Features</a> ? <a href="/solutions">Solutions</a> ? <a href="/resources">Resources</a></p>
     <a class="btn primary" href="{{ url_for('gallery') }}" data-i18n="cta_gallery">{{ T('cta_gallery') }}</a>
 </section>
 {% endblock %}

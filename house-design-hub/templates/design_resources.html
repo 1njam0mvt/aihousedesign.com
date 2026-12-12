@@ -11,12 +11,9 @@
 <article class="doc">
   <h1>{{ section.title }}</h1>
   <p class="lead">{{ section.intro }}</p>
-  {% if slug in SECTION_NAV.LEGACY_RESOURCES %}
-  <p><a href="{{ SECTION_NAV.LEGACY_RESOURCES[slug] }}">Explore the expanded guide</a></p>
-  {% endif %}
   {% if photo_tasks %}
   <h2>Photo design tools</h2>
-  <ul>{% for task in photo_tasks %}<li><a href="{{ SECTION_NAV.PHOTO_ROUTES[(slug, task)] }}">{{ task }}</a></li>{% endfor %}</ul>
+  <ul>{% for task in photo_tasks %}<li><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">{{ task }}</a></li>{% endfor %}</ul>
   {% endif %}
   {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
   {% for heading, description in section.topics %}
@@ -36,9 +33,34 @@
     <p>{{ description }}</p>
   </section>
   {% endfor %}
+  {% if slug == 'interiors' %}
+  <section aria-labelledby="interior-design-workflow">
+    <h2 id="interior-design-workflow">AI interior design from a room photo</h2>
+    <p>{{ interior_page.summary }}</p>
+    <figure>
+      <img src="{{ url_for('static', filename='img/features/interior-design-after-768.webp') }}"
+           width="768" height="512" loading="lazy" alt="Japandi living room concept with a sage sofa and oak furniture" style="max-width:100%;height:auto">
+      <figcaption>AI-generated interior concept. Check furniture and opening dimensions on your measured drawing.</figcaption>
+    </figure>
+    {% for heading, body in interior_page.sections %}
+    <h3>{{ heading }}</h3><p>{{ body }}</p>
+    {% endfor %}
+    <p><a href="{{ interior_page.action[1] }}">{{ interior_page.action[0] }}</a></p>
+  </section>
+  {% elif detail_page and slug not in ('solutions', 'comparisons') %}
+  <section aria-labelledby="expanded-workflow">
+    <h2 id="expanded-workflow">{{ detail_page.title }}</h2>
+    <p>{{ detail_page.summary }} <a href="{{ detail_path }}">Read the expanded guide</a></p>
+  </section>
+  {% endif %}
   {% if slug == 'solutions' %}
   {% for id, label, description, href in SOLUTIONS %}
-  <h2 id="{{ id }}">{{ label }}</h2><p>{{ description }}</p><p><a href="{{ href }}">Open workflow</a></p>
+  <h2 id="{{ id }}">{{ label }}</h2><p>{{ description }}</p>
+  {% set solution = SECTION_NAV.PAGES.get(SECTION_NAV.SOLUTION_DESTINATIONS[id]) %}
+  {% if solution %}
+  {% for heading, body in solution.sections %}<h3>{{ heading }}</h3><p>{{ body }}</p>{% endfor %}
+  {% endif %}
+  <p><a href="{{ href }}">Open workflow</a></p>
   {% endfor %}
   {% elif slug == 'comparisons' %}
   {% for label, description, href in COMPARISONS %}
@@ -59,7 +81,7 @@
   <h2 id="feature-directory-title">All features</h2>
   {% for category, links in FEATURE_GROUPS %}
   <h3>{{ category }}</h3>
-  <ul>{% for label, href in links %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}</ul>
+  <ul>{% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
   {% endfor %}
 </section>
 {% endif %}

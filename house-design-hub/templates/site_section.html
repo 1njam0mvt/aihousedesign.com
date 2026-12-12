@@ -1,16 +1,7 @@
 {% extends "base.html" %}
-{% set section_layout = true %}
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block preload %}
-{% if comparison %}
-{% set prefix = 'img/features/' ~ comparison[0] ~ '-before-' %}
-<link rel="preload" as="image" type="image/webp"
-      imagesrcset="{% for width in (480, 768, 1200, 1920, 2400) %}{{ url_for('static', filename=prefix ~ width ~ '.webp') }} {{ width }}w{{ ', ' if not loop.last }}{% endfor %}"
-      imagesizes="(max-width: 680px) 92vw, 45vw" fetchpriority="high">
-{% endif %}
-{% endblock %}
 {% block content %}
 <nav class="crumbs" aria-label="Breadcrumb">
   {% for label, href in crumbs %}

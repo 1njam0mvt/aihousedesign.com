@@ -25,17 +25,13 @@
   <meta property="og:description" content="{{ self.desc()|striptags|trim }}">
   <meta property="og:url" content="{{ canonical }}">
   {% set preview = preview|default((url_for('static', filename='img/build-stage-6-hd.webp'), 'Completed Villa Horizon with illuminated windows and landscaped grounds')) %}
-  <meta property="og:image" content="{{ SITE_URL }}{{ social_preview|default(preview[0]) }}">
-  {% if social_preview %}
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  {% endif %}
+  <meta property="og:image" content="{{ SITE_URL }}{{ preview[0] }}">
   <meta property="og:image:alt" content="{{ preview[1] }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ self.title()|striptags|trim }}">
   <meta name="twitter:description" content="{{ self.desc()|striptags|trim }}">
   <meta name="twitter:image:alt" content="{{ preview[1] }}">
-  <meta name="twitter:image" content="{{ SITE_URL }}{{ social_preview|default(preview[0]) }}">
+  <meta name="twitter:image" content="{{ SITE_URL }}{{ preview[0] }}">
   <link rel="icon" href="{{ url_for('favicon') }}" sizes="48x48">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml" sizes="any">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon-96x96.png') }}" type="image/png" sizes="96x96">
@@ -58,31 +54,23 @@
       } catch (e) { document.documentElement.setAttribute('data-theme', 'light') }
     })();
   </script>
-  {% block preload %}{% endblock %}
-  {% if not section_layout %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=PT+Serif:wght@400&display=swap">
-  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  {% if not section_layout %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/premium-v3.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cinematic-v4.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/reference-v6.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/reference-final.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/ux-v8.css') }}">
-  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/final-polish-v9.css') }}">
-  {% if not section_layout %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/architecture-v10.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/architecture-v11.css') }}">
-  {% endif %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/site-shell.css') }}">
-  {% if not section_layout %}<link rel="stylesheet" href="{{ url_for('static', filename='css/merge-v12.css') }}">{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/merge-v12.css') }}">
   {% block head %}{% endblock %}
-  {% if not section_layout %}<link rel="stylesheet" href="{{ url_for('static', filename='css/sohnne-recolor.css') }}">{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sohnne-recolor.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/sohnne.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/site-navigation.css') }}">
   <script defer src="{{ url_for('static', filename='js/site-navigation.js') }}"></script>
@@ -436,7 +424,7 @@
   <script src="{{ url_for('static', filename='js/site-ui.js') }}"></script>
   <script src="{{ url_for('static', filename='js/merge-v12.js') }}"></script>
   <script>(function () { var b = document.getElementById('promoClose'); if (b) b.addEventListener('click', function () { document.getElementById('promoBar').hidden = true; try { localStorage.setItem('hd-promo-closed', '1') } catch (e) { } }) })();</script>
-  {% if not section_layout %}<script src="{{ url_for('static', filename='js/designer-popup.js') }}"></script>{% endif %}
+  <script src="{{ url_for('static', filename='js/designer-popup.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 

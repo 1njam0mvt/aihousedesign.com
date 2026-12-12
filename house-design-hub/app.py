@@ -185,6 +185,9 @@ def design_resources(slug):
     return render_template("design_resources.html", section=section, slug=slug, design_sections=SECTIONS,
                            photo_tasks=PHOTO_TASKS.get(slug, {}), search_guides=SEARCH_GUIDES.get(slug, ()),
                            language_guides=LANGUAGE_DESIGN_GUIDES if slug == "design-by-language" else (),
+                           detail_path=site_sections.LEGACY_RESOURCES.get(slug),
+                           detail_page=site_sections.PAGES.get(site_sections.LEGACY_RESOURCES.get(slug)),
+                           interior_page=site_sections.PAGES["/features/interior-design"],
                            ld=[seo.breadcrumb(crumbs)])
 
 
@@ -199,9 +202,6 @@ def renders_gallery():
 def design_studio():
     group_key = request.args.get("group")
     old_task = request.args.get("task")
-    target = site_sections.PHOTO_ROUTES.get((group_key, old_task))
-    if target:
-        return redirect(target, code=301)
     group = PHOTO_TASKS.get(group_key, {})
     mode, prompt = group.get(request.args.get("preset", old_task), ("generate", ""))
     return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt, ld=[seo.breadcrumb([("Home", "/"),
@@ -359,8 +359,6 @@ def section_page(page_path):
     image_file = f"features/{comparison[0]}-after-1200.webp" if comparison else page.image
     image_alt = comparison[2] if comparison else page.alt
     image = url_for("static", filename="img/" + image_file)
-    social_key = comparison[0] if comparison else site_sections.SOCIAL_IMAGE_KEYS.get(page.image, "default")
-    social_image = url_for("static", filename=f"img/features/preview-{social_key}.jpg")
     ld = [seo.breadcrumb(crumbs), seo.faq_ld(faqs)]
     if path == "/features":
         ld.append(seo.webapp_ld(SITE_NAME))
@@ -370,7 +368,7 @@ def section_page(page_path):
     canonical = seo.url("/designer" if path in {"/login", "/signup", "/app"} else path)
     return render_template("site_section.html", page=page, path=path, crumbs=crumbs, faqs=faqs, ld=ld,
                            canonical=canonical, preview=(image, image_alt), image_size=resource_image_size(image_file),
-                           comparison=comparison, social_preview=social_image,
+                           comparison=comparison,
                            directory=site_sections.directory_items(path),
                            plans=example_plans() if path in {"/resources/floor-plan-examples", "/resources/templates",
                                                            "/features/ai-house-design", "/features/chat-edit-design"} else (),

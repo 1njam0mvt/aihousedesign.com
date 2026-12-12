@@ -402,3 +402,12 @@ PAGES[INTERIOR_PAGE] = replace(interior_page, sections=(*interior_page.sections,
     ("Copy-ready prompts", "For a living room, try: Keep the existing window and doorway. Add a low oak coffee table, sage sofa and linen curtain. For a bedroom, try: Keep the wardrobe and bed position. Compare a warm wall finish and lamps with enough clearance beside the bed. For a compact dining room, try: Keep the walkway between the two doors. Show a four-seat table with a slim storage unit. If the result changes the room shell, re-state the fixed features and compare the result against the original viewpoint."),
     ("Prepare a project review", "Keep three items for review: the original photo or sketch, one concept image showing your preferred change, and a drawing with dimensions or a list of measurements. Add an explicit decision such as whether to keep the existing sofa or move the table. If you share the drawing with a partner, use the viewer link for feedback and reserve the editor link for the person making changes. Ask a contractor or qualified professional to confirm services and structural changes. When a concept is used for a listing, retain the original and clearly disclose virtual staging. Photo processing is subject to service availability."),
 ))
+
+SOLUTION_DESTINATIONS = {
+    "interior-designers": "/solutions/interior-designers",
+    "homeowners": "/solutions/homeowners",
+    "real-estate": "/solutions/real-estate-agents",
+    "architects": "/solutions/architects",
+    "students": "/solutions/design-enthusiasts",
+    "design-enthusiasts": "/solutions/design-enthusiasts",
+}

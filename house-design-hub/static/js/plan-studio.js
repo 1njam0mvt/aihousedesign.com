@@ -37,7 +37,12 @@
                 ctx.globalAlpha = shape.type === 'finish' ? .38 : .75;
                 ctx.fillRect(x,y,endX-x,endY-y); ctx.globalAlpha = 1;
                 ctx.strokeRect(x,y,endX-x,endY-y);
+                if (!byId('studio-editing').open && shape.type !== 'finish') {
+                    ctx.font = '16px sans-serif'; ctx.fillStyle = '#17241d';
+                    ctx.fillText(shape.type, Math.min(x,endX)+4, Math.min(y,endY)+18);
+                }
             }
+            if (!byId('studio-editing').open) continue;
             ctx.font = 'bold 15px sans-serif';
             const label = shape.type + ' #' + (index + 1);
             const labelX = Math.min(canvas.width - ctx.measureText(label).width - 8, Math.min(x,endX)+4);
@@ -104,6 +109,7 @@
     }
     byId('studioAngle').oninput=drawModel;
     byId('studioModel').ontoggle=draw;
+    byId('studio-editing').ontoggle=draw;
     width.onchange=()=>{clearAudit();draw();};
     byId('detectWalls').onclick=()=>{
         if (!reference) return;

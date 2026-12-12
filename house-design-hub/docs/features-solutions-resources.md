@@ -4,9 +4,9 @@ The master-plan PDF was used as reference material. The original 69-route list i
 
 ## Verification
 
-- Flask test client checked 159 public section and guide paths, 267 internal link destinations and fragments, 40 legacy preset redirects and prefilled studio requests, and 12 distinct catalogue examples.
+- Flask test client checked 159 public section and guide paths, 267 internal link destinations and fragments, 40 original photo studio links and their prefilled requests, and 12 distinct catalogue examples.
 - Edge checked mouse and touch menus, comparison input and visible image, filtering, and layout at 390 and 1440 CSS px.
-- Mobile Lighthouse on /features/interior-design scored 95 performance, 100 accessibility and 100 SEO. CLS was 0 and LCP was about 2.52 seconds.
+- Before restoration of the original shared site styles, mobile Lighthouse on /features/interior-design scored 95 performance, 100 accessibility and 100 SEO. CLS was 0 and LCP was about 2.52 seconds.
 - The requested core routes return 200. Section trailing slashes redirect to the no-slash URL. Guide mirrors point to the earlier canonical articles and are left out of the sitemap to avoid submitting duplicates.
 - Comparisons use public product pages from [AiHouse](https://www.aihouse.com/global), [HomeDesignsAI](https://homedesigns.ai/), [Archiagent](https://www.archiagent.ai/ai-house-design) and [Planner 5D](https://planner5d.com/use/ai-interior-design). No competitor media is embedded.
 
@@ -71,7 +71,7 @@ The generated before/after pairs are split from original diptychs. Responsive va
 | preview-plan.jpg | 1200 ? 630 | 116,554 |
 | preview-room.jpg | 1200 ? 630 | 79,652 |
 
-Used on interior design, virtual staging, exterior design and image enhancement. The hero markup provides descriptive alternative text and reserves image dimensions. New section pages use 1200 ? 630 social previews.
+Used on interior design, virtual staging, exterior design and image enhancement. The hero markup provides descriptive alternative text and reserves image dimensions. The asset library includes 1200 ? 630 social previews.
 
 ## Route inventory
 
