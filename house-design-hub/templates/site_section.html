@@ -43,6 +43,23 @@
     {% endif %}
   </header>
 
+  {% if room_reel or room_animation %}{% include "_room_animation.html" %}{% endif %}
+
+  {% if media_examples %}
+  <section aria-labelledby="workflow-examples">
+    <h2 id="workflow-examples">Examples to compare</h2>
+    <div class="comparison-grid">
+    {% for filename, alt, size in media_examples %}
+      <figure>
+        <img src="{{ url_for('static', filename='img/' ~ filename) }}" alt="{{ alt }}" width="{{ size[0] }}" height="{{ size[1] }}"
+             loading="lazy" decoding="async" style="max-width:100%;height:auto">
+        <figcaption>{{ alt }}. Concept reference.</figcaption>
+      </figure>
+    {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% if finish_surface %}{% include "_finish_preview.html" %}{% endif %}
   {% if photo_task %}
   {% set inline_photo = true %}
@@ -162,6 +179,7 @@
 </article>
 {% endblock %}
 {% block scripts %}
+{% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}"></script>{% endif %}
 {% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
 {% if photo_task %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endif %}
 {% if directory or comparison %}<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>{% endif %}

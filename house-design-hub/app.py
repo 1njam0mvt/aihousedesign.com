@@ -401,6 +401,11 @@ def section_page(page_path):
                            photo_prompt=photo_prompt, photo_review=site_sections.PHOTO_REVIEW.get(photo_mode),
                            photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
                            solution_plan=solution_plan,
+                           room_animation=path == site_sections.ROOM_ANIMATION,
+                           room_reel=path in {site_sections.ROOM_ANIMATION, "/features/interior-design",
+                                              "/features/virtual-staging", "/resources/guides/video-planning"},
+                           media_examples=[(filename, alt, resource_image_size(filename))
+                                           for filename, alt in site_sections.MEDIA_EXAMPLES.get(path, ())],
                            finish_surface=site_sections.FINISH_SURFACES.get(path),
                            construction_reel=path in {"/features/3d-video-walkthrough", "/resources/guides/video-planning",
                                                       "/resources/guides/visualization", "/resources/community-gallery"},

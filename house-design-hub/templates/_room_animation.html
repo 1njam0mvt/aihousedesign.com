@@ -1,0 +1,35 @@
+<section aria-labelledby="room-reel-title">
+  <h2 id="room-reel-title">Furnishing transition example</h2>
+  <video controls muted playsinline preload="none" width="960" height="540" style="width:100%;max-width:960px;height:auto"
+         poster="{{ url_for('static', filename='img/features/preview-interior-design.jpg') }}"
+         aria-label="Silent furnishing transition from empty room to Japandi concept">
+    <source src="{{ url_for('static', filename='video/interior-furnishing-example.webm') }}" type="video/webm">
+  </video>
+  <p>The empty room fades into a furnished concept as the frame moves closer. Both frames use the original AI House Design room illustrations.</p>
+  {% if not room_animation %}<p><a href="/features/image-to-video#room-animation">Make a room video from your photos</a></p>{% endif %}
+</section>
+
+{% if room_animation %}
+<section id="room-animation" aria-labelledby="room-animation-title" data-room-animation
+         data-before="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}"
+         data-after="{{ url_for('static', filename='img/features/interior-design-after-1200.webp') }}">
+  <h2 id="room-animation-title">Create an eight-second room video</h2>
+  <p><label>Starting photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-before></label></p>
+  <p><label>Optional final photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-after></label></p>
+  <p><button type="button" class="btn" data-room-sample>Use the example photos</button></p>
+  <p>
+    <label>Motion <select data-room-motion>
+      <option value="push">Slow zoom in</option>
+      <option value="pull">Slow zoom out</option>
+      <option value="pan">Pan across the room</option>
+    </select></label>
+    <label>Framing <select data-room-framing><option value="wide">Landscape 16:9</option><option value="portrait">Portrait 9:16</option></select></label>
+    <label>Resolution <select data-room-quality><option value="720">720p</option><option value="1080">1080p</option></select></label>
+  </p>
+  <canvas data-room-canvas width="1280" height="720" hidden style="width:100%;max-width:960px;height:auto"
+          aria-label="Room animation preview"></canvas>
+  <p><button type="button" class="btn primary" data-room-preview disabled>Play preview</button>
+     <button type="button" class="btn" data-room-download disabled>Record and download</button></p>
+  <p role="status" data-room-status>Select a starting photo or use the example.</p>
+</section>
+{% endif %}

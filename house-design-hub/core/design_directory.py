@@ -197,6 +197,7 @@ FEATURE_GROUPS = (
         photo_link("Landscaping", "Landscape design", "outdoor-design"),
         photo_link("Garden design", "Garden planner", "outdoor-design"),
         photo_link("Backyard design", "Backyard design", "outdoor-design"),
+        ("Home addition", "/features/home-addition"),
     )),
     ("Floor plans", (
         ("Floor plan creator", PLAN_STUDIO), ("Floor plan editor", PLAN_STUDIO),
@@ -218,7 +219,7 @@ FEATURE_GROUPS = (
         photo_link("Room perspective", "Room perspective", "visualization"),
     )),
     ("3D", (("3D model generator", "/designer"), ("3D renders gallery", "/gallery/3d-renders"))),
-    ("Video", (("Home construction film", "/#buildModel"), ("Video planning guide", "/design-resources/visualization/#video-planning"))),
+    ("Video", (("Home construction film", "/#buildModel"), ("Video planning guide", "/design-resources/visualization/#video-planning"), ("Room photo to video", "/features/image-to-video"))),
     ("Image enhancement", (
         ("Image upscaling guide", "/design-resources/enhancement/"),
         photo_link("Photo enhancer", "Photo enhancer", "visualization"),

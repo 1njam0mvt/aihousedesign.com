@@ -514,3 +514,58 @@ FINISH_SURFACES = {
     "/use/ai-office-design": "a wall or a desk surface",
     "/use/ai-closet-design": "a storage unit or wall",
 }
+
+
+ROOM_ANIMATION = "/features/image-to-video"
+PAGES[ROOM_ANIMATION] = Page(
+    "Room Photo to Video",
+    "Turn your own room photo into a short camera move, or animate a transition between two photos. Preview and download the result in your browser.",
+    (
+        ("Plan the shot", "Use one photo for a pan or zoom. For a furnished-to-empty comparison, take both photos from the same position and height."),
+        ("Choose the framing", "Use landscape for presentations and portrait for a reel. Keep the main furniture or architectural detail near the middle before making a vertical crop."),
+        ("Prepare the export", "The editor records an eight-second, silent video. The original photos stay in your browser. This is a presentation made from two-dimensional images."),
+    ),
+    ("Open the animation editor", "#room-animation"), *ROOM,
+    ("/features/interior-design", "/features/virtual-staging", "/resources/guides/video-planning"), "feature",
+)
+PAGES["/features/home-addition"] = Page(
+    "Home Addition Visualizer",
+    "Use an exterior photo and a measured brief to compare a garage, room extension, covered terrace or an added storey.",
+    (
+        ("Measure the connection", "Record the height of the existing eaves and floor, where the wall meets the new volume, and which windows and doors must remain."),
+        ("Compare two views", "Keep the source photograph with each concept. Check both the street elevation and the route from the new room to the rest of the house."),
+        ("Prepare a technical review", "Put the site dimensions and the preferred concept next to each other. Have a qualified professional check structure, setbacks, drainage and approvals."),
+    ),
+    ("Open exterior photo workflow", task("outdoor-design", "Home addition")), *HOUSE,
+    ("/features/exterior-design", "/resources/roof-elevation-guides", "/features/floor-plan-editor"), "feature",
+)
+ALIASES.update({
+    "/features/room-animation": ROOM_ANIMATION,
+    "/use/ai-room-animation": ROOM_ANIMATION,
+    "/features/image-to-dxf": "/features/image-to-cad",
+    "/features/furniture-generator": "/features/tools/furniture-generator",
+    "/use/ai-home-addition": "/features/home-addition",
+})
+PUBLIC_PATHS += (ROOM_ANIMATION, "/features/home-addition")
+PHOTO_ENTRY_POINTS[("outdoor-design", "Home addition")] = "/features/home-addition"
+MEDIA_EXAMPLES = {
+    "/features/ai-house-design": (
+        ("collections/house-design-plan.webp", "Dimensioned house plan with interior furniture and surrounding gardens"),
+        ("builder-preview.webp", "Interactive builder showing a furnished model and the surrounding plot"),
+    ),
+    "/features/floor-plan-generator": (
+        ("real-photos/2d-floor-plan-two-bedroom-house.jpg", "Two-bedroom plan with labelled spaces"),
+        ("real-photos/2d-floor-plan-3d-interior-split-view.jpg", "Dimensioned floor plan alongside a furnished 3D view"),
+    ),
+    "/features/image-to-cad": (
+        ("real-photos/2d-floor-plan-house-garage-garden.jpg", "Measured floor plan showing house, garage and garden"),
+    ),
+    "/features/tools/furniture-generator": (
+        ("real-photos/isometric-3d-interior-kitchen-living-room.jpg", "Kitchen and living-room furniture arranged in an isometric concept"),
+        ("features/interior-design-after-1200.webp", "Living room concept showing timber furnishings and a sage sofa"),
+    ),
+    "/features/home-addition": (
+        ("house-white.webp", "Modern two-storey house with timber cladding and a covered opening"),
+        ("real-photos/modern-villa-swimming-pool-terrace-3d.jpg", "Covered terrace and pool beside a contemporary home"),
+    ),
+}
