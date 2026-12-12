@@ -2,20 +2,31 @@
   <summary>Features</summary>
   <div class="site-menu-panel features-panel">
     <div class="feature-picker" aria-label="Feature categories" hidden>
-      {% for category, links in FEATURE_GROUPS %}
+      {% for category, slugs in SECTION_NAV.FEATURE_NAV %}
       <button type="button" aria-controls="feature-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>
       {% endfor %}
     </div>
     <div class="feature-content">
-      {% for category, links in FEATURE_GROUPS %}
+      {% for category, slugs in SECTION_NAV.FEATURE_NAV %}
       <section id="feature-{{ loop.index }}" class="feature-group">
         <h2>{{ category }}</h2>
         <ul class="menu-link-grid">
-          {% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+          {% for slug in slugs %}
+          {% set href = '/features/' ~ slug %}{% set feature = SECTION_NAV.PAGES[href] %}
+          <li><a href="{{ href }}"><strong>{{ feature.title }}</strong><span>{{ feature.summary }}</span></a></li>
+          {% endfor %}
         </ul>
       </section>
       {% endfor %}
-      <a class="menu-all" href="{{ url_for('design_resources') }}">View all features</a>
+        <details class="section-quick-tools"><summary>Room workflows and photo presets</summary>
+        <ul class="menu-link-grid">
+          {% for href, label, description in SECTION_NAV.directory_items('/use') %}
+          <li><a href="{{ href }}">{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+        <a href="/features#section-directory">Browse all photo presets</a>
+      </details>
+    <a class="menu-all" href="/features">View all features</a>
     </div>
   </div>
 </details>
@@ -23,23 +34,23 @@
   <summary>Solutions</summary>
   <div class="site-menu-panel solutions-panel">
     <ul class="menu-link-grid">
-      {% for id, label, description, href in SOLUTIONS %}
-      <li><a href="{{ url_for('design_resources', slug='solutions', _anchor=id) }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
+      {% for href, label, description in SECTION_NAV.directory_items('/solutions') %}
+      <li><a href="{{ href }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
       {% endfor %}
     </ul>
-    <a class="menu-all" href="{{ url_for('design_resources', slug='solutions') }}">View all solutions</a>
+    <a class="menu-all" href="/solutions">View all solutions</a>
   </div>
 </details>
 <details class="site-menu">
   <summary>Resources</summary>
   <div class="site-menu-panel resources-panel">
     <ul>
-      {% for label, description, href in RESOURCE_LINKS %}
+      {% for href, label, description in SECTION_NAV.directory_items('/resources') %}
       <li><a href="{{ href }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
       {% endfor %}
-      <li><a href="{{ url_for('design_resources') }}">Design resources</a></li>
+      <li><a href="/resources">View all resources</a></li>
       <li><a href="{{ url_for('index', _anchor='cost-estimator') }}">Construction cost estimator</a></li>
     </ul>
   </div>
 </details>
-<a href="{{ url_for('design_resources', slug='access', _anchor='pricing') }}">Pricing</a>
+<a href="/pricing">Pricing</a>

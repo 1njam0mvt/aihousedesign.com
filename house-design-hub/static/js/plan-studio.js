@@ -5,6 +5,11 @@
     const width = byId('planWidth'), tool = byId('drawTool');
     const status = message => { byId('drawStatus').textContent = message; };
     let shapes = [], start = null, reference = null, loadId = 0;
+    let flagged = new Set();
+    function clearAudit() {
+        flagged.clear();
+        byId('studioAuditResults').replaceChildren();
+    }
     const validPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
         && p[0] >= 0 && p[0] <= canvas.width && p[1] >= 0 && p[1] <= canvas.height;
     function draw() {
@@ -14,21 +19,33 @@
             const w = reference.width * scale, h = reference.height * scale;
             ctx.drawImage(reference, (canvas.width-w)/2, (canvas.height-h)/2, w, h);
         }
-        for (const shape of shapes) {
+        for (const [index, shape] of shapes.entries()) {
             const [x,y] = shape.a, [endX,endY] = shape.b;
-            ctx.strokeStyle = shape.color; ctx.fillStyle = shape.color;
+            ctx.strokeStyle = flagged.has(index) ? "#c11d2e" : shape.color; ctx.fillStyle = shape.color;
             ctx.lineWidth = shape.type === 'wall' ? 4 : 2;
             if (shape.type === 'wall') {
                 ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(endX,endY); ctx.stroke();
+            } else if (shape.type === 'door') {
+                const radius = Math.hypot(endX-x, endY-y);
+                const angle = Math.atan2(endY-y, endX-x);
+                ctx.beginPath();
+                ctx.moveTo(x,y);
+                ctx.arc(x,y,radius,angle,angle+Math.PI/2);
+                ctx.closePath();
+                ctx.stroke();
             } else {
                 ctx.globalAlpha = shape.type === 'finish' ? .38 : .75;
                 ctx.fillRect(x,y,endX-x,endY-y); ctx.globalAlpha = 1;
                 ctx.strokeRect(x,y,endX-x,endY-y);
-                if (shape.type !== 'finish') {
-                    ctx.font = '16px sans-serif'; ctx.fillStyle = '#17241d';
-                    ctx.fillText(shape.type, Math.min(x,endX)+4, Math.min(y,endY)+18);
-                }
             }
+            ctx.font = 'bold 15px sans-serif';
+            const label = shape.type + ' #' + (index + 1);
+            const labelX = Math.min(canvas.width - ctx.measureText(label).width - 8, Math.min(x,endX)+4);
+            const labelY = Math.min(canvas.height - 3, Math.min(y,endY)+18);
+            ctx.fillStyle = '#faf9f4';
+            ctx.fillRect(labelX-2,labelY-13,ctx.measureText(label).width+4,16);
+            ctx.fillStyle = '#17241d';
+            ctx.fillText(label,labelX,labelY);
         }
         if (start) {
             ctx.fillStyle = '#bb4824'; ctx.beginPath(); ctx.arc(...start,5,0,Math.PI*2); ctx.fill();
@@ -55,6 +72,7 @@
         }
         face([[0,0],[960,0],[960,640],[0,640]].map(p=>project(...p,0)),'#dedbd0',0);
         for (const s of shapes) {
+            if (s.type === 'door') continue;
             let corners;
             if (s.type==='wall') {
                 const dx=s.b[0]-s.a[0], dy=s.b[1]-s.a[1], length=Math.hypot(dx,dy);
@@ -86,7 +104,7 @@
     }
     byId('studioAngle').oninput=drawModel;
     byId('studioModel').ontoggle=draw;
-    width.onchange=draw;
+    width.onchange=()=>{clearAudit();draw();};
     byId('detectWalls').onclick=()=>{
         if (!reference) return;
         const layer=document.createElement('canvas');layer.width=480;layer.height=320;
@@ -119,13 +137,18 @@
             }
         }
         if (!lines.length || lines.length>1000) {status('Use a clearer dark-line sketch or trace walls manually.');return;}
-        shapes.push(...lines);draw();status(lines.length+' ink lines traced. Review the drawing before exporting.');
+        shapes.push(...lines);clearAudit();draw();status(lines.length+' ink lines traced. Review the drawing before exporting.');
     };
     function place(p) {
         if (!validPoint(p)) { status('Choose a point inside the canvas.'); return; }
         if (!start) { start = p; status('Place the second point.'); }
         else {
+            if (tool.value === 'door') {
+                if (Math.abs(p[0]-start[0]) >= Math.abs(p[1]-start[1])) p[1] = start[1];
+                else p[0] = start[0];
+            }
             if (start[0]===p[0] && start[1]===p[1]) return;
+            clearAudit();
             shapes.push({type:tool.value, color:byId('finishColour').value, a:start, b:p});
             start = null; status('Item placed.');
         }
@@ -138,7 +161,7 @@
         const scale = canvas.width / width.valueAsNumber;
         place([byId('pointX').valueAsNumber*scale,canvas.height-byId('pointY').valueAsNumber*scale]);
     };
-    byId('undoPoint').onclick = () => { if (start) start=null; else shapes.pop(); draw(); status('Drawing updated.'); };
+    byId('undoPoint').onclick = () => { if (start) start=null; else shapes.pop(); clearAudit(); draw(); status('Drawing updated.'); };
     tool.onchange = () => { start=null; draw(); };
     function download(name,blob) {
         const link = document.createElement('a'); link.download=name;
@@ -182,7 +205,7 @@
             if (project.image && !/^data:image\/png;base64,/.test(project.image)) throw Error();
             const image=project.image ? await loadImage(project.image) : null;
             if (ticket!==loadId) return;
-            reference=image; shapes=project.shapes; start=null; width.value=project.width; draw(); status('Project opened.');
+            reference=image; shapes=project.shapes; start=null; width.value=project.width; clearAudit(); draw(); status('Project opened.');
         } catch { status('Choose a valid studio project file.'); }
     };
     async function exportCad(format) {
@@ -197,7 +220,7 @@
                 '11',b[0]*scale,'21',(canvas.height-b[1])*scale,'31',0);
         }
         for (const {type,a,b} of shapes) {
-            if (type==='wall') line(type,a,b);
+            if (type==='wall' || type==='door') line(type,a,b);
             else {
                 const corner=[a[0],b[1]], opposite=[b[0],a[1]];
                 line(type,a,corner); line(type,corner,b); line(type,b,opposite); line(type,opposite,a);
@@ -217,5 +240,15 @@
     }
     byId('exportDxf').onclick = () => exportCad('dxf');
     byId('exportDwg').onclick = () => exportCad('dwg');
+    window.attachPlanStudioTools({
+        status, validPoint,
+        get: () => ({width: width.valueAsNumber, shapes: structuredClone(shapes)}),
+        set: (drawing, {clearReference = false} = {}) => {
+            if (clearReference) { reference = null; loadId++; }
+            shapes = drawing.shapes; width.value = drawing.width; start = null; clearAudit(); draw();
+        },
+        highlight: items => { flagged = items; draw(); }
+    });
+    if (location.hash === '#studio-editing' || new URLSearchParams(location.search).has('project')) byId('studio-editing').open = true;
     draw();
 })();

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% set section_layout = true %}
+{% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
+{% block desc %}{{ page.summary }}{% endblock %}
+{% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
+{% block preload %}
+{% if comparison %}
+{% set prefix = 'img/features/' ~ comparison[0] ~ '-before-' %}
+<link rel="preload" as="image" type="image/webp"
+      imagesrcset="{% for width in (480, 768, 1200, 1920, 2400) %}{{ url_for('static', filename=prefix ~ width ~ '.webp') }} {{ width }}w{{ ', ' if not loop.last }}{% endfor %}"
+      imagesizes="(max-width: 680px) 92vw, 45vw" fetchpriority="high">
+{% endif %}
+{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  {% for label, href in crumbs %}
+  {% if loop.last %}<span aria-current="page">{{ label }}</span>
+  {% else %}<a href="{{ href }}">{{ label }}</a><span aria-hidden="true"> / </span>{% endif %}
+  {% endfor %}
+</nav>
+<article class="doc section-guide">
+  <header class="section-guide-intro">
+    <div>
+      <h1>{{ page.title }}</h1>
+      {% if page.kind == 'article' %}<p class="muted">AI House Design editorial team · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>{% endif %}
+      <p class="lead">{{ page.summary }}</p>
+      <div class="section-guide-actions">
+        <a class="btn primary" href="{{ page.action[1] }}">{{ page.action[0] }}</a>
+        <a class="btn" href="{{ '/designer' if path == '/pricing' else '/pricing' }}">{{ 'Open AI House Designer' if path == '/pricing' else 'Pricing' }}</a>
+      </div>
+    </div>
+    {% if comparison %}
+    <figure class="design-comparison" data-design-comparison>
+      <div class="design-comparison-images">
+        {% for view, alt in [('before', comparison[1]), ('after', comparison[2])] %}
+        {% set prefix = 'img/features/' ~ comparison[0] ~ '-' ~ view ~ '-' %}
+        <picture class="comparison-{{ view }}">
+          <source type="image/webp" srcset="{% for width in (480, 768, 1200, 1920, 2400) %}{{ url_for('static', filename=prefix ~ width ~ '.webp') }} {{ width }}w{{ ', ' if not loop.last }}{% endfor %}"
+                  sizes="(max-width: 680px) 92vw, 45vw">
+          <img src="{{ url_for('static', filename=prefix ~ '2400.jpg') }}" alt="{{ alt }}" width="2400" height="1600" decoding="async" fetchpriority="{{ 'high' if loop.first else 'low' }}">
+        </picture>
+        {% endfor %}
+      </div>
+      <figcaption>Original AI-generated example showing the starting view and concept.</figcaption>
+      <label hidden>Reveal the redesign <input type="range" min="0" max="100" value="50"></label>
+    </figure>
+    {% else %}
+    <figure>
+      <img src="{{ preview[0] }}" alt="{{ page.alt }}" width="{{ image_size[0] }}" height="{{ image_size[1] }}" fetchpriority="high" decoding="async">
+      <figcaption>{{ page.alt }}</figcaption>
+    </figure>
+    {% endif %}
+  </header>
+
+  {% if page.sections and page.kind in ('resource', 'article') %}
+  <nav aria-label="On this page" class="section-guide-toc">
+    <ol>{% for heading, body in page.sections %}<li><a href="#topic-{{ loop.index }}">{{ heading }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+
+  {% for heading, body in page.sections %}
+  <section aria-labelledby="topic-{{ loop.index }}">
+    <h2 id="topic-{{ loop.index }}">{{ heading }}</h2>
+    <p>{{ body }}</p>
+  </section>
+  {% endfor %}
+
+  {% for lang, direction, heading, body in language_guides %}
+  <section lang="{{ lang }}" dir="{{ direction }}"><h2>{{ heading }}</h2><p>{{ body }}</p></section>
+  {% endfor %}
+
+  {% if path == '/features/3d-video-walkthrough' %}
+  <section aria-labelledby="construction-example">
+    <h2 id="construction-example">Courtyard House construction example</h2>
+    <video controls muted playsinline preload="none" width="1120" height="630"
+          style="width:100%;height:auto" poster="{{ url_for('static', filename='img/courtyard-foundation.jpg') }}"
+          aria-label="Silent animation of the Courtyard House from foundation to completion">
+      <source src="{{ url_for('static', filename='video/courtyard-construction.mp4') }}" type="video/mp4">
+    </video>
+    <p>The silent film rotates through foundations, structure, walls, roof, finishing and the completed house. Use the sequence as a reference when planning a presentation for your own concept.</p>
+  </section>
+  {% elif path == '/features/layout-self-audit' %}
+  <section aria-labelledby="audit-checklist">
+    <h2 id="audit-checklist">Sample layout review</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Check</th><th scope="col">Example observation</th><th scope="col">Next action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Door swing</th><td>Open bathroom door crosses the basin footprint</td><td>Compare an alternative swing and verify its clearance on the measured plan.</td></tr>
+        <tr><th scope="row">Furniture access</th><td>Wardrobe drawer opens into the path beside the bed</td><td>Measure the remaining clear passage with the drawer open.</td></tr>
+        <tr><th scope="row">Kitchen circulation</th><td>Open dishwasher blocks the only through route</td><td>Test a different appliance location and verify the services.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  {% elif path == '/features/quantity-takeoff-shopping-list' %}
+  <section aria-labelledby="takeoff-sample">
+    <h2 id="takeoff-sample">Sample takeoff for a 4 m ? 3 m room</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Item</th><th scope="col">Measure</th><th scope="col">Concept quantity</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Floor finish</th><td>4 m ? 3 m</td><td>12 m? before supplier allowance</td></tr>
+        <tr><th scope="row">Skirting</th><td>2 ? (4 m + 3 m)</td><td>14 m before doorway deductions</td></tr>
+        <tr><th scope="row">Wall paint</th><td>Perimeter ? measured wall height</td><td>Deduct openings, then apply product coverage per coat</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  {% if plans %}
+  <section aria-labelledby="example-plans">
+    <h2 id="example-plans">Compare by plot, bedrooms and orientation</h2>
+    {% if path == '/features/chat-edit-design' %}<p>Each link opens a separate saved catalogue concept. Keep the original link while opening a second plan to compare room sizes and circulation.</p>{% endif %}
+    <ul class="section-guide-list">
+      {% for plan in plans %}<li>
+        <a href="{{ url_for('design', design_id=plan.id) }}">{{ plan.name }}</a>
+        <span>{{ plan.built_area }} sq ft estimated built area. Includes dimensioned plan, model and front elevations.</span>
+      </li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if directory %}
+  <section aria-labelledby="section-directory" data-section-directory>
+    <h2 id="section-directory">Browse {{ page.title }}</h2>
+    <label hidden>Filter this directory <input type="search" autocomplete="off" data-section-filter></label>
+    <p role="status" hidden data-section-empty>No matching pages. Try a different search.</p>
+    <ul class="section-guide-list">
+    {% for href, label, detail in directory %}
+      <li><a href="{{ href }}">{{ label }}</a><span>{{ detail }}</span></li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="section-faq">
+    <h2 id="section-faq">Frequently asked questions</h2>
+    {% for question, answer in faqs %}
+    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+    {% endfor %}
+  </section>
+
+  {% if page.related %}
+  <section aria-labelledby="related-section"><h2 id="related-section">Continue exploring</h2>
+    <ul>{% for href in page.related if href != path %}
+      {% set related_page = SECTION_NAV.PAGES.get(href) %}
+      <li><a href="{{ href }}">{{ related_page.title if related_page else SECTION_NAV.HUBS.get(href, (href.strip('/').replace('-', ' ')|title,))[0] }}</a></li>
+    {% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <p class="section-guide-actions">
+    <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
+    <a class="btn" href="{{ url_for('gallery') }}">Browse house plans</a>
+    {% if path != '/pricing' %}<a class="btn" href="/pricing">See pricing</a>{% endif %}
+  </p>
+</article>
+{% endblock %}
+{% block scripts %}
+{% if directory or comparison %}<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>{% endif %}
+{% endblock %}

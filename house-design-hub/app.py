@@ -13,13 +13,15 @@ from urllib.parse import urlencode
 from markupsafe import Markup, escape
 from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
 
-from core import ai, catalog, seo, topics, real_photos
+from core import ai, catalog, seo, topics, real_photos, site_sections
+from PIL import Image
 from core.design_directory import (
     COMPARISONS, FEATURE_GROUPS, LANGUAGE_DESIGN_GUIDES, PHOTO_TASKS, RESOURCE_LINKS,
     SEARCH_GUIDES, SECTIONS, SOLUTIONS,
 )
 from core.challenges import community
 from core.studio_images import pictures
+from core.projects import projects
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
 from core import pdfmini, insights
 import base64, hashlib, hmac
@@ -127,7 +129,7 @@ def art_img(style, hero=False):
 
 @app.context_processor
 def inject():
-    return dict(FEATURE_GROUPS=FEATURE_GROUPS, SOLUTIONS=SOLUTIONS,
+    return dict(SECTION_NAV=site_sections, FEATURE_GROUPS=FEATURE_GROUPS, SOLUTIONS=SOLUTIONS,
                 RESOURCE_LINKS=RESOURCE_LINKS, COMPARISONS=COMPARISONS, T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
                 total=len(catalog.DESIGNS), style_en=lambda k: EN["style." + k],
                 SITE_NAME=SITE_NAME, CONTACT_EMAIL=CONTACT_EMAIL, LEGAL_UPDATED=LEGAL_UPDATED,
@@ -195,8 +197,13 @@ def renders_gallery():
 
 @app.route("/design-studio/")
 def design_studio():
-    group = PHOTO_TASKS.get(request.args.get("group"), {})
-    mode, prompt = group.get(request.args.get("task"), ("generate", ""))
+    group_key = request.args.get("group")
+    old_task = request.args.get("task")
+    target = site_sections.PHOTO_ROUTES.get((group_key, old_task))
+    if target:
+        return redirect(target, code=301)
+    group = PHOTO_TASKS.get(group_key, {})
+    mode, prompt = group.get(request.args.get("preset", old_task), ("generate", ""))
     return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt, ld=[seo.breadcrumb([("Home", "/"),
                            ("Design studio", request.path)])])
 
@@ -269,9 +276,10 @@ def _design_preview(topic):
     return url_for("static", filename="img/feature-ai.webp"), "Modern house exterior design concept"
 
 
-def _landing_view(key):
+def _landing_view(key, use_canonical=False):
     def view():
         p = seo.ALL_PAGES[key]
+        canonical = seo.url(p["path"]) if use_canonical else None
         cards, count, t = [], 0, None
         if p.get("topic"):
             t = topics.BY_SLUG[p["topic"]]
@@ -282,8 +290,9 @@ def _landing_view(key):
         ld = [seo.breadcrumb(crumbs)] + ([seo.faq_ld(p["faqs"])] if p.get("faqs") else []) + \
              ([seo.article_ld(p, SITE_NAME, preview[0])] if p["kind"] == "guide" else [])
         related = [(seo.ALL_PAGES[r]["nav"], seo.ALL_PAGES[r]["path"]) for r in p["related"]]
+        canonical_context = {"canonical": canonical} if canonical else {}
         return render_template("landing.html", p=p, cards=cards, count=count, topic=t, preview=preview, crumbs=crumbs, ld=ld, related=related,
-                               designer_url=p.get("cta_url") or url_for("designer") + "?" + urlencode(p["cta"]))
+                               designer_url=p.get("cta_url") or url_for("designer") + "?" + urlencode(p["cta"]), **canonical_context)
     return view
 
 
@@ -296,6 +305,78 @@ def guides():
     items = [v for v in seo.ALL_PAGES.values() if v["kind"] == "guide"]
     return render_template("guides.html", items=items,
                            ld=[seo.breadcrumb([("Home", "/"), ("Guides", "/guides/")])])
+
+
+@lru_cache(maxsize=32)
+def resource_image_size(filename):
+    with Image.open(Path(app.static_folder) / "img" / filename) as image:
+        return image.size
+
+
+def example_plans():
+    choices = {}
+    for design in catalog.DESIGNS:
+        if (design["w"], design["d"]) in {(30, 40), (40, 60)} and design["facing"] in {"E", "N"}:
+            key = (design["w"], design["d"], design["beds"], design["facing"])
+            choices.setdefault(key, design)
+    return [catalog.meta(choices[key]) for key in sorted(choices) if key[2] in {2, 3, 4}]
+
+
+@app.get("/<path:page_path>", strict_slashes=False)
+def section_page(page_path):
+    path = "/" + page_path.rstrip("/")
+    if path in site_sections.ALIASES:
+        return redirect(site_sections.ALIASES[path], code=301)
+    if path in site_sections.GUIDE_PATHS:
+        if request.path != path:
+            return redirect(path, code=301)
+        return _landing_view(site_sections.GUIDE_PATHS[path], use_canonical=True)()
+    page = site_sections.PAGES.get(path)
+    hub = site_sections.HUBS.get(path)
+    if page is None and hub is None:
+        abort(404)
+    if request.path != path:
+        return redirect(path, code=301)
+    if hub:
+        overview = (
+            ("Start with the output", "Use the designer for dimensioned concept plans, the Plan Studio to trace a measured sketch, or the photo studio to explore a visual idea."),
+            ("Keep the project reference", "Save the source measurements or photograph before comparing finishes, layout or furniture. The original lets you check whether a revision preserved important details."),
+        )
+        page = site_sections.Page(*hub, overview, related=tuple(p for p in site_sections.HUBS if p != path))
+    parts = path.strip("/").split("/")
+    crumbs = [("Home", "/")]
+    for index in range(1, len(parts)):
+        parent = "/" + "/".join(parts[:index])
+        if parent in site_sections.HUBS:
+            crumbs.append((site_sections.HUBS[parent][0], parent))
+        elif parent in site_sections.PAGES:
+            crumbs.append((site_sections.PAGES[parent].title, parent))
+    crumbs.append((page.title, path))
+    faqs = site_sections.FAQ_ITEMS
+    if path == "/resources/faq":
+        faqs = (*faqs, *FAQS)
+    comparison = site_sections.COMPARISON_IMAGES.get(path)
+    image_file = f"features/{comparison[0]}-after-1200.webp" if comparison else page.image
+    image_alt = comparison[2] if comparison else page.alt
+    image = url_for("static", filename="img/" + image_file)
+    social_key = comparison[0] if comparison else site_sections.SOCIAL_IMAGE_KEYS.get(page.image, "default")
+    social_image = url_for("static", filename=f"img/features/preview-{social_key}.jpg")
+    ld = [seo.breadcrumb(crumbs), seo.faq_ld(faqs)]
+    if path == "/features":
+        ld.append(seo.webapp_ld(SITE_NAME))
+    if page.kind == "article":
+        ld.append({**seo.article_ld({"h1": page.title, "desc": page.summary, "path": path}, SITE_NAME, image),
+                   "datePublished": "2026-12-12", "dateModified": "2026-12-12"})
+    canonical = seo.url("/designer" if path in {"/login", "/signup", "/app"} else path)
+    return render_template("site_section.html", page=page, path=path, crumbs=crumbs, faqs=faqs, ld=ld,
+                           canonical=canonical, preview=(image, image_alt), image_size=resource_image_size(image_file),
+                           comparison=comparison, social_preview=social_image,
+                           directory=site_sections.directory_items(path),
+                           plans=example_plans() if path in {"/resources/floor-plan-examples", "/resources/templates",
+                                                           "/features/ai-house-design", "/features/chat-edit-design"} else (),
+                           language_guides=LANGUAGE_DESIGN_GUIDES if path == "/resources/guides/languages" else (),
+                           robots="noindex,follow" if path in {"/login", "/signup", "/app"} else
+                           "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
 
 
 # ---------- info / legal pages ----------
@@ -365,6 +446,7 @@ app.secret_key = _CK_KEY
 app.config["DATABASE_URL"] = os.getenv("DATABASE_URL")
 app.register_blueprint(community)
 app.register_blueprint(pictures)
+app.register_blueprint(projects)
 _CK_TTL = 12 * 3600
 _ck_hits = {}
 
@@ -739,6 +821,7 @@ def sitemap():
     rows += [(f"/topic/{t['slug']}", 0.7, "weekly") for t in topics.TOPICS]
     rows += [(p, 0.7, "monthly") for p in guide_pages]
     rows += [(url_for("design_resources", slug=slug), 0.7, "monthly") for slug in (None, *SECTIONS)]
+    rows += [(path, 0.7, "monthly") for path in site_sections.PUBLIC_PATHS if path not in site_sections.GUIDE_PATHS]
     rows.append((url_for("design_studio"), 0.8, "monthly"))
     rows.append((url_for("community.challenges"), 0.7, "weekly"))
     rows += [(f"/design/{d['id']}", 0.4, "monthly") for d in catalog.DESIGNS[::4]]  # even sample across every style
@@ -756,7 +839,9 @@ def _page_lines(kind):
 
 def directory_lines():
     return [f"- [{section.title}]({seo.url(url_for('design_resources', slug=slug))}): {section.intro}"
-            for slug, section in SECTIONS.items()]
+            for slug, section in SECTIONS.items()] + [
+                f"- [{title}]({seo.url(path)}): {summary}" for path, (title, summary) in site_sections.HUBS.items()
+            ]
 
 
 @app.route("/llms.txt")

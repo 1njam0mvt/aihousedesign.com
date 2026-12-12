@@ -11,9 +11,12 @@
 <article class="doc">
   <h1>{{ section.title }}</h1>
   <p class="lead">{{ section.intro }}</p>
+  {% if slug in SECTION_NAV.LEGACY_RESOURCES %}
+  <p><a href="{{ SECTION_NAV.LEGACY_RESOURCES[slug] }}">Explore the expanded guide</a></p>
+  {% endif %}
   {% if photo_tasks %}
   <h2>Photo design tools</h2>
-  <ul>{% for task in photo_tasks %}<li><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">{{ task }}</a></li>{% endfor %}</ul>
+  <ul>{% for task in photo_tasks %}<li><a href="{{ SECTION_NAV.PHOTO_ROUTES[(slug, task)] }}">{{ task }}</a></li>{% endfor %}</ul>
   {% endif %}
   {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
   {% for heading, description in section.topics %}
@@ -56,7 +59,7 @@
   <h2 id="feature-directory-title">All features</h2>
   {% for category, links in FEATURE_GROUPS %}
   <h3>{{ category }}</h3>
-  <ul>{% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  <ul>{% for label, href in links %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}</ul>
   {% endfor %}
 </section>
 {% endif %}

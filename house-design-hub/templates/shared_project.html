@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% set robots = "noindex,nofollow" %}
+{% block title %}Shared drawing | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="doc">
+  <h1>Shared drawing</h1>
+  <p>Open this project in Plan Studio. A viewer can make a separate copy. Saving back to this project requires its editor link.</p>
+  <a class="btn primary" id="sharedStudioLink" href="{{ url_for('design_studio') }}?project={{ project_id }}">Open in Plan Studio</a>
+</article>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='js/shared-project.js') }}"></script>{% endblock %}

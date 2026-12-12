@@ -9,7 +9,7 @@
   <p><button type="button" class="btn" id="detectWalls" disabled>Trace horizontal and vertical ink lines</button></p>
   <p><label>Canvas width (metres) <input id="planWidth" type="number" required value="12" min="0.1" max="1000" step="any"></label>
     <label>Tool <select id="drawTool">
-      <option value="wall">Trace a wall</option><option value="finish">Paint an area</option>
+      <option value="wall">Trace a wall</option><option value="door">Door swing (hinge, then closed position)</option><option value="finish">Paint an area</option>
       <option value="sofa">Sofa</option><option value="table">Dining table</option>
       <option value="bed">Bed</option><option value="desk">Desk</option><option value="planting">Garden bed</option>
     </select></label>
@@ -25,6 +25,27 @@
     <button type="button" class="btn" id="exportDwg" data-url="{{ url_for('studio_dwg') }}">Download DWG</button></p>
   <p><button type="button" class="btn" id="saveDrawing">Save project file</button>
     <label>Open project <input type="file" id="openDrawing" accept=".json,application/json"></label></p>
+  <details id="studio-editing">
+    <summary>Edit, check and share this drawing</summary>
+    <form id="studioEdit">
+      <p><label>Describe a change <input id="studioCommand" maxlength="100" required placeholder="move wall #1 right 60 cm"></label></p>
+      <p>Use the item numbers on your drawing. Try <code>move wall #1 right 60 cm</code> or <code>paint sofa #2 #7c8a68</code>.</p>
+      <button class="btn">Apply change</button>
+      <button class="btn" type="button" id="studioEditUndo" disabled>Undo command</button>
+    </form>
+    <p><label>Target furniture clearance (metres) <input id="studioClearance" type="number" value=".75" min="0" max="20" step=".01" required></label>
+      <button class="btn" type="button" id="studioAudit">Check layout</button></p>
+    <p>The checker compares door swings and drawn furniture footprints with your clearance target. Verify actual dimensions and local requirements separately.</p>
+    <ul id="studioAuditResults" aria-live="polite"></ul>
+    <p><button class="btn" type="button" id="studioShare">Create shared project</button></p>
+    <p>Anyone with a viewer link can open the drawing. Keep the editor link private. Shared drawings exclude the reference photo.</p>
+    <p id="studioRevisions" hidden><label>Shared revisions <select id="studioRevision"></select></label>
+      <button class="btn" type="button" id="studioOpenRevision">Open revision as a copy</button></p>
+    <div id="studioShareLinks" hidden>
+      <p><label>Viewer link <input id="studioViewLink" readonly></label></p>
+      <p><label>Editor link <input id="studioEditorLink" readonly></label></p>
+    </div>
+  </details>
   <p role="status" id="drawStatus"></p>
   <details id="studioModel"><summary>View this layout in 3D</summary>
     <label>View angle <input type="range" min="-180" max="180" value="35" id="studioAngle"></label>
@@ -45,5 +66,6 @@
   <a hidden id="photoDownload" download="house-design.jpg">Download image</a>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/plan-studio.js') }}"></script>
+{% block scripts %}<script src="{{ url_for('static', filename='js/plan-studio-tools.js') }}"></script>
+<script src="{{ url_for('static', filename='js/plan-studio.js') }}"></script>
 <script src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endblock %}

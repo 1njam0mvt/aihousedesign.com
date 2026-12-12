@@ -6,7 +6,7 @@
 {% for heading, links in columns %}
 <nav class="foot-col" aria-label="{{ heading }}">
   <h2 class="foot-h">{{ heading }}</h2>
-  <ul>{% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  <ul>{% for label, href in links %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}</ul>
 </nav>
 {% endfor %}
 <nav class="foot-col" aria-label="Software comparisons">
@@ -16,10 +16,22 @@
 <nav class="foot-col" aria-label="Design resources">
   <h2 class="foot-h">Resources</h2>
   <ul>
-    <li><a href="{{ url_for('design_resources') }}">All design tools</a></li>
-    <li><a href="{{ url_for('design_resources', slug='solutions') }}">Solutions</a></li>
+    <li><a href="/features">All design tools</a></li>
+    <li><a href="/solutions">Solutions</a></li>
+    <li><a href="/resources">Resource directory</a></li>
     {% for label, description, href in RESOURCE_LINKS %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
-    <li><a href="{{ url_for('design_resources', slug='access', _anchor='pricing') }}">Pricing</a></li>
-    {% for label, href in FEATURE_GROUPS[6][1] %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+    <li><a href="/pricing">Pricing</a></li>
+    {% for label, href in FEATURE_GROUPS[6][1] %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}
+    <li><details>
+      <summary>All feature and resource pages</summary>
+      <ul>
+        {% for href in SECTION_NAV.PUBLIC_PATHS %}
+        {% set entry = SECTION_NAV.PAGES.get(href) %}
+        {% if entry %}<li><a href="{{ href }}">{{ entry.title }}</a></li>
+        {% elif href in SECTION_NAV.GUIDE_PATHS %}<li><a href="{{ href }}">{{ href.rsplit('/', 1)[1].replace('-', ' ')|capitalize }}</a></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </details></li>
   </ul>
 </nav>
