@@ -334,12 +334,12 @@ def directory_items(path):
 
 LEGACY_FEATURE_LABELS = {
     "Interior remodel": "/features/interior-design",
-    "AI room design": "/features/interior-design",
+    "AI room design": "/features/tools/room-design-concept",
     "Room planner": "/features/room-planner",
     "Kitchen design": "/use/ai-kitchen-design",
     "Bathroom design": "/use/ai-bathroom-design",
     "Bedroom design": "/use/ai-bedroom-design",
-    "Home decor ideas": "/resources/room-ideas",
+    "Home decor ideas": "/features/tools/home-decor-ideas",
     "Exterior renovator": "/features/exterior-design",
     "Landscaping": "/features/garden-landscape-design",
     "Garden design": "/features/garden-landscape-design",
@@ -439,3 +439,45 @@ SOLUTION_CATALOG_FILTERS = {
     "students": {"beds": 2, "floors": 1, "w": 30, "d": 40},
     "design-enthusiasts": {"beds": 3, "floors": 1, "w": 40, "d": 60},
 }
+
+
+RESOURCE_DESTINATIONS = {
+    "Inspiration": "/resources/community-gallery",
+    "Blog & guides": "/resources/guides",
+    "User guide": "/resources/guides/ai-house-design-user-guide",
+}
+
+_user_guide = SECTIONS["user-guide"]
+PAGES[RESOURCE_DESTINATIONS["User guide"]] = Page(
+    _user_guide.title, _user_guide.intro, _user_guide.topics,
+    ("Start in the designer", "/designer"), *PLAN, ("/resources/guides", "/features/floor-plan-editor"),
+)
+PUBLIC_PATHS += (RESOURCE_DESTINATIONS["User guide"],)
+
+
+def photo_preset(href):
+    url = urlsplit(href)
+    if url.path != "/design-studio/":
+        return None
+    query = parse_qs(url.query)
+    group = query.get("group", [""])[0]
+    name = query.get("preset", [""])[0]
+    details = PHOTO_TASKS.get(group, {}).get(name)
+    return (name, *details) if details else None
+
+PHOTO_PAGE_VISUALS = {
+    "/use/ai-kitchen-design": ("real-photos/isometric-3d-interior-kitchen-living-room.jpg",
+                               "Isometric concept showing a kitchen island and adjoining living area"),
+    "/use/ai-bedroom-design": ("real-photos/angular-modern-house-trees-top-view.jpg",
+                               "Cutaway showing a furnished bedroom and terrace"),
+    "/use/ai-bathroom-design": ("real-photos/white-minimalist-apartment-3d-plan.jpg",
+                                "Top-down apartment layout showing the bathroom next to the bedroom"),
+    "/features/tools/window-design": ("real-photos/modern-glass-two-storey-house-cutaway.jpg",
+                                      "Two-storey cutaway showing glazing and window placement"),
+    "/features/tools/ceiling-design": ("real-photos/modern-two-storey-loft-house-glass.jpg",
+                                       "Double-height loft showing upper glazing and the interior ceiling"),
+    "/features/tools/flooring-design": ("features/interior-design-before-1200.webp",
+                                        "Empty room with an exposed oak floor and daylight from a side window"),
+}
+for path, (filename, description) in PHOTO_PAGE_VISUALS.items():
+    PAGES[path] = replace(PAGES[path], image=filename, alt=description)

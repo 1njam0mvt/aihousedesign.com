@@ -372,6 +372,13 @@ def section_page(page_path):
     faqs = site_sections.FAQ_ITEMS
     if path == "/resources/faq":
         faqs = (*faqs, *FAQS)
+    preset = site_sections.photo_preset(page.action[1])
+    photo_task, photo_mode, photo_prompt = preset if preset else (None, None, None)
+    if page.kind == "solution":
+        roles = [role for role, destination in site_sections.SOLUTION_DESTINATIONS.items() if destination == path]
+        solution_plan = next((resource_solution_examples()[role] for role in roles if role in resource_solution_examples()), None)
+    else:
+        solution_plan = None
     comparison = site_sections.COMPARISON_IMAGES.get(path)
     image_file = f"features/{comparison[0]}-after-1200.webp" if comparison else page.image
     image_alt = comparison[2] if comparison else page.alt
@@ -385,7 +392,10 @@ def section_page(page_path):
     canonical = seo.url("/designer" if path in {"/login", "/signup", "/app"} else path)
     return render_template("site_section.html", page=page, path=path, crumbs=crumbs, faqs=faqs, ld=ld,
                            canonical=canonical, preview=(image, image_alt), image_size=resource_image_size(image_file),
-                           comparison=comparison,
+                           comparison=comparison, photo_task=photo_task, photo_mode=photo_mode,
+                           photo_prompt=photo_prompt, photo_review=site_sections.PHOTO_REVIEW.get(photo_mode),
+                           photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
+                           solution_plan=solution_plan,
                            directory=site_sections.directory_items(path),
                            plans=example_plans() if path in {"/resources/floor-plan-examples", "/resources/templates",
                                                            "/features/ai-house-design", "/features/chat-edit-design"} else (),

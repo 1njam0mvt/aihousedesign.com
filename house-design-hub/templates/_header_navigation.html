@@ -18,11 +18,11 @@
       <section id="feature-{{ loop.index }}" class="feature-group">
         <h2>{{ category }}</h2>
         <ul class="menu-link-grid">
-          {% for label, href in links %}<li><a class="menu-preview-link" href="{{ href }}">{{ preview(label) }}{{ label }}</a></li>{% endfor %}
+          {% for label, href in links %}<li><a class="menu-preview-link" href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ preview(label) }}{{ label }}</a></li>{% endfor %}
         </ul>
       </section>
       {% endfor %}
-      <a class="menu-all" href="{{ url_for('design_resources') }}">View all features</a>
+      <a class="menu-all" href="/features">View all features</a>
     </div>
   </div>
 </details>
@@ -31,11 +31,11 @@
   <div class="site-menu-panel solutions-panel">
     <ul class="menu-link-grid">
       {% for id, label, description, href in SOLUTIONS %}
-      <li><a href="{{ url_for('design_resources', slug='solutions', _anchor=id) }}" class="menu-preview-link">{{ preview(label) }}
+      <li><a href="{{ SECTION_NAV.SOLUTION_DESTINATIONS[id] }}" class="menu-preview-link">{{ preview(label) }}
         <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
       {% endfor %}
     </ul>
-    <a class="menu-all" href="{{ url_for('design_resources', slug='solutions') }}">View all solutions</a>
+    <a class="menu-all" href="/solutions">View all solutions</a>
   </div>
 </details>
 <details class="site-menu">
@@ -43,12 +43,12 @@
   <div class="site-menu-panel resources-panel">
     <ul>
       {% for label, description, href in RESOURCE_LINKS %}
-      <li><a href="{{ href }}" class="menu-preview-link">{{ preview(label) }}
+      <li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}" class="menu-preview-link">{{ preview(label) }}
         <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
       {% endfor %}
-      <li><a href="{{ url_for('design_resources') }}" class="menu-preview-link">{{ preview('Design resources') }}Design resources</a></li>
+      <li><a href="/resources" class="menu-preview-link">{{ preview('Design resources') }}Design resources</a></li>
       <li><a href="{{ url_for('index', _anchor='cost-estimator') }}" class="menu-preview-link">{{ preview('Construction cost estimator') }}Construction cost estimator</a></li>
     </ul>
   </div>
 </details>
-<a href="{{ url_for('design_resources', slug='access', _anchor='pricing') }}">Pricing</a>
+<a href="/pricing">Pricing</a>

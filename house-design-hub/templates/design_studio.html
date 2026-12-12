@@ -52,26 +52,7 @@
     <canvas width="800" height="480" id="studioPreview" style="width:100%;height:auto" aria-label="3D projection of your traced walls and furniture"></canvas>
   </details>
 </article>
-<section class="doc" id="photo-studio" aria-labelledby="photoTitle">
-  <h2 id="photoTitle">AI photo studio</h2>
-  <p>Describe a room or exterior, redesign a reference photo, or remove an object. Submitting sends the description and selected photo to Pollinations.</p>
-  {% if photo_task %}
-  <section aria-labelledby="photoPresetTitle">
-    <h3 id="photoPresetTitle">{{ photo_task }}</h3>
-    <p>{{ photo_review[0] }}</p>
-    <p>{{ photo_review[1] }}</p>
-  </section>
-  {% endif %}
-  <form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}">
-    <p><label>Operation <select name="mode"><option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option><option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option><option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option></select></label></p>
-    <p><label>Reference photo <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label></p>
-    <p><label>Describe the result <textarea name="prompt" required maxlength="1000">{{ photo_prompt }}</textarea></label></p>
-    <button class="btn">Create image</button>
-  </form>
-  <p id="photoStatus" role="status"></p>
-  <img hidden id="photoResult" alt="Result of your requested image operation" style="max-width:100%">
-  <a hidden id="photoDownload" download="house-design.jpg">Download image</a>
-</section>
+{% include "_photo_workflow.html" %}
 {% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='js/plan-studio-tools.js') }}"></script>
 <script src="{{ url_for('static', filename='js/plan-studio.js') }}"></script>

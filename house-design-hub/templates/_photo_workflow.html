@@ -1,0 +1,23 @@
+<section class="doc" id="photo-studio" aria-labelledby="photoTitle">
+  <h2 id="photoTitle">{{ photo_task if inline_photo else "AI photo studio" }}</h2>
+  <p>Describe a room or exterior, redesign a reference photo, or remove an object. Submitting sends the description and selected photo to Pollinations.</p>
+  {% if photo_task %}
+  <section aria-labelledby="{{ 'photoTitle' if inline_photo else 'photoPresetTitle' }}">
+    {% if not inline_photo %}<h3 id="photoPresetTitle">{{ photo_task }}</h3>{% endif %}
+    <p>{{ photo_review[0] }}</p>
+    <p>{{ photo_review[1] }}</p>
+  </section>
+  {% endif %}
+  {% if inline_photo and not photo_service_configured %}
+  <p role="status">New image processing is temporarily unavailable. You can still explore the example and edit the prompt.</p>
+  {% endif %}
+  <form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}">
+    <p><label>Operation <select name="mode"><option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option><option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option><option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option></select></label></p>
+    <p><label>Reference photo <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label></p>
+    <p><label>Describe the result <textarea name="prompt" required maxlength="1000" rows="4" cols="44" style="max-width:100%">{{ photo_prompt }}</textarea></label></p>
+    <button class="btn">Create image</button>
+  </form>
+  <p id="photoStatus" role="status"></p>
+  <img hidden id="photoResult" alt="Result of your requested image operation" style="max-width:100%">
+  <a hidden id="photoDownload" download="house-design.jpg">Download image</a>
+</section>

@@ -16,7 +16,7 @@
       {% if page.kind == 'article' %}<p class="muted">AI House Design editorial team · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>{% endif %}
       <p class="lead">{{ page.summary }}</p>
       <div class="section-guide-actions">
-        <a class="btn primary" href="{{ page.action[1] }}">{{ page.action[0] }}</a>
+        <a class="btn primary" href="{{ '#photo-studio' if photo_task else page.action[1] }}">{{ 'Try this image tool' if photo_task else page.action[0] }}</a>
         <a class="btn" href="{{ '/designer' if path == '/pricing' else '/pricing' }}">{{ 'Open AI House Designer' if path == '/pricing' else 'Pricing' }}</a>
       </div>
     </div>
@@ -42,6 +42,11 @@
     </figure>
     {% endif %}
   </header>
+
+  {% if photo_task %}
+  {% set inline_photo = true %}
+  {% include "_photo_workflow.html" %}
+  {% endif %}
 
   {% if page.sections and page.kind in ('resource', 'article') %}
   <nav aria-label="On this page" class="section-guide-toc">
@@ -96,6 +101,16 @@
   </section>
   {% endif %}
 
+  {% if solution_plan %}
+  <section aria-labelledby="solution-plan-example">
+    <h2 id="solution-plan-example">Explore a measured catalogue concept</h2>
+    <p>{{ solution_plan.w }} ? {{ solution_plan.d }} ft plot, {{ solution_plan.beds }} bedrooms,
+      {{ solution_plan.floors }} {{ 'storey' if solution_plan.floors == 1 else 'storeys' }},
+      and {{ '{:,}'.format(solution_plan.built_area) }} sq ft of estimated built area.</p>
+    <a href="{{ url_for('design', design_id=solution_plan.id) }}">Open the dimensioned plan, 3D model and elevation</a>
+  </section>
+  {% endif %}
+
   {% if plans %}
   <section aria-labelledby="example-plans">
     <h2 id="example-plans">Compare by plot, bedrooms and orientation</h2>
@@ -146,5 +161,6 @@
 </article>
 {% endblock %}
 {% block scripts %}
+{% if photo_task %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endif %}
 {% if directory or comparison %}<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>{% endif %}
 {% endblock %}
