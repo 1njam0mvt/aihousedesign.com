@@ -481,3 +481,36 @@ PHOTO_PAGE_VISUALS = {
 }
 for path, (filename, description) in PHOTO_PAGE_VISUALS.items():
     PAGES[path] = replace(PAGES[path], image=filename, alt=description)
+
+# Existing bookmarked tool URLs lead to the same named workflow as the menu.
+PHOTO_ENTRY_POINTS = {
+    ("interiors", "Interior style transfer"): "/features/interior-design",
+    ("interiors", "Kitchen design"): "/use/ai-kitchen-design",
+    ("interiors", "Bathroom design"): "/use/ai-bathroom-design",
+    ("interiors", "Bedroom design"): "/use/ai-bedroom-design",
+    ("interiors", "Living room design"): "/use/ai-living-room-design",
+    ("interiors", "Office design"): "/use/ai-office-design",
+    ("outdoor-design", "House exterior"): "/features/exterior-design",
+    ("outdoor-design", "Backyard design"): "/use/ai-backyard-design",
+    ("visualization", "Virtual staging"): "/features/virtual-staging",
+    ("visualization", "Sketch to render"): "/features/sketch-to-render",
+}
+FINISH_SURFACES = {
+    "/features/interior-design": "a wall or another surface",
+    "/features/exterior-design": "part of the facade",
+    "/features/material-color-swap": "the surface you want to recolour",
+    "/features/tools/wall-design": "a wall",
+    "/features/tools/window-design": "the window trim",
+    "/features/tools/ceiling-design": "the ceiling",
+    "/features/tools/flooring-design": "the floor",
+    "/features/tools/interior-paint": "a wall",
+    "/features/tools/exterior-paint": "part of the facade",
+    "/use/ai-kitchen-design": "cabinet fronts or a backsplash",
+    "/use/ai-bathroom-design": "a wall or vanity",
+    "/use/ai-bedroom-design": "a wall or built-in unit",
+    "/features/tools/room-design-concept": "a wall or a furniture surface",
+    "/features/tools/home-decor-ideas": "a wall or a furniture surface",
+    "/use/ai-living-room-design": "a wall or a furniture surface",
+    "/use/ai-office-design": "a wall or a desk surface",
+    "/use/ai-closet-design": "a storage unit or wall",
+}

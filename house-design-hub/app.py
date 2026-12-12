@@ -217,6 +217,11 @@ def design_studio():
     group_key = request.args.get("group")
     old_task = request.args.get("task")
     group = PHOTO_TASKS.get(group_key, {})
+    if old_task in group and "preset" not in request.args:
+        key = group_key, old_task
+        destination = site_sections.PHOTO_ENTRY_POINTS.get(key, site_sections.PHOTO_ROUTES[key])
+        anchor = "#finish-preview" if destination in site_sections.FINISH_SURFACES and not os.getenv("POLLINATIONS_API_KEY") else "#photo-studio"
+        return redirect(destination + anchor, code=301)
     task_name = request.args.get("preset", old_task)
     mode, prompt = group.get(task_name, ("generate", ""))
     return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt,
@@ -396,6 +401,9 @@ def section_page(page_path):
                            photo_prompt=photo_prompt, photo_review=site_sections.PHOTO_REVIEW.get(photo_mode),
                            photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
                            solution_plan=solution_plan,
+                           finish_surface=site_sections.FINISH_SURFACES.get(path),
+                           construction_reel=path in {"/features/3d-video-walkthrough", "/resources/guides/video-planning",
+                                                      "/resources/guides/visualization", "/resources/community-gallery"},
                            directory=site_sections.directory_items(path),
                            plans=example_plans() if path in {"/resources/floor-plan-examples", "/resources/templates",
                                                            "/features/ai-house-design", "/features/chat-edit-design"} else (),

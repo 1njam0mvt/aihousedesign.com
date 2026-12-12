@@ -1,0 +1,19 @@
+<section id="finish-preview" aria-labelledby="finish-preview-title" data-finish-preview
+         data-example="{{ url_for('static', filename='img/features/exterior-design-before-1200.webp' if path in ('/features/exterior-design', '/features/tools/exterior-paint') else 'img/features/interior-design-before-1200.webp') }}">
+  <h2 id="finish-preview-title">Preview a finish on your photo</h2>
+  <p>Open a photo and mark the corners of {{ finish_surface }}. Change the colour and strength, then download the preview. The photo stays in your browser.</p>
+  <p><label>Open your photo <input type="file" accept="image/jpeg,image/png,image/webp" data-finish-file></label>
+    <button type="button" class="btn" data-finish-example>Open sample photo</button></p>
+  <div hidden data-finish-workspace>
+    <canvas width="960" height="640" tabindex="0" data-finish-canvas
+            style="display:block;width:100%;max-width:960px;height:auto;border-radius:.6rem"
+            aria-label="Photo with selected finish area" aria-describedby="finish-preview-keys"></canvas>
+    <p id="finish-preview-keys">Tap each corner of the surface, then choose Apply colour. With a keyboard, use the arrow keys to move the marker and Enter to place a corner.</p>
+    <p><label>Finish colour <input type="color" value="#919c79" data-finish-color></label>
+       <label>Colour strength <input type="range" min="10" max="90" value="55" data-finish-strength></label></p>
+    <p><button type="button" class="btn primary" data-finish-apply>Apply colour</button>
+       <button type="button" class="btn" data-finish-reset>Clear selection</button>
+       <button type="button" class="btn" data-finish-download disabled>Download preview</button></p>
+  </div>
+  <p role="status" data-finish-status></p>
+</section>

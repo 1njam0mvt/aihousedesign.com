@@ -16,7 +16,7 @@
       {% if page.kind == 'article' %}<p class="muted">AI House Design editorial team · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>{% endif %}
       <p class="lead">{{ page.summary }}</p>
       <div class="section-guide-actions">
-        <a class="btn primary" href="{{ '#photo-studio' if photo_task else page.action[1] }}">{{ 'Try this image tool' if photo_task else page.action[0] }}</a>
+        <a class="btn primary" href="{{ '#finish-preview' if finish_surface and not photo_service_configured else '#photo-studio' if photo_task else page.action[1] }}">{{ 'Try the finish preview' if finish_surface and not photo_service_configured else 'Try this image tool' if photo_task else page.action[0] }}</a>
         <a class="btn" href="{{ '/designer' if path == '/pricing' else '/pricing' }}">{{ 'Open AI House Designer' if path == '/pricing' else 'Pricing' }}</a>
       </div>
     </div>
@@ -43,6 +43,7 @@
     {% endif %}
   </header>
 
+  {% if finish_surface %}{% include "_finish_preview.html" %}{% endif %}
   {% if photo_task %}
   {% set inline_photo = true %}
   {% include "_photo_workflow.html" %}
@@ -65,7 +66,7 @@
   <section lang="{{ lang }}" dir="{{ direction }}"><h2>{{ heading }}</h2><p>{{ body }}</p></section>
   {% endfor %}
 
-  {% if path == '/features/3d-video-walkthrough' %}
+  {% if construction_reel %}
   <section aria-labelledby="construction-example">
     <h2 id="construction-example">Courtyard House construction example</h2>
     <video controls muted playsinline preload="none" width="1120" height="630"
@@ -161,6 +162,7 @@
 </article>
 {% endblock %}
 {% block scripts %}
+{% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
 {% if photo_task %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endif %}
 {% if directory or comparison %}<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>{% endif %}
 {% endblock %}

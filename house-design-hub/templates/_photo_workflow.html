@@ -9,7 +9,7 @@
   </section>
   {% endif %}
   {% if inline_photo and not photo_service_configured %}
-  <p role="status">New image processing is temporarily unavailable. You can still explore the example and edit the prompt.</p>
+  <p role="status">AI image generation is temporarily unavailable.{% if finish_surface %} The finish preview above works with your own photo.{% else %} You can still explore the illustrated example.{% endif %}</p>
   {% endif %}
   <form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}">
     <p><label>Operation <select name="mode"><option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option><option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option><option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option></select></label></p>
