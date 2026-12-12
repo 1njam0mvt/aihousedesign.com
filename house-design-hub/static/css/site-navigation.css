@@ -286,3 +286,25 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
 }
 .design-comparison label:not([hidden]) { display: grid; gap: .25rem; margin-top: .55rem; }
 .design-comparison input { width: 100%; }
+
+/* Visual examples inside the existing dropdown links. */
+.site-header .site-menu-panel .menu-preview-link {
+    display: grid !important;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: .65rem;
+}
+.menu-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: .35rem;
+}
+@media (max-width: 560px) {
+    .site-header .site-menu-panel .menu-preview-link {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        column-gap: .4rem;
+    }
+}

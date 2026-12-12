@@ -22,6 +22,7 @@ from core.design_directory import (
 from core.challenges import community
 from core.studio_images import pictures
 from core.projects import projects
+from core.menu_previews import MENU_PREVIEWS
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
 from core import pdfmini, insights
 import base64, hashlib, hmac
@@ -129,7 +130,7 @@ def art_img(style, hero=False):
 
 @app.context_processor
 def inject():
-    return dict(SECTION_NAV=site_sections, FEATURE_GROUPS=FEATURE_GROUPS, SOLUTIONS=SOLUTIONS,
+    return dict(MENU_PREVIEWS=MENU_PREVIEWS, SECTION_NAV=site_sections, FEATURE_GROUPS=FEATURE_GROUPS, SOLUTIONS=SOLUTIONS,
                 RESOURCE_LINKS=RESOURCE_LINKS, COMPARISONS=COMPARISONS, T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
                 total=len(catalog.DESIGNS), style_en=lambda k: EN["style." + k],
                 SITE_NAME=SITE_NAME, CONTACT_EMAIL=CONTACT_EMAIL, LEGAL_UPDATED=LEGAL_UPDATED,

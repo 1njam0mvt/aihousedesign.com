@@ -1,3 +1,10 @@
+{% macro preview(label) -%}
+  {% set source = MENU_PREVIEWS.get(label) %}
+  {% if source %}
+  <img class="menu-preview" src="{{ url_for('static', filename='img/menu-previews/' ~ source.rsplit('/', 1)[-1].rsplit('.', 1)[0] ~ '.webp') }}"
+       alt="" width="168" height="126" loading="lazy" decoding="async">
+  {% endif %}
+{%- endmacro %}
 <details class="site-menu">
   <summary>Features</summary>
   <div class="site-menu-panel features-panel">
@@ -11,7 +18,7 @@
       <section id="feature-{{ loop.index }}" class="feature-group">
         <h2>{{ category }}</h2>
         <ul class="menu-link-grid">
-          {% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+          {% for label, href in links %}<li><a class="menu-preview-link" href="{{ href }}">{{ preview(label) }}{{ label }}</a></li>{% endfor %}
         </ul>
       </section>
       {% endfor %}
@@ -24,7 +31,8 @@
   <div class="site-menu-panel solutions-panel">
     <ul class="menu-link-grid">
       {% for id, label, description, href in SOLUTIONS %}
-      <li><a href="{{ url_for('design_resources', slug='solutions', _anchor=id) }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
+      <li><a href="{{ url_for('design_resources', slug='solutions', _anchor=id) }}" class="menu-preview-link">{{ preview(label) }}
+        <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
       {% endfor %}
     </ul>
     <a class="menu-all" href="{{ url_for('design_resources', slug='solutions') }}">View all solutions</a>
@@ -35,10 +43,11 @@
   <div class="site-menu-panel resources-panel">
     <ul>
       {% for label, description, href in RESOURCE_LINKS %}
-      <li><a href="{{ href }}"><strong>{{ label }}</strong><span>{{ description }}</span></a></li>
+      <li><a href="{{ href }}" class="menu-preview-link">{{ preview(label) }}
+        <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
       {% endfor %}
-      <li><a href="{{ url_for('design_resources') }}">Design resources</a></li>
-      <li><a href="{{ url_for('index', _anchor='cost-estimator') }}">Construction cost estimator</a></li>
+      <li><a href="{{ url_for('design_resources') }}" class="menu-preview-link">{{ preview('Design resources') }}Design resources</a></li>
+      <li><a href="{{ url_for('index', _anchor='cost-estimator') }}" class="menu-preview-link">{{ preview('Construction cost estimator') }}Construction cost estimator</a></li>
     </ul>
   </div>
 </details>
