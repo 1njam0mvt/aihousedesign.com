@@ -137,6 +137,15 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         ctx.fillStyle = '#faf9f5';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
+    function planMeasurement(feet) {
+        const unit = field('unit')?.value || 'ft';
+        if (unit === 'ft') {
+            const inch = Math.round(feet*12);
+            return Math.floor(inch/12) + '? ' + inch%12 + '?';
+        }
+        return (feet * {m:.3048,cm:30.48,mm:304.8}[unit]).toFixed(unit==='m' ? 2 : 0) + ' ' + unit;
+    }
+
     function drawPlan(plan) {
         clearDrawing();
         const column = canvas.width / plan.floors;
@@ -152,7 +161,7 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
             rooms.forEach((room, i) => {
                 const left = x + room.x * scale, top = y + room.y * scale;
                 const w = room.w * scale, h = room.h * scale;
-                ctx.fillStyle = ['#e5e4d2', '#dcebe6', '#ead9cd'][i % 3];
+                ctx.fillStyle = field('style')?.value === 'technical' ? '#fff' : ['#e5e4d2', '#dcebe6', '#ead9cd'][i % 3];
                 ctx.fillRect(left, top, w, h);
                 ctx.strokeStyle = '#354941';
                 ctx.strokeRect(left, top, w, h);
@@ -258,7 +267,19 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         }
     }
 
+    for (const name of ['style','unit','dimensions','furniture']) field(name)?.addEventListener('change', () => {
+        if (result?.plan) drawPlan(result.plan);
+    });
     const form = field('form');
+    if (form?.elements.prompt) {
+        const examples = ['3 bedroom modern house 30x40 two floors','2 bedroom compact house 25x40 single floor north facing','4 bedroom duplex 40x60 east facing'];
+        let index = 0;
+        const updateCount = () => { field('count').textContent = form.elements.prompt.value.length + ' / 5000'; };
+        field('example-brief').onclick = () => { form.elements.prompt.value = examples[++index % examples.length]; updateCount(); };
+        field('clear-brief').onclick = () => { form.elements.prompt.value = ''; updateCount(); form.elements.prompt.focus(); };
+        form.elements.prompt.addEventListener('input', updateCount);
+        updateCount();
+    }
     if (form) form.onsubmit = async event => {
         event.preventDefault();
         const submit = form.querySelector('button[type="submit"], button:not([type])');
@@ -309,6 +330,24 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         try { save(await (await send('/api/studio/dwg', result.lines)).blob(),'traced-plan.dwg'); }
         catch (error) { notice(error.message); }
     };
+    if (field('copy')) field('copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(location.origin + location.pathname); notice('Studio link copied.'); }
+        catch { notice('Copy the Studio address from your browser.'); }
+    };
+    if (field('editor')) field('editor').onclick = event => {
+        if (!result?.plan) return;
+        const plan = result.plan;
+        const scale = Math.min(920/plan.plot.w, 600/plan.plot.d);
+        const width = 960/scale*.3048;
+        const shapes = [];
+        for (const room of plan.floor_list[0].rooms) {
+            const x=20+room.x*scale, y=20+room.y*scale, w=room.w*scale, h=room.h*scale;
+            const corners = [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+            corners.forEach((a,index) => shapes.push({type:'wall',color:'#344951',a,b:corners[(index+1)%4]}));
+        }
+        try { sessionStorage.setItem('studio-plan-handoff', JSON.stringify({version:1,width,shapes})); }
+        catch { event.preventDefault(); notice('Browser storage is unavailable for opening the generated plan in the editor.'); }
+    };
     if (field('fullscreen')) field('fullscreen').onclick = () => {
         if (!field('webgl').hidden) field('webgl').requestFullscreen?.();
     };
@@ -358,20 +397,47 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         });
         const preset = work.querySelector('[data-photo-preset]');
         const position = work.querySelector('[data-photo-position]');
+        const briefMode = work.querySelector('[data-photo-brief-mode]');
+        const layout = work.querySelector('[data-photo-layout]');
         function updateBrief() {
             photoForm.elements.prompt.value = position
                 ? 'Show a ' + preset.value.toLowerCase() + ' at ' + position.value.toLowerCase() +
-                    '. Preserve the existing roofline, openings and camera angle where possible.'
+                    '. Keep the existing camera angle and preserve features outside the proposed addition.'
                 : 'Show a ' + preset.value.toLowerCase() + ' in a realistic home interior, with readable scale and natural light.';
+            if (layout?.checked) {
+                photoForm.elements.prompt.value += ' Keep doors and walkways clear and preserve the existing room layout.';
+            }
         }
         if (preset) preset.onchange = updateBrief;
         if (position) position.onchange = updateBrief;
+        if (layout) layout.onchange = updateBrief;
+        briefMode?.addEventListener('change', () => {
+            const custom = briefMode.value === 'custom';
+            work.querySelector('[data-photo-template]').hidden = custom;
+            if (custom) {
+                photoForm.elements.prompt.value = '';
+                photoForm.elements.prompt.focus();
+            } else updateBrief();
+        });
     }
     if (kind === 'video') {
         const videoCanvas = work.querySelector('[data-room-canvas]');
-        stage.append(work.querySelector('video'), videoCanvas, work.querySelector('[data-room-status]'));
+        const reel = work.querySelector('video');
+        stage.append(reel, videoCanvas, work.querySelector('[data-room-status]'));
         field('example').hidden = true;
+        let reelUrl;
+        for (const action of ['preview', 'download']) {
+            work.querySelector('[data-room-' + action + ']').addEventListener('click', () => {
+                reel.pause();
+                reel.hidden = true;
+            });
+        }
         work.addEventListener('studio:video-result', event => {
+            if (reelUrl) URL.revokeObjectURL(reelUrl);
+            reelUrl = URL.createObjectURL(event.detail.blob);
+            reel.src = reelUrl;
+            reel.hidden = false;
+            videoCanvas.hidden = true;
             rememberMedia('Room video', event.detail.blob, event.detail.filename);
         });
     }

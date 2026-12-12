@@ -10,6 +10,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from core import ai, seo, site_sections
 from core.design_directory import PHOTO_TASKS
 from core.menu_previews import MENU_PREVIEWS
+from core.studio_guides import GUIDES
 
 studio = Blueprint("studio", __name__)
 FLAGSHIPS = {
@@ -59,11 +60,15 @@ def workspace(key, custom=None):
         match = PRESETS.get(key)
         category, title, summary, kind, image = FLAGSHIPS[key]
     mode, prompt = PHOTO_TASKS[match[0]][match[1]] if match else (None, None)
-    return render_template("studio_workspace.html", studio_tools=tools(), active=key,
+    guide = GUIDES.get(key) if not custom else None
+    structured = [seo.breadcrumb([("Home", "/"), ("AI Design Studio", "/ai-studio"), (title, request.path)])]
+    if guide:
+        structured.append(seo.faq_ld(guide["faq"]))
+    return render_template("studio_workspace.html", studio_tools=tools(), active=key, guide=guide,
                            category=category, title=title, summary=summary, kind=kind, image=image,
                            photo_mode=mode, photo_prompt=prompt,
                            photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
-                           ld=[seo.breadcrumb([("Home", "/"), ("AI Design Studio", "/ai-studio"), (title, request.path)])])
+                           ld=structured)
 
 
 @studio.get("/ai-studio/tool/<key>")
@@ -139,15 +144,17 @@ def model():
     return send_file(BytesIO(massing_glb(plan)), mimetype="model/gltf-binary", as_attachment=True, download_name="house-concept.glb")
 
 
-def trace(image, width):
+def trace(image, width, profile="general", skip_short=False):
     photo = ImageOps.exif_transpose(image).convert("L")
     photo.thumbnail((640, 640))
     w, h = photo.size
-    marks = photo.point(lambda p: 255 if p < 105 else 0)
+    cutoff = 82 if profile == "architectural" else 105
+    marks = photo.point(lambda p: 255 if p < cutoff else 0)
     runs = []
     for horizontal in (True, False):
         previous = []
         rows, cols = (h, w) if horizontal else (w, h)
+        min_length = max(10, cols // (12 if skip_short else 32 if profile == "architectural" else 24))
         for row in range(rows):
             first = None
             current = []
@@ -156,7 +163,7 @@ def trace(image, width):
                 if dark and first is None:
                     first = col
                 if not dark and first is not None:
-                    if col - first >= max(10, cols // 24):
+                    if col - first >= min_length:
                         current.append((first, col - 1))
                         if not any(abs(first - a) <= 4 and abs(col - 1 - b) <= 4 for a, b in previous):
                             runs.append((first,row,col-1,row) if horizontal else (row,first,row,col-1))
@@ -176,11 +183,14 @@ def convert():
     width = request.form.get("width", type=float)
     if width is None or not .1 <= width <= 1000 or "image" not in request.files:
         return jsonify(error="Choose an image and enter its real width in metres."), 400
+    profile = request.form.get("profile", "general")
+    if profile not in {"general", "architectural"}:
+        return jsonify(error="Choose a supported trace profile."), 400
     try:
         with Image.open(request.files["image"].stream) as image:
             if image.format not in {"JPEG", "PNG", "WEBP", "BMP"} or image.width * image.height > 16_000_000:
                 return jsonify(error="Choose a JPEG, PNG, WebP or BMP under 16 megapixels."), 400
-            lines, height = trace(image, width)
+            lines, height = trace(image, width, profile, request.form.get("skip_short") == "1")
     except (UnidentifiedImageError, ValueError, OSError, Image.DecompressionBombError):
         return jsonify(error="Use a clear, dark-line plan image. Dense photos and PDF documents need tracing in Plan Studio."), 400
     if not lines:

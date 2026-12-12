@@ -53,30 +53,48 @@
         {% if kind in ('floorplan', 'model') %}
         <form data-studio-form>
           <label>Describe the house <textarea name="prompt" maxlength="5000" rows="4">3 bedroom modern house 30x40 two floors</textarea></label>
+          <p><button type="button" class="btn" data-studio-example-brief>Use another example</button>
+            <button type="button" class="btn" data-studio-clear-brief>Clear brief</button>
+            <output data-studio-count aria-label="Characters in brief"></output></p>
           <div class="studio-fields">
             <label>Width (ft) <input name="w" type="number" min="15" max="150" placeholder="30"></label>
             <label>Depth (ft) <input name="d" type="number" min="20" max="200" placeholder="40"></label>
             <label>Bedrooms <input name="beds" type="number" min="1" max="6" placeholder="3"></label>
             <label>Floors <input name="floors" type="number" min="1" max="3" placeholder="2"></label>
           </div>
+          {% if kind=='floorplan' %}
+          <div class="studio-fields">
+            <label>Drawing style <select data-studio-style><option value="color">Colored 2D</option><option value="technical">Technical</option></select></label>
+            <label>Units <select data-studio-unit><option value="ft">ft/in</option><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></label>
+          </div>
+          <p><label><input type="checkbox" data-studio-dimensions checked> Show dimensions</label>
+            <label><input type="checkbox" data-studio-furniture> Show illustrative furniture footprints</label></p>
+          {% endif %}
           <button class="btn primary">{{ 'Build concept model' if kind=='model' else 'Generate floor plan' }}</button>
         </form>
         {% elif kind=='cad' %}
         <form data-studio-form>
           <label>Drawing image <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" required></label>
           <label>Full image width (metres) <input name="width" type="number" min=".1" max="1000" step="any" value="12" required></label>
+          <fieldset><legend>Line tracing profile</legend>
+            <label><input type="radio" name="profile" value="general" checked> General floor plan</label>
+            <label><input type="radio" name="profile" value="architectural"> Architectural drawing</label>
+          </fieldset>
+          <label><input type="checkbox" name="skip_short" value="1"> Ignore shorter marks and most text strokes</label>
           <p>Use a dark-line plan image up to 8 MB. Check the traced scale before using an export.</p>
           <button class="btn primary">Trace to CAD</button>
         </form>
         {% elif kind=='photo' %}
         {% if active=='home-addition-visualizer' %}
-        <p><label>Addition type <select data-photo-preset>
+        <p><label>Brief mode <select data-photo-brief-mode><option value="template">Use a template</option><option value="custom">Write a custom brief</option></select></label></p>
+        <p data-photo-template><label>Addition type <select data-photo-preset>
          <option>Room extension</option><option>Second storey</option><option>Attached garage</option>
          <option>Covered porch</option><option>Sunroom</option>
         </select></label>
         <label>Position <select data-photo-position><option>Match the existing layout</option><option>Left side</option><option>Right side</option><option>Rear</option><option>Above the ground floor</option></select></label></p>
         {% elif active=='ai-furniture-generator' %}
-        <p><label>Furniture brief <select data-photo-preset><option>Solid-oak entry bench</option><option>Compact sofa</option><option>Dining table</option><option>Reading chair</option><option>Bed with storage</option></select></label></p>
+        <p><label>Furniture brief <select data-photo-preset><option>Solid-oak entry bench</option><option>Compact sofa</option><option>Dining table</option><option>Reading chair</option><option>Bed with storage</option><option>Low media console</option><option>Wall-mounted bookshelf</option><option>Round coffee table</option></select></label></p>
+        <p><label><input type="checkbox" data-photo-layout checked> Preserve room layout and circulation</label></p>
         {% endif %}
         {% if not photo_service_configured %}<p role="status">New image generation requires a configured image provider. The example remains available.</p>{% endif %}
         {% include "_photo_workflow.html" %}
@@ -105,7 +123,9 @@
             <button type="button" class="btn" data-studio-download>Download</button>
             {% if kind=='cad' %}<button type="button" class="btn" data-studio-dwg>Download DWG</button>{% endif %}
             {% if kind=='model' %}<button type="button" class="btn" data-studio-fullscreen>Fullscreen</button>{% endif %}
-            {% if kind in ('cad','floorplan') %}<a class="btn" href="{{ url_for('design_studio',_anchor='planStudio') }}">Open Plan Studio</a>{% endif %}
+            {% if kind=='floorplan' %}<a class="btn" data-studio-editor href="{{ url_for('design_studio', from_plan='1', _anchor='planStudio') }}">Edit plan in Plan Studio</a>{% endif %}
+            {% if kind=='cad' %}<a class="btn" href="{{ url_for('design_studio',_anchor='planStudio') }}">Open Plan Studio</a>{% endif %}
+            {% if kind=='model' %}<button type="button" class="btn" data-studio-copy>Copy model page link</button>{% endif %}
           </div>
         </div>
         <div hidden data-studio-panel="history">
@@ -116,6 +136,7 @@
         </div>
       </section>
     </div>
+    {% include "_studio_guide.html" %}
   {% endif %}
   </div>
 </div>

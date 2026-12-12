@@ -2,7 +2,7 @@
 
 for (const editor of document.querySelectorAll('[data-room-animation]')) {
     const controlsByName = Object.fromEntries(
-        ['canvas','before','after','sample','motion','framing','quality','transition','duration','preview','download','status']
+        ['canvas','before','after','sample','motion','framing','quality','transition','mode','day-night','duration','preview','download','status']
             .map(name => [name,editor.querySelector('[data-room-' + name + ']')])
     );
     const field = name => controlsByName[name];
@@ -23,7 +23,7 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         field('download').disabled = busy || !frames.before || !mime;
     }
 
-    function cover(image, progress) {
+    function cover(image, progress, shift = 0) {
         const motion = field('motion').value;
         const zoom = motion === 'pull' ? 1 + .14 * (1 - progress) :
             motion === 'push' || motion.startsWith('push-') ? 1 + .14 * progress : 1.13;
@@ -34,17 +34,28 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         const x = ['pan','push-right'].includes(motion) ? offset :
             ['pan-left','push-left'].includes(motion) ? 1-offset : .5;
         const y = motion === 'move-down' ? offset : motion === 'move-up' ? 1-offset : .5;
-        ctx.drawImage(image, (width-sw)*x, (height-sh)*y, sw, sh);
+        ctx.drawImage(image, (width-sw)*x, (height-sh)*y + shift, sw, sh);
     }
 
     function frame(progress) {
         const time = progress * progress * (3 - 2 * progress);
         ctx.globalAlpha = 1;
         cover(frames.before, time);
-        if (frames.after) {
+        if (frames.after && field('mode')?.value !== 'drone') {
             const transition = Math.max(0, Math.min(1, (progress - .22) / .5));
             ctx.save();
-            if (field('transition').value === 'wipe') {
+            const effect = field('transition').value;
+            let shift = 0;
+            if (effect === 'drop' || effect === 'bounce') {
+                const remaining = 1 - transition;
+                const amplitude = effect === 'drop' ? 1 : Math.abs(Math.cos(transition * Math.PI * 3));
+                shift = -canvas.height * remaining ** 2 * amplitude;
+            } else if (effect === 'iris') {
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, canvas.height / 2,
+                    Math.hypot(canvas.width, canvas.height) * transition / 2, 0, 2 * Math.PI);
+                ctx.clip();
+            } else if (effect === 'wipe' || effect === 'light') {
                 ctx.beginPath();
                 ctx.rect(0, 0, canvas.width * transition, canvas.height);
                 ctx.clip();
@@ -53,8 +64,21 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
             } else {
                 ctx.globalAlpha = transition * transition * (3 - 2 * transition);
             }
-            cover(frames.after, time);
+            cover(frames.after, time, shift);
             ctx.restore();
+            if (effect === 'light' && transition > 0 && transition < 1) {
+                const edge = canvas.width * transition;
+                const glow = ctx.createLinearGradient(edge - 70, 0, edge + 70, 0);
+                glow.addColorStop(0, 'transparent');
+                glow.addColorStop(.5, 'rgba(255,244,198,.75)');
+                glow.addColorStop(1, 'transparent');
+                ctx.fillStyle = glow;
+                ctx.fillRect(edge - 70, 0, 140, canvas.height);
+            }
+        }
+        if (field('day-night')?.checked) {
+            ctx.fillStyle = 'rgba(8,23,65,' + (.58 * Math.sin(Math.PI * progress) ** 2) + ')';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
     }
 
@@ -113,6 +137,14 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         return {before, after};
     }));
     for (const key of ['motion', 'framing', 'quality', 'transition']) field(key).addEventListener('change', resize);
+
+    field('mode')?.addEventListener('change', () => {
+        const drone = field('mode').value === 'drone';
+        editor.querySelector('[data-room-final-photo]').hidden = drone;
+        editor.querySelector('[data-room-effect]').hidden = drone;
+        resize();
+    });
+    field('day-night')?.addEventListener('change', resize);
 
     function play() {
         const start = performance.now();

@@ -1,0 +1,25 @@
+{% if guide %}
+<article class="doc studio-guide" aria-labelledby="studio-guide-title">
+  <h2 id="studio-guide-title">How to use {{ title }}</h2>
+  <ol>
+  {% for step, body in guide.steps %}
+    <li><strong>{{ step }}</strong><p>{{ body }}</p></li>
+  {% endfor %}
+  </ol>
+  <h2>Worked example</h2>
+  <p>{{ guide.example }}</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Workflow</th><th scope="col">What to look for</th><th scope="col">What to check next</th></tr></thead>
+    <tbody>
+    {% for label, use, check in guide.table %}
+      <tr><th scope="row">{{ label }}</th><td>{{ use }}</td><td>{{ check }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <h2>Frequently asked questions</h2>
+  {% for question, answer in guide.faq %}
+    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+  {% endfor %}
+  <p><a href="/ai-studio">Explore the other Studio tools</a></p>
+</article>
+{% endif %}

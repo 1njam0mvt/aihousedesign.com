@@ -256,5 +256,19 @@
         highlight: items => { flagged = items; draw(); }
     });
     if (location.hash === '#studio-editing' || new URLSearchParams(location.search).has('project')) byId('studio-editing').open = true;
+    if (new URLSearchParams(location.search).get('from_plan') === '1') {
+        try {
+            const plan = JSON.parse(sessionStorage.getItem('studio-plan-handoff'));
+            if (plan?.version === 1 && Number.isFinite(plan.width) && plan.width >= .1 && plan.width <= 1000
+                    && Array.isArray(plan.shapes) && plan.shapes.length <= 300 &&
+                    plan.shapes.every(shape => shape.type === 'wall' && shape.color === '#344951' &&
+                        validPoint(shape.a) && validPoint(shape.b))) {
+                width.value = plan.width;
+                shapes = plan.shapes;
+                status('Opened the generated ground-floor lines. Refine the trace before exporting.');
+                sessionStorage.removeItem('studio-plan-handoff');
+            }
+        } catch { status('The generated drawing could not be opened in this browser.'); }
+    }
     draw();
 })();
