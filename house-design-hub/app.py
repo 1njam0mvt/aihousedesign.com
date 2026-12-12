@@ -22,6 +22,7 @@ from core.design_directory import (
 from core.challenges import community
 from core.studio_images import pictures
 from core.projects import projects
+from core.studio_workspace import studio, FLAGSHIPS as STUDIO_FLAGSHIPS, tools as studio_tools
 from core.menu_previews import MENU_PREVIEWS
 from core.stages import BUILD_STAGES, BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS
 from core import pdfmini, insights
@@ -485,6 +486,7 @@ app.config["DATABASE_URL"] = os.getenv("DATABASE_URL")
 app.register_blueprint(community)
 app.register_blueprint(pictures)
 app.register_blueprint(projects)
+app.register_blueprint(studio)
 _CK_TTL = 12 * 3600
 _ck_hits = {}
 
@@ -860,6 +862,8 @@ def sitemap():
     rows += [(p, 0.7, "monthly") for p in guide_pages]
     rows += [(url_for("design_resources", slug=slug), 0.7, "monthly") for slug in (None, *SECTIONS)]
     rows += [(path, 0.7, "monthly") for path in site_sections.PUBLIC_PATHS if path not in site_sections.GUIDE_PATHS]
+    rows += [(path, .8, "monthly") for path in ("/ai-studio", *("/" + key for key in STUDIO_FLAGSHIPS))]
+    rows += [(path, .65, "monthly") for path in studio_tools() if path.startswith("/ai-studio/tool/")]
     rows.append((url_for("design_studio"), 0.8, "monthly"))
     rows.append((url_for("community.challenges"), 0.7, "weekly"))
     rows += [(f"/design/{d['id']}", 0.4, "monthly") for d in catalog.DESIGNS[::4]]  # even sample across every style

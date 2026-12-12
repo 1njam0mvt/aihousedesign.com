@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'AI Design Studio' }} | {{ SITE_NAME }}{% endblock %}
+{% block desc %}{{ summary or 'Open room design, floor plan, CAD, video and 3D concept tools in one design workspace.' }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/studio-workspace.css') }}">{% endblock %}
+{% block content %}
+<div class="studio-shell" data-studio-shell>
+  <details class="studio-sidebar">
+    <summary>Studio navigation</summary>
+    <nav aria-label="Studio">
+      <a href="/ai-studio">All tools</a>
+      <a href="{{ url_for('design_studio', _anchor='studio-editing') }}">Projects</a>
+      <a href="{{ url_for('gallery', _anchor='design-references') }}">Inspiration</a>
+      <a href="{{ url_for('designer') }}">AI Assistant</a>
+      {% for category, entries in studio_tools.items()|groupby('1.0') %}
+      <details><summary>{{ category }}</summary>
+        {% for href, entry in entries %}<a href="{{ href }}"{% if href==request.path %} aria-current="page"{% endif %}>{{ entry[1] }}</a>{% endfor %}
+      </details>
+      {% endfor %}
+    </nav>
+  </details>
+  <div class="studio-main">
+  {% if not active %}
+    <h1>AI Design Studio</h1>
+    <p class="lead">Explore {{ studio_tools|length }} tools and workflows for house planning, interior design, 3D, CAD and room videos.</p>
+    <section data-section-directory>
+      <label hidden>Find a tool <input type="search" data-section-filter autocomplete="off"></label>
+      <div class="studio-filters" hidden data-section-categories aria-label="Tool categories">
+        <button type="button" class="btn" data-section-category="" aria-pressed="true">All</button>
+        {% for category, entries in studio_tools.items()|groupby('1.0') %}
+        <button type="button" class="btn" data-section-category="{{ category }}" aria-pressed="false">{{ category }}</button>
+        {% endfor %}
+      </div>
+      <p role="status" hidden data-section-empty>No matching tools.</p>
+      <ul class="studio-tool-grid">
+      {% for href, entry in studio_tools.items() %}
+        <li data-tool-category="{{ entry[0] }}"><a href="{{ href }}">
+          <img src="{{ url_for('static', filename='img/' ~ entry[3]) }}" alt="" width="320" height="180" loading="lazy" decoding="async">
+          <strong>{{ entry[1] }}</strong>
+          <span>{{ entry[0] }}</span>
+        </a></li>
+      {% endfor %}
+      </ul>
+    </section>
+  {% else %}
+    <div class="studio-workspace" data-studio-workspace="{{ kind }}">
+      <section class="studio-controls" aria-label="Tool controls">
+        <p><label>Switch tool <select data-studio-switch>
+          {% for href, entry in studio_tools.items() if not href.startswith('/features/') %}
+          <option value="{{ href }}"{{ ' selected' if href==request.path else '' }}>{{ entry[1] }}</option>
+          {% endfor %}
+        </select></label></p>
+        <p><a href="/ai-studio">View all tools</a></p>
+        {% if kind in ('floorplan', 'model') %}
+        <form data-studio-form>
+          <label>Describe the house <textarea name="prompt" maxlength="5000" rows="4">3 bedroom modern house 30x40 two floors</textarea></label>
+          <div class="studio-fields">
+            <label>Width (ft) <input name="w" type="number" min="15" max="150" placeholder="30"></label>
+            <label>Depth (ft) <input name="d" type="number" min="20" max="200" placeholder="40"></label>
+            <label>Bedrooms <input name="beds" type="number" min="1" max="6" placeholder="3"></label>
+            <label>Floors <input name="floors" type="number" min="1" max="3" placeholder="2"></label>
+          </div>
+          <button class="btn primary">{{ 'Build concept model' if kind=='model' else 'Generate floor plan' }}</button>
+        </form>
+        {% elif kind=='cad' %}
+        <form data-studio-form>
+          <label>Drawing image <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" required></label>
+          <label>Full image width (metres) <input name="width" type="number" min=".1" max="1000" step="any" value="12" required></label>
+          <p>Use a dark-line plan image up to 8 MB. Check the traced scale before using an export.</p>
+          <button class="btn primary">Trace to CAD</button>
+        </form>
+        {% elif kind=='photo' %}
+        {% if active=='home-addition-visualizer' %}
+        <p><label>Addition type <select data-photo-preset>
+         <option>Room extension</option><option>Second storey</option><option>Attached garage</option>
+         <option>Covered porch</option><option>Sunroom</option>
+        </select></label>
+        <label>Position <select data-photo-position><option>Match the existing layout</option><option>Left side</option><option>Right side</option><option>Rear</option><option>Above the ground floor</option></select></label></p>
+        {% elif active=='ai-furniture-generator' %}
+        <p><label>Furniture brief <select data-photo-preset><option>Solid-oak entry bench</option><option>Compact sofa</option><option>Dining table</option><option>Reading chair</option><option>Bed with storage</option></select></label></p>
+        {% endif %}
+        {% if not photo_service_configured %}<p role="status">New image generation requires a configured image provider. The example remains available.</p>{% endif %}
+        {% include "_photo_workflow.html" %}
+        {% elif kind=='video' %}
+        {% set room_animation = true %}{% include "_room_animation.html" %}
+        {% endif %}
+      </section>
+
+      <section class="studio-output" aria-label="Studio output">
+        <div class="studio-output-tabs" aria-label="Output view">
+          <button type="button" class="btn" data-studio-tab="preview" aria-pressed="true">Preview</button>
+          <button type="button" class="btn" data-studio-tab="history" aria-pressed="false">History</button>
+        </div>
+        <div data-studio-panel="preview">
+          <h1>{{ title }}</h1>
+          <p class="lead">{{ summary }}</p>
+          <p role="status" data-studio-status></p>
+          <div data-studio-stage>
+            <img data-studio-example src="{{ url_for('static', filename='img/' ~ image) }}" alt="Example reference for {{ title }}" width="960" height="540">
+            {% if kind=='cad' %}<figure hidden data-studio-raster><img alt="Original drawing before line tracing"><figcaption>Original image</figcaption></figure>{% endif %}
+            <canvas data-studio-canvas hidden width="900" height="560" aria-label="Measured drawing preview"></canvas>
+            <div data-studio-webgl hidden aria-label="Interactive 3D model"></div>
+          </div>
+          <p data-studio-plan-info></p>
+          <div class="studio-result-actions" hidden data-studio-actions>
+            <button type="button" class="btn" data-studio-download>Download</button>
+            {% if kind=='cad' %}<button type="button" class="btn" data-studio-dwg>Download DWG</button>{% endif %}
+            {% if kind=='model' %}<button type="button" class="btn" data-studio-fullscreen>Fullscreen</button>{% endif %}
+            {% if kind in ('cad','floorplan') %}<a class="btn" href="{{ url_for('design_studio',_anchor='planStudio') }}">Open Plan Studio</a>{% endif %}
+          </div>
+        </div>
+        <div hidden data-studio-panel="history">
+          <h2>Recent work</h2>
+          <p>History is kept in this browser.</p>
+          <ul data-studio-history></ul>
+          <div data-studio-history-output aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>
+{% if kind=='model' %}<script defer src="{{ url_for('static', filename='js/vendor/three.r128.min.js') }}"></script>{% endif %}
+{% if kind=='photo' %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endif %}
+{% if kind=='video' %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}"></script>{% endif %}
+<script defer src="{{ url_for('static', filename='js/studio-workspace.js') }}"></script>
+{% endblock %}

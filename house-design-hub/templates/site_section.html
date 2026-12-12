@@ -43,6 +43,10 @@
     {% endif %}
   </header>
 
+  {% set studio_link = {'/features/floor-plan-generator': '/floor-plan-generator', '/features/image-to-cad': '/image-to-dxf',
+                         '/features/ai-house-design': '/ai-3d-model-generator', '/features/home-addition': '/home-addition-visualizer',
+                         '/features/tools/furniture-generator': '/ai-furniture-generator', '/features/image-to-video': '/image-to-video'}.get(path) %}
+  {% if studio_link %}<p><a class="btn" href="{{ studio_link }}">Open split-screen Studio</a></p>{% endif %}
   {% if room_reel or room_animation %}{% include "_room_animation.html" %}{% endif %}
 
   {% if media_examples %}

@@ -1,10 +1,13 @@
-﻿'use strict';
+'use strict';
 
 for (const editor of document.querySelectorAll('[data-room-animation]')) {
-    const field = name => editor.querySelector('[data-room-' + name + ']');
+    const controlsByName = Object.fromEntries(
+        ['canvas','before','after','sample','motion','framing','quality','transition','duration','preview','download','status']
+            .map(name => [name,editor.querySelector('[data-room-' + name + ']')])
+    );
+    const field = name => controlsByName[name];
     const canvas = field('canvas');
     const ctx = canvas.getContext('2d', {alpha: false});
-    const duration = 8000;
     const frames = {before: null, after: null};
     const controls = [...editor.querySelectorAll('input, select, button')];
     const status = message => { field('status').textContent = message; };
@@ -22,12 +25,16 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
 
     function cover(image, progress) {
         const motion = field('motion').value;
-        const zoom = motion === 'pan' ? 1.13 : 1 + .14 * (motion === 'pull' ? 1 - progress : progress);
+        const zoom = motion === 'pull' ? 1 + .14 * (1 - progress) :
+            motion === 'push' || motion.startsWith('push-') ? 1 + .14 * progress : 1.13;
         const width = canvas.width, height = canvas.height;
         const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * zoom;
         const sw = image.naturalWidth * scale, sh = image.naturalHeight * scale;
-        const x = motion === 'pan' ? (width - sw) * (.2 + .6 * progress) : (width - sw) / 2;
-        ctx.drawImage(image, x, (height - sh) / 2, sw, sh);
+        const offset = .25 + .5 * progress;
+        const x = ['pan','push-right'].includes(motion) ? offset :
+            ['pan-left','push-left'].includes(motion) ? 1-offset : .5;
+        const y = motion === 'move-down' ? offset : motion === 'move-up' ? 1-offset : .5;
+        ctx.drawImage(image, (width-sw)*x, (height-sh)*y, sw, sh);
     }
 
     function frame(progress) {
@@ -36,9 +43,18 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         cover(frames.before, time);
         if (frames.after) {
             const transition = Math.max(0, Math.min(1, (progress - .22) / .5));
-            ctx.globalAlpha = transition * transition * (3 - 2 * transition);
+            ctx.save();
+            if (field('transition').value === 'wipe') {
+                ctx.beginPath();
+                ctx.rect(0, 0, canvas.width * transition, canvas.height);
+                ctx.clip();
+            } else if (field('transition').value === 'cut') {
+                ctx.globalAlpha = progress < .5 ? 0 : 1;
+            } else {
+                ctx.globalAlpha = transition * transition * (3 - 2 * transition);
+            }
             cover(frames.after, time);
-            ctx.globalAlpha = 1;
+            ctx.restore();
         }
     }
 
@@ -96,10 +112,11 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         field('before').value = field('after').value = '';
         return {before, after};
     }));
-    for (const key of ['motion', 'framing', 'quality']) field(key).addEventListener('change', resize);
+    for (const key of ['motion', 'framing', 'quality', 'transition']) field(key).addEventListener('change', resize);
 
     function play() {
         const start = performance.now();
+        const duration = Number(field('duration').value) * 1000;
         return new Promise(resolve => {
             function tick(now) {
                 const progress = Math.min(1, (now - start) / duration);
@@ -117,6 +134,9 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         link.href = url;
         link.download = mime.startsWith('video/mp4') ? 'room-animation.mp4' : 'room-animation.webm';
         link.click();
+        editor.dispatchEvent(new CustomEvent('studio:video-result', {
+            bubbles: true, detail: {blob, filename: link.download}
+        }));
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
@@ -126,7 +146,7 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         sync();
         resize();
         let stream, recorder, result;
-        status(record ? 'Recording. Keep this tab open for eight seconds.' : 'Playing preview…');
+        status(record ? 'Recording. Keep this tab open until the video is ready.' : 'Playing preview…');
         try {
             if (record) {
                 stream = canvas.captureStream(30);

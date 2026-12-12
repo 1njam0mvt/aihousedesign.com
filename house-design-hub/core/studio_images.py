@@ -27,6 +27,7 @@ def clean_image(file):
             return output.getvalue()
 
 
+@pictures.post("/api/generate/image")
 @pictures.post("/api/studio/image")
 def image_request():
     if request.headers.get("X-Studio-Request") != "image":

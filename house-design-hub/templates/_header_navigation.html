@@ -46,6 +46,7 @@
       <li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}" class="menu-preview-link">{{ preview(label) }}
         <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
       {% endfor %}
+      <li><a href="/ai-studio">AI Design Studio</a></li>
       <li><a href="/resources" class="menu-preview-link">{{ preview('Design resources') }}Design resources</a></li>
       <li><a href="{{ url_for('index', _anchor='cost-estimator') }}" class="menu-preview-link">{{ preview('Construction cost estimator') }}Construction cost estimator</a></li>
     </ul>
