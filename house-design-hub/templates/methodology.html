@@ -27,6 +27,16 @@
     </tbody></table></div>
     <p>The 3D house builder shows a separate indicative estimate in US dollars that adds base structure, boundary, furniture, finishes and roof.</p>
 
+    <h2>Work through an estimate</h2>
+    {% set example_style, example_rate = rates[0] %}
+    <p>Consider a 30 ? 40 ft plot with a concept showing 900 sq ft of built area. The plot covers 1,200 sq ft. At the {{ example_style }} rate in the table, the tool's estimate would be 900 ? ?{{ '{:,}'.format(example_rate) }}, or ?{{ '{:,}'.format(900 * example_rate) }}. Using the plot area instead would overstate this calculation by ?{{ '{:,}'.format(300 * example_rate) }}.</p>
+    <ol>
+      <li>Open the 2D view and identify the access side, stairs and the spaces connecting rooms. A rectangle marked as a bedroom still needs a door location and room for furniture.</li>
+      <li>For a multi-storey concept, check which floors the built area includes before comparing the result with a single-storey plan.</li>
+      <li>For a like-for-like comparison, keep the plot, facing and bedroom count fixed. Compare the built area and the rate separately so you can see which one drives the change.</li>
+    </ol>
+    <p><a href="{{ url_for('designer', w=30, d=40, beds=3, floors=1) }}">Explore a 30 ? 40 ft plot in the designer</a></p>
+
     <h2>What estimates leave out</h2>
     <ul><li>Land, registration and taxes</li><li>Approvals, drawings and professional fees</li><li>Furniture, appliances and landscaping unless added in the 3D builder</li><li>Local price changes, labour rates and the quality of finishes you choose</li></ul>
 
