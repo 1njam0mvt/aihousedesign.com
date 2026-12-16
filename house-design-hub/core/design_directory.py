@@ -206,6 +206,7 @@ FEATURE_GROUPS = (
         ("3D room planner", "/builder"), ("Sketch to floor plan", PLAN_STUDIO),
         ("Image to CAD", PLAN_STUDIO), ("Floor plan guide", "/floor-plan-creator/"),
         ("Floor plan gallery", "/gallery"),
+        ("Image to DXF / DWG", "/image-to-dxf"),
     )),
     ("Furniture and staging", (
         photo_link("Virtual staging", "Virtual staging", "visualization"),

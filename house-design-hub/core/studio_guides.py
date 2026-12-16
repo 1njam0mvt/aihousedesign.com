@@ -22,8 +22,8 @@ GUIDES = {
         "example": "Generate a 30 by 40 ft home with three bedrooms and two floors. Generate a single-storey option from the same brief and compare the reported plot dimensions and building heights.",
         "table": (("Studio massing", "House geometry from measured rooms", "GLB export and rotation"),
                   ("Existing 3D Builder", "Roof, boundary and furniture studies", "Interactive customization and presentation exports")),
-        "faq": (("What geometry is in the GLB?", "It contains room volumes positioned and scaled from the measured floor plan."), 
-                ("Is Hunyuan3D available?", "This workspace currently uses the house plan engine. Photo-to-mesh and arbitrary object generation are unavailable.")),
+        "faq": (("What geometry is in the GLB?", "It contains room volumes from the generated floor plan or wall volumes extruded from an uploaded overhead drawing."),
+                ("Is Hunyuan3D available?", "The workspace uses the house plan engine and straight-line tracing for overhead drawings. Perspective photos require a separate reconstruction workflow.")),
     },
     "home-addition-visualizer": {
         "steps": (
@@ -53,7 +53,7 @@ GUIDES = {
     },
     "image-to-dxf": {
         "steps": (
-            ("Prepare the raster", "Crop to the full drawing and make sure the dark wall lines are square to the image. Avoid perspective distortion and include a dimension you can verify."),
+            ("Prepare the raster", "Crop the image to the full drawing and align the dark wall lines with its edges. For a PDF, put the intended drawing on the first page. Avoid perspective distortion and include a dimension you can verify."),
             ("Set full image width", "Enter the real width represented by the entire cropped image. If the image is 1,000 pixels wide and a known 5 m wall spans 500 pixels, the full image represents 10 m."),
             ("Trace and check", "Compare the source and vector preview. Download DXF or DWG and measure the same wall in CAD. Manually review angled walls, labels and open boundaries."),
         ),
@@ -66,7 +66,7 @@ GUIDES = {
     },
     "floor-plan-generator": {
         "steps": (
-            ("Set the project brief", "Enter the width and depth of the whole plot, number of bedrooms, facing and floor count. Review the reported plot size because the planner can grow a footprint to accommodate a large brief."),
+            ("Set the project brief", "Enter the width and depth of the whole plot, number of bedrooms, facing and floor count. Choose a rectangular or L-shaped footprint. Compare the reported built area to see how the inset affects the available room space."),
             ("Read the plan room by room", "Compare the entrance-to-kitchen route, bedroom privacy and where stairs land. Turn on dimensions when reviewing scale and choose the unit your reviewer uses."),
             ("Continue with measured drawing", "Compare a second option without changing the plot brief. Use Plan Studio to trace and revise measured linework or open the 3D Studio for a simple spatial view."),
         ),

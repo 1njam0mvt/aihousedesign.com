@@ -164,6 +164,13 @@
         group('[data-tier]', 'tier', function (b) { rate = Number(b.getAttribute('data-rate')); tier = b.getAttribute('data-tier'); });
         ['input', 'change'].forEach(function (ev) { area.addEventListener(ev, calc); });
         $('cePool').addEventListener('change', calc); $('ceSolar').addEventListener('change', calc);
+        root.querySelectorAll('[data-area-step]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (button.dataset.areaStep === 'up') area.stepUp();
+                else area.stepDown();
+                area.dispatchEvent(new Event('input', {bubbles: true}));
+            });
+        });
         $('ceSave').addEventListener('click', function () {
             var est = calc(), msg = $('ceSaved');
             try { localStorage.setItem('hd-estimate', JSON.stringify({ sqft: est.sqft, floors: est.floors, tier: est.tier, pool: $('cePool').checked, solar: $('ceSolar').checked, total: est.total, ts: Date.now() })); msg.textContent = 'Estimate of ' + money(est.total) + ' for ' + est.sqft.toLocaleString('en-US') + ' sq ft saved on this device.'; }

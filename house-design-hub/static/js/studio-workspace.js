@@ -141,7 +141,7 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         const unit = field('unit')?.value || 'ft';
         if (unit === 'ft') {
             const inch = Math.round(feet*12);
-            return Math.floor(inch/12) + '? ' + inch%12 + '?';
+            return Math.floor(inch/12) + '\u2032 ' + inch%12 + '\u2033';
         }
         return (feet * {m:.3048,cm:30.48,mm:304.8}[unit]).toFixed(unit==='m' ? 2 : 0) + ' ' + unit;
     }
@@ -171,7 +171,18 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
                 ctx.font = Math.max(8, Math.min(15, scale * 1.7)) + 'px sans-serif';
                 const name = String(room.label || room.type).replaceAll('_', ' ');
                 ctx.fillText(name, left + 3, top + 14);
-                ctx.fillText(room.w + ' × ' + room.h + ' ft', left + 3, top + 29);
+                if (field('dimensions')?.checked !== false) {
+                    ctx.fillText(planMeasurement(room.w) + ' \u00d7 ' + planMeasurement(room.h), left + 3, top + 29);
+                }
+                const furniture = {bedroom:[5,6.5], master:[6,6.5], living:[6,2.5], lounge:[5,2.5], dining:[4,3], kitchen:[5,2]}[room.type];
+                if (field('furniture')?.checked && furniture) {
+                    const [fw, fh] = furniture.map(feet => feet * scale);
+                    if (fw + 8 <= w && fh + 36 <= h) {
+                        ctx.fillStyle = '#a8b8ab';
+                        ctx.fillRect(left + w - fw - 4, top + h - fh - 4, fw, fh);
+                        ctx.strokeRect(left + w - fw - 4, top + h - fh - 4, fw, fh);
+                    }
+                }
                 ctx.restore();
             });
         });
@@ -190,7 +201,7 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         ctx.stroke();
     }
 
-    function drawModel(plan) {
+    function drawModel(plan, inputs) {
         const display = field('webgl');
         display.hidden = false;
         if (renderer) renderer.dispose();
@@ -208,10 +219,14 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
         const center = new THREE.Vector3(plan.plot.w*unit/2, plan.floors*plan.floor_height*unit/2, plan.plot.d*unit/2);
         const extent = Math.max(plan.plot.w, plan.plot.d, plan.floors*plan.floor_height)*unit;
         let angle = .7, elevation = .6, distance = extent*1.85;
-        plan.floor_list.forEach(({level,rooms}) => rooms.forEach((room, i) => {
+        const roomCount = plan.floor_list.reduce((total, floor) => total + floor.rooms.length, 0);
+        const subdivisions = Math.min(inputs?.subdivisions || 1, Math.max(1, Math.floor(Math.sqrt(120000 / (12 * roomCount)))));
+        plan.floor_list.forEach(({level,rooms}) => rooms.forEach(room => {
             const height = plan.floor_height*unit-.10;
-            const geometry = new THREE.BoxGeometry(room.w*unit,height,room.h*unit);
-            const mesh = new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:['#a4b8a8','#d1c5ad','#829aa2'][i%3]}));
+            const geometry = new THREE.BoxGeometry(room.w*unit, height, room.h*unit, subdivisions, subdivisions, subdivisions);
+            const mesh = new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({
+                color:'#9ebbb3', metalness:inputs?.pbr ? .65 : 0, roughness:inputs?.pbr ? .3 : .85
+            }));
             mesh.position.set((room.x+room.w/2)*unit,level*plan.floor_height*unit+height/2,(room.y+room.h/2)*unit);
             scene.add(mesh);
             mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:'#59726a'})));
@@ -259,10 +274,10 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
             info.textContent = data.lines.length + ' traced segments. Drawing width ' + data.width + ' m.';
         } else {
             if (kind === 'model') {
-                try { drawModel(data.plan); }
+                try { drawModel(data.plan, data.inputs); }
                 catch { field('webgl').hidden = true; canvas.hidden = false; drawPlan(data.plan); notice('WebGL unavailable. The floor plan and GLB download are available.'); }
             } else drawPlan(data.plan);
-            info.textContent = data.plan.plot.w + ' × ' + data.plan.plot.d + ' ft plot · ' +
+            info.textContent = data.plan.sketch ? 'Extruded wall trace ? ' + data.plan.floor_list[0].rooms.length + ' segments.' : data.plan.plot.w + ' × ' + data.plan.plot.d + ' ft plot · ' +
                 data.plan.floors + ' floor(s) · ' + data.plan.built_area.toLocaleString() + ' sq ft estimated built area.';
         }
     }
@@ -294,7 +309,23 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
                     if (inputs[key]) inputs[key] = Number(inputs[key]);
                     else delete inputs[key];
                 }
-                const generated = await (await send('/api/generate/floorplan', inputs)).json();
+                if (kind === 'model') {
+                    delete inputs.sketch;
+                    inputs.subdivisions = Number(inputs.subdivisions);
+                    inputs.pbr = form.elements.pbr.checked;
+                    const sketch = form.elements.sketch.files[0];
+                    if (sketch) {
+                        const source = new FormData();
+                        source.set('image', sketch);
+                        source.set('width', String((inputs.w || 30) * .3048));
+                        source.set('skip_short', '1');
+                        const outline = await (await send('/api/convert/dxf', source)).json();
+                        if (outline.lines.length > 500) throw new Error('Use a simpler outline with fewer wall lines.');
+                        inputs.sketch_lines = outline.lines;
+                    }
+                }
+                const endpoint = kind === 'model' ? '/api/studio/model-preview' : '/api/generate/floorplan';
+                const generated = await (await send(endpoint, inputs)).json();
                 data = {...generated, inputs};
             }
             selectTab('preview');
@@ -304,10 +335,11 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
                 if (rasterUrl) URL.revokeObjectURL(rasterUrl);
                 rasterUrl = URL.createObjectURL(form.elements.image.files[0]);
                 const figure = field('raster');
-                figure.querySelector('img').src = rasterUrl;
+                figure.querySelector('img').src = data.preview || rasterUrl;
                 figure.hidden = false;
             }
-            remember(kind === 'cad' ? 'CAD trace' : data.plan.beds + ' bedroom concept', data);
+            const {preview, ...historyData} = data;
+            remember(kind === 'cad' ? 'CAD trace' : data.plan.beds + ' bedroom concept', historyData);
         } catch (error) { notice(error.message); }
         finally { submit.disabled = false; }
     };
@@ -318,10 +350,8 @@ for (const work of document.querySelectorAll('[data-studio-workspace]')) {
             if (kind === 'model') save(await (await send('/api/generate/3d',result.inputs)).blob(),'house-concept.glb');
             else if (kind === 'floorplan') canvas.toBlob(blob => { if (blob) save(blob,'house-plan.png'); });
             else if (kind === 'cad') {
-                const dxf = ['0','SECTION','2','HEADER','9','$INSUNITS','70','6','0','ENDSEC','0','SECTION','2','ENTITIES'];
-                for (const [x,y,a,b] of result.lines) dxf.push('0','LINE','8','TRACE','10',x,'20',y,'11',a,'21',b);
-                dxf.push('0','ENDSEC','0','EOF','');
-                save(new Blob([dxf.join('\r\n')],{type:'application/dxf'}),'traced-plan.dxf');
+                const drawing = await send('/api/studio/dxf', result.lines);
+                save(await drawing.blob(), 'traced-plan.dxf');
             }
         } catch (error) { notice(error.message); }
     };

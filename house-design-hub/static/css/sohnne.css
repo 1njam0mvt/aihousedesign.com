@@ -1558,3 +1558,54 @@ body:has(.cc.show) .construction-player.is-mini {
     top: max(100px, env(safe-area-inset-top));
     bottom: auto;
 }
+
+/* === Design system layer: Brevo (light) + Huly (dark) === */
+html:not([data-theme="dark"]){--ds-ink:#1A1A1A;--ds-btn:#1A1A1A;--ds-btn-h:#333;--ds-surface:#fff;--ds-warm:#F6F6F6;--ds-border:#E5E5E5;--ds-border-l:#E5E5E5;--ink:#1A1A1A;--surface:#fff;--surface-2:#F6F6F6;--line:#E5E5E5}
+html[data-theme="dark"]{--ds-ink:#fff;--ds-ink-2:#8A8A9A;--ds-ink-3:#8A8A9A;--ds-surface:#0A0A0F;--ds-warm:#111118;--ds-border:#2A2A35;--ds-border-l:#2A2A35;--ds-btn:#fff;--ds-btn-h:#eee;--ds-btn-ink:#0A0A0F;--bg:#0A0A0F;--surface:#111118;--surface-2:#1A1A24;--ink:#fff;--muted:#8A8A9A;--line:#2A2A35}
+html body{font-family:Inter,system-ui,sans-serif}
+html body :is(h1,h2){letter-spacing:-.02em}
+html body :is(button,input,select,textarea){font-family:Inter,system-ui,sans-serif}
+
+/* radius scale */
+html body :is(.ce,.ce-grid,.studio-shell,.studio-controls,.studio-output,dialog){border-radius:1.5rem}
+html body :is(.card,.ce-panel,.ce-result){border-radius:1rem}
+html body :is(.btn,.ce-save button){border-radius:.75rem;font-weight:500}
+html body :is(.studio-filters,.studio-output-tabs) :is(button,a),html body .ce-btns3 button{border-radius:9999px}
+
+/* flat light cards */
+html:not([data-theme="dark"]) body :is(.card,.ce-panel,.ce-result,.studio-controls,.studio-output){background:#fff;color:#1A1A1A;border:1px solid #E5E5E5;box-shadow:none}
+html body .ce-result :is(span,p,small,b,div){color:inherit}
+html:not([data-theme="dark"]) body :is(.studio-filters,.studio-output-tabs,.ce-btns3) button[aria-pressed="false"]{background:#F6F6F6;color:#1A1A1A}
+html body .ce-btns3 button[aria-pressed="true"]{background:#C8F5C8;color:#14452f;border-color:#2D8A5E}
+html body .ce-btns3 button[aria-pressed="true"] :is(b,small){color:inherit}
+html body .ce input[type="range"],html body .ce input[type="checkbox"]{accent-color:#2D8A5E}
+html:not([data-theme="dark"]) body :is(.btn.primary,.btn-primary,.ce-save button){background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+
+/* stepper */
+.ce-step{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.5rem}
+.ce-step button{min-width:44px;min-height:44px;border:1px solid #D4D4D4;border-radius:.5rem;background:transparent;color:inherit;font-size:1.25rem;cursor:pointer}
+
+/* two-panel configurator */
+@media (min-width:1024px){
+ html body .ce-grid,html body .studio-workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+ html body .ce-result,html body .studio-output{position:sticky;top:6rem}
+}
+@media (max-width:1023px){html body .ce-grid,html body .studio-workspace{grid-template-columns:minmax(0,1fr)}}
+
+/* dark surfaces */
+html[data-theme="dark"] body{background:#0A0A0F;color:#fff}
+html[data-theme="dark"] body :is(.card,.ce-panel,.studio-controls,.studio-output,input:not([type="range"],[type="checkbox"]),select,textarea){background:#111118;color:#fff;border:1px solid #2A2A35}
+html[data-theme="dark"] body .ce-result{background:#1A1A24;color:#fff;border:1px solid #2A2A35}
+html[data-theme="dark"] body :is(dialog,.bd-toolbar){background:rgba(17,17,24,.72);color:#fff;border:1px solid #2A2A35;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html[data-theme="dark"] body :is(.hero-3d,.ce){background-image:radial-gradient(40rem 24rem at 18% 0,rgba(74,124,255,.18),transparent 70%),radial-gradient(30rem 20rem at 92% 70%,rgba(99,102,241,.14),transparent 70%)}
+html[data-theme="dark"] body :is(.btn.primary,.btn-primary,.ce-save button){border-radius:9999px;background:linear-gradient(90deg,#fff 70%,#ffe9d6);color:#0A0A0F;border-color:#fff}
+
+/* accessibility */
+html body :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #4A7CFF;outline-offset:2px}
+@media (max-width:767px){html body :is(.btn,.ce-btns3 button,.ce-save button,.studio-filters button,.studio-output-tabs button,select){min-height:44px}}
+/* estimator overrides (beats older id/!important rules) */
+html body #cost-estimator{padding-inline:1rem}
+html body #ceForm .ce-btns3 button{border-radius:9999px!important}
+html body #ceForm .ce-btns3 button[aria-pressed="true"]{background:#C8F5C8!important;color:#14452f!important;border-color:#2D8A5E!important}
+html body #cost-estimator #ceSave{border-radius:.75rem}
+html[data-theme="dark"] body #cost-estimator #ceSave{border-radius:9999px;background:linear-gradient(90deg,#fff 70%,#ffe9d6)!important;color:#0A0A0F!important}

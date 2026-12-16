@@ -1,8 +1,12 @@
 """Studio routes built around the site's measured plan engine."""
+import base64
 import json
+import math
+import re
 import os
 import struct
-from io import BytesIO
+from contextlib import closing
+from io import BytesIO, StringIO
 
 from flask import Blueprint, abort, jsonify, render_template, request, send_file
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -80,8 +84,8 @@ for _key in FLAGSHIPS:
     studio.add_url_rule("/" + _key, endpoint=_key, view_func=lambda key=_key: workspace(key), strict_slashes=True)
 
 
-def plan_request():
-    if request.content_length is None or request.content_length > 32_000:
+def plan_request(allow_sketch=False):
+    if request.content_length is None or request.content_length > 48_000:
         abort(413)
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or not isinstance(data.get("prompt", ""), str) or len(data.get("prompt", "")) > 5000:
@@ -93,6 +97,29 @@ def plan_request():
             if type(value) is not int or not bounds[0] <= value <= bounds[1]:
                 abort(400)
             params[key] = value
+    footprint = data.get("footprint", "rectangle")
+    if footprint not in ("rectangle", "l-shape"):
+        abort(400)
+    params["footprint"] = footprint
+    segments = data.get("sketch_lines")
+    if segments is not None and allow_sketch:
+        if not isinstance(segments, list) or not 1 <= len(segments) <= 500:
+            abort(400)
+        rooms = []
+        for line in segments:
+            if (not isinstance(line, list) or len(line) != 4 or
+                    not all(type(value) in (int, float) and 0 <= value <= 1000 for value in line)):
+                abort(400)
+            x, y, end_x, end_y = (value / .3048 for value in line)
+            if (end_x == x) == (end_y == y):
+                abort(400)
+            rooms.append(dict(x=min(x, end_x), y=min(y, end_y), w=max(.4, abs(end_x-x)),
+                              h=max(.4, abs(end_y-y)), type="wall"))
+        width = max(room["x"] + room["w"] for room in rooms)
+        depth = max(room["y"] + room["h"] for room in rooms)
+        return params, dict(plot=dict(w=round(width, 2), d=round(depth, 2)), floors=1, floor_height=10,
+                            built_area=round(sum(room["w"] * room["h"] for room in rooms)),
+                            floor_list=[dict(level=0, rooms=rooms)], sketch=True)
     return ai.generate(params, seed=0)
 
 
@@ -102,7 +129,13 @@ def floorplan():
     return jsonify(plan=plan)
 
 
-def massing_glb(plan):
+@studio.post("/api/studio/model-preview")
+def model_preview():
+    _, plan = plan_request(allow_sketch=True)
+    return jsonify(plan=plan)
+
+
+def massing_glb(plan, subdivisions=1, metallic=False):
     """Export a geometry-based concept from the same plan used by the viewer."""
     meshes = []
     height = plan["floor_height"] * .3048
@@ -114,18 +147,30 @@ def massing_glb(plan):
             if w > 0 and d > 0:
                 meshes.append((x, y, z, w, height - .10, d))
     vertices = []
+    subdivisions = min(subdivisions, max(1, math.isqrt(120_000 // (12 * len(meshes)))))
     for x, y, z, w, h, d in meshes:
         corners = [(x,y,z), (x+w,y,z), (x+w,y,z+d), (x,y,z+d),
                    (x,y+h,z), (x+w,y+h,z), (x+w,y+h,z+d), (x,y+h,z+d)]
         for a,b,c,k in [(0,1,2,3),(7,6,5,4),(4,5,1,0),(3,2,6,7),(0,3,7,4),(1,5,6,2)]:
-            vertices.extend(corners[i] for i in (a,b,c,a,c,k))
+            origin, right, _, top = (corners[index] for index in (a,b,c,k))
+            grid = [
+                [tuple(o + (r-o)*column/subdivisions + (t-o)*row/subdivisions
+                       for o, r, t in zip(origin, right, top))
+                 for column in range(subdivisions + 1)]
+                for row in range(subdivisions + 1)
+            ]
+            for row in range(subdivisions):
+                for column in range(subdivisions):
+                    first, second = grid[row][column:column+2]
+                    fourth, third = grid[row+1][column:column+2]
+                    vertices.extend((first, second, third, first, third, fourth))
     binary = b"".join(struct.pack("<3f", *vertex) for vertex in vertices)
     component_bounds = list(zip(*vertices))
     gltf = {
         "asset": {"version": "2.0", "generator": "AI House Design plan massing"},
         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}],
         "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "material": 0}]}],
-        "materials": [{"doubleSided": True, "pbrMetallicRoughness": {"baseColorFactor": [.62,.73,.70,1], "metallicFactor": 0}}],
+        "materials": [{"doubleSided": True, "pbrMetallicRoughness": {"baseColorFactor": [.62,.73,.70,1], "metallicFactor": .65 if metallic else 0, "roughnessFactor": .3 if metallic else .85}}],
         "buffers": [{"byteLength": len(binary)}],
         "bufferViews": [{"buffer": 0, "byteLength": len(binary), "target": 34962}],
         "accessors": [{"bufferView": 0, "componentType": 5126, "count": len(vertices), "type": "VEC3",
@@ -140,8 +185,12 @@ def massing_glb(plan):
 
 @studio.post("/api/generate/3d")
 def model():
-    _, plan = plan_request()
-    return send_file(BytesIO(massing_glb(plan)), mimetype="model/gltf-binary", as_attachment=True, download_name="house-concept.glb")
+    _, plan = plan_request(allow_sketch=True)
+    data = request.get_json()
+    subdivisions = data.get("subdivisions", 1)
+    if type(subdivisions) is not int or not 1 <= subdivisions <= 12:
+        abort(400)
+    return send_file(BytesIO(massing_glb(plan, subdivisions, data.get("pbr") is True)), mimetype="model/gltf-binary", as_attachment=True, download_name="house-concept.glb")
 
 
 def trace(image, width, profile="general", skip_short=False):
@@ -186,13 +235,57 @@ def convert():
     profile = request.form.get("profile", "general")
     if profile not in {"general", "architectural"}:
         return jsonify(error="Choose a supported trace profile."), 400
+    upload = request.files["image"].stream
+    preview = None
     try:
-        with Image.open(request.files["image"].stream) as image:
-            if image.format not in {"JPEG", "PNG", "WEBP", "BMP"} or image.width * image.height > 16_000_000:
-                return jsonify(error="Choose a JPEG, PNG, WebP or BMP under 16 megapixels."), 400
-            lines, height = trace(image, width, profile, request.form.get("skip_short") == "1")
+        is_pdf = re.match(rb"%PDF-[0-9]", upload.read(8))
+        upload.seek(0)
+        if is_pdf:
+            import pypdfium2 as pdfium
+            try:
+                with pdfium.PdfDocument(upload.read()) as document:
+                    with closing(document[0]) as page:
+                        longest_edge = max(page.get_size())
+                        if longest_edge <= 0:
+                            raise ValueError("Invalid PDF page size")
+                        with closing(page.render(scale=960 / longest_edge)) as bitmap:
+                            page_image = bitmap.to_pil()
+                            lines, height = trace(page_image, width, profile, request.form.get("skip_short") == "1")
+                            png = BytesIO()
+                            page_image.save(png, format="PNG")
+                            preview = "data:image/png;base64," + base64.b64encode(png.getvalue()).decode("ascii")
+            except (pdfium.PdfiumError, IndexError):
+                return jsonify(error="Choose an accessible PDF with a readable first page."), 400
+        else:
+            with Image.open(upload) as image:
+                if image.format not in {"JPEG", "PNG", "WEBP", "BMP"} or image.width * image.height > 16_000_000:
+                    return jsonify(error="Choose a JPEG, PNG, WebP or BMP under 16 megapixels."), 400
+                lines, height = trace(image, width, profile, request.form.get("skip_short") == "1")
     except (UnidentifiedImageError, ValueError, OSError, Image.DecompressionBombError):
-        return jsonify(error="Use a clear, dark-line plan image. Dense photos and PDF documents need tracing in Plan Studio."), 400
+        return jsonify(error="Use a clear, dark-line plan image. Dense photos may need manual tracing in Plan Studio."), 400
     if not lines:
         return jsonify(error="No straight lines were found. Try a clear, high-contrast drawing."), 422
-    return jsonify(lines=lines, width=width, height=height)
+    return jsonify(lines=lines, width=width, height=height, preview=preview)
+
+
+@studio.post("/api/studio/dxf")
+def export_dxf():
+    import ezdxf
+
+    if request.content_length is None or request.content_length > 512_000:
+        abort(413)
+    lines = request.get_json(silent=True)
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 2000:
+        abort(400)
+    drawing = ezdxf.new("R2010", units=6)
+    drawing.layers.new("TRACE")
+    model = drawing.modelspace()
+    for line in lines:
+        if (not isinstance(line, list) or len(line) != 4 or
+                not all(type(value) in (int, float) and 0 <= value <= 200_000 for value in line)):
+            abort(400)
+        model.add_line(line[:2], line[2:], dxfattribs={"layer": "TRACE"})
+    output = StringIO()
+    drawing.write(output)
+    return send_file(BytesIO(output.getvalue().encode()), mimetype="application/dxf",
+                     as_attachment=True, download_name="traced-plan.dxf")

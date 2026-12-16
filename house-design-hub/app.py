@@ -776,6 +776,11 @@ def api_chat():
 
 
 # ---------- SEO ----------
+@app.route("/ads.txt")
+def ads_txt():
+    return app.send_static_file("ads.txt")
+
+
 @app.route("/robots.txt")
 def robots():
     # /api/ stays crawlable on purpose: gallery cards load from it and Google needs it to render the page.

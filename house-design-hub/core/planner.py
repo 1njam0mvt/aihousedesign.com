@@ -105,19 +105,22 @@ def _floor_rooms(level, floors, counts, cfg, beds, w, rng, shuffle):
 MAIN = ("living", "kitchen", "dining", "bedroom", "master", "lounge")
 
 
-def _layout(room_types, nb, iw, idp, ix, iy, mirror, prefix):
+def _layout(room_types, nb, iw, idp, ix, iy, mirror, prefix, footprint='rectangle'):
     sizes = _split(len(room_types), nb)
     total = sum(ROOM_W[t] for t in room_types)
     out, i, y = [], 0, iy
-    for sz in sizes:
+    for band_index, sz in enumerate(sizes):
         band = room_types[i:i + sz]
         i += sz
         s = sum(ROOM_W[t] for t in band)
         bh = idp * s / total
+        band_width = iw
+        if footprint == 'l-shape' and band_index >= (len(sizes) + 1) // 2:
+            band_width *= .72
         x = ix
         for t in band:
-            rw = iw * ROOM_W[t] / s
-            rx = ix + iw - (x - ix) - rw if mirror else x
+            rw = band_width * ROOM_W[t] / s
+            rx = ix + band_width - (x - ix) - rw if mirror else x
             out.append({
                 "id": f"{prefix}{len(out) + 1}", "type": t,
                 "x": round(rx, 2), "y": round(y, 2), "w": round(rw, 2), "h": round(bh, 2),
@@ -131,21 +134,23 @@ def _score(rooms):
     return min([min(r["w"], r["h"]) for r in rooms if r["type"] in MAIN] or [99])
 
 
-def _pack(room_types, iw, idp, ix, iy, level, mirror, prefix):
+def _pack(room_types, iw, idp, ix, iy, level, mirror, prefix, footprint='rectangle'):
     """Tile the buildable rectangle with horizontal bands; pick the band count
     that keeps the main rooms (living, bedrooms...) as roomy as possible."""
     n = len(room_types)
     nb0 = 1 if n <= 3 else 2 if n <= 6 else 3 if n <= 10 else 4
     best, best_score = None, -1
     for nb in sorted({max(1, nb0 - 1), nb0, min(n, nb0 + 1)}, key=lambda k: abs(k - nb0)):
-        cand = _layout(room_types, nb, iw, idp, ix, iy, mirror, prefix)
+        if footprint == 'l-shape' and nb == 1 and n > 1:
+            continue
+        cand = _layout(room_types, nb, iw, idp, ix, iy, mirror, prefix, footprint)
         sc = _score(cand)
         if sc > best_score + 0.75 or best is None:  # prefer the default band count unless clearly better
             best, best_score = cand, sc
     return best
 
 
-def build_plan(style, beds, floors, w, d, variant=0, facing="E"):
+def build_plan(style, beds, floors, w, d, variant=0, facing="E", footprint="rectangle"):
     cfg = STYLES[style]
     rng = random.Random(f"{style}-{beds}-{floors}-{w}-{d}-{variant}")
     side, front, rear = margins(w, d)
@@ -162,8 +167,11 @@ def build_plan(style, beds, floors, w, d, variant=0, facing="E"):
     floor_list = []
     for level in range(floors):
         types = _floor_rooms(level, floors, counts, cfg, beds, w, rng, shuffle)
-        rooms = _pack(types, iw, idp, ix, iy, level, mirror, f"f{level}r")
+        rooms = _pack(types, iw, idp, ix, iy, level, mirror, f"f{level}r", footprint)
         floor_list.append({"level": level, "rooms": rooms})
+    area = iw * idp * floors if footprint == "rectangle" else sum(
+        room["w"] * room["h"] for floor in floor_list for room in floor["rooms"]
+    )
     return {
         "style": style, "beds": beds, "floors": floors, "facing": facing,
         "plot": {"w": w, "d": d},
@@ -172,7 +180,7 @@ def build_plan(style, beds, floors, w, d, variant=0, facing="E"):
         "roof": cfg["roof"],
         "palette": {"wall": cfg["wall"], "roof": cfg["roofc"], "accent": cfg["accent"]},
         "floor_list": floor_list,
-        "built_area": round(iw * idp * floors),
+        "built_area": round(area),
         "rate": cfg["rate"],
-        "cost": round(iw * idp * floors * cfg["rate"], -3),
+        "cost": round(area * cfg["rate"], -3),
     }

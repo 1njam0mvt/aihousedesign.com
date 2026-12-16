@@ -93,7 +93,7 @@ def complete(params, seed=None):
 
 def generate(params, seed=None):
     p = complete(params, seed)
-    plan = build_plan(p["style"], p["beds"], p["floors"], p["w"], p["d"], p["variant"], p["facing"])
+    plan = build_plan(p["style"], p["beds"], p["floors"], p["w"], p["d"], p["variant"], p["facing"], params.get("footprint", "rectangle"))
     return p, plan
 
 

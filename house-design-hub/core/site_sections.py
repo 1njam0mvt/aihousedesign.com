@@ -370,7 +370,20 @@ LEGACY_FEATURE_LABELS = {
 }
 
 
+STUDIO_DESTINATIONS = {
+    "Floor plan generator": "/floor-plan-generator",
+    "AI floor plan generator": "/floor-plan-generator",
+    "3D model generator": "/ai-3d-model-generator",
+    "Home addition": "/home-addition-visualizer",
+    "Furniture design": "/ai-furniture-generator",
+    "Room photo to video": "/image-to-video",
+    "Image to DXF / DWG": "/image-to-dxf",
+}
+
+
 def feature_destination(label, href):
+    if label in STUDIO_DESTINATIONS:
+        return STUDIO_DESTINATIONS[label]
     if label in LEGACY_FEATURE_LABELS:
         return LEGACY_FEATURE_LABELS[label]
     query = parse_qs(urlsplit(href).query)
