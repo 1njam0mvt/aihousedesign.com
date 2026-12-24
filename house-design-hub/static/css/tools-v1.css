@@ -1,0 +1,408 @@
+/* AI House Design — video tool pages (tools-v1.css)
+   Added for the four tool landing pages built from the home-design.ai video
+   walkthroughs (Dec 2026): AI Interior Design, AI Cabinet Design,
+   AI Room Cleaner, AI Virtual Tour.
+   COLOURS — matched to the live site (white / dark black / greenish), from
+   the site's own zip (base 44821ffa): light theme --ds-ink #1A1A1A,
+   --ds-surface #fff, --ds-warm #F6F6F6, --ds-border #E5E5E5, green
+   #235d42 (theme-color) / #2D8A5E (accent-color). No pale sage, no cream.
+   This file is additive: it does not change any existing site CSS. */
+
+.tool-page { --hd-green: #235d42; --hd-green-2: #2D8A5E; --hd-green-dark: #1a4632;
+  --hd-ink: #1A1A1A; --hd-muted: #555555; --hd-line: #E5E5E5; --hd-warm: #F6F6F6;
+  --hd-card: #fff; --hd-frame: #d8d2c4; --hd-dash: #c6c6c6; --hd-cream: #FAF9F6;
+  --hd-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #fff; color: var(--hd-ink); }
+
+.tool-hero { background: #fff; border: 1px solid var(--hd-line); border-radius: 18px;
+  padding: 2rem 1.5rem; display: grid; gap: 1.25rem; margin: 1.25rem 0 2rem; }
+@media (min-width: 860px) { .tool-hero { grid-template-columns: 1.1fr .9fr; align-items: center; padding: 2.5rem 2rem; } }
+.tool-hero h1 { font-family: var(--hd-sans); font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800 !important; line-height: 1.1; letter-spacing: -.01em; margin: .35rem 0 .6rem; color: var(--hd-ink); }
+.tool-hero .lead { font-size: 1.08rem; color: var(--hd-muted); max-width: 34rem; }
+.tool-hero figure { margin: 0; }
+.tool-hero figure img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.tool-hero figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .4rem; }
+.promo-label { background: var(--hd-green); color: #fff; border-radius: 999px; padding: .25rem .7rem; font-size: .85rem; font-weight: 600; }
+.badge-row { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .9rem 0 0; padding: 0; }
+.badge-row li { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 999px;
+  padding: .3rem .75rem; font-size: .85rem; font-weight: 600; color: var(--hd-green-dark); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+/* Hero checkmark row (Dec 2026 video flow): the page's badges rendered
+   as green checkmarks under the hero buttons, like the competitor's
+   "Free Trial / AI Powered / Professional Quality" row. */
+.hero-checks { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 1.1rem 0 0; padding: 0; }
+.hero-checks li { font-weight: 600; font-size: .95rem; color: var(--hd-ink); }
+.hero-checks li::before { content: "\2713"; color: var(--hd-green); font-weight: 800; margin-right: .4rem; }
+.tool-page .btn { display: inline-block; border: 1px solid var(--hd-ink); border-radius: 10px;
+  padding: .65rem 1.1rem; font-weight: 600; text-decoration: none; color: var(--hd-ink);
+  background: #fff; cursor: pointer; font-size: 1rem; }
+.tool-page .btn.primary { background: var(--hd-green); border-color: var(--hd-green); color: #fff; }
+.tool-page .btn.primary:hover { background: var(--hd-green-dark); border-color: var(--hd-green-dark); }
+.tool-page .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Dec 2026 look pass: no outer box around the workbench (the competitor
+   has none — only the dashed border around the preview). The divider
+   between controls and preview is added on .wb-controls below. */
+.tool-panel { border: none; background: transparent; padding: 0; margin: 0 0 2rem; }
+.tool-panel h2 { margin-top: 0; color: var(--hd-ink); }
+.panel-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 860px) { .panel-grid { grid-template-columns: 380px 1fr; } }
+.panel-field { margin: 0 0 1rem; }
+.panel-field > span, .panel-field > label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.panel-field .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
+.opt-grid { display: flex; flex-wrap: wrap; gap: .45rem; }
+.opt-btn { border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 999px;
+  padding: .42rem .8rem; font-size: .92rem; cursor: pointer; }
+.opt-btn[aria-pressed="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.opt-btn:hover { border-color: var(--hd-green); }
+.panel-field select, .panel-field input[type="text"], .panel-field textarea {
+  width: 100%; padding: .55rem .65rem; border: 1px solid var(--hd-line); border-radius: 9px; font: inherit; color: var(--hd-ink); background: #fff; }
+.panel-field textarea { min-height: 5.5rem; resize: vertical; }
+.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+/* Dec 2026 clean-image swap: the Design/Edit tabs are two side-by-side
+   cards (title + subtitle), like the competitor workbench — green when
+   selected, in our theme. .tab-sub is the second line ("Transform your
+   space" / "Make specific changes"). */
+.tab-btn { flex: 1; text-align: left; border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 10px;
+  padding: .6rem .75rem; font-weight: 700; cursor: pointer; }
+.tab-btn .tab-sub { display: block; font-size: .82rem; font-weight: 400; color: var(--hd-muted); margin-top: .1rem; }
+.tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.tab-btn[aria-selected="true"] .tab-sub { color: rgba(255,255,255,.85); }
+.tab-panel[hidden] { display: none; }
+.tool-status { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 10px;
+  padding: .7rem .9rem; font-size: .95rem; margin: .9rem 0 0; color: var(--hd-ink); }
+.tool-status strong { color: var(--hd-green-dark); }
+.preview-box { border: 1px dashed var(--hd-dash); border-radius: 16px; padding: .75rem; background: #fff; margin: 0; }
+
+/* Dec 2026 upload fix: the native file input alone did not reliably open
+   the picker for the owner, so the upload is now a visible dashed box with
+   a real button. Clicking anywhere on the box opens the picker via JS;
+   the input itself is visually hidden (never display:none, so the
+   programmatic click still counts as a user gesture). */
+.upload-box { display: block; border: 1px dashed var(--hd-dash); border-radius: 12px; padding: .9rem; background: var(--hd-cream); cursor: pointer; text-align: center; }
+.upload-box-label { display: block; font-weight: 600; margin-bottom: .55rem; }
+.upload-box .upload-btn { margin: .1rem 0 .45rem; }
+.upload-box .hint { display: block; }
+.upload-name { display: block; margin-top: .45rem; font-size: .85rem; color: var(--hd-muted); }
+.upload-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+/* Dec 2026 preview-fit fix — the preview-box image must never show a
+   black background: the old #1A1A1A showed as letterbox bars above and
+   below the photo whenever the frame was taller than the image (e.g. the
+   window page). White now, and the frame hugs the image (see below), so
+   no background shows at all. */
+.preview-box img, .preview-box canvas, .preview-box video { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; transition: opacity .5s ease; }
+.preview-box figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .45rem; }
+.qa-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+
+/* Before / after drag slider — SMOOTH transitions.
+   The reveal eases (0.5s, ease-out cubic) when the position changes via the
+   range input or a tap; while the pointer is dragging, the transition is
+   suspended so the handle follows the finger exactly.
+   Dec 2026 preview-fit fix — the frame height comes from the IMAGE alone:
+   the in-flow Before image (width 100%, height auto, display block) sets
+   the slider's height, so the frame starts where the image starts and ends
+   where it ends. The After image is absolutely positioned over the same
+   box (inset 0, width/height 100%) — both sides of a true pair share the
+   pair's own pixel dimensions, so it fills the box exactly with no
+   letterbox, no crop and no stretch. No object-fit: contain here: the old
+   "natural-aspect frame + contain" approach let the frame stretch taller
+   than the image (flex: 1 up the preview chain) and the contained photo
+   letterboxed inside it — the white space and black bars the owner
+   reported. The stretch is gone too: nothing above the slider may flex
+   it taller (see .wb-grid / .wb-preview-main). */
+.ba-slider { position: relative; overflow: hidden; border: 1px solid var(--hd-frame); border-radius: 10px; line-height: 0;
+  touch-action: none; user-select: none; background: #fff; }
+.ba-slider img { width: 100%; height: auto; display: block;
+  filter: saturate(.97) contrast(1.02); }
+.ba-after { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 0 0 50%);
+  transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
+.ba-after.ba-wood { filter: sepia(.38) saturate(1.25) hue-rotate(-12deg) brightness(.98) contrast(1.02); }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; z-index: 3;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25); transform: translateX(-50%);
+  transition: left .5s cubic-bezier(.22, .61, .36, 1); }
+.ba-slider.dragging .ba-after, .ba-slider.dragging .ba-handle { transition: none; }
+.ba-handle::after { content: "← →"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--hd-green-dark); font-size: 1rem; font-weight: 700; padding: 0;
+  border: 1px solid rgba(0,0,0,.15); border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.45); white-space: nowrap; }
+.ba-tag { position: absolute; bottom: .75rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
+  font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
+.ba-tag.before { left: .75rem; } .ba-tag.after { right: .75rem; }
+/* Mini sliders in idea cards (cabinet page, Dec 2026, competitor pattern):
+   the pills sit at the TOP corners of the image instead of the bottom. */
+.ba-slider.ba-top-tags .ba-tag { top: .75rem; bottom: auto; }
+.tool-section { margin: 0 0 2.25rem; }
+/* Dec 2026 look pass — alternating section backgrounds: the competitor
+   alternates white and light-grey section bands. Grey sections bleed
+   16px past the article column (the .wrap gutter) so the band reads
+   full-width on mobile, and their content stays aligned with the
+   white sections. Applied in the template (capabilities / how-it-works
+   / explore), so the alternation stays white, grey, white, grey… */
+.tool-section.tool-section-alt { background: var(--hd-warm); margin: 0 -16px 2.25rem; padding: 2rem 16px; }
+.tool-section > h2 { font-family: var(--hd-sans); font-size: clamp(1.55rem, 3vw, 1.9rem); font-weight: 800 !important; letter-spacing: -.01em; margin-bottom: .4rem; color: var(--hd-ink); }
+.tool-section > .section-lead { color: var(--hd-muted); max-width: 46rem; }
+.cap-grid, .why-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .cap-grid, .why-grid { grid-template-columns: repeat(3, 1fr); } }
+/* Dec 2026 look pass — capabilities: no cards, no borders. Plain text
+   blocks on the alternating light-grey section background (see
+   .tool-section-alt); the section images are unbordered, rounded,
+   with a soft drop shadow. */
+.cap-card { border: none; background: transparent; padding: 0; }
+/* Dec 2026 look pass — why: no border, white, small radius, only a
+   very soft drop shadow. */
+.why-card { border: none; border-radius: 8px; background: #fff; padding: 1.1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.06); }
+/* Customize cards (cabinet page, Dec 2026 video flow): the same card as
+   .why-card, plus a green icon square at the top (competitor's pink
+   square, our green). The glyph is a plain text character, not an emoji. */
+.customize-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 10px;
+  background: #EAF3ED; color: var(--hd-green-dark); font-size: 1.35rem; font-weight: 700; margin-bottom: .6rem; }
+.cap-card h3, .why-card h3 { font-family: var(--hd-sans); margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700 !important; color: var(--hd-ink); }
+.cap-card p, .why-card p { margin: 0; color: var(--hd-muted); font-size: .96rem; }
+.steps { counter-reset: step; display: grid; gap: .9rem; margin-top: 1rem; padding: 0; list-style: none; }
+@media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+/* Dec 2026 look pass — how-it-works: no cards, no borders, plain text
+   with solid green numbered circles (our theme green, not the
+   competitor's red). */
+.steps li { border: none; background: transparent; padding: 0; }
+.steps li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.05rem; font-weight: 800; margin-bottom: .5rem; }
+.steps h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-weight: 700 !important; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
+.explore-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(3, 1fr); } }
+.explore-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
+/* Dec 2026 preview-fit fix — card images show the FULL image at its
+   natural aspect ratio: the old fixed 150px height + object-fit cover cut
+   every card image into a short wide strip (top and bottom chopped off).
+   No crop, no squeeze, no distortion. Cards in a row may now differ in
+   height — that is the point: the whole image is visible. */
+.explore-card > img { width: 100%; height: auto; display: block; }
+.explore-card div { padding: .85rem 1rem 1rem; }
+.explore-card h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-size: 1.02rem; font-weight: 700 !important; color: var(--hd-ink); }
+.explore-card p { margin: 0 0 .6rem; color: var(--hd-muted); font-size: .93rem; }
+.explore-card a { font-weight: 600; color: var(--hd-green); }
+/* v3: section figures (capabilities / how-it-works) and the styles grid. */
+.wb-section-figure { margin: 1rem 0 0; }
+.wb-section-figure img { width: 100%; height: auto; display: block; border: none; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.12); }
+.wb-section-figure figcaption { margin-top: .5rem; color: var(--hd-muted); font-size: .93rem; }
+.style-grid { display: grid; gap: 1.25rem; margin-top: 1rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) { .style-grid { grid-template-columns: repeat(3, 1fr); } }
+/* Dec 2026 clean-image swap — styles cards match the owner's screenshot:
+   clean minimal white cards, thin border, the image inset with white
+   padding (not edge-to-edge), small radius on the image, and a simple
+   bold style-name label below. Dec 2026 preview-fit fix: the image shows
+   at its natural aspect (no 4/3 box, no contain letterbox), whole and
+   undistorted, whatever its aspect (4:3, 16:9, square, 3:2). */
+.style-card { margin: 0; border: 1px solid var(--hd-line); border-radius: 12px; overflow: hidden; background: #fff; padding: 1rem 1rem .9rem; }
+/* Dec 2026 preview-fit fix — style tiles show the full image at its
+   natural aspect too: the old 4/3 aspect-ratio box + contain letterboxed
+   non-4:3 tiles. Tile heights now vary with the image; nothing is
+   cropped or squeezed. */
+.style-card img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
+.style-card figcaption { padding: .55rem 0 0; font-weight: 700; font-size: .98rem; color: var(--hd-ink); }
+.tool-page .faq-item { border: 1px solid var(--hd-line); border-radius: 12px; background: #fff; padding: .85rem 1rem; margin-bottom: .6rem; }
+.tool-page .faq-item summary { font-weight: 600; cursor: pointer; color: var(--hd-ink); }
+.tool-page .faq-item p { color: var(--hd-muted); margin: .5rem 0 0; }
+/* Dec 2026 preview-fit fix — the big black "Ready to rethink your X?"
+   banner is gone by owner request: the CTA is now a light band (white
+   background, black text, green button), same place and purpose, no black
+   block. Small black UI stays: black Generate buttons and black
+   Before/After pills are untouched. */
+.cta-band { background: #fff; color: var(--hd-ink); border: 1px solid var(--hd-line); border-radius: 18px; padding: 2rem 1.5rem; text-align: center; }
+.cta-band h2 { color: var(--hd-ink); margin: 0 0 .5rem; }
+.cta-band p { color: var(--hd-muted); margin: 0 0 1.1rem; }
+.cta-band .btn.primary { background: var(--hd-green) !important; color: #fff !important; border-color: var(--hd-green) !important; }
+/* NOTE: the !important above is required, not stylistic — sohnne.css
+   (loaded after this file) forces every .btn.primary site-wide to a
+   black pill with !important. The light CTA's button must be green per
+   the brief, so only here, scoped to .cta-band, do we answer with
+   !important. Every other primary button on the site stays black, as
+   the site's own design intends. */
+.idea-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .idea-grid { grid-template-columns: repeat(3, 1fr); } }
+.idea-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
+/* Dec 2026 preview-fit fix — same as the explore cards: the full image
+   at its natural aspect, never a 160px cover strip. The .ba-slider inside
+   an idea card is a <div>, not an <img>, so the child selector below
+   cannot disturb the mini slider. */
+.idea-card > img { width: 100%; height: auto; display: block; }
+/* Mini slider at the top of an idea card (cabinet page, Dec 2026):
+   flush with the card edges — no extra frame border or radius inside
+   the card. The text below it carries .idea-card-body, not a bare div,
+   so this padding can never land on the slider. */
+.idea-card .ba-slider { border: none; border-radius: 0; }
+.idea-card-body { padding: .85rem 1rem 1rem; }
+.idea-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
+.idea-card p { margin: 0; color: var(--hd-muted); font-size: .93rem; }
+
+.tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 640px; width: calc(100vw - 2rem); }
+.tool-modal::backdrop { background: rgba(0,0,0,.55); }
+.tool-modal h2 { margin-top: 0; color: var(--hd-ink); }
+.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
+.modal-grid button { border: 1px solid var(--hd-line); border-radius: 10px; background: #fff;
+  padding: .6rem .4rem; cursor: pointer; font-size: .92rem; color: var(--hd-ink); }
+.modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
+.modal-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 8px; display: block; margin-bottom: .35rem; background: #fff; }
+.modal-close { margin-top: .5rem; }
+
+/* ---- v2 (Dec 2026 fix round) — full-width workbench layout ----
+   The feature-page article was a 760px column with a ~570px blank band
+   on the right of every section. Workbench pages now use the competitor
+   workbench grid: compact title row, then a narrow left control panel
+   plus a large filled preview box on the right, both spanning the full
+   page width. Sections below the workbench are full width too.
+   Colours stay the site's own: white, ink #1A1A1A, green #235d42 /
+   #2D8A5E. The visible range track under the slider is gone — the
+   divider is driven by dragging the on-image circular handle (or
+   arrow keys); see tools-v1.js. */
+.tool-doc { max-width: none; }
+.tool-doc h1 { margin-top: .25rem; }
+.wb-head { margin: .25rem 0 1.25rem; text-align: center; }
+.wb-head h1 { font-family: var(--hd-sans); font-size: clamp(2.1rem, 4.5vw, 3.1rem); font-weight: 800 !important; line-height: 1.08; letter-spacing: -.01em; margin: 0 0 .4rem; }
+.wb-head .lead { max-width: none; }
+.wb-head .badge-row { justify-content: center; }
+.wb-grid { display: grid; gap: 1.25rem; }
+/* Dec 2026 look pass — the vertical divider between the controls panel
+   and the preview (the competitor's workbench has no outer box, only a
+   thin divider beside its left column). Desktop only; stacked below. */
+/* Dec 2026 preview-fit fix — THE core fix, per the owner's diagnosis:
+   the two columns must size INDEPENDENTLY. The old grid stretched both
+   columns to equal height (default align-items: stretch), so the preview
+   column was forced as tall as the long left panel and the slider frame
+   (flex: 1 down the chain) stretched with it, leaving white space under
+   the image. Now: align-items: start, so each column takes its own
+   height; the preview column is exactly as tall as its image. And the
+   panel gets its OWN internal scroller (the competitor's pattern): the
+   panel content scrolls inside the panel (max-height + overflow-y auto)
+   while the right preview stays put and the page scroll is reserved for
+   the sections below the workbench. Mobile (<900px) is untouched — the
+   panel stacks above the preview and flows naturally, no scroller. */
+@media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+  .wb-controls { border-right: 1px solid var(--hd-line); padding-right: 1.25rem;
+    max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; } }
+.wb-controls { display: flex; flex-direction: column; min-width: 0; }
+.wb-controls > h2 { font-family: var(--hd-sans); font-size: 1.45rem; font-weight: 800 !important; margin-top: 0; }
+.wb-controls form, .wb-controls .wb-noform { display: flex; flex-direction: column; min-height: 0; }
+.wb-submit { margin-top: auto; padding-top: 1rem; }
+.wb-submit p { margin-bottom: .6rem; }
+.wb-submit p:last-child { margin-bottom: 0; }
+.wb-preview-col { display: flex; flex-direction: column; min-width: 0; }
+.wb-preview-tabs { display: flex; gap: .4rem; justify-content: center; margin-bottom: .75rem; }
+.wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
+  border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
+.wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+/* Dec 2026 clean-image swap — preview headline: the page headline lives
+   inside the preview column, above the slider (competitor workbench
+   layout). Big bold black sans headline + muted lead, centred like the
+   competitor's preview. Text comes from the page's own hero_title /
+   hero_lead; it is NOT the removed full-width wb-head block. */
+.wb-preview-head { text-align: center; margin: .25rem 0 .9rem; }
+.wb-preview-head h1 { font-family: var(--hd-sans); font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800 !important; color: var(--hd-ink); margin: 0 0 .35rem; line-height: 1.2; }
+.wb-preview-head p { margin: 0; color: var(--hd-muted); font-size: .98rem; line-height: 1.5; }
+/* Dec 2026 look pass — the outer preview container carries the thin
+   dashed medium-light grey border (~16px radius) around a warm
+   off-white padded area, matching the competitor's preview box. The
+   slider / photo inside it carries its own solid frame (see
+   .ba-slider); the inner .preview-box drops its own border so the
+   preview never shows a double border. */
+.wb-preview-main { flex: none; min-width: 0; border: 1px dashed var(--hd-dash); border-radius: 16px; background: var(--hd-cream); padding: .75rem; }
+/* Dec 2026 clean-image swap: the preview frame hugs each photo's natural
+   aspect (no fixed 420px height, no cover crop) — the slider / photo
+   inside sets its own height from the image, so the whole photo shows
+   undistorted. The 420px floor is gone on purpose: a 16:9 preview at
+   full column width is ~360px tall, 4:3 ~480px, square ~640px. */
+/* Dec 2026 preview-fit fix: nothing inside the preview may stretch it
+   taller than the image. The old flex: 1 on the slider / single photo /
+   result preview is what pulled the frame to the panel's height. */
+.wb-preview-main .ba-slider, .wb-preview-main .preview-box { flex: none; min-height: 0; }
+.wb-preview-main .preview-box { display: block; border: none; background: transparent; padding: 0; }
+.wb-preview-main .preview-box img { flex: none; min-height: 0; width: 100%; height: auto; display: block; }
+.wb-preview-col [data-result-preview]:not([hidden]) { display: block; flex: none; min-height: 0; }
+.wb-preview-col [data-result-preview] img { flex: none; min-height: 0; width: 100%; height: auto; display: block; }
+.wb-preview-col #photoResult { margin-top: .75rem; border-radius: 12px; }
+.wb-studio-link { margin: .9rem 0 0; }
+.wb-studio-link .btn { width: 100%; text-align: center; }
+/* Before/after slider built from <picture> elements (the comparison
+   figure on non-workbench pages): same drag handle, same wipe. */
+.ba-slider picture { display: block; }
+.ba-slider picture img { display: block; width: 100%; height: auto; object-fit: contain; aspect-ratio: auto; }
+.ba-slider picture.ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
+  transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
+.ba-slider.dragging picture.ba-after { transition: none; }
+.ba-slider:focus-visible { outline: 3px solid var(--hd-green-2); outline-offset: 2px; }
+
+/* Furniture Visualizer panel pieces (Dec 2026, target screenshot):
+   tool switcher dropdown, second furniture-images upload box, and the
+   "AI-Generated Result" pill above the preview slider. All three are
+   rendered only when the page's workbench entry sets them. */
+.wb-result-pill { text-align: center; margin: 0 0 .7rem; }
+.wb-result-pill span { background: #D9A441; color: #1A1A1A; border-radius: 999px;
+  padding: .3rem .85rem; font-size: .85rem; font-weight: 700; }
+.wb-furniture-upload { border: 2px dashed var(--hd-line); border-radius: 12px; padding: .9rem; }
+.wb-furniture-upload > span { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.wb-furniture-upload .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
+.wb-furniture-upload .wb-dropzone { display: block; border: 1px dashed var(--hd-line);
+  border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
+  color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
+.wb-furniture-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+.wb-furniture-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .6rem; }
+/* Dec 2026 clean-image swap: furniture thumbs are minimal cards like the
+   styles grid — white card, thin border, image on top, bold label below. */
+.wb-furniture-thumbs figure { margin: 0; border: 1px solid var(--hd-line); border-radius: 10px; background: #fff; padding: .45rem .45rem .4rem; }
+.wb-furniture-thumbs img { width: 100%; height: auto; border-radius: 6px; display: block; background: #fff; }
+.wb-furniture-thumbs figcaption { font-size: .8rem; font-weight: 700; color: var(--hd-ink); margin-top: .3rem; }
+/* Living Room Design (Dec 2026): the "Have a floor plan?" link under
+   the upload box, from the target screenshot. Green link, site theme. */
+.wb-floor-plan-link { font-size: .9rem; color: var(--hd-muted); margin: .2rem 0 .6rem; }
+.wb-floor-plan-link a { color: var(--hd-green); font-weight: 600; }
+/* Paint Color Visualizer (Dec 2026): Colour Style image tiles in the
+   panel, the vaulted-room variant strip + swatch row, and the
+   reference-image upload box. Green/white/black only — the gold pill
+   is the one accent from the target screenshot. */
+.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.opt-btn.wb-color-tile { display: block; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; }
+.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
+.opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; }
+.opt-btn.wb-color-tile[aria-pressed="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-green); box-shadow: 0 0 0 2px var(--hd-green); }
+.wb-variant-strip { display: flex; gap: .5rem; margin-top: .7rem; }
+.wb-variant-thumb { flex: 1; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; }
+.wb-variant-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
+.wb-variant-thumb span { display: block; padding: .3rem .4rem; font-size: .78rem; font-weight: 600; color: var(--hd-ink); text-align: center; }
+.wb-variant-thumb[aria-pressed="true"] { border-color: var(--hd-green); }
+.wb-swatch-row { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
+.wb-swatch-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--hd-line); cursor: pointer; padding: 0; }
+.wb-swatch-dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
+.wb-reference-upload { border: 2px dashed var(--hd-line); border-radius: 12px; padding: .9rem; }
+.wb-reference-upload > span { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.wb-reference-upload .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
+.wb-reference-upload .wb-dropzone { display: block; border: 1px dashed var(--hd-line);
+  border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
+  color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
+.wb-reference-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+
+/* Kitchen Design picker rows + modals (Dec 2026): the "Material" section
+   heading, the Lighting / Kitchen Elements picker rows (current value +
+   Choose button), the modal tile buttons (image + label + subtitle),
+   the blank tile for the Lighting "None" option, and the Additional
+   Information textarea. Only pages that use these features render them. */
+.wb-panel-section { font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--hd-muted); margin: .9rem 0 .3rem; }
+.wb-picker-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; border: 1px solid var(--hd-line); border-radius: 10px; padding: .5rem .6rem; background: #fff; }
+.wb-picker-value { color: var(--hd-ink); }
+.modal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.wb-pick-tile span { display: block; }
+.wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); }
+.wb-pick-tile .wb-pick-blank { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #e8e8e8; margin-bottom: .35rem; }
+.wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
+/* Panel toggle (Bathroom Design, Dec 2026): a real on/off switch, green
+   when on, grey when off. The checkbox itself is visually hidden; the
+   track + knob carry the state. Only pages that set workbench.toggles
+   render one. */
+.wb-toggle-row { margin: 0 0 1rem; }
+.wb-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; cursor: pointer; font-weight: 600; }
+.wb-toggle-text .hint { display: block; font-weight: 400; }
+.wb-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wb-toggle-track { flex: 0 0 auto; width: 44px; height: 24px; border-radius: 999px; background: #d9d9d9; position: relative; transition: background .2s ease; }
+.wb-toggle-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s ease; }
+.wb-toggle input:checked + .wb-toggle-track { background: var(--hd-green); }
+.wb-toggle input:checked + .wb-toggle-track .wb-toggle-knob { left: 23px; }
+.wb-toggle input:focus-visible + .wb-toggle-track { outline: 2px solid var(--hd-green); outline-offset: 2px; }
+#wb-notes { width: 100%; box-sizing: border-box; border: 1px solid var(--hd-line); border-radius: 10px; padding: .6rem .7rem; font: inherit; resize: vertical; }
