@@ -375,7 +375,14 @@ STUDIO_DESTINATIONS = {
     "AI floor plan generator": "/floor-plan-generator",
     "3D model generator": "/ai-3d-model-generator",
     "Home addition": "/home-addition-visualizer",
-    "Furniture design": "/ai-furniture-generator",
+    # "Furniture design" is deliberately NOT here any more (24 Dec 2026):
+    # the label used to point at the studio page /ai-furniture-generator,
+    # but the Features workbench page /features/tools/furniture-generator
+    # is now the proper section, so the menu falls through to
+    # PHOTO_ROUTES and links there instead — same as "Furniture
+    # replacement". The studio page itself is untouched and still
+    # reachable from /ai-studio and its direct URL (and from the
+    # workbench page's "Open the studio" button).
     "Room photo to video": "/image-to-video",
     "Image to DXF / DWG": "/image-to-dxf",
 }
@@ -582,3 +589,104 @@ MEDIA_EXAMPLES = {
         ("real-photos/modern-villa-swimming-pool-terrace-3d.jpg", "Covered terrace and pool beside a contemporary home"),
     ),
 }
+
+
+# ---------------------------------------------------------------------------
+# Dec 2026 rebuild — workbench sections (see BUILD-PLAN.md in the rebuild
+# workspace). Each core/workbench_*.py module is pure data: WORKBENCH maps a
+# page path to its tool panel + marketing sections, PAGE_ADDITIONS maps a path
+# to the Page fields to add or replace, ALIASES_ADD / COMPARISON_ADD /
+# MENU_FIXES extend the matching tables, and IMAGES_NEEDED lists images a
+# section still needs. Imports are defensive so the app keeps running while
+# a section module is still being written. SOLUTIONS_ADD, HOMEPAGE_NOTES and
+# EXTRAS_MAP are collected here for the parent to apply (homepage/footer
+# edits cannot be expressed as a PAGES entry).
+# ---------------------------------------------------------------------------
+WORKBENCH = {}
+_SOLUTIONS_ADD = {}
+HOMEPAGE_NOTES = []
+EXTRAS_MAP = []
+for _wb_module in ("workbench_interior", "workbench_exterior", "workbench_3d",
+                   "workbench_floorplans", "workbench_extras", "workbench_tour"):
+    try:
+        _wb_mod = __import__("core." + _wb_module, fromlist=["WORKBENCH"])
+    except ImportError:
+        continue
+    WORKBENCH.update(getattr(_wb_mod, "WORKBENCH", {}))
+    _PAGE_ADDITIONS = getattr(_wb_mod, "PAGE_ADDITIONS", {})
+    ALIASES.update(getattr(_wb_mod, "ALIASES_ADD", {}))
+    COMPARISON_IMAGES.update(getattr(_wb_mod, "COMPARISON_ADD", {}))
+    LEGACY_FEATURE_LABELS.update(dict(getattr(_wb_mod, "MENU_FIXES", [])))
+    _SOLUTIONS_ADD.update(getattr(_wb_mod, "SOLUTIONS_ADD", {}))
+    HOMEPAGE_NOTES.extend(getattr(_wb_mod, "HOMEPAGE_NOTES", []))
+    EXTRAS_MAP.extend(getattr(_wb_mod, "EXTRAS_MAP", []))
+    # PAGE_ADDITIONS: build new Pages, or replace only the fields a partial
+    # dict provides on an existing Page.
+    for _wb_path, _wb_fields in _PAGE_ADDITIONS.items():
+        _existing = PAGES.get(_wb_path)
+        if _existing is None:
+            PAGES[_wb_path] = Page(
+                title=_wb_fields["title"],
+                summary=_wb_fields["summary"],
+                sections=tuple(_wb_fields.get("sections", ())),
+                action=tuple(_wb_fields["action"]) if "action" in _wb_fields else ("Open the tool", "#tool-panel"),
+                image=_wb_fields.get("image", "preview-default.jpg"),
+                alt=_wb_fields.get("alt", _wb_fields["title"]),
+                related=tuple(_wb_fields.get("related", ())),
+                kind=_wb_fields.get("kind", "feature"),
+            )
+        else:
+            _wb_kw = {}
+            for _wb_key in ("title", "summary", "sections", "action", "image", "alt", "related", "kind"):
+                if _wb_key in _wb_fields:
+                    _wb_kw[_wb_key] = tuple(_wb_fields[_wb_key]) if _wb_key in ("sections", "related", "action") else _wb_fields[_wb_key]
+            PAGES[_wb_path] = replace(_existing, **_wb_kw)
+    # Keep /ai-studio cards in sync: refresh the FEATURE_ROWS row for any
+    # page this module touched (title/summary/visual follow the merged Page).
+    _wb_rows = []
+    for _wb_row in FEATURE_ROWS:
+        _wb_row_path = "/features/" + _wb_row[0]
+        if _wb_row_path in _PAGE_ADDITIONS and _wb_row_path in PAGES:
+            _wb_page = PAGES[_wb_row_path]
+            _wb_sections = _wb_page.sections
+            _wb_rows.append((
+                _wb_row[0], _wb_page.title, _wb_page.summary,
+                _wb_page.action[1], (_wb_page.image, _wb_page.alt),
+                _wb_sections[0][1] if _wb_sections else "",
+                _wb_sections[-1][1] if len(_wb_sections) > 1 else "",
+            ))
+        else:
+            _wb_rows.append(_wb_row)
+    FEATURE_ROWS = tuple(_wb_rows)
+    # New pages also need a FEATURE_ROWS row so /ai-studio lists them
+    # (studio_workspace.tools reads FEATURE_ROWS at request time).
+    _wb_new_rows = []
+    for _wb_path in _PAGE_ADDITIONS:
+        if _wb_path.startswith("/features/") and not any(
+                "/features/" + _row[0] == _wb_path for _row in FEATURE_ROWS):
+            _wb_page = PAGES[_wb_path]
+            _wb_sections = _wb_page.sections
+            _wb_new_rows.append((
+                _wb_path[len("/features/"):], _wb_page.title, _wb_page.summary,
+                _wb_page.action[1], (_wb_page.image, _wb_page.alt),
+                _wb_sections[0][1] if _wb_sections else "",
+                _wb_sections[-1][1] if len(_wb_sections) > 1 else "",
+            ))
+    if _wb_new_rows:
+        FEATURE_ROWS = FEATURE_ROWS + tuple(_wb_new_rows)
+    # New pages go on the sitemap (aliases stay out of PUBLIC_PATHS).
+    for _wb_path in _PAGE_ADDITIONS:
+        if _wb_path not in PUBLIC_PATHS:
+            PUBLIC_PATHS += (_wb_path,)
+# SOLUTIONS_ADD: related-link additions on existing solution pages.
+for _wb_solution, _wb_add in _SOLUTIONS_ADD.items():
+    _wb_sol_path = "/solutions/" + _wb_solution
+    if _wb_sol_path in PAGES:
+        _wb_sol_page = PAGES[_wb_sol_path]
+        _wb_related = tuple(dict.fromkeys((*_wb_sol_page.related, *_wb_add.get("related_add", ()))) )
+        PAGES[_wb_sol_path] = replace(_wb_sol_page, related=_wb_related)
+# Tag Edit-tab picker groups so the template can split Design / Edit panels.
+for _wb in WORKBENCH.values():
+    for _wb_group in _wb.get("groups", []):
+        if _wb_group.get("id") in ("edit-mode", "quick-action"):
+            _wb_group.setdefault("tab", "edit")

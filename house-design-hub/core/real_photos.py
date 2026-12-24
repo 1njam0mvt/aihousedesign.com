@@ -49,12 +49,12 @@ BEFORE_AFTER = [p for p in REAL_PHOTOS if p["kind"] == "before-after" or p["file
 
 # One card per room for the "Design every room inside" section.
 ROOM_CARDS = [
-    {"room": "Living Room", "file": "top-down-apartment-plan-dining-living.jpg", "alt": "Seating and a dining table share the long central space in this overhead apartment view", "caption": "Modern open plan", "prompt": "Design a modern living room with an open dining space"},
-    {"room": "Kitchen", "file": "isometric-3d-interior-kitchen-living-room.jpg", "alt": "A green kitchen wall and long island face the dining area in an isometric interior", "caption": "Contemporary open kitchen", "prompt": "Design a modern open kitchen with an island"},
-    {"room": "Bedroom", "file": "three-storey-house-cutaway-bedrooms.jpg", "alt": "Bedroom furniture and the stairs between levels are visible through the open side of the house model", "caption": "Modern multi-level", "prompt": "Design a calm modern bedroom"},
-    {"room": "Bathroom", "file": "small-top-down-apartment-plan.jpg", "alt": "Overhead apartment layout showing the bathroom alongside the sleeping and living spaces", "caption": "Compact apartment", "prompt": "Design a compact modern bathroom"},
-    {"room": "Dining Room", "file": "3d-apartment-living-dining-bedrooms.jpg", "alt": "A dining table sits beside the lounge in a furnished apartment cutaway", "caption": "Contemporary apartment", "prompt": "Design a warm dining room for family meals"},
-    {"room": "Home Office", "file": "labelled-single-storey-dollhouse-house.jpg", "alt": "Overhead house cutaway showing a workspace among the furnished rooms", "caption": "Single-storey home", "prompt": "Design a small home office with built-in shelves"},
+    {"room": "Living Room", "file": "top-down-apartment-plan-dining-living.jpg", "alt": "Seating and a dining table share the long central space in this overhead apartment view", "caption": "Modern open plan", "prompt": "Design a modern living room with an open dining space", "tool": "/use/ai-living-room-design"},
+    {"room": "Kitchen", "file": "isometric-3d-interior-kitchen-living-room.jpg", "alt": "A green kitchen wall and long island face the dining area in an isometric interior", "caption": "Contemporary open kitchen", "prompt": "Design a modern open kitchen with an island", "tool": "/use/ai-kitchen-design"},
+    {"room": "Bedroom", "file": "three-storey-house-cutaway-bedrooms.jpg", "alt": "Bedroom furniture and the stairs between levels are visible through the open side of the house model", "caption": "Modern multi-level", "prompt": "Design a calm modern bedroom", "tool": "/use/ai-bedroom-design"},
+    {"room": "Bathroom", "file": "small-top-down-apartment-plan.jpg", "alt": "Overhead apartment layout showing the bathroom alongside the sleeping and living spaces", "caption": "Compact apartment", "prompt": "Design a compact modern bathroom", "tool": "/use/ai-bathroom-design"},
+    {"room": "Dining Room", "file": "3d-apartment-living-dining-bedrooms.jpg", "alt": "A dining table sits beside the lounge in a furnished apartment cutaway", "caption": "Contemporary apartment", "prompt": "Design a warm dining room for family meals", "tool": "/features/tools/dining-room-design"},
+    {"room": "Home Office", "file": "labelled-single-storey-dollhouse-house.jpg", "alt": "Overhead house cutaway showing a workspace among the furnished rooms", "caption": "Single-storey home", "prompt": "Design a small home office with built-in shelves", "tool": "/use/ai-office-design"},
 ]
 
 # "Who it's for" strip — all links are existing pages on this site.

@@ -182,6 +182,7 @@ FEATURE_GROUPS = (
     ("Interior design", (
         photo_link("Interior remodel", "Interior style transfer"),
         photo_link("AI room design", "Room design concept"),
+        photo_link("Living room design", "Living room design"),
         ("Room planner", "/builder"),
         photo_link("Kitchen design", "Kitchen design"),
         photo_link("Bathroom design", "Bathroom design"),
@@ -211,6 +212,7 @@ FEATURE_GROUPS = (
     ("Furniture and staging", (
         photo_link("Virtual staging", "Virtual staging", "visualization"),
         photo_link("Furniture design", "Furniture generator"),
+        photo_link("Furniture replacement", "Furniture replacement"),
         photo_link("Furniture try-on", "Furniture visualizer"),
         photo_link("Furniture removal", "Furniture removal"),
     )),

@@ -22,6 +22,11 @@ MENU_PREVIEWS = {
     "Kitchen design": KITCHEN,
     "Bathroom design": BATHROOM,
     "Bedroom design": BEDROOM,
+    # Dec 2026 preview-fit fix — "Living room design" had no entry, so the
+    # Features menu rendered it as bare text with no thumbnail (every other
+    # item has one). The preview file is cut from the site's own living-room
+    # photo (static/img/tools/user-living-renovated.webp) at 168x126.
+    "Living room design": "img/tools/user-living-renovated.webp",
     "Home decor ideas": ROOM,
     "Window design": GLAZING,
     "Flooring design": EMPTY,
@@ -47,6 +52,14 @@ MENU_PREVIEWS = {
     "Furniture design": KITCHEN,
     "Furniture try-on": ROOM,
     "Furniture removal": EMPTY,
+    # Dec 2026 preview-fit fix — the CDP audit of the rendered Features menu
+    # found two more bare-text items beside "Living room design": "Furniture
+    # replacement" and "Image to DXF / DWG" had no MENU_PREVIEWS entry at all.
+    # Same fix as Living room: cut 168x126 thumbnails from the site's own
+    # images (furniture-replacement after photo; the single-floor plan the
+    # DXF page itself references).
+    "Furniture replacement": "img/tools/user-furniture-living-new.webp",
+    "Image to DXF / DWG": "collections/single-floor-house-design.webp",
     "Sketch to render": CUTAWAY,
     "Paint color visualizer": EXTERIOR,
     "Room perspective": GLAZING,
