@@ -545,12 +545,49 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <p class="muted">House design does not stop at the front door. Start from a room and let the AI plan the rest of the house around it.</p>
   <div class="grid">
     {% for r in room_cards %}
-    <a class="card" href="{{ url_for('designer') }}?prompt={{ r.prompt|urlencode }}">
+    <a class="card" href="{{ r.tool }}">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ r.file) }}" alt="{{ r.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
       <div class="body"><div class="name">{{ r.room }}</div>
       <div class="facts"><span>{{ r.caption }}</span></div></div>
     </a>
     {% endfor %}
+  </div>
+</section>
+
+<section id="outdoor-design" aria-labelledby="odTitle">
+  <h2 id="odTitle">Design the outside too</h2>
+  <p class="muted">Roof, fence, pool, driveway, garden and backyard — plan the plot around the house, not after it.</p>
+  <div class="grid">
+    <a class="card" href="/resources/roof-elevation-guides">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/house-white.webp') }}" alt="Modern two-storey house with timber cladding and a covered opening" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">Roof &amp; elevations</div>
+      <div class="facts"><span>Roof lines and front elevations</span></div></div>
+    </a>
+    <a class="card" href="/features/tools/fence-design">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/house-dusk.webp') }}" alt="Landscaped modern house with terrace lighting at dusk" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">Fence design</div>
+      <div class="facts"><span>Height, materials and the gate</span></div></div>
+    </a>
+    <a class="card" href="/features/tools/pool-design">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/modern-villa-swimming-pool-terrace-3d.jpg') }}" alt="Covered terrace and pool beside a contemporary home" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">Pool design</div>
+      <div class="facts"><span>Terrace, shade and the route in</span></div></div>
+    </a>
+    <a class="card" href="/features/tools/driveway-design">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/features/exterior-design-after-1200.webp') }}" alt="Renovated house exterior with stone veneer and taupe render" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">Driveway design</div>
+      <div class="facts"><span>Vehicle, turning space and the walk to the door</span></div></div>
+    </a>
+    <a class="card" href="/features/tools/garden-design">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/tools/garden-patio-seating.jpg') }}" alt="Garden patio with secluded seating" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">Garden design</div>
+      <div class="facts"><span>Paths, planting and a patio</span></div></div>
+    </a>
+    <a class="card" href="/use/ai-backyard-design">
+      <div class="thumb has-img"><img src="{{ url_for('static', filename='img/tools/backyard-wooden-deck.jpg') }}" alt="Wooden deck in the backyard of a house" width="400" height="300" loading="lazy" decoding="async"></div>
+      <div class="body"><div class="name">Backyard design</div>
+      <div class="facts"><span>Decking, seating and shade</span></div></div>
+    </a>
   </div>
 </section>
 

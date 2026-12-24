@@ -3,9 +3,6 @@
 {% block desc %}{{ (t.blurb ~ ' Browse ' ~ '{:,}'.format(count) ~ ' plans with 2D, 3D and cost
 estimates.')|truncate(158) }}{% endblock %}
 {% block content %}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('index') }}">Home</a><span aria-hidden="true"> ›
-  </span><a href="{{ url_for('gallery') }}">Gallery</a><span aria-hidden="true"> › </span><span aria-current="page">{{
-    t.title }}</span></nav>
 <h1>{{ t.title }}</h1>
 <p class="lead">{{ t.blurb }}</p>
 <p class="muted"><strong>{{ '{:,}'.format(count) }}</strong> <span data-i18n="designs_count">{{ T('designs_count')

@@ -3,10 +3,6 @@
 {% block desc %}{{ p.desc }}{% endblock %}
 {% block ogtype %}{{ 'article' if p.kind == 'guide' else 'website' }}{% endblock %}
 {% block content %}
-<nav class="crumbs" aria-label="Breadcrumb">
-    {% for n, u in crumbs %}{% if not loop.last %}<a href="{{ u }}">{{ n }}</a><span aria-hidden="true"> › </span>{%
-    else %}<span aria-current="page">{{ n }}</span>{% endif %}{% endfor %}
-</nav>
 <div class="landing">
     <article class="doc">
         <h1>{{ p.h1 }}</h1>

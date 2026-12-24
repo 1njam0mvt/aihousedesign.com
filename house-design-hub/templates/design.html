@@ -4,9 +4,6 @@ if d.floors > 1 }}{% endblock %}
 {% block desc %}{{ d.name }}: about {{ '{:,}'.format(d.built_area) }} sq ft, est. Rs {{ '%.1f'|format(d.cost / 100000)
 }} lakh. 2D plan, 3D model and 4D timeline.{% endblock %}
 {% block content %}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('index') }}">Home</a><span aria-hidden="true"> ›
-  </span><a href="{{ url_for('gallery') }}">Gallery</a>{% if topic %}<span aria-hidden="true"> › </span><a
-    href="{{ url_for('topic', slug=topic.slug) }}">{{ topic.title }}</a>{% endif %}</nav>
 <h1 id="title" data-style="{{ d.style }}" data-beds="{{ d.beds }}" data-floors="{{ d.floors }}" data-w="{{ d.w }}"
   data-d="{{ d.d }}">{{ d.name }}</h1>
 
