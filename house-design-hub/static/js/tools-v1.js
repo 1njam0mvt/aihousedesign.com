@@ -1,0 +1,582 @@
+/* AI House Design — video tool pages (tools-v1.js)
+   Client-side behaviour for the tool landing pages. Everything runs in
+   the visitor's browser: uploads are previewed with FileReader, option
+   pickers change real state, and the Generate button submits the
+   workbench form (#photoForm) to the site's Pollinations photo
+   workflow (/api/generate/image, handled by studio-images.js) — the
+   result is a real generated image, never a faked preview. The
+   before/after divider is dragged by the on-image circular handle
+   (or arrow keys); there is no visible range track under the image. */
+
+(function () {
+  'use strict';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---- Option pickers: single-select button groups ---- */
+  $all('[data-opt-group]').forEach(function (group) {
+    var buttons = $all('.opt-btn', group);
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        group.setAttribute('data-value', btn.getAttribute('data-value') || btn.textContent.trim());
+        var summary = document.querySelector('[data-summary-for="' + group.getAttribute('data-opt-group') + '"]');
+        if (summary) { summary.textContent = btn.textContent.trim(); }
+      });
+    });
+  });
+
+  /* ---- Tabs (Design / Edit, Transition / Drone) ---- */
+  $all('[data-tabs]').forEach(function (tabs) {
+    var buttons = $all('[data-tab-btn]', tabs);
+    var scope = tabs.closest('[data-tool-panel]') || document;
+    var panels = $all('[data-tab-panel]', scope);
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+        btn.setAttribute('aria-selected', 'true');
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-tab-panel') !== btn.getAttribute('data-tab-btn'); });
+      });
+    });
+  });
+
+  /* ---- Upload: preview the visitor's own photo locally ---- */
+  $all('[data-upload]').forEach(function (input) {
+    var target = document.querySelector(input.getAttribute('data-upload'));
+    var status = document.querySelector(input.getAttribute('data-status') || '[data-upload-status]');
+    input.addEventListener('change', function () {
+      var file = input.files && input.files[0];
+      if (!file) { return; }
+      if (!/^image\//.test(file.type)) {
+        if (status) { status.hidden = false; status.textContent = 'That file is not an image. Please choose a JPG, PNG or WebP photo.'; }
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        if (target) { target.src = e.target.result; target.hidden = false; }
+        var gen = document.querySelector('[data-generate]');
+        if (gen) { gen.disabled = false; }
+        if (status) { status.hidden = false; status.textContent = 'Photo loaded. Choose your options, then press Generate.'; }
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  /* ---- Upload trigger: the visible button/box opens the picker ----
+     The native input alone did not reliably open the system picker, so
+     a click anywhere on the upload box (button included) calls
+     input.click() from a real user gesture. The change handler above
+     still does the preview; this one only shows the chosen file name. */
+  $all('[data-upload-box]').forEach(function (box) {
+    var input = box.querySelector('[data-upload]');
+    var name = box.querySelector('[data-upload-name]');
+    if (!input) { return; }
+    box.addEventListener('click', function (ev) {
+      if (ev.target === input) { return; }
+      input.click();
+    });
+    input.addEventListener('change', function () {
+      if (name) { name.textContent = (input.files && input.files[0]) ? input.files[0].name : 'No file chosen'; }
+    });
+  });
+
+  /* ---- Before / after drag slider ----
+     The divider is dragged by the on-image circular handle, or moved
+     with the arrow keys (the slider is focusable, role="slider").
+     There is no visible range track under the image. */
+  $all('[data-ba-slider]').forEach(function (slider) {
+    var after = $('.ba-after', slider);
+    var handle = $('.ba-handle', slider);
+    var setPos = function (pct) {
+      pct = Math.max(0, Math.min(100, pct));
+      if (after) { after.style.clipPath = 'inset(0 0 0 ' + pct + '%)'; }
+      if (handle) { handle.style.left = pct + '%'; }
+      slider.setAttribute('aria-valuenow', String(Math.round(pct)));
+    };
+    var fromEvent = function (ev) {
+      var rect = slider.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+      setPos((x / rect.width) * 100);
+    };
+    slider.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      slider.classList.add('dragging');
+      fromEvent(ev);
+      var move = function (e) { fromEvent(e); };
+      var up = function () { slider.classList.remove('dragging'); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+    });
+    slider.addEventListener('keydown', function (ev) {
+      var cur = parseFloat(slider.getAttribute('aria-valuenow')) || 50;
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { setPos(cur - 5); ev.preventDefault(); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { setPos(cur + 5); ev.preventDefault(); }
+      else if (ev.key === 'Home') { setPos(0); ev.preventDefault(); }
+      else if (ev.key === 'End') { setPos(100); ev.preventDefault(); }
+    });
+    setPos(50);
+  });
+
+  /* ---- Choose an image / Choose a room type modals ---- */
+  $all('[data-open-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.getAttribute('data-open-modal'));
+      if (dlg && dlg.showModal) { dlg.showModal(); }
+    });
+  });
+  $all('[data-close-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (dlg) { dlg.close(); }
+    });
+  });
+  $all('[data-pick-image]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var src = btn.getAttribute('data-pick-image');
+      var alt = btn.getAttribute('data-pick-alt') || 'Chosen example photo';
+      var target = document.querySelector('[data-chosen-image]');
+      if (target) { target.src = src; target.alt = alt; target.hidden = false; }
+      var status = document.querySelector('[data-upload-status]');
+      if (status) { status.hidden = false; status.textContent = 'Example photo chosen: ' + alt + '. You can still upload your own photo instead.'; }
+      var dlg = btn.closest('dialog');
+      if (dlg) { dlg.close(); }
+      var gen = document.querySelector('[data-generate]');
+      if (gen) { gen.disabled = false; }
+    });
+  });
+  $all('[data-pick-room]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var room = btn.getAttribute('data-pick-room');
+      $all('[data-pick-room]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var out = document.querySelector('[data-room-output]');
+      if (out) { out.textContent = room; }
+      var dlg = btn.closest('dialog');
+      if (dlg) { dlg.close(); }
+    });
+  });
+
+  /* ---- Picker modals (Kitchen Design, Dec 2026): Lighting is a single
+     pick, Kitchen Elements is multi-pick. A tile click only marks the
+     pending selection; Confirm applies it to the panel row and the
+     hidden [data-prompt-key] input (which feeds the prompt via
+     collectPromptValues); Cancel closes without applying. When a picker
+     modal opens, its tiles reset to the applied value so Cancel
+     discards cleanly. ---- */
+  function applyPickerValue(group, value, label) {
+    var out = document.querySelector('[data-modal-output="' + group + '"]');
+    if (out) { out.textContent = label; }
+    var hidden = document.querySelector('input[data-prompt-key="' + group + '"]');
+    if (hidden) {
+      hidden.value = value;
+      hidden.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+  $all('[data-open-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.getAttribute('data-open-modal'));
+      if (!dlg || !dlg.querySelector('[data-pick-option], [data-pick-element]')) { return; }
+      var confirmBtn = dlg.querySelector('[data-confirm-modal]');
+      if (!confirmBtn) { return; }
+      var group = confirmBtn.getAttribute('data-confirm-modal');
+      var hidden = document.querySelector('input[data-prompt-key="' + group + '"]');
+      var applied = hidden ? hidden.value : 'None';
+      if (dlg.querySelector('[data-pick-element]')) {
+        var vals = applied === 'None' ? [] : applied.split(', ');
+        $all('[data-pick-element]', dlg).forEach(function (b) {
+          b.setAttribute('aria-pressed', vals.indexOf(b.getAttribute('data-value')) >= 0 ? 'true' : 'false');
+        });
+      } else {
+        $all('[data-pick-option]', dlg).forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-value') === applied ? 'true' : 'false');
+        });
+      }
+    });
+  });
+  $all('[data-pick-option]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      $all('[data-pick-option]', dlg).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+  $all('[data-pick-element]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+  $all('[data-confirm-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      var group = btn.getAttribute('data-confirm-modal');
+      var value, label;
+      if (dlg.querySelector('[data-pick-element]')) {
+        var vals = $all('[data-pick-element][aria-pressed="true"]', dlg).map(function (b) { return b.getAttribute('data-value'); });
+        value = vals.length ? vals.join(', ') : 'None';
+        label = vals.length === 0 ? 'None' : (vals.length === 1 ? vals[0] : vals.length + ' elements selected');
+      } else {
+        var sel = dlg.querySelector('[data-pick-option][aria-pressed="true"]');
+        value = sel ? sel.getAttribute('data-value') : 'None';
+        label = value;
+      }
+      applyPickerValue(group, value, label);
+      dlg.close();
+    });
+  });
+
+  /* ---- Virtual tour preview: canvas Ken Burns animation ---- */
+  var tour = document.querySelector('[data-tour]');
+  if (tour) {
+    var canvas = tour.querySelector('[data-tour-canvas]');
+    var ctx = canvas && canvas.getContext('2d');
+    var beforeImg = new Image();
+    var afterImg = new Image();
+    var loaded = 0;
+    var playing = false;
+    var raf = null;
+    var startAt = 0;
+    var recorder = null;
+    var chunks = [];
+    var motion = 'push';
+    var duration = 8;
+    var mode = 'transition';
+    var dayNight = false;
+    var status = tour.querySelector('[data-tour-status]');
+    var playBtn = tour.querySelector('[data-tour-play]');
+    var recBtn = tour.querySelector('[data-tour-record]');
+
+    beforeImg.src = tour.getAttribute('data-before-src');
+    afterImg.src = tour.getAttribute('data-after-src');
+    [beforeImg, afterImg].forEach(function (img) {
+      img.onload = function () {
+        loaded += 1;
+        if (loaded === 2 && playBtn) { playBtn.disabled = false; drawFrame(0); }
+      };
+      img.onerror = function () { if (status) { status.textContent = 'Example photos could not be loaded. Check your connection and try again.'; } };
+    });
+
+    function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    function drawFrame(t) {
+      if (!ctx) { return; }
+      var w = canvas.width, h = canvas.height;
+      var progress = Math.min(1, t / duration);
+      var eased = smooth(progress);
+      var zoom = 1 + 0.18 * eased;
+      var panX = 0, panY = 0;
+      if (motion === 'push') { zoom = 1 + 0.25 * eased; }
+      else if (motion === 'pull') { zoom = 1.25 - 0.25 * eased; }
+      else if (motion === 'pan' || motion === 'pan-right') { panX = -w * 0.06 * eased; }
+      else if (motion === 'pan-left') { panX = w * 0.06 * eased; }
+      else if (motion === 'move-up') { panY = h * 0.06 * eased; }
+      else if (motion === 'move-down') { panY = -h * 0.06 * eased; }
+      else if (motion === 'push-left') { zoom = 1 + 0.2 * eased; panX = w * 0.05 * eased; }
+      else if (motion === 'push-right') { zoom = 1 + 0.2 * eased; panX = -w * 0.05 * eased; }
+      ctx.fillStyle = '#111';
+      ctx.fillRect(0, 0, w, h);
+      var draw = function (img, alpha) {
+        var iw = w * zoom, ih = h * zoom;
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(img, (w - iw) / 2 + panX, (h - ih) / 2 + panY, iw, ih);
+        ctx.globalAlpha = 1;
+      };
+      if (mode === 'transition') {
+        var fade = smooth((progress - 0.45) / 0.2);
+        draw(beforeImg, 1);
+        if (fade > 0) { draw(afterImg, fade); }
+      } else {
+        draw(beforeImg, 1);
+      }
+      if (dayNight) {
+        var night = Math.sin(progress * Math.PI);
+        ctx.fillStyle = 'rgba(10, 20, 60, ' + (0.35 * night).toFixed(3) + ')';
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+    function tick(now) {
+      if (!playing) { return; }
+      var t = (now - startAt) / 1000;
+      if (t >= duration) { drawFrame(duration); stopTour(); return; }
+      drawFrame(t);
+      raf = requestAnimationFrame(tick);
+    }
+    function stopTour() {
+      playing = false;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (playBtn) { playBtn.textContent = 'Play preview'; }
+      if (status) { status.textContent = 'Preview finished. This is a silent in-browser preview of the example photos — no video file was created and nothing was uploaded.'; }
+    }
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        if (playing) { stopTour(); return; }
+        playing = true;
+        startAt = performance.now();
+        playBtn.textContent = 'Stop preview';
+        if (status) { status.textContent = 'Playing preview… ' + motion + ', ' + duration + ' seconds, ' + mode + ' mode.'; }
+        raf = requestAnimationFrame(tick);
+      });
+    }
+    $all('[data-tour-motion]', tour).forEach(function (sel) {
+      sel.addEventListener('change', function () { motion = sel.value; drawFrame(0); });
+    });
+    $all('[data-tour-duration]', tour).forEach(function (sel) {
+      sel.addEventListener('change', function () { duration = Number(sel.value); });
+    });
+    $all('[data-tour-mode]', tour).forEach(function (sel) {
+      sel.addEventListener('change', function () { mode = sel.value; drawFrame(0); });
+    });
+    $all('[data-tour-daynight]', tour).forEach(function (box) {
+      box.addEventListener('change', function () { dayNight = box.checked; drawFrame(0); });
+    });
+    $all('[data-tour-framing]', tour).forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        if (sel.value === 'portrait') { canvas.width = 720; canvas.height = 1280; }
+        else { canvas.width = 1280; canvas.height = 720; }
+        drawFrame(0);
+      });
+    });
+    if (recBtn) {
+      var supported = !!(canvas.captureStream && window.MediaRecorder);
+      recBtn.disabled = !supported;
+      if (!supported) { recBtn.title = 'Video recording is not supported in this browser.'; }
+      recBtn.addEventListener('click', function () {
+        if (!supported) { return; }
+        chunks = [];
+        var stream = canvas.captureStream(30);
+        recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        recorder.ondataavailable = function (e) { if (e.data.size) { chunks.push(e.data); } };
+        recorder.onstop = function () {
+          var blob = new Blob(chunks, { type: 'video/webm' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'room-tour-preview.webm';
+          a.click();
+          if (status) { status.textContent = 'Preview video downloaded as room-tour-preview.webm. It is the example animation, recorded in your browser.'; }
+        };
+        recorder.start();
+        playing = true;
+        startAt = performance.now();
+        if (status) { status.textContent = 'Recording preview… the download will start when the animation finishes.'; }
+        raf = requestAnimationFrame(function (now) {
+          var end = function (n) {
+            var t = (n - startAt) / 1000;
+            if (t >= duration) { drawFrame(duration); if (recorder && recorder.state !== 'inactive') { recorder.stop(); } playing = false; if (playBtn) { playBtn.textContent = 'Play preview'; } return; }
+            drawFrame(t);
+            raf = requestAnimationFrame(end);
+          };
+          end(now);
+        });
+      });
+    }
+  }
+  /* ---- Workbench additions (Dec 2026 rebuild): prompt composition,
+     control sync, upload bridging, trigger buttons, example reveal.
+     These are generic: the site_section.html workbench drives the existing
+     Pollinations photo form (#photoForm) and the existing room-animation
+     editor ([data-room-*]) through data attributes, so no page needs its
+     own script. ---- */
+
+  /* Prompt composition: a form with [data-prompt-template] keeps its
+     [data-prompt-target] textarea in sync with the option pickers until
+     the visitor edits the text by hand. Placeholders are {room}, {style},
+     {mode} and any other [data-opt-group] id. */
+  function collectPromptValues(root) {
+    var values = {};
+    $all('[data-opt-group]', root).forEach(function (group) {
+      var pressed = group.querySelector('.opt-btn[aria-pressed="true"]');
+      var value = group.getAttribute('data-value') || (pressed && (pressed.getAttribute('data-value') || pressed.textContent.trim()));
+      if (value) { values[group.getAttribute('data-opt-group')] = value; }
+    });
+    var room = root.querySelector('[data-room-output]');
+    if (room) { values.room = room.textContent.trim(); }
+    $all('[data-prompt-key]', root).forEach(function (el) {
+      values[el.getAttribute('data-prompt-key')] = el.type === 'checkbox' ? String(el.checked) : el.value;
+    });
+    /* Friendly aliases so templates can write {mode} instead of
+       {design-mode}, {style} instead of {design-style}, and so on. */
+    var aliases = { mode: ['design-mode', 'edit-mode'], style: ['design-style'],
+      type: ['cabinet-type', 'space-type'], color: ['cabinet-color'],
+      transition: ['transition-type'], duration: ['duration'],
+      aspect: ['aspect', 'aspect-drone'], motion: ['drone-motion'] };
+    Object.keys(aliases).forEach(function (key) {
+      if (values[key]) { return; }
+      aliases[key].forEach(function (alt) { if (values[alt]) { values[key] = values[alt]; } });
+    });
+    return values;
+  }
+  $all('[data-prompt-template]').forEach(function (form) {
+    var target = form.querySelector('[data-prompt-target]');
+    if (!target) { return; }
+    var template = form.getAttribute('data-prompt-template');
+    var userEdited = false;
+    target.addEventListener('input', function () { userEdited = true; });
+    var update = function () {
+      if (userEdited) { return; }
+      var values = collectPromptValues(form);
+      target.value = template.replace(/\{([a-z0-9_-]+)\}/gi, function (m, key) {
+        return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : m;
+      });
+      /* Additional Information box (Kitchen Design, Dec 2026): free text
+         appended to the composed prompt. It is not a placeholder, so
+         nothing literal can show; an empty box adds nothing. */
+      var notes = form.querySelector('[data-prompt-notes]');
+      if (notes && notes.value.trim()) {
+        target.value += ' Additional information: ' + notes.value.trim();
+      }
+      /* Keep Existing Furniture toggle (Bathroom Design, Dec 2026):
+         when on, append its text to the composed prompt. It is not a
+         placeholder, so nothing literal can show; off adds nothing. */
+      $all('[data-prompt-toggle]', form).forEach(function (tgl) {
+        if (tgl.checked && tgl.getAttribute('data-toggle-text')) {
+          target.value += ' ' + tgl.getAttribute('data-toggle-text');
+        }
+      });
+    };
+    form.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-opt-group] .opt-btn, [data-pick-room]')) { setTimeout(update, 0); }
+    });
+    form.addEventListener('change', function () { setTimeout(update, 0); });
+    var notesField = form.querySelector('[data-prompt-notes]');
+    if (notesField) { notesField.addEventListener('input', function () { setTimeout(update, 0); }); }
+    update();
+  });
+
+  /* Control sync: an option button inside [data-sync-select="..."] also
+     sets that control (a <select> or checkbox in the existing editor) to
+     the button's data-sync-value and fires a change event. */
+  $all('[data-sync-select]').forEach(function (group) {
+    var apply = function (btn) {
+      var target = document.querySelector(group.getAttribute('data-sync-select'));
+      if (!target) { return; }
+      var value = btn.getAttribute('data-sync-value');
+      if (value === null || value === undefined) { value = btn.getAttribute('data-value') || btn.textContent.trim(); }
+      if (target.type === 'checkbox') { target.checked = (value === 'true' || value === 'on'); }
+      else { target.value = value; }
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    $all('.opt-btn', group).forEach(function (btn) {
+      btn.addEventListener('click', function () { apply(btn); });
+    });
+    var pressed = group.querySelector('.opt-btn[aria-pressed="true"]');
+    if (pressed) { apply(pressed); }
+  });
+
+  /* Select sync: a <select> with [data-sync-select] also sets that
+     control (e.g. the tour panel's Resolution select sets the existing
+     animation editor's quality select). data-sync-values is an optional
+     JSON map from this select's value to the target's value. */
+  $all('select[data-sync-select]').forEach(function (sel) {
+    var map = {};
+    try { map = JSON.parse(sel.getAttribute('data-sync-values') || '{}'); } catch (e) { map = {}; }
+    sel.addEventListener('change', function () {
+      var target = document.querySelector(sel.getAttribute('data-sync-select'));
+      if (!target) { return; }
+      target.value = Object.prototype.hasOwnProperty.call(map, sel.value) ? map[sel.value] : sel.value;
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+
+  /* Tab-button sync: a tab button with [data-sync-select] also sets that
+     control (e.g. the tour panel's Transition/Drone tabs set the existing
+     animation editor's mode select). */
+  $all('[data-tab-btn][data-sync-select]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.querySelector(btn.getAttribute('data-sync-select'));
+      if (!target) { return; }
+      var value = btn.getAttribute('data-sync-value') || btn.getAttribute('data-tab-btn');
+      if (target.type === 'checkbox') { target.checked = (value === 'true' || value === 'on'); }
+      else { target.value = value; }
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+
+  /* Upload bridging: copy a chosen file into another file input
+     (e.g. the workbench upload into the existing animation editor's
+     starting-photo input) and fire its change handler. */
+  $all('[data-upload-to]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var target = document.querySelector(input.getAttribute('data-upload-to'));
+      var file = input.files && input.files[0];
+      if (!target || !file || !window.DataTransfer) { return; }
+      var dt = new DataTransfer();
+      dt.items.add(file);
+      target.files = dt.files;
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+
+  /* Trigger buttons: click another control (e.g. the editor's Play
+     preview button) from the workbench panel. */
+  $all('[data-trigger-click]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.querySelector(btn.getAttribute('data-trigger-click'));
+      if (target) { target.click(); }
+    });
+  });
+
+  /* ---- Preview / History tabs above the preview box ---- */
+  function showPreviewTab(col, tab) {
+    var main = col.querySelector('[data-preview-main]');
+    var example = col.querySelector('[data-result-preview]');
+    var showHistory = tab === 'history';
+    $all('[data-preview-tab]', col).forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-preview-tab') === tab ? 'true' : 'false');
+    });
+    if (main) { main.hidden = showHistory; }
+    if (example) { example.hidden = !showHistory; }
+  }
+  $all('[data-preview-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var col = btn.closest('[data-preview-col]') || document;
+      showPreviewTab(col, btn.getAttribute('data-preview-tab'));
+    });
+  });
+
+  /* Worked-example reveal: switch to the History tab, which shows the
+     example result figure. */
+  $all('[data-show-example]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = btn.closest('[data-tool-panel]') || document;
+      var col = panel.querySelector('[data-preview-col]');
+      var preview = panel.querySelector('[data-result-preview]');
+      if (col && preview) { showPreviewTab(col, 'history'); preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      else if (preview) { preview.hidden = false; preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+  });
+
+  /* Colour picker strip (Paint Color Visualizer, Dec 2026): thumbnail
+     strip + swatch dots under an extra slider swap the slider's After
+     image. The Before side never changes; the caption follows the
+     picked variant. Pressed state is matched by image src so the thumb
+     and the dot for the same variant stay in sync. */
+  $all('[data-variant-strip], [data-variant-swatches]').forEach(function (strip) {
+    strip.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-variant-src]');
+      if (!btn) { return; }
+      var section = strip.closest('.wb-extra-slider');
+      if (!section) { return; }
+      var src = btn.getAttribute('data-variant-src');
+      var after = section.querySelector('img.ba-after');
+      if (after) {
+        after.src = src;
+        after.alt = btn.getAttribute('data-variant-alt') || after.alt;
+      }
+      $all('[data-variant-src]', section).forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-variant-src') === src ? 'true' : 'false');
+      });
+      var caption = section.querySelector('[data-variant-caption]');
+      if (caption) { caption.textContent = 'After: ' + (btn.getAttribute('data-variant-label') || ''); }
+    });
+  });
+
+  /* Tool switcher: a <select data-tool-switcher> at the top of a workbench
+     panel navigates to the chosen tool page (Furniture Visualizer, Dec 2026). */
+  $all('[data-tool-switcher]').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      if (sel.value) { window.location.href = sel.value; }
+    });
+  });
+})();

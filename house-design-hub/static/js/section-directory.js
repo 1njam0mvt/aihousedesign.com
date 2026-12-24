@@ -25,12 +25,5 @@ for (const directory of document.querySelectorAll('[data-section-directory]')) {
     }));
 }
 
-for (const comparison of document.querySelectorAll('[data-design-comparison]')) {
-    const slider = comparison.querySelector('input');
-    function reveal() {
-        comparison.style.setProperty('--reveal', slider.value + '%');
-    }
-    slider.closest('label').hidden = false;
-    slider.addEventListener('input', reveal);
-    reveal();
-}
+{/* The before/after comparison figure is a [data-ba-slider] now and is
+   driven by tools-v1.js (drag handle / arrow keys). No range input. */}

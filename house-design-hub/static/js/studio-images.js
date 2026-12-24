@@ -13,7 +13,7 @@
     chooseMode();
     form.onsubmit = async event => {
         event.preventDefault();
-        const data = new FormData(form), submit = form.querySelector('button');
+        const data = new FormData(form), submit = form.querySelector('button[type="submit"]') || form.querySelector('button');
         status.textContent = 'Processing image…'; submit.disabled = true;
         output.hidden = download.hidden = true;
         try {
