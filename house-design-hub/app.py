@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 import time
 from email.message import EmailMessage
+from dataclasses import replace
 from functools import lru_cache
 from urllib.parse import urlencode
 from markupsafe import Markup, escape
@@ -332,8 +333,14 @@ def guides():
 
 @lru_cache(maxsize=32)
 def resource_image_size(filename):
-    with Image.open(Path(app.static_folder) / "img" / filename) as image:
-        return image.size
+    try:
+        with Image.open(Path(app.static_folder) / "img" / filename) as image:
+            return image.size
+    except OSError:
+        # A referenced image may not be uploaded yet (or may be missing);
+        # never let that 500 the whole page. The <img> still renders and
+        # the size attributes are corrected on the next deploy.
+        return (1200, 800)
 
 
 def example_plans():
@@ -366,6 +373,12 @@ def section_page(page_path):
             ("Keep the project reference", "Save the source measurements or photograph before comparing finishes, layout or furniture. The original lets you check whether a revision preserved important details."),
         )
         page = site_sections.Page(*hub, overview, related=tuple(p for p in site_sections.HUBS if p != path))
+    # Dec 2026 rebuild: a workbench page renders its tool panel, slider and
+    # marketing sections from core/workbench_*.py (see BUILD-PLAN.md).
+    workbench = site_sections.WORKBENCH.get(path)
+    if workbench and workbench.get("hero_title"):
+        page = replace(page, title=workbench["hero_title"],
+                       summary=workbench.get("hero_lead", page.summary))
     parts = path.strip("/").split("/")
     crumbs = [("Home", "/")]
     for index in range(1, len(parts)):
@@ -375,20 +388,47 @@ def section_page(page_path):
         elif parent in site_sections.PAGES:
             crumbs.append((site_sections.PAGES[parent].title, parent))
     crumbs.append((page.title, path))
-    faqs = site_sections.FAQ_ITEMS
+    faqs = tuple(workbench["faq"]) if workbench and workbench.get("faq") else site_sections.FAQ_ITEMS
     if path == "/resources/faq":
         faqs = (*faqs, *FAQS)
     preset = site_sections.photo_preset(page.action[1])
     photo_task, photo_mode, photo_prompt = preset if preset else (None, None, None)
+    if workbench:
+        # The workbench panel carries its own photo form; the legacy photo
+        # workflow include is skipped (the template also guards on workbench).
+        photo_task = None
+        if workbench.get("photo_preset"):
+            wb_group, wb_label = workbench["photo_preset"]
+            wb_mode, wb_task_prompt = site_sections.PHOTO_TASKS.get(wb_group, {}).get(wb_label, (None, None))
+            photo_mode = wb_mode
+            template = workbench.get("prompt_template") or wb_task_prompt or ""
+            values = {"room": (workbench["modal"]["options"][0] if workbench.get("modal") else "")}
+            for group in workbench.get("groups", []):
+                if group.get("default"):
+                    values[group["id"]] = group["default"]
+            for alias, source in (("style", "design-style"), ("mode", "design-mode"),
+                                  ("type", "cabinet-type"), ("type", "space-type"),
+                                  ("color", "cabinet-color"), ("transition", "transition-type"),
+                                  ("duration", "duration"), ("aspect", "aspect"),
+                                  ("motion", "drone-motion")):
+                if alias not in values and source in values:
+                    values[alias] = values[source]
+            for key, value in values.items():
+                template = template.replace("{" + key + "}", value)
+            photo_prompt = template
     if page.kind == "solution":
         roles = [role for role, destination in site_sections.SOLUTION_DESTINATIONS.items() if destination == path]
         solution_plan = next((resource_solution_examples()[role] for role in roles if role in resource_solution_examples()), None)
     else:
         solution_plan = None
-    comparison = site_sections.COMPARISON_IMAGES.get(path)
+    comparison = None if workbench else site_sections.COMPARISON_IMAGES.get(path)
     image_file = f"features/{comparison[0]}-after-1200.webp" if comparison else page.image
     image_alt = comparison[2] if comparison else page.alt
     image = url_for("static", filename="img/" + image_file)
+    if workbench and workbench.get("hero_image"):
+        image_file = workbench["hero_image"].removeprefix("img/")
+        image_alt = workbench.get("hero_alt", image_alt)
+        image = url_for("static", filename="img/" + image_file)
     ld = [seo.breadcrumb(crumbs), seo.faq_ld(faqs)]
     if path == "/features":
         ld.append(seo.webapp_ld(SITE_NAME))
@@ -401,8 +441,9 @@ def section_page(page_path):
                            comparison=comparison, photo_task=photo_task, photo_mode=photo_mode,
                            photo_prompt=photo_prompt, photo_review=site_sections.PHOTO_REVIEW.get(photo_mode),
                            photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
-                           solution_plan=solution_plan,
+                           solution_plan=solution_plan, workbench=workbench,
                            room_animation=path == site_sections.ROOM_ANIMATION,
+                           kind="video" if path == site_sections.ROOM_ANIMATION else None,
                            room_reel=path in {site_sections.ROOM_ANIMATION, "/features/interior-design",
                                               "/features/virtual-staging", "/resources/guides/video-planning"},
                            media_examples=[(filename, alt, resource_image_size(filename))
