@@ -385,11 +385,9 @@
      grades its canvas — a dark-blue wash pulsing over the clip. #}
   <div class="wb-day-night" data-day-night-overlay aria-hidden="true"></div>
   {% if workbench.template_custom %}
-  {# Red circular floating edit button (Image to Video, Dec 2026): at
-     the preview's bottom-right; opens the studio editor, where the
-     video can be edited. template_custom is set only on the
-     image-to-video page, so this renders there and nowhere else. #}
-  <a class="wb-preview-edit" href="{{ workbench.studio_link|default('/image-to-video') }}" aria-label="Edit this video in the studio" title="Edit video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></a>
+  {# Dec 2026: the red circular floating edit (pencil) button was
+     removed at the user's request — the competitor has no edit
+     button on the video preview. #}
   {% endif %}
   {% elif workbench.slider %}
   {% if workbench.slider_style == 'side-by-side' %}
@@ -511,7 +509,7 @@
 
   {% set studio_link = workbench.studio_link if workbench and workbench.studio_link else {'/features/floor-plan-generator': '/floor-plan-generator', '/features/image-to-cad': '/image-to-dxf',
                          '/features/ai-house-design': '/ai-3d-model-generator', '/features/home-addition': '/home-addition-visualizer',
-                         '/features/tools/furniture-generator': '/ai-furniture-generator', '/features/image-to-video': '/image-to-video'}.get(path) %}
+                         '/features/tools/furniture-generator': '/ai-furniture-generator'}.get(path) %}
   {% if studio_link and not workbench %}<p><a class="btn" href="{{ studio_link }}">Open split-screen Studio</a></p>{% endif %}
   {% if workbench %}
   {% if workbench.hero_first and workbench.hero_title %}
@@ -1135,7 +1133,8 @@
         {% if workbench.preview_lead %}<p class="wb-preview-lead">{{ workbench.preview_lead }}</p>{% endif %}
         {{ wb_preview() }}
         {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio <span class="arr-r" aria-hidden="true">→</span></a></p>{% endif %}
-        {% if room_animation %}<p class="wb-studio-link"><a class="btn" href="#room-animation">Play the room tour <span class="arr-d" aria-hidden="true">↓</span></a></p>{% endif %}
+        {# Dec 2026: "Play the room tour" removed at the user's request —
+           the competitor has no such button below the preview. #}
       </div>
     </div>
   </section>
