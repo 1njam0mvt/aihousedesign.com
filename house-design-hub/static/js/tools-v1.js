@@ -278,9 +278,11 @@
       var input = document.querySelector('[data-upload]');
       if (!input) {
         /* No main upload input (3D Showroom, Dec 27 2026 — its uploads
-           are tab-scoped panel inputs): use the first panel-upload
-           input in a visible tab panel, so Choose File opens the
-           picker for the tab the visitor is on. */
+           are tab-scoped panel inputs; same for 3D Model Generator's
+           Image / Sketch uploads): use the first panel-upload input in
+           a visible tab panel, so Choose File opens the picker for the
+           tab the visitor is on — the main Image input on the Image
+           tab, the Sketch input on the Sketch tab. */
         var panelInputs = document.querySelectorAll('[data-panel-upload]');
         for (var i = 0; i < panelInputs.length; i++) {
           var panel = panelInputs[i].closest('[data-tab-panel]');
@@ -1066,13 +1068,14 @@
   });
 
   /* ---- Panel upload zones (3D & Visualizations, Dec 2026): drop zones
-     inside tabs (Drone upload, model-generator views). They open the
-     native picker directly — never the Choose Image modal — and show the
+     inside tabs (Drone upload, model-generator views). They show the
      chosen file name(s) in the zone. Image to Video (Dec 2026): the
      Drone tab's Upload Room Image also previews into the Before card
      and the hero poster via previewUploadedPhoto (above) — the shared
      helper no-ops on pages with no [data-chosen-image] target, so the
-     model-generator view uploads keep their name-only behaviour. ---- */
+     model-generator view uploads keep their name-only behaviour.
+     Which boxes open the "Choose an Image" modal is decided in
+     openChooser below — the rest open the native picker directly. ---- */
   $all('[data-panel-upload]').forEach(function (input) {
     var box = input.closest('[data-upload-box]');
     if (!box) { return; }
@@ -1096,12 +1099,23 @@
        user wants the Drone upload to show the same PNG 8 examples as
        the Transition tab, not the file manager directly. Other pages
        with a main [data-upload] strip (Interior, Exterior) keep the
-       native picker for panel uploads — those sections already work. */
+       native picker for panel uploads — those sections already work.
+       EXCEPTION (Dec 27 2026, 00:52 IST): 3D Model Generator's main
+       Image and Sketch uploads (data-panel-upload="image" / "sketch")
+       open the modal too — with Uploads and Designs tabs ONLY, no
+       Examples tab. The id alone is not the test: Showroom and
+       Walkthrough also have an "image" panel upload, but their dialog
+       has the Examples tab; the model-gen dialog carries
+       data-choose-tabs="uploads-designs". Left / Right / Additional
+       view uploads keep the native picker. */
     var chooser = document.getElementById('choose-image-modal');
     var hasMainUpload = !!document.querySelector('[data-upload]');
     var isDroneUpload = input.getAttribute('data-panel-upload') === 'drone-upload';
+    var panelId = input.getAttribute('data-panel-upload');
+    var isModelGenMain = (panelId === 'image' || panelId === 'sketch') &&
+      chooser && chooser.getAttribute('data-choose-tabs') === 'uploads-designs';
     function openChooser() {
-      if (chooser && chooser.showModal && (!hasMainUpload || isDroneUpload)) { chooser.showModal(); }
+      if (chooser && chooser.showModal && (!hasMainUpload || isDroneUpload || isModelGenMain)) { chooser.showModal(); }
       else { input.click(); }
     }
     box.addEventListener('click', function (ev) {
@@ -1121,7 +1135,16 @@
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
-    input.addEventListener('change', function () { showNames(); previewUploadedPhoto(input.files && input.files[0]); });
+    input.addEventListener('change', function () {
+      showNames();
+      previewUploadedPhoto(input.files && input.files[0]);
+      /* A file picked from inside the modal closes it — same as the
+         main strip's change handler above. Without this the modal
+         stayed open over the zone after a pick (the panel inputs had
+         no close; only example-tile picks closed it). No effect when
+         the modal never opened (chooser not open). */
+      if (input.files && input.files.length && chooser && chooser.open) { chooser.close(); }
+    });
   });
 
   /* ---- Reveal buttons (3D Model Generator, Dec 2026): "Show More Views
