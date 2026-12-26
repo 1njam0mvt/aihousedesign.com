@@ -149,6 +149,11 @@ ALIASES_ADD = {
     "/features/tools/color-palette": "/features/moodboard",
     # Room / home
     "/features/tools/furniture-eraser": "/features/declutter-empty-room",
+    # 26 Dec 2026: /features/tools/room-cleaner is the legacy duplicate of
+    # the same tool — a stub page auto-generated from PHOTO_TASKS
+    # ("Room cleaner") with no workbench entry, while the canonical new
+    # page is /features/declutter-empty-room. Redirect, do not rebuild.
+    "/features/tools/room-cleaner": "/features/declutter-empty-room",
     "/features/tools/ai-renovation": "/features/interior-design",
     "/features/tools/barndominium": "/topic/farmhouse-design",
 }
