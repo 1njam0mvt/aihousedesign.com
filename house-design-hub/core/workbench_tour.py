@@ -112,6 +112,8 @@ WORKBENCH = {
         "media": {"kind": "tour-editor"},
         "capabilities": {
             "title": "Create stunning AI virtual tours in seconds",
+            "eyebrow": "AI VIRTUAL TOURS",
+            "headline": "Create stunning AI virtual <span class=\"cap-red\">tours</span> in seconds",
             "items": [
                 ("Seamless image transitions",
                  "Pick how one photo gives way to the next — a drop, a bounce, a light sweep or a simple crossfade — and the motion stays smooth from the first frame to the last."),
@@ -119,6 +121,22 @@ WORKBENCH = {
                  "A slow zoom or a gentle pan makes a still photo feel like a camera moving through the room. Drone mode does camera motion only, with no transition at all."),
                 ("Dynamic room transformations",
                  "Show a room empty and then furnished, or before and after a change, in one short clip. One tour covers one room; play the room tours in order for a tour of the whole house."),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {

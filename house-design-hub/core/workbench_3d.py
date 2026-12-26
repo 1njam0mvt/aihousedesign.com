@@ -98,6 +98,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the 3D model generator does",
+            "eyebrow": "3D MODEL GENERATOR",
+            "headline": "Turn a brief into a 3D house <span class=\"cap-red\">model</span>",
             "items": [
                 (
                     "Three ways to start",
@@ -117,6 +119,22 @@ WORKBENCH = {
                     "coordinates are in metres — use it as an early massing "
                     "reference.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -295,6 +313,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What floor plan to 3D does",
+            "eyebrow": "FLOOR PLAN TO 3D",
+            "headline": "Trace your <span class=\"cap-red\">plan</span>, then walk through it",
             "items": [
                 (
                     "Trace measured walls",
@@ -312,6 +332,22 @@ WORKBENCH = {
                     "See door routes and furniture footprints in the model "
                     "before ordering anything.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -490,6 +526,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the 3D room planner does",
+            "eyebrow": "3D ROOM PLANNER",
+            "headline": "Plan a <span class=\"cap-red\">room</span> in 3D before moving any furniture",
             "items": [
                 (
                     "Arrange furniture in a model",
@@ -506,6 +544,22 @@ WORKBENCH = {
                     "Choose an empty room or a house plan, then build the "
                     "layout on top of it.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -688,6 +742,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What virtual staging does",
+            "eyebrow": "VIRTUAL STAGING",
+            "headline": "Show buyers what a vacant <span class=\"cap-red\">room</span> could look like",
             "items": [
                 (
                     "Furnish a vacant room",
@@ -704,6 +760,22 @@ WORKBENCH = {
                     "The original photo stays untouched alongside the staged "
                     "concept, so buyers see both.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -879,6 +951,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the walkthrough page gives you",
+            "eyebrow": "3D VIDEO WALKTHROUGH",
+            "headline": "Watch a house being built, then plan your <span class=\"cap-red\">walkthrough</span>",
             "items": [
                 (
                     "A six-stage construction film",
@@ -894,6 +968,22 @@ WORKBENCH = {
                     "Keep the same eye height at every stop so the "
                     "presentation feels like one walk, not separate photos.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {

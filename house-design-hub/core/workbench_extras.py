@@ -20,7 +20,7 @@ WORKBENCH = {}
 
 PAGE_ADDITIONS = {
     "/features/tools/fence-design": {
-        "title": "Fence Design",
+        "title": "AI Fence Design",
         "summary": (
             "Plan a fence for the plot boundary: height, materials, gate "
             "position and sightlines, checked against the house and the street."
@@ -29,14 +29,14 @@ PAGE_ADDITIONS = {
             ("How it works", "Measure the boundary and mark the gate, driveway and any existing trees. Compare a low front fence that keeps the house visible with a taller side fence for privacy, and check both against the same street view."),
             ("What to verify", "Fence height, materials and placement can be restricted by local rules and neighbours. Confirm the boundary line and any planning requirements before ordering materials."),
         ),
-        "action": ("Open the 3D builder", "/builder"),
-        "image": "house-dusk.webp",
-        "alt": "Landscaped modern house with terrace lighting at dusk",
+        "action": ("Open the fence designer", "/features/tools/fence-design"),
+        "image": "tools/user-fence-wood-plank.webp",
+        "alt": "Plain vertical-plank timber fence with a grass strip below",
         "related": ("/features/exterior-design", "/features/garden-landscape-design", "/solutions/landscapers"),
         "kind": "feature",
     },
     "/features/tools/pool-design": {
-        "title": "Pool Design",
+        "title": "AI Pool Design",
         "summary": (
             "Place a pool beside the house with a terrace, shade and a clear "
             "route from the back door — and keep the safety and drainage "
@@ -46,14 +46,14 @@ PAGE_ADDITIONS = {
             ("How it works", "Mark the house, the sunny hours and the route from the back door. Compare a pool parallel to the house with one set across the garden, and keep a separate dry route to the seating area."),
             ("What to verify", "Pools need fencing or a barrier, drainage, and a structure and services check. Confirm local safety rules and get a professional review before excavation."),
         ),
-        "action": ("Open the 3D builder", "/builder"),
-        "image": "real-photos/modern-villa-swimming-pool-terrace-3d.jpg",
-        "alt": "Covered terrace and pool beside a contemporary home",
+        "action": ("Open the pool designer", "/features/tools/pool-design"),
+        "image": "tools/user-pool-dusk.webp",
+        "alt": "Modern wood-and-white house at dusk with a rectangular pool, palms and tropical planting",
         "related": ("/features/exterior-design", "/features/garden-landscape-design", "/use/ai-backyard-design"),
         "kind": "feature",
     },
     "/features/tools/driveway-design": {
-        "title": "Driveway Design",
+        "title": "AI Driveway Design",
         "summary": (
             "Plan a driveway that fits the vehicle, the turning space and the "
             "street entrance, with drainage and a clear walking route to the door."
@@ -62,9 +62,9 @@ PAGE_ADDITIONS = {
             ("How it works", "Measure the vehicle length and the turning area, then draw the driveway with the car parked and the doors open. Keep a separate walking route to the entrance that does not cross the turning space."),
             ("What to verify", "Check the street crossover, drainage fall and surface material against local rules. Confirm the gate swing and sightlines at the entrance before laying a surface."),
         ),
-        "action": ("Open the 3D builder", "/builder"),
-        "image": "house-white.webp",
-        "alt": "Daylight exterior with timber cladding and glazed balconies",
+        "action": ("Open the driveway designer", "/features/tools/driveway-design"),
+        "image": "tools/user-driveway-gravel-picket.webp",
+        "alt": "Grey shingle house with a gravel circular driveway and a white picket fence",
         "related": ("/features/exterior-design", "/features/garden-landscape-design", "/solutions/homeowners"),
         "kind": "feature",
     },
@@ -123,7 +123,6 @@ PAGE_ADDITIONS = {
 # route, a studio flagship, or a page created by this rebuild).
 ALIASES_ADD = {
     # Outdoor
-    "/features/tools/roof-design": "/resources/roof-elevation-guides",
     "/features/tools/front-yard-design": "/features/garden-landscape-design",
     # NOTE: /features/tools/garden-design is NOT aliased: it is a real
     # rebuilt page (workbench_exterior.py). The competitor "Garden Design
@@ -216,7 +215,7 @@ HOMEPAGE_NOTES = [
 # (plain guide page in PAGE_ADDITIONS above), or
 # features-alias + solutions (alias plus a SOLUTIONS_ADD related link).
 EXTRAS_MAP = [
-    ("AI Roof Design", "features-alias", "/resources/roof-elevation-guides"),
+    ("AI Roof Design", "features-existing", "/features/tools/roof-design"),
     ("AI Fence Design", "features-new-page", "/features/tools/fence-design"),
     ("AI Pool Design", "features-new-page", "/features/tools/pool-design"),
     ("AI Driveway Design", "features-new-page", "/features/tools/driveway-design"),
