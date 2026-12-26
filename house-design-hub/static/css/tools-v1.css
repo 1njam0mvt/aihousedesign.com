@@ -471,8 +471,8 @@
    tool switcher dropdown, second furniture-images upload box, and the
    "AI-Generated Result" pill above the preview slider. All three are
    rendered only when the page's workbench entry sets them. */
-/* .wb-result-pill — retired 20:28 IST Dec 2026: it repeated the
-   "AI-Generated Result" label word for word (see template note). */
+/* .wb-result-pill — restored 20:54 IST Dec 2026: the competitor shows
+   the pill AND the label below it; the 20:28 removal was wrong. */
 .wb-result-pill { text-align: center; margin: 0 0 .7rem; }
 .wb-result-pill span { background: #D9A441; color: #1A1A1A; border-radius: 999px;
   padding: .3rem .85rem; font-size: .85rem; font-weight: 700; }
@@ -836,8 +836,8 @@
 
 /* ---- 3D & Visualizations, crawl round (Dec 2026): preview headline,
    hero loop video, red hero button, panel sliders. ---- */
-.wb-preview-headline { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800 !important; line-height: 1.15; letter-spacing: -.01em; color: var(--hd-ink); margin: .4rem 0 .35rem; }
-.wb-preview-lead { color: var(--hd-muted); margin: 0 0 .9rem; max-width: 34rem; }
+.wb-preview-headline { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800 !important; line-height: 1.15; letter-spacing: -.01em; color: var(--hd-ink); margin: .4rem 0 .35rem; text-align: center; }
+.wb-preview-lead { color: var(--hd-muted); margin: 0 auto .9rem; max-width: 34rem; text-align: center; }
 .wb-hero-video { width: 100%; height: auto; display: block; border-radius: 16px; background: #000; }
 .tool-hero .hero-actions .btn-red { background: #d92d20; border-color: #d92d20; color: #fff; }
 .tool-hero .hero-actions .btn-red:hover { background: #b42318; border-color: #b42318; color: #fff; }
