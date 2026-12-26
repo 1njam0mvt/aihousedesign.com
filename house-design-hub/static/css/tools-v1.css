@@ -385,6 +385,14 @@
 @media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
   .wb-controls {
     max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; } }
+/* Dec 2026, Virtual Staging only (owner's order): the whole preview
+   column ("Stage Your Empty Room with AI", Preview/History tabs, slider)
+   comes first, and the whole controls panel sits just below it — stacked,
+   not side by side. Nothing inside either block is cut or moved; the
+   preview column is reordered as one unit (order -1), and the grid drops
+   to a single column on desktop so the panel sits below the preview. */
+.wb-preview-first .wb-preview-col { order: -1; }
+@media (min-width: 900px) { .wb-preview-first .wb-grid { grid-template-columns: minmax(0, 1fr); } }
 /* Dec 2026 — panel scrollbar (owner's instruction, 2026-12-25 23:46 IST):
    the workbench panel's vertical scrollbar stays COMPLETELY HIDDEN until
    the visitor actually tries to scroll inside that small tool panel —
