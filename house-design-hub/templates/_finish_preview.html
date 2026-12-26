@@ -2,7 +2,7 @@
          data-example="{{ url_for('static', filename='img/features/exterior-design-before-1200.webp' if path in ('/features/exterior-design', '/features/tools/exterior-paint') else 'img/features/interior-design-before-1200.webp') }}">
   <h2 id="finish-preview-title">Preview a finish on your photo</h2>
   <p>Open a photo and mark the corners of {{ finish_surface }}. Change the colour and strength, then download the preview. The photo stays in your browser.</p>
-  <p><label>Open your photo <input type="file" accept="image/jpeg,image/png,image/webp" data-finish-file></label>
+  <p><label class="file-pick">Open your photo <input type="file" accept="image/jpeg,image/png,image/webp" data-finish-file></label> <span class="file-pick-name" data-file-name hidden></span>
     <button type="button" class="btn" data-finish-example>Open sample photo</button></p>
   <div hidden data-finish-workspace>
     <canvas width="960" height="640" tabindex="0" data-finish-canvas

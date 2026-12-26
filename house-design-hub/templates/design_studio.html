@@ -3,9 +3,10 @@
 {% block desc %}Trace walls over a sketch, arrange furniture, test paint colours on a photo and export your plan as DXF or PNG.{% endblock %}
 {% block content %}
 <article class="doc" id="planStudio">
-  <h1>Plan and finish studio</h1>
+  <p class="section-eyebrow">Plan and finish studio</p>
+  <h1>Plan and finish <span class="cap-red">studio</span></h1>
   <p>Start with a blank plan or add a reference photo. Choose a tool and click two corners to place an item. For a wall, click its two ends.</p>
-  <p><label>Reference image <input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp"></label></p>
+  <p><label class="file-pick">Reference image <input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp"></label> <span class="file-pick-name" data-file-name hidden></span></p>
   <p><button type="button" class="btn" id="detectWalls" disabled>Trace horizontal and vertical ink lines</button></p>
   <p><label>Canvas width (metres) <input id="planWidth" type="number" required value="12" min="0.1" max="1000" step="any"></label>
     <label>Tool <select id="drawTool">
@@ -24,7 +25,7 @@
     <button type="button" class="btn" id="exportDxf">Download DXF</button>
     <button type="button" class="btn" id="exportDwg" data-url="{{ url_for('studio_dwg') }}">Download DWG</button></p>
   <p><button type="button" class="btn" id="saveDrawing">Save project file</button>
-    <label>Open project <input type="file" id="openDrawing" accept=".json,application/json"></label></p>
+    <label class="file-pick">Open project <input type="file" id="openDrawing" accept=".json,application/json"></label> <span class="file-pick-name" data-file-name hidden></span></p>
   <details id="studio-editing">
     <summary>Edit, check and share this drawing</summary>
     <form id="studioEdit">

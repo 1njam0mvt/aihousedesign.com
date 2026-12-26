@@ -14,12 +14,12 @@
          data-before="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}"
          data-after="{{ url_for('static', filename='img/features/interior-design-after-1200.webp') }}">
   <h2 id="room-animation-title">Create a short room video</h2>
-  <p><label>Starting photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-before></label></p>
+  <p><label class="file-pick">Starting photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-before></label> <span class="file-pick-name" data-file-name hidden></span></p>
   {% if kind == 'video' %}
   <p><label>Animation mode <select data-room-mode><option value="transition">Photo transition</option><option value="drone">Camera motion only</option></select></label></p>
   <p><label><input type="checkbox" data-room-day-night> Simulate changing daylight</label></p>
   {% endif %}
-  <p data-room-final-photo><label>Optional final photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-after></label></p>
+  <p data-room-final-photo><label class="file-pick">Optional final photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-after></label> <span class="file-pick-name" data-file-name hidden></span></p>
   <p><button type="button" class="btn" data-room-sample>Use the example photos</button></p>
   <p>
     <label>Motion <select data-room-motion>
@@ -29,10 +29,48 @@
       <option value="move-up">Move up</option><option value="move-down">Move down</option>
       <option value="push-left">Zoom in and pan left</option><option value="push-right">Zoom in and pan right</option>
     </select></label>
-    <label>Framing <select data-room-framing><option value="wide">Landscape 16:9</option><option value="portrait">Portrait 9:16</option></select></label>
-    <label data-room-effect>Transition <select data-room-transition><option value="fade">Crossfade</option><option value="wipe">Wipe across</option><option value="cut">Hard cut</option><option value="light">Light sweep</option><option value="drop">Drop reveal</option><option value="bounce">Bounce reveal</option><option value="iris">Iris reveal</option></select></label>
-    <label>Duration <select data-room-duration><option value="4">4 seconds</option><option value="6">6 seconds</option><option value="8" selected>8 seconds</option></select></label>
-    <label>Resolution <select data-room-quality><option value="720">720p</option><option value="1080">1080p</option></select></label>
+  {# Dec 2026, round 2: Aspect Ratio, Transition, Duration and
+     Resolution are pills / visual tiles, not text dropdowns — like the
+     competitor's controls. The hidden <select> elements stay the source
+     of truth (room-animation.js reads them); a pill/tile click sets the
+     select's value and fires 'change', so the animation logic is
+     unchanged. Transition tiles use the section's own before photo
+     (our image) — never a competitor image, never a faked video.
+     Motion stays a dropdown; no credits are added. #}
+  <div class="room-pill-group" data-room-pill-group="framing">
+    <span class="room-control-label">Aspect Ratio</span>
+    <div class="room-pills">
+      <button type="button" data-room-pill="wide" aria-pressed="true">Landscape 16:9</button>
+      <button type="button" data-room-pill="portrait" aria-pressed="false">Portrait 9:16</button>
+    </div>
+    <select data-room-framing hidden><option value="wide" selected>Landscape 16:9</option><option value="portrait">Portrait 9:16</option></select>
+  </div>
+  <div data-room-effect>
+    <span class="room-control-label">Transition</span>
+    <div class="room-transition-tiles" data-room-pill-group="transition">
+      {% for value, label in [('fade','Crossfade'),('wipe','Wipe across'),('cut','Hard cut'),('light','Light sweep'),('drop','Drop reveal'),('bounce','Bounce reveal'),('iris','Iris reveal')] %}
+      <button type="button" class="room-transition-tile" data-room-pill="{{ value }}" aria-pressed="{{ 'true' if value == 'fade' else 'false' }}"><img src="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}" alt="Empty room before the transition" loading="lazy"><span>{{ label }}</span></button>
+      {% endfor %}
+    </div>
+    <select data-room-transition hidden><option value="fade" selected>Crossfade</option><option value="wipe">Wipe across</option><option value="cut">Hard cut</option><option value="light">Light sweep</option><option value="drop">Drop reveal</option><option value="bounce">Bounce reveal</option><option value="iris">Iris reveal</option></select>
+  </div>
+  <div class="room-pill-group" data-room-pill-group="duration">
+    <span class="room-control-label">Duration</span>
+    <div class="room-pills">
+      <button type="button" data-room-pill="4" aria-pressed="false">4 seconds</button>
+      <button type="button" data-room-pill="6" aria-pressed="false">6 seconds</button>
+      <button type="button" data-room-pill="8" aria-pressed="true">8 seconds</button>
+    </div>
+    <select data-room-duration hidden><option value="4">4 seconds</option><option value="6">6 seconds</option><option value="8" selected>8 seconds</option></select>
+  </div>
+  <div class="room-pill-group" data-room-pill-group="quality">
+    <span class="room-control-label">Resolution</span>
+    <div class="room-pills">
+      <button type="button" data-room-pill="720" aria-pressed="true">720p</button>
+      <button type="button" data-room-pill="1080" aria-pressed="false">1080p</button>
+    </div>
+    <select data-room-quality hidden><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+  </div>
   </p>
   <canvas data-room-canvas width="1280" height="720" hidden style="width:100%;max-width:960px;height:auto"
           aria-label="Room animation preview"></canvas>

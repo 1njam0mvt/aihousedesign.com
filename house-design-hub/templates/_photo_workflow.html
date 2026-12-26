@@ -11,7 +11,7 @@
   {% endif %}
   <form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}">
     <p><label>Operation <select name="mode"><option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option><option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option><option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option></select></label></p>
-    <p><label>Reference photo <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label></p>
+    <p><label class="file-pick">Reference photo <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label> <span class="file-pick-name" data-file-name hidden></span></p>
     <p><label>Describe the result <textarea name="prompt" required maxlength="1000" rows="4" cols="44" style="max-width:100%">{{ photo_prompt }}</textarea></label></p>
     <button class="btn">Create image</button>
   </form>

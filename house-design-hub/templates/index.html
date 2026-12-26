@@ -2,6 +2,8 @@
 {% block title %}{{ SITE_NAME }} | Free AI 3D House &amp; Floor Plan Generator{% endblock %}
 {% block desc %}Free AI house design generator: create 2D floor plans, 3D house plans and exterior designs in seconds.
 No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.{% endblock %}
+{# Dec 2026, round 2: tools-v1.css carries the split-FAQ styles used below. #}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
 {% block content %}
 <section class="hero hero-v4 reference-final-hero" aria-label="AI house design and construction preview">
   <div class="hero-v4-backdrop" aria-hidden="true"></div>
@@ -9,7 +11,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     <div class="eyebrow hero-v4-eyebrow"><svg class="ic" aria-hidden="true">
         <use href="#i-home" />
       </svg>YOUR HOME, REIMAGINED</div>
-    <h1><span class="h1-a">Design your</span> <em>dream house</em></h1>
+    <h1><span class="h1-a">Design your</span> <span class="h1-b"><span class="cap-red">dream</span> house</span></h1>
     <p class="lead">From your idea to a 2D plan, 3D model and 4D construction timeline.</p>
     <form class="hero-v4-form" action="{{ url_for('designer') }}" method="get">
       <label class="sr-only" for="heroDesignPrompt">Describe your dream house</label>
@@ -710,13 +712,19 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   </div>
 </section>
 
-<section class="doc">
-  <h2>Frequently asked questions</h2>
-  <div class="faq">
-    {% for q, a in faqs %}<details{% if loop.first %} open{% endif %}>
-      <summary>{{ q }}</summary>
-      <p>{{ a }}</p>
-      </details>{% endfor %}
+<section class="faq-split" aria-labelledby="section-faq">
+  <div class="faq-split-intro">
+    <p class="faq-eyebrow">FAQ</p>
+    <h2 id="section-faq">Frequently asked <span>questions</span></h2>
+    <div class="faq-stuck-card">
+      <p class="faq-stuck-label">Still stuck?</p>
+      <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
+    </div>
+  </div>
+  <div class="faq-split-list">
+    {% for question, answer in faqs %}
+    <details class="faq-item"><summary><span class="faq-num">{{ "%02d" | format(loop.index) }}</span><span class="faq-q">{{ question }}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p>{{ answer }}</p></details>
+    {% endfor %}
   </div>
 </section>
 

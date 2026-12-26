@@ -2,10 +2,16 @@
 {% block title %}{{ p.title }}{% endblock %}
 {% block desc %}{{ p.desc }}{% endblock %}
 {% block ogtype %}{{ 'article' if p.kind == 'guide' else 'website' }}{% endblock %}
+{# Dec 2026, round 2: tools-v1.css carries the split-FAQ and Explore-grid styles used below. #}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
 {% block content %}
 <div class="landing">
     <article class="doc">
-        <h1>{{ p.h1 }}</h1>
+        {# Dec 2026 final design, round 2: two-part header — red eyebrow
+           above a big bold black headline with ONE red keyword (the last
+           word of the page's own H1). #}
+        <p class="section-eyebrow">{{ p.h1|upper }}</p>
+        <h1>{% set _t = p.h1.split(' ') %}{{ ' '.join(_t[:-1]) }}{% if _t|length > 1 %} {% endif %}<span class="cap-red">{{ _t[-1] }}</span></h1>
         <p class="lead">{{ p.lead }}</p>
         <p class="muted">Updated <time datetime="{{ SITE_UPDATED }}">{{ SITE_UPDATED }}</time></p>
         <div class="cta">
@@ -35,24 +41,30 @@
     {% endif %}
 
     {% if p.faqs %}
-    <section class="doc">
-        <h2>Frequently asked questions</h2>
-        <div class="faq">
-            {% for q, a in p.faqs %}<details{% if loop.first %} open{% endif %}>
-                <summary>{{ q }}</summary>
-                <p>{{ a }}</p>
-                </details>{% endfor %}
+    <section class="faq-split" aria-labelledby="section-faq">
+        <div class="faq-split-intro">
+            <p class="faq-eyebrow">FAQ</p>
+            <h2 id="section-faq">Frequently asked <span>questions</span></h2>
+            <div class="faq-stuck-card">
+                <p class="faq-stuck-label">Still stuck?</p>
+                <a class="btn primary" href="{{ designer_url }}">Start designing</a>
+            </div>
+        </div>
+        <div class="faq-split-list">
+            {% for question, answer in p.faqs %}
+            <details class="faq-item"><summary><span class="faq-num">{{ "%02d" | format(loop.index) }}</span><span class="faq-q">{{ question }}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p>{{ answer }}</p></details>
+            {% endfor %}
         </div>
     </section>
     {% endif %}
 
     <section class="doc doc-section">
         <h2>Related pages</h2>
-        <ul class="related">
-            {% for label, path in related %}<li><a href="{{ path }}">{{ label }}</a></li>{% endfor %}
-            <li><a href="{{ url_for('designer') }}">AI house designer</a></li>
-            <li><a href="{{ url_for('gallery') }}">All house designs</a></li>
-        </ul>
+        <div class="explore-grid">
+            {% for label, path in related %}<article class="explore-card"><div><h3>{{ label }}</h3><a href="{{ path }}">Open {{ label }} &rarr;</a></div></article>{% endfor %}
+            <article class="explore-card"><div><h3>AI house designer</h3><a href="{{ url_for('designer') }}">Open AI house designer &rarr;</a></div></article>
+            <article class="explore-card"><div><h3>All house designs</h3><a href="{{ url_for('gallery') }}">Open all house designs &rarr;</a></div></article>
+        </div>
     </section>
 </div>
 {% endblock %}

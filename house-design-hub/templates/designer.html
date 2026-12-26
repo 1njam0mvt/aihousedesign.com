@@ -2,8 +2,11 @@
 {% block title %}AI House Designer: Free Floor Plan and 3D Generator{% endblock %}
 {% block desc %}Describe your plot, bedrooms, floors and style and the AI house designer generates a floor plan, 3D
 model and 4D construction timeline instantly.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
 {% block content %}
-<h1 data-i18n="ai_title">{{ T('ai_title') }}</h1>
+{% set _dt = T('ai_title').split(' ') %}
+<p class="section-eyebrow">{{ T('ai_title')|upper }}</p>
+<h1 class="doc-h1" data-i18n="ai_title">{{ ' '.join(_dt[:-1]) }} <span class="cap-red">{{ _dt[-1] }}</span></h1>
 <div class="designer-layout">
   <section class="panel chat">
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
@@ -46,8 +49,18 @@ model and 4D construction timeline instantly.{% endblock %}
   </section>
 </div>
 <section class="doc" style="margin-top:28px">
-  <h2>AI house designer FAQ</h2>
-  <div class="faq">{% for q, a in faqs %}<details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+  <section class="faq-split">
+    <div class="faq-split-intro">
+      <p class="faq-eyebrow">FAQ</p>
+      <h2>Frequently asked <span>questions</span></h2>
+      <div class="faq-stuck-card"><p class="faq-stuck-label">Still stuck?</p><a class="btn primary" href="{{ url_for('faq') }}">Open the help centre</a></div>
+    </div>
+    <div class="faq-split-list">
+      {% for q, a in faqs %}
+      <details class="faq-item"><summary><span class="faq-num">{{ "%02d"|format(loop.index) }}</span><span class="faq-q">{{ q }}</span><span class="faq-toggle"></span></summary><p>{{ a }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
   <p class="muted">Plans are concepts, not approval drawings. See the <a href="{{ url_for('methodology') }}">methodology</a>.</p>
 </section>
 {% endblock %}

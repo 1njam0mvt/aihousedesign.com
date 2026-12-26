@@ -1,15 +1,21 @@
 {% extends "base.html" %}
 {% block title %}{{ section.title if section else 'Design tools and project resources' }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ section.intro if section else 'Browse floor planning, room design, outdoor layouts, visualization and self-guided design challenges. Find a workflow and open the house design tool that fits it.' }}{% endblock %}
+{# Dec 2026, round 2: tools-v1.css carries the Explore-grid styles used below. #}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
 {% block content %}
 {% if section %}
 <article class="doc">
-  <h1>{{ section.title }}</h1>
+  {# Dec 2026 final design, round 2: two-part header — red eyebrow above a
+     big bold black headline with ONE red keyword (the last word of the
+     section's own title). #}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
+  <h1>{% set _t = section.title.split(' ') %}{{ ' '.join(_t[:-1]) }}{% if _t|length > 1 %} {% endif %}<span class="cap-red">{{ _t[-1] }}</span></h1>
   <p class="lead">{{ section.intro }}</p>
   {% if photo_tasks %}
   <p class="section-eyebrow">{{ section.title|upper }}</p>
   <h2>Photo design tools</h2>
-  <ul>{% for task in photo_tasks %}<li><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">{{ task }}</a></li>{% endfor %}</ul>
+  <div class="explore-grid">{% for task in photo_tasks %}<article class="explore-card"><div><h3>{{ task }}</h3><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">Open {{ task }} &rarr;</a></div></article>{% endfor %}</div>
   {% endif %}
   {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
   {% for heading, description in section.topics %}
@@ -87,7 +93,7 @@
   <p class="section-eyebrow">{{ section.title|upper }}</p>
   <h2>Tools and references</h2>
   <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
-  <ul>{% for label, href in section.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  <div class="explore-grid">{% for label, href in section.links %}<article class="explore-card"><div><h3>{{ label }}</h3><a href="{{ href }}">Open {{ label }} &rarr;</a></div></article>{% endfor %}</div>
   {% endif %}
 </article>
 {% else %}

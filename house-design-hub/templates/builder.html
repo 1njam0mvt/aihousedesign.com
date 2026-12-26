@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}{{ SITE_NAME }} | Free 3D House Builder & PDF Blueprint{% endblock %}
 {% block desc %}Free AI house maker and 3D house builder: pick floors, boundary, furniture, finishes and roof, then download your design as an image or PDF blueprint.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/builder.css') }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/builder.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
 {% block content %}
 <section class="bd" id="builder" aria-labelledby="bdTitle">
   <header class="bd-head">
-    <span class="vh-pill"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Custom Dream House 3D Builder</span>
-    <h1 id="bdTitle">Build your dream house in 3D, then print the blueprint</h1>
+    <p class="section-eyebrow">Custom Dream House 3D Builder</p>
+    <h1 id="bdTitle">Build your dream house in 3D, then print the <span class="cap-red">blueprint</span></h1>
     <p><strong>The 3D house builder is a free tool for designing a house step by step.</strong> Choose a floor layout, add a boundary and furniture, pick marble, wood and paint finishes, set the roof and a sea-view balcony, then download your design as an image or a PDF report with cost allocation.</p>
   </header>
 
@@ -95,9 +95,19 @@
 
 <section class="bd-info" aria-labelledby="bdHow">
   <h2 id="bdHow">How to design a house in 3D, step by step</h2>
-  <ol class="bd-howto">{% for n, t in steps %}<li id="step-{{ loop.index }}"><strong>{{ n }}.</strong> {{ t }}</li>{% endfor %}</ol>
-  <h2>3D house builder FAQ</h2>
-  <div class="faq">{% for q, a in faqs %}<details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+  <ol class="bd-howto">{% for n, t in steps %}<li id="step-{{ loop.index }}"><strong>{{ n }}</strong> {{ t }}</li>{% endfor %}</ol>
+  <section class="faq-split">
+    <div class="faq-split-intro">
+      <p class="faq-eyebrow">FAQ</p>
+      <h2>Frequently asked <span>questions</span></h2>
+      <div class="faq-stuck-card"><p class="faq-stuck-label">Still stuck?</p><a class="btn primary" href="{{ url_for('designer') }}">Start designing</a></div>
+    </div>
+    <div class="faq-split-list">
+      {% for q, a in faqs %}
+      <details class="faq-item"><summary><span class="faq-num">{{ "%02d"|format(loop.index) }}</span><span class="faq-q">{{ q }}</span><span class="faq-toggle"></span></summary><p>{{ a }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
   <p class="bd-fine">Plans are concepts, not approval drawings. See the <a href="{{ url_for('methodology') }}">methodology</a> and <a href="{{ url_for('house_stats') }}">house design statistics</a>.</p>
 </section>
 

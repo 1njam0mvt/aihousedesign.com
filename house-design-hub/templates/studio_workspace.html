@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ title or 'AI Design Studio' }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ summary or 'Open room design, floor plan, CAD, video and 3D concept tools in one design workspace.' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/studio-workspace.css') }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/studio-workspace.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
 {% block content %}
 <div class="studio-shell" data-studio-shell>
   <details class="studio-sidebar">
@@ -20,7 +20,8 @@
   </details>
   <div class="studio-main">
   {% if not active %}
-    <h1>AI Design Studio</h1>
+    <p class="section-eyebrow">AI Design Studio</p>
+    <h1>AI Design <span class="cap-red">Studio</span></h1>
     <p class="lead">Explore {{ studio_tools|length }} tools and workflows for house planning, interior design, 3D, CAD and room videos.</p>
     <section data-section-directory>
       <label hidden>Find a tool <input type="search" data-section-filter autocomplete="off"></label>
@@ -34,7 +35,7 @@
       <ul class="studio-tool-grid">
       {% for href, entry in studio_tools.items() %}
         <li data-tool-category="{{ entry[0] }}"><a href="{{ href }}">
-          <img src="{{ url_for('static', filename='img/' ~ entry[3]) }}" alt="" width="320" height="180" loading="lazy" decoding="async">
+          <img src="{{ url_for('static', filename=(entry[3] if entry[3].startswith('img/') else 'img/' ~ entry[3])) }}" alt="" width="320" height="180" loading="lazy" decoding="async">
           <strong>{{ entry[1] }}</strong>
           <span>{{ entry[0] }}</span>
         </a></li>
@@ -63,7 +64,7 @@
             <label>Floors <input name="floors" type="number" min="1" max="3" placeholder="2"></label>
           </div>
           {% if kind=='model' %}
-          <label>Optional plan image or sketch <input name="sketch" type="file" accept="image/jpeg,image/png,image/webp,image/bmp"></label>
+          <label class="file-pick">Optional plan image or sketch <input name="sketch" type="file" accept="image/jpeg,image/png,image/webp,image/bmp"></label> <span class="file-pick-name" data-file-name hidden></span>
           <p>Use a high-contrast overhead drawing with straight walls. The width above sets its scale. The tool extrudes traced lines into a concept model.</p>
           <label>Mesh density <input name="subdivisions" type="range" min="1" max="12" value="1"></label>
           <label><input type="checkbox" name="pbr"> Metallic PBR finish</label>
@@ -81,7 +82,7 @@
         </form>
         {% elif kind=='cad' %}
         <form data-studio-form>
-          <label>Drawing image <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,application/pdf,.pdf" required></label>
+          <label class="file-pick">Drawing image <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,application/pdf,.pdf" required></label> <span class="file-pick-name" data-file-name hidden></span>
           <label>Full image width (metres) <input name="width" type="number" min=".1" max="1000" step="any" value="12" required></label>
           <fieldset><legend>Line tracing profile</legend>
             <label><input type="radio" name="profile" value="general" checked> General floor plan</label>
@@ -116,7 +117,9 @@
           <button type="button" class="btn" data-studio-tab="history" aria-pressed="false">History</button>
         </div>
         <div data-studio-panel="preview">
-          <h1>{{ title }}</h1>
+          <p class="section-eyebrow">{{ title|upper }}</p>
+          {% set _tw = title.split(' ') %}
+          <h1>{{ ' '.join(_tw[:-1]) }} <span class="cap-red">{{ _tw[-1] }}</span></h1>
           <p class="lead">{{ summary }}</p>
           <p role="status" data-studio-status></p>
           <div data-studio-stage>

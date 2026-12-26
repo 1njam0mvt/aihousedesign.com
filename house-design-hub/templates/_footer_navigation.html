@@ -1,7 +1,7 @@
 {% set columns = [
   ('Interior and furnishing', FEATURE_GROUPS[0][1][:7] + FEATURE_GROUPS[3][1]),
-  ('Floor plans and 3D', FEATURE_GROUPS[2][1][:7]),
-  ('Exterior, rendering and enhancement', FEATURE_GROUPS[1][1] + FEATURE_GROUPS[4][1][:2] + FEATURE_GROUPS[5][1][:1] + FEATURE_GROUPS[6][1][:1] + FEATURE_GROUPS[7][1][:2]),
+  ('Floor plans and 3D', FEATURE_GROUPS[2][1][1:8]),
+  ('Exterior, rendering and enhancement', FEATURE_GROUPS[1][1] + FEATURE_GROUPS[4][1][:2] + FEATURE_GROUPS[5][1][:1] + FEATURE_GROUPS[7][1][:2]),
 ] %}
 {% for heading, links in columns %}
 <nav class="foot-col" aria-label="{{ heading }}">
@@ -19,7 +19,6 @@
     <li><a href="/features">All design tools</a></li>
     <li><a href="/ai-studio">AI Design Studio</a></li>
     <li><a href="/image-to-dxf">Image to DXF / DWG</a></li>
-    <li><a href="/image-to-video">Room photo to video</a></li>
     <li><a href="/solutions">Solutions</a></li>
     {% for label, description, href in RESOURCE_LINKS %}<li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}">{{ label }}</a></li>{% endfor %}
     <li><a href="/pricing">Pricing</a></li>

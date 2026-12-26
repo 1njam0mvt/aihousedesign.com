@@ -16,10 +16,18 @@
     {% endfor %}
     </tbody>
   </table></div>
-  <h2>Frequently asked questions</h2>
-  {% for question, answer in guide.faq %}
-    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
-  {% endfor %}
+  <section class="faq-split">
+    <div class="faq-split-intro">
+      <p class="faq-eyebrow">FAQ</p>
+      <h2>Frequently asked <span>questions</span></h2>
+      <div class="faq-stuck-card"><p class="faq-stuck-label">Still stuck?</p><a class="btn primary" href="/ai-studio">Explore the other Studio tools</a></div>
+    </div>
+    <div class="faq-split-list">
+      {% for question, answer in guide.faq %}
+      <details class="faq-item"><summary><span class="faq-num">{{ "%02d"|format(loop.index) }}</span><span class="faq-q">{{ question }}</span><span class="faq-toggle"></span></summary><p>{{ answer }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
   <p><a href="/ai-studio">Explore the other Studio tools</a></p>
 </article>
 {% endif %}
