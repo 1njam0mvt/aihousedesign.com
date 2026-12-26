@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226l">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226o">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -46,7 +46,7 @@
             <input type="hidden" data-prompt-key="{{ group.id }}" value="{{ group.default }}">
           </p>
 {% elif group.kind == 'notes' %}
-          <p class="panel-field"><label for="wb-{{ group.id }}">{{ group.label }}{% if group.hint %} <span class="hint">{{ group.hint }}</span>{% endif %}</label>
+          <p class="panel-field"{% if group.reveal %} hidden data-reveal-group="{{ group.reveal }}"{% endif %}><label for="wb-{{ group.id }}">{{ group.label }}{% if group.hint %} <span class="hint">{{ group.hint }}</span>{% endif %}</label>
           <textarea id="wb-{{ group.id }}" name="{{ group.id }}" data-prompt-notes rows="3" maxlength="500" placeholder="{{ group.placeholder|default('') }}"></textarea></p>
 {% elif group.kind == 'chips' %}
           <p class="panel-field"><span>{{ group.label }}</span>
@@ -54,6 +54,40 @@
             {% for opt in group.options %}<button type="button" class="btn wb-chip" data-chip-text="{{ opt }}">{{ opt }}</button>{% endfor %}
           </span></p>
           {% if group.enhance_template %}<p class="panel-field"><button type="button" class="btn" data-enhance-prompt data-enhance-template="{{ group.enhance_template }}">Enhance Prompt</button></p>{% endif %}
+{% elif group.kind == 'slider' %}
+          {# Range slider (3D & Visualizations, Dec 2026): Face Count /
+             Rotation Angle. The output shows the formatted value
+             (group.display, e.g. "500,000" or "30°"); the hidden input
+             feeds the prompt. tools-v1.js keeps output + hidden in sync. #}
+          <p class="panel-field"><label for="wb-{{ group.id }}">{{ group.label }}{% if group.hint %} <span class="hint">{{ group.hint }}</span>{% endif %}</label>
+          <span class="wb-slider-row"><input type="range" id="wb-{{ group.id }}" data-slider="{{ group.id }}" data-slider-format="{{ group.format|default('') }}" min="{{ group.min }}" max="{{ group.max }}" step="{{ group.step|default(1) }}" value="{{ group.default }}"><output data-slider-output="{{ group.id }}">{{ group.display|default(group.default) }}</output></span>
+          <input type="hidden" data-prompt-key="{{ group.id }}" value="{{ group.default }}"></p>
+{% elif group.kind == 'text' %}
+          {# Single-line text input (3D Model Generator, Dec 2026): Title*. #}
+          <p class="panel-field"><label for="wb-{{ group.id }}">{{ group.label }}{% if group.required %} *{% endif %}{% if group.hint %} <span class="hint">{{ group.hint }}</span>{% endif %}</label>
+          <input type="text" id="wb-{{ group.id }}" name="{{ group.id }}" data-prompt-key="{{ group.id }}"{% if group.placeholder %} placeholder="{{ group.placeholder }}"{% endif %}{% if group.maxlength %} maxlength="{{ group.maxlength }}"{% endif %} value="{{ group.default|default('') }}"></p>
+{% elif group.kind == 'upload' %}
+          {# Panel upload zone (3D & Visualizations, Dec 2026): a dashed
+             drop zone inside a tab (the Drone tab's Upload Room Image
+             card, the model generator's view uploads). Same upload-box
+             look as the main strip; the file name shows in the zone
+             (tools-v1.js, data-panel-upload). A group with "reveal" stays
+             hidden until its reveal button is pressed. #}
+          <p class="panel-field"{% if group.reveal %} hidden data-reveal-group="{{ group.reveal }}"{% endif %}><span class="upload-field-label">{{ group.label }}{% if group.hint %} <span class="hint">{{ group.hint }}</span>{% endif %}</span>
+          <span class="upload-box" data-upload-box role="button" tabindex="0" aria-label="{{ group.label }} — Choose a file">
+            <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+            <span class="upload-box-text">
+              <span class="upload-box-label">Click to upload or drag and drop</span>
+              <span class="hint">{{ group.accept_hint|default('Images and PDF • Max 50MB') }}</span>
+              <span class="upload-name" data-upload-name hidden></span>
+            </span>
+            <input type="file" class="upload-input" accept="{{ group.accept|default('image/jpeg,image/png,image/webp') }}"{% if group.multiple %} multiple{% endif %} data-panel-upload="{{ group.id }}"{% if group.upload_to %} data-upload-to="{{ group.upload_to }}"{% endif %}>
+          </span></p>
+{% elif group.kind == 'reveal' %}
+          {# Reveal button (3D Model Generator, Dec 2026): "Show More Views
+             (5 more)" — toggles the upload groups that carry the same
+             reveal id (tools-v1.js, data-reveal-toggle). #}
+          <p class="panel-field"><button type="button" class="btn" data-reveal-toggle="{{ group.target }}" aria-expanded="false">{{ group.label }}</button></p>
 {% else %}
           {{ wb_group(group) }}
 {% endif %}
@@ -67,6 +101,45 @@
         <label for="wb-prompt">{% if workbench.prompt_field %}{{ workbench.prompt_field.label }}{% if workbench.prompt_field.hint %} <span class="hint">{{ workbench.prompt_field.hint }}</span>{% endif %}{% else %}Describe the result <span class="hint">Say what to keep first — the openings, the fixed furniture, the floor — then what to change.</span>{% endif %}</label>
         <textarea id="wb-prompt" name="prompt" data-prompt-target required maxlength="1000" rows="4" cols="44" style="max-width:100%"{% if workbench.prompt_field and workbench.prompt_field.placeholder %} placeholder="{{ workbench.prompt_field.placeholder }}"{% endif %}>{{ photo_prompt }}</textarea>
       </p>
+{%- endmacro %}
+{# Before/After cards + Template/Custom toggle, extracted as macros so
+   they can render in whichever tab the page configures
+   (workbench.before_after_tab / template_custom_tab, default first tab)
+   — the image-to-video page puts them in its Transition tab, not the
+   first tab. The pair is the page's one true before/after pair — never
+   a faked match. #}
+{% macro wb_before_after() -%}
+            <div class="wb-before-after" data-before-after>
+              {% for _side in ('before', 'after') %}
+              {% set _ba = workbench.before_after[_side] %}
+              <figure class="wb-ba-card">
+                <img src="{{ url_for('static', filename=_ba.image) }}" alt="{{ _ba.alt }}" loading="lazy">
+                <figcaption>{{ _ba.label }}</figcaption>
+                <span class="wb-ba-actions">
+                  <a href="{{ url_for('static', filename=_ba.image) }}" target="_blank" rel="noopener">Preview</a>
+                  <button type="button" data-trigger-click="{{ _ba.change_target }}">Change Image</button>
+                  <button type="button" data-remove-photo="{{ _side }}">Remove</button>
+                </span>
+              </figure>
+              {% endfor %}
+            </div>
+{%- endmacro %}
+{% macro wb_template_custom() -%}
+            {# Template / Custom toggle (Image to Video, Dec 2026,
+               competitor pattern): Template shows the 7 transition
+               tiles; Custom replaces them with Prompt + Negative Prompt
+               textboxes (room-animation.js toggles the wb-custom-mode
+               class on the tool page). #}
+            <div class="wb-template-toggle" data-template-toggle role="tablist" aria-label="Transition mode">
+              <button type="button" data-template-mode="template" aria-selected="true">Template</button>
+              <button type="button" data-template-mode="custom" aria-selected="false">Custom</button>
+            </div>
+            <div class="wb-custom-panel" data-custom-panel hidden>
+              <p class="panel-field"><label for="wb-custom-prompt">Prompt</label>
+              <textarea id="wb-custom-prompt" rows="3" maxlength="500" placeholder="Describe the animation you want..."></textarea></p>
+              <p class="panel-field"><label for="wb-custom-negative">Negative Prompt</label>
+              <textarea id="wb-custom-negative" rows="3" maxlength="500" placeholder="Describe what you don't want in the animation..."></textarea></p>
+            </div>
 {%- endmacro %}
 {# Model box (Dec 2026, competitor pattern): the bare Model <select> is
    replaced by a box — small-caps MODEL label, selected value bold + grey
@@ -114,13 +187,73 @@
           <input type="hidden" data-prompt-key="count" value="{{ count_sel.options[0] }}">
           {% endif %}
 {%- endmacro %}
+{# Hero below the workbench (Dec 2026 video flow), extracted as a macro
+   so pages that set workbench.hero_first (Virtual Staging: H1 first,
+   like the competitor) can render it ABOVE the panel instead. Same
+   headline, same buttons, same badges; only the position changes. #}
+{% macro wb_hero(wb) -%}
+  <section class="tool-hero" aria-labelledby="wb-hero-title">
+    <div>
+      {# Dec 2026 hero fix: hero_title may carry the <span class="cap-red">
+         for the page's one red keyword — render it |safe. All other
+         hero_titles are plain text, so this is a no-op for them. #}
+      <h1 id="wb-hero-title">{{ wb.hero_title|safe }}</h1>
+      {% if wb.hero_lead %}<p class="lead">{{ wb.hero_lead }}</p>{% endif %}
+      <p class="hero-actions">
+        {% if wb.hero_primary_button %}
+        <a class="btn{% if wb.hero_primary_red %} btn-red{% else %} primary{% endif %}" href="#tool-panel">{{ wb.hero_primary_button }}</a>
+        {% else %}
+        <a class="btn primary" href="#tool-panel">Start Designing →</a>
+        {% endif %}
+        {% if wb.hero_second_button %}
+        <a class="btn" href="{{ wb.hero_second_button[1] }}">{{ wb.hero_second_button[0] }}</a>
+        {% else %}
+        <a class="btn" href="#how-it-works">How It Works</a>
+        {% endif %}
+      </p>
+      {% if wb.badges %}
+      <ul class="hero-checks">
+        {% for badge in wb.badges %}<li>{{ badge }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% if wb.hero_section_video %}
+    {# Hero loop (Image to Video, Dec 2026, competitor pattern): the hero
+       figure is an ANIMATED LOOP of the fireplace room cycling furnished
+       states — the same animate-your-room clip as the preview, muted, no
+       controls (decorative loop; the preview column has the player). #}
+    <figure>
+      <video class="wb-hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ url_for('static', filename=wb.hero_section_video_poster) }}" aria-label="{{ wb.hero_section_video_alt|default(wb.hero_title) }}">
+        <source src="{{ url_for('static', filename=wb.hero_section_video) }}" type="video/mp4">
+      </video>
+    </figure>
+    {% elif wb.hero_image %}
+    {# Dec 2026 hero-dedup fix: the hero below the workbench must NOT repeat
+       the preview photo. On pages without a slider the preview IS hero_image,
+       so those pages carry hero_section_image — a different photo for this
+       figure. Pages with a slider (the eleven sections) leave it unset and
+       keep showing hero_image (the after photo) here, as approved. #}
+    <figure>
+      <img src="{{ url_for('static', filename=wb.hero_section_image or wb.hero_image) }}" alt="{{ wb.hero_section_alt or wb.hero_alt|default(wb.hero_title) }}" loading="lazy">
+    </figure>
+    {% endif %}
+  </section>
+{%- endmacro %}
 {% macro wb_preview() -%}
 {# Preview column (v2): the before/after slider when the page has a true
    pair, otherwise the page's large preview photo. No range input under
    the image — the divider is dragged by the on-image circular handle
-   only (tools-v1.js). No builder-note captions. #}
+   only (tools-v1.js). No builder-note captions.
+   Dec 2026, 3D & Visualizations: pages that set workbench.hero_video
+   show a looping preview VIDEO here instead (the competitor's preview
+   column plays the demo video) — natural aspect, never cropped, muted
+   by default; the Background Music toggle (image-to-video) unmutes it. #}
 <div class="wb-preview-main" data-preview-main>
-  {% if workbench.slider %}
+  {% if workbench.hero_video %}
+  <video class="wb-video-preview" data-hero-video controls autoplay muted loop playsinline preload="metadata" poster="{{ url_for('static', filename=workbench.hero_video_poster) }}" aria-label="{{ workbench.hero_video_alt|default('Preview video') }}">
+    <source src="{{ url_for('static', filename=workbench.hero_video) }}" type="video/mp4">
+  </video>
+  {% elif workbench.slider %}
   <div class="ba-slider" data-ba-slider tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
     <img data-chosen-image src="{{ url_for('static', filename=workbench.slider.before) }}" alt="{{ workbench.slider.before_alt }}">
     <img class="ba-after{{ ' ba-wood' if workbench.slider.wood_tint else '' }}" src="{{ url_for('static', filename=workbench.slider.after) }}" alt="{{ workbench.slider.after_alt }}">
@@ -128,6 +261,16 @@
     <span class="ba-tag after">{{ workbench.slider.after_label|default('After') }}</span>
     <span class="ba-handle" aria-hidden="true"></span>
   </div>
+  {% if workbench.slider_thumbs %}
+  {# View thumbnails (Room Perspective Changer, Dec 2026, competitor
+     pattern): the six house views below the comparison slider. A click
+     swaps the slider's After image to that view (tools-v1.js). #}
+  <div class="wb-slider-thumbs" role="group" aria-label="Views">
+    {% for thumb in workbench.slider_thumbs %}
+    <button type="button" class="wb-slider-thumb" data-slider-thumb="{{ url_for('static', filename=thumb[0]) }}" data-slider-thumb-alt="{{ thumb[2]|default(thumb[1]) }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ url_for('static', filename=thumb[0]) }}" alt="{{ thumb[2]|default(thumb[1]) }}" loading="lazy"><span>{{ thumb[1] }}</span></button>
+    {% endfor %}
+  </div>
+  {% endif %}
   {% else %}
   <figure class="preview-box">
     <img data-chosen-image src="{{ url_for('static', filename=workbench.hero_image) }}" alt="{{ workbench.hero_alt }}">
@@ -137,6 +280,13 @@
 {% if workbench.slider %}
 <figure class="preview-box" data-result-preview hidden>
   <img data-example-after src="{{ url_for('static', filename=workbench.slider.after) }}" alt="{{ workbench.slider.after_alt }}">
+  <figcaption>Worked example — the same scene after the tool runs.</figcaption>
+</figure>
+{% elif workbench.hero_video and workbench.hero_video_poster %}
+{# Video pages have no slider, so the History tab shows the preview
+   video's poster frame as the worked example instead of an empty tab. #}
+<figure class="preview-box" data-result-preview hidden>
+  <img data-example-after src="{{ url_for('static', filename=workbench.hero_video_poster) }}" alt="{{ workbench.hero_video_alt|default('Preview video frame') }}">
   <figcaption>Worked example — the same scene after the tool runs.</figcaption>
 </figure>
 {% endif %}
@@ -207,6 +357,11 @@
                          '/features/tools/furniture-generator': '/ai-furniture-generator', '/features/image-to-video': '/image-to-video'}.get(path) %}
   {% if studio_link and not workbench %}<p><a class="btn" href="{{ studio_link }}">Open split-screen Studio</a></p>{% endif %}
   {% if workbench %}
+  {% if workbench.hero_first and workbench.hero_title %}
+  {# Hero first (Virtual Staging, Dec 2026): H1 above the workbench, like
+     the competitor's staging page. Same hero macro, same content. #}
+  {{ wb_hero(workbench) }}
+  {% endif %}
   <div class="tool-page">
   <section class="tool-panel" id="tool-panel" data-tool-panel aria-labelledby="tool-panel-title">
     <div class="wb-grid">
@@ -226,16 +381,17 @@
         <h2 id="tool-panel-title">{{ workbench.panel_title }}</h2>
     {% if workbench.tabs %}
     {% set first_tab = workbench.tabs[0][0] %}
+    {% set _default_tab = workbench.default_tab|default(first_tab) %}
     <div class="tabs" data-tabs role="tablist" aria-label="Tool options">
       {% for tab in workbench.tabs %}
-      <button type="button" class="tab-btn" data-tab-btn="{{ tab[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if workbench.tab_sync and tab[0] in workbench.tab_sync %} data-sync-select="{{ workbench.tab_sync[tab[0]][0] }}" data-sync-value="{{ workbench.tab_sync[tab[0]][1] }}"{% endif %}>{{ tab[1] }}{% if tab|length > 2 %}<span class="tab-sub">{{ tab[2] }}</span>{% endif %}</button>
+      <button type="button" class="tab-btn" data-tab-btn="{{ tab[0] }}" aria-selected="{{ 'true' if tab[0] == _default_tab else 'false' }}"{% if workbench.tab_sync and tab[0] in workbench.tab_sync %} data-sync-select="{{ workbench.tab_sync[tab[0]][0] }}" data-sync-value="{{ workbench.tab_sync[tab[0]][1] }}"{% endif %}>{{ tab[1] }}{% if tab|length > 2 %}<span class="tab-sub">{{ tab[2] }}</span>{% endif %}</button>
       {% endfor %}
     </div>
     {% endif %}
     {% if workbench.photo_preset %}<form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}" data-prompt-template="{{ workbench.prompt_template }}">{% else %}<div class="wb-noform">{% endif %}
     {% if workbench.tabs %}
       {% for tab in workbench.tabs %}{% set tab_id = tab[0] %}
-      <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if tab_id != _default_tab %} hidden{% endif %}>
             {% if loop.first %}
             {# Upload strip (Dec 2026 rebuild, competitor pattern): a short
                horizontal row, ~56px tall — pink icon square on the left,
@@ -244,32 +400,41 @@
                modal (JS, data-upload-box); the modal's Choose File buttons
                open the native picker. The strip also accepts a dropped
                file. The file name shows under the bold text once chosen. #}
-            <p class="panel-field"><span class="upload-field-label">{{ workbench.upload.label }}</span>
+            {% if workbench.upload %}
+            {% if workbench.upload %}
+          <p class="panel-field"><span class="upload-field-label">{{ workbench.upload.label }}</span>
             <span class="upload-box" data-upload-box role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ workbench.upload.label }} — Choose an image">
               <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
               <span class="upload-box-text">
                 <span class="upload-box-label">Click to upload or drag and drop</span>
-                <span class="hint">JPG, PNG or WebP • Max 50MB</span>
+                <span class="hint">{{ workbench.upload.accept_hint|default('JPG, PNG or WebP • Max 50MB') }}</span>
                 <span class="upload-name" data-upload-name hidden></span>
               </span>
-              <input type="file" id="wb-upload-main" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
+              <input type="file" id="wb-upload-main" class="upload-input" accept="{{ workbench.upload.accept|default('image/jpeg,image/png,image/webp') }}"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
             </span></p>
             <p class="tool-status" data-upload-status hidden></p>
+          {% endif %}
+            {% endif %}
             {% if workbench.floor_plan_link %}
             {# Floor-plan link (also in the tabbed branch: the interior page
                has Design/Edit tabs, so the no-tabs branch below never
                renders for it). Same link as the other room pages. #}
             <p class="wb-floor-plan-link">Have a floor plan? <a href="{{ workbench.floor_plan_link.href }}">{{ workbench.floor_plan_link.label }}</a></p>
             {% endif %}
-            {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_panel_group(group, workbench) }}{% endfor %}
+            {% if workbench.before_after and workbench.before_after_tab|default(first_tab) == first_tab %}{{ wb_before_after() }}{% endif %}
+            {% if workbench.template_custom and workbench.template_custom_tab|default(first_tab) == first_tab %}{{ wb_template_custom() }}{% endif %}
+            {% for group in workbench.groups if group.tab|default(first_tab) == first_tab and not group.shared %}{{ wb_panel_group(group, workbench) }}{% endfor %}
             {% if workbench.toggles %}
             {# Panel toggles in the first tab (Interior Design, Dec 2026):
                same toggle markup as the no-tabs branch — the tabbed branch
                never rendered workbench.toggles before, so Keep Existing
                Furniture would have had nowhere to go. Only pages that set
-               workbench.toggles render this. #}
-            {% for t in workbench.toggles %}
-            <p class="panel-field wb-toggle-row"><label class="wb-toggle"><span class="wb-toggle-text">{{ t.label }}{% if t.hint %} <span class="hint">{{ t.hint }}</span>{% endif %}</span><input type="checkbox" data-prompt-toggle data-toggle-text="{{ t.prompt_text }}"{% if t.default %} checked{% endif %}><span class="wb-toggle-track" aria-hidden="true"><span class="wb-toggle-knob"></span></span></label></p>
+               workbench.toggles render this. Toggles marked shared render
+               below the tab panels instead (see Shared toggles, below) —
+               the competitor's music/timelapse switches are shared across
+               the Transition and Drone tabs. #}
+            {% for t in workbench.toggles if not t.shared %}
+            <p class="panel-field wb-toggle-row"><label class="wb-toggle"><span class="wb-toggle-text">{{ t.label }}{% if t.hint %} <span class="hint">{{ t.hint }}</span>{% endif %}</span><input type="checkbox"{% if t.control %} data-{{ t.control }}{% endif %}{% if t.prompt_text %} data-prompt-toggle data-toggle-text="{{ t.prompt_text }}"{% endif %}{% if t.reveal %} data-reveal-toggle="{{ t.reveal }}"{% endif %}{% if t.default %} checked{% endif %}><span class="wb-toggle-track" aria-hidden="true"><span class="wb-toggle-knob"></span></span></label></p>
             {% endfor %}
             {% endif %}
             {% if workbench.notes %}
@@ -284,7 +449,7 @@
             {% for sel in workbench.selects|default([]) if not sel.shared and sel.id not in ('model', 'aspect') %}
             <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
             <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
-            {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+            {% if sel.no_default %}<option value="" disabled selected>{{ sel.placeholder|default('Choose') }}</option>{% endif %}{% for opt in sel.options %}<option{% if loop.first and not sel.no_default %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
             {% endfor %}
             {% if workbench.photo_preset %}
             <p class="panel-field"><label for="wb-mode">Operation</label>
@@ -303,6 +468,8 @@
             <p><button type="button" class="btn" data-open-modal="choose-image-modal" data-open-tab="examples">Choose an example image</button></p>
             {% endif %}
             {% else %}
+            {% if workbench.before_after and workbench.before_after_tab|default(first_tab) == tab_id %}{{ wb_before_after() }}{% endif %}
+            {% if workbench.template_custom and workbench.template_custom_tab|default(first_tab) == tab_id %}{{ wb_template_custom() }}{% endif %}
             {% if tab_id == 'edit' and workbench.edit_upload %}
             {# Source Image strip in the Edit tab (Interior Design, Dec 2026):
                a second upload strip, mirroring the Design-tab strip. Its
@@ -318,10 +485,10 @@
               <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
               <span class="upload-box-text">
                 <span class="upload-box-label">Click to upload or drag and drop</span>
-                <span class="hint">JPG, PNG or WebP • Max 50MB</span>
+                <span class="hint">{{ workbench.edit_upload.accept_hint|default('JPG, PNG or WebP • Max 50MB') }}</span>
                 <span class="upload-name" data-upload-name hidden></span>
               </span>
-              <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp" data-upload="[data-chosen-image]" data-upload-to="#wb-upload-main" data-status="[data-upload-status]">
+              <input type="file" class="upload-input" accept="{{ workbench.edit_upload.accept|default('image/jpeg,image/png,image/webp') }}" data-upload="[data-chosen-image]" data-upload-to="#wb-upload-main" data-status="[data-upload-status]">
             </span></p>
             {% endif %}
             {% if tab_id == 'edit' and workbench.furniture_upload %}
@@ -348,7 +515,7 @@
               {% endif %}
             </div>
             {% endif %}
-            {% for group in workbench.groups if group.tab|default('') == tab_id %}{{ wb_panel_group(group, workbench) }}{% endfor %}
+            {% for group in workbench.groups if group.tab|default('') == tab_id and not group.shared %}{{ wb_panel_group(group, workbench) }}{% endfor %}
             {% if workbench.prompt_tab and workbench.prompt_tab == tab_id %}{{ wb_prompt_field() }}{% endif %}
             {% if tab_id == 'edit' %}
             <p class="tool-status">Describe the change in the description box {% if workbench.prompt_tab == tab_id %}above{% else %}below the tabs{% endif %} — say what to keep first, then what to change.</p>
@@ -362,10 +529,10 @@
             <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
             <span class="upload-box-text">
               <span class="upload-box-label">Click to upload or drag and drop</span>
-              <span class="hint">JPG, PNG or WebP • Max 50MB</span>
+              <span class="hint">{{ workbench.upload.accept_hint|default('JPG, PNG or WebP • Max 50MB') }}</span>
               <span class="upload-name" data-upload-name hidden></span>
             </span>
-            <input type="file" id="wb-upload-main" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
+            <input type="file" id="wb-upload-main" class="upload-input" accept="{{ workbench.upload.accept|default('image/jpeg,image/png,image/webp') }}"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
           </span></p>
           <p class="tool-status" data-upload-status hidden></p>
           {% if workbench.floor_plan_link %}
@@ -411,7 +578,7 @@
              nothing literal can show. Only pages that set
              workbench.toggles render it. #}
           {% for t in workbench.toggles %}
-          <p class="panel-field wb-toggle-row"><label class="wb-toggle"><span class="wb-toggle-text">{{ t.label }}{% if t.hint %} <span class="hint">{{ t.hint }}</span>{% endif %}</span><input type="checkbox" data-prompt-toggle data-toggle-text="{{ t.prompt_text }}"{% if t.default %} checked{% endif %}><span class="wb-toggle-track" aria-hidden="true"><span class="wb-toggle-knob"></span></span></label></p>
+          <p class="panel-field wb-toggle-row"><label class="wb-toggle"><span class="wb-toggle-text">{{ t.label }}{% if t.hint %} <span class="hint">{{ t.hint }}</span>{% endif %}</span><input type="checkbox"{% if t.control %} data-{{ t.control }}{% endif %}{% if t.prompt_text %} data-prompt-toggle data-toggle-text="{{ t.prompt_text }}"{% endif %}{% if t.reveal %} data-reveal-toggle="{{ t.reveal }}"{% endif %}{% if t.default %} checked{% endif %}><span class="wb-toggle-track" aria-hidden="true"><span class="wb-toggle-knob"></span></span></label></p>
           {% endfor %}
           {% endif %}
           {% if workbench.reference_upload %}
@@ -439,7 +606,7 @@
           {% for sel in workbench.selects|default([]) if sel.id not in ('model', 'ratio', 'count', 'aspect') %}
           <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
           <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
-          {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+          {% if sel.no_default %}<option value="" disabled selected>{{ sel.placeholder|default('Choose') }}</option>{% endif %}{% for opt in sel.options %}<option{% if loop.first and not sel.no_default %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
           {% endfor %}
           {% if workbench.photo_preset %}
           <p class="panel-field"><label for="wb-mode">Operation</label>
@@ -465,7 +632,16 @@
     {% for sel in workbench.selects|default([]) if sel.shared and sel.id not in ('model', 'ratio', 'count') %}
       <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
       <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
-      {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+      {% if sel.no_default %}<option value="" disabled selected>{{ sel.placeholder|default('Choose') }}</option>{% endif %}{% for opt in sel.options %}<option{% if loop.first and not sel.no_default %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+    {% endfor %}
+    {# Shared groups + toggles (Dec 2026, image-to-video pattern): groups
+       and toggles marked shared render once here, below the tab panels,
+       so every tab sees them — the competitor's Resolution, Duration,
+       Background Music and Timelapse controls are shared across the
+       Transition and Drone tabs. #}
+    {% for group in workbench.groups|default([]) if group.shared %}{{ wb_panel_group(group, workbench) }}{% endfor %}
+    {% for t in workbench.toggles|default([]) if t.shared %}
+    <p class="panel-field wb-toggle-row"><label class="wb-toggle"><span class="wb-toggle-text">{{ t.label }}{% if t.hint %} <span class="hint">{{ t.hint }}</span>{% endif %}</span><input type="checkbox"{% if t.control %} data-{{ t.control }}{% endif %}{% if t.prompt_text %} data-prompt-toggle data-toggle-text="{{ t.prompt_text }}"{% endif %}{% if t.reveal %} data-reveal-toggle="{{ t.reveal }}"{% endif %}{% if t.default %} checked{% endif %}><span class="wb-toggle-track" aria-hidden="true"><span class="wb-toggle-knob"></span></span></label></p>
     {% endfor %}
     {% endif %}
     {% set _model_sel = (workbench.selects|default([])|selectattr('id','equalto','model')|list)|first %}
@@ -505,9 +681,19 @@
         </p>
       </div>
     {% else %}
-      {% for btn in workbench.trigger_buttons|default([]) %}
-      <p><button type="button" class="btn{{ ' primary' if btn.primary else '' }}" data-trigger-click="{{ btn.target }}">{{ btn.label }}</button></p>
+      {% if workbench.trigger_buttons %}
+      {# Generate row without a Model box or ratio/count (3D &
+         Visualizations, Dec 2026): the red Generate trigger still pins
+         to the panel bottom inside .wb-submit, so .btn.primary renders
+         red there — same facility, no Model box where the page has none. #}
+      <div class="wb-submit">
+        <p class="wb-generate-row">
+      {% for btn in workbench.trigger_buttons %}
+          <button type="button" class="btn{{ ' primary' if btn.primary else '' }}" data-trigger-click="{{ btn.target }}">{{ btn.label }}</button>
       {% endfor %}
+        </p>
+      </div>
+      {% endif %}
     {% endif %}
     {% endif %}
     {% if workbench.photo_preset %}</form>{% else %}</div>{% endif %}
@@ -582,7 +768,7 @@
       </div>
       {% endif %}
       {% if _count_sel %}
-      <h3 class="wb-modal-section">Number of Images</h3>
+      <h3 class="wb-modal-section">{{ _count_sel.label|default('Number of Images') }}</h3>
       <div class="modal-grid wb-count-grid">
         {% for opt in _count_sel.options %}
         <button type="button" class="wb-pick-tile wb-count-tile" data-pick-count="{{ opt }}" data-value="{{ opt }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ opt }}</button>
@@ -678,7 +864,7 @@
       <div class="wb-preview-col" data-preview-col>
         <div class="wb-preview-tabs" role="tablist" aria-label="Preview">
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
-          {% if workbench.slider %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
+          {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
         {% if workbench.result_pill %}<p class="wb-result-pill"><span>&#10022; {{ workbench.result_pill }} &#10022;</span></p>{% endif %}
         {# Preview heading (Dec 2026, competitor pattern): the preview
@@ -688,13 +874,20 @@
         <div class="wb-preview-head">
           <p class="wb-preview-label">AI-Generated Result</p>
         </div>
+        {# Preview headline (Dec 2026, 3D & Visualizations, competitor
+           pattern): the video pages head the preview column with their own
+           H1 + subhead ("Animate Your Room into a Virtual Tour"), while the
+           benefit headline stays in the hero below — the competitor repeats
+           a near-identical headline in both places too. #}
+        {% if workbench.preview_headline %}<h1 class="wb-preview-headline">{{ workbench.preview_headline }}</h1>{% endif %}
+        {% if workbench.preview_lead %}<p class="wb-preview-lead">{{ workbench.preview_lead }}</p>{% endif %}
         {{ wb_preview() }}
         {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio →</a></p>{% endif %}
         {% if room_animation %}<p class="wb-studio-link"><a class="btn" href="#room-animation">Play the room tour ↓</a></p>{% endif %}
       </div>
     </div>
   </section>
-  {% if workbench.hero_title %}
+  {% if workbench.hero_title and not workbench.hero_first %}
   {# Hero below the workbench (Dec 2026 video flow): the competitor's
      page runs workbench -> hero -> capabilities -> why -> how -> explore
      -> FAQ -> CTA, one smooth scroll. Same headline as the preview
@@ -703,38 +896,7 @@
      red. Buttons: back to the workbench, and down to How It Works (or
      the page's own second button, e.g. the cabinet ideas grid). The
      page's badges render as the green checkmark row. #}
-  <section class="tool-hero" aria-labelledby="wb-hero-title">
-    <div>
-      {# Dec 2026 hero fix: hero_title may carry the <span class="cap-red">
-         for the page's one red keyword — render it |safe. All other
-         hero_titles are plain text, so this is a no-op for them. #}
-      <h1 id="wb-hero-title">{{ workbench.hero_title|safe }}</h1>
-      {% if workbench.hero_lead %}<p class="lead">{{ workbench.hero_lead }}</p>{% endif %}
-      <p class="hero-actions">
-        <a class="btn primary" href="#tool-panel">Start Designing →</a>
-        {% if workbench.hero_second_button %}
-        <a class="btn" href="{{ workbench.hero_second_button[1] }}">{{ workbench.hero_second_button[0] }}</a>
-        {% else %}
-        <a class="btn" href="#how-it-works">How It Works</a>
-        {% endif %}
-      </p>
-      {% if workbench.badges %}
-      <ul class="hero-checks">
-        {% for badge in workbench.badges %}<li>{{ badge }}</li>{% endfor %}
-      </ul>
-      {% endif %}
-    </div>
-    {% if workbench.hero_image %}
-    {# Dec 2026 hero-dedup fix: the hero below the workbench must NOT repeat
-       the preview photo. On pages without a slider the preview IS hero_image,
-       so those pages carry hero_section_image — a different photo for this
-       figure. Pages with a slider (the eleven sections) leave it unset and
-       keep showing hero_image (the after photo) here, as approved. #}
-    <figure>
-      <img src="{{ url_for('static', filename=workbench.hero_section_image or workbench.hero_image) }}" alt="{{ workbench.hero_section_alt or workbench.hero_alt|default(workbench.hero_title) }}" loading="lazy">
-    </figure>
-    {% endif %}
-  </section>
+  {{ wb_hero(workbench) }}
   {% endif %}
   {# Extra before/after pairs (cabinet page, owner-supplied pairs).
      Data-driven: the page's workbench.extra_sliders list, one slider
@@ -774,6 +936,20 @@
   </section>
   {% endfor %}
   {% endif %}
+  {% if workbench.mode_cards %}
+  {# Mode cards (3D & Visualizations, Dec 2026, competitor pattern): the
+     row of mode tabs the competitor shows below the hero (e.g. the model
+     generator's Text / Image / Sketch cards). Text cards only, no heading
+     — the hero above already names the page. Data is
+     workbench.mode_cards: items[{icon, title, body}]. #}
+  <section class="tool-section wb-mode-cards" aria-label="Ways to create">
+    <div class="why-grid">
+      {% for item in workbench.mode_cards['items'] %}
+      <div class="why-card"><span class="customize-icon" aria-hidden="true">{{ item.icon|default('✦') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
   {% if workbench.capabilities %}
   {# Capabilities as alternating text/image rows (Dec 2026, competitor
      pattern): H2, then row 1 text left / image right, row 2 image left
@@ -798,6 +974,7 @@
   <section class="tool-section tool-section-alt{% if workbench.capabilities.row_layout == 'media' %} cap-rows-media{% endif %}" aria-labelledby="wb-cap-title">
     {% if workbench.capabilities.eyebrow %}<p class="cap-eyebrow">{{ workbench.capabilities.eyebrow }}</p>{% endif %}
     <h2 id="wb-cap-title">{{ workbench.capabilities.headline|default(workbench.capabilities.title)|safe }}</h2>
+    {% if workbench.capabilities.lead %}<p class="section-lead">{{ workbench.capabilities.lead }}</p>{% endif %}
     {% set _cap_imgs = workbench.capabilities.images|default([]) %}
     {% if not _cap_imgs %}
     {% set _cap_imgs = [] %}
@@ -878,6 +1055,7 @@
   {% if workbench.why %}
   <section class="tool-section" aria-labelledby="wb-why-title">
     <h2 id="wb-why-title">{{ workbench.why.title }}</h2>
+    {% if workbench.why.lead %}<p class="section-lead">{{ workbench.why.lead }}</p>{% endif %}
     <div class="why-grid">
       {% for item in workbench.why['items'] %}
       {% set _icon = item[2] if item|length > 2 else ['⌂', '◐', '▤', '●', '▦', '✦'][loop.index0 % 6] %}
@@ -889,6 +1067,7 @@
   {% if workbench.steps %}
   <section class="tool-section tool-section-alt" id="how-it-works" aria-labelledby="wb-how-title">
     <h2 id="wb-how-title">{{ workbench.steps.title }}</h2>
+    {% if workbench.steps.lead %}<p class="section-lead">{{ workbench.steps.lead }}</p>{% endif %}
     <ol class="steps">
       {% for heading, body in workbench.steps['items'] %}
       <li><h3>{{ heading }}</h3><p>{{ body }}</p></li>

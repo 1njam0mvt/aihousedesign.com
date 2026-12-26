@@ -190,6 +190,21 @@
   width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center;
   background: #fff; color: var(--hd-green-dark); font-size: 1rem; font-weight: 700; padding: 0;
   border: 1px solid rgba(0,0,0,.15); border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.45); white-space: nowrap; }
+/* Mobile handle arrows (Dec 2026, owner report + comparison shots):
+   on phones the "← →" text glyphs fall back to a thin symbol font —
+   small, grey, shifted off-centre — while desktop renders them big,
+   bold and green. Mobile only: swap the text for an inline SVG of two
+   bold green arrows, geometrically centred, so mobile matches desktop.
+   Desktop CSS above is untouched. */
+@media (max-width: 699px) {
+  .ba-handle::after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2024'%3E%3Cg%20fill='none'%20stroke='%231a4632'%20stroke-width='4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M22%2012H6M12%205l-6%207%206%207'/%3E%3Cpath%20d='M26%2012h16M36%205l6%207-6%207'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 90% auto;
+  }
+}
 .ba-tag { position: absolute; bottom: .75rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
   font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
 .ba-tag.before { left: .75rem; } .ba-tag.after { right: .75rem; }
@@ -759,3 +774,38 @@
 .wb-ratio-grid { grid-template-columns: repeat(5, 1fr); }
 .wb-count-grid { grid-template-columns: repeat(4, 1fr); }
 .wb-ratio-tile, .wb-count-tile { font-weight: 700; }
+
+/* ---- 3D & Visualizations (Dec 2026): video preview, before/after
+   cards, Template/Custom toggle. ---- */
+.wb-video-preview { width: 100%; height: auto; display: block; border-radius: 16px; background: #000; }
+.wb-before-after { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 0 0 1rem; }
+.wb-ba-card { margin: 0; border: 1px solid var(--hd-line); border-radius: 12px; overflow: hidden; background: #fff; }
+.wb-ba-card img { width: 100%; height: auto; display: block; }
+.wb-ba-card figcaption { font-weight: 700; padding: .5rem .7rem .2rem; }
+.wb-ba-actions { display: flex; gap: .6rem; align-items: center; padding: .2rem .7rem .6rem; font-size: .88rem; }
+.wb-ba-actions a { color: var(--hd-green-dark); font-weight: 600; }
+.wb-ba-actions button { border: none; background: none; color: var(--hd-green-dark); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.wb-ba-actions button:hover { text-decoration: underline; }
+.wb-template-toggle { display: flex; gap: .25rem; background: #f1f1f1; padding: .25rem; border-radius: 12px; margin-bottom: 1rem; }
+.wb-template-toggle button { flex: 1; border: none; background: transparent; color: var(--hd-ink); border-radius: 9px; padding: .55rem .5rem; font: inherit; font-weight: 600; cursor: pointer; }
+.wb-template-toggle button[aria-selected="true"] { background: var(--hd-green); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.wb-custom-panel textarea { width: 100%; padding: .55rem .65rem; border: 1px solid var(--hd-line); border-radius: 9px; font: inherit; color: var(--hd-ink); background: #fff; }
+
+/* ---- 3D & Visualizations, crawl round (Dec 2026): preview headline,
+   hero loop video, red hero button, panel sliders. ---- */
+.wb-preview-headline { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: var(--hd-ink); margin: .4rem 0 .35rem; }
+.wb-preview-lead { color: var(--hd-muted); margin: 0 0 .9rem; max-width: 34rem; }
+.wb-hero-video { width: 100%; height: auto; display: block; border-radius: 16px; background: #000; }
+.tool-hero .hero-actions .btn-red { background: #d92d20; border-color: #d92d20; color: #fff; }
+.tool-hero .hero-actions .btn-red:hover { background: #b42318; border-color: #b42318; color: #fff; }
+.wb-slider-row { display: flex; align-items: center; gap: .8rem; }
+.wb-slider-row input[type="range"] { flex: 1; accent-color: var(--hd-green); }
+.wb-slider-row output { font-weight: 700; min-width: 4.5rem; text-align: right; }
+
+/* ---- Preview slider view thumbnails (Room Perspective Changer, Dec 2026):
+   six house-view thumbs below the comparison slider. ---- */
+.wb-slider-thumbs { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+.wb-slider-thumb { border: 2px solid transparent; border-radius: 10px; padding: 0; background: none; cursor: pointer; width: 84px; text-align: center; font: inherit; }
+.wb-slider-thumb[aria-pressed="true"] { border-color: var(--hd-green); }
+.wb-slider-thumb img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.wb-slider-thumb span { display: block; font-size: .78rem; font-weight: 600; padding: .25rem 0; color: var(--hd-ink); }
