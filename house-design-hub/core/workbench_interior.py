@@ -1094,6 +1094,11 @@ WORKBENCH = {
         ],
         "selects": [
             {"id": "model", "label": "Model", "options": ["Basic", "Advanced"]},
+            {"id": "ratio", "label": "Image ratio", "shared": True,
+             # Auto first: the competitor's ratio picker shows Auto
+             # selected. Same 10-option set as cabinet-design, so the
+             # combined ratio+count button renders here too.
+             "options": ["Auto", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "9:21", "2:3", "3:2"]},
         ],
         "modal": {
             "id": "room-type-modal",
@@ -3613,7 +3618,10 @@ WORKBENCH.update({
     },
     "/features/tools/furniture-visualizer": {
         # Own headline (not the competitor's): same promise, our own words.
-        "hero_title": "See furniture in your room before you buy it",
+        # Dec 2026 hero fix: the hero H1 carries the one red keyword
+        # ("furniture", as in the capabilities headline below). Rendered
+        # |safe in site_section.html; app.py strips tags for <title>.
+        "hero_title": "See <span class=\"cap-red\">furniture</span> in your room before you buy it",
         "hero_lead": (
             "Upload a photo of your room, pick the furniture to stage and "
             "a style, and see the pieces placed in your own space — free, "
