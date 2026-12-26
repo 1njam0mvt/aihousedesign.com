@@ -5,9 +5,19 @@
     const download = document.querySelector('#photoDownload');
     let objectUrl;
     function chooseMode() {
-        file.disabled = mode.value === 'generate';
-        file.required = !file.disabled;
-        file.closest('label').hidden = file.disabled;
+        /* Dec 2026 upload fix — the upload box stays enabled in every
+           mode. The old code disabled the file input in "Generate an
+           image" mode (the default) and hid its <label>: a disabled
+           file input ignores input.click(), so clicking the upload
+           strip did nothing on the live site. The input also has no
+           <label> ancestor since the box became a <span>, so
+           file.closest('label') threw here and killed this whole
+           script — the Generate submit handler below never attached.
+           Mode only changes what Generate does with the photo; it
+           never gates uploading. (A photo is still required in the
+           redesign/remove modes, where Generate has nothing to work
+           on without one.) */
+        file.required = mode.value !== 'generate';
     }
     mode.onchange = chooseMode;
     chooseMode();
