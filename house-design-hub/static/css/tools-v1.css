@@ -48,7 +48,7 @@
 .panel-grid { display: grid; gap: 1.25rem; }
 @media (min-width: 860px) { .panel-grid { grid-template-columns: 380px 1fr; } }
 .panel-field { margin: 0 0 1rem; }
-.panel-field > span, .panel-field > label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.panel-field > span, .panel-field > label:not(.wb-toggle) { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
 .panel-field .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
 /* Dec 2026 pop-up gap rule (owner): the option pills in every group sit
    a little apart, like the competitor's (~4-8px both ways: Design Mode
@@ -564,10 +564,10 @@
 .wb-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; cursor: pointer; font-weight: 600; }
 .wb-toggle-text .hint { display: block; font-weight: 400; }
 .wb-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.wb-toggle-track { flex: 0 0 auto; width: 44px; height: 24px; border-radius: 999px; background: #d9d9d9; position: relative; transition: background .2s ease; }
-.wb-toggle-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s ease; }
-.wb-toggle input:checked + .wb-toggle-track { background: var(--hd-green); }
-.wb-toggle input:checked + .wb-toggle-track .wb-toggle-knob { left: 23px; }
+.wb-toggle-track { flex: 0 0 auto; width: 48px; height: 26px; border-radius: 999px; background: #e3e3e3; position: relative; transition: background .2s ease; }
+.wb-toggle-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s ease; }
+.wb-toggle input:checked + .wb-toggle-track { background: #d92d20; }
+.wb-toggle input:checked + .wb-toggle-track .wb-toggle-knob { left: 25px; }
 .wb-toggle input:focus-visible + .wb-toggle-track { outline: 2px solid var(--hd-green); outline-offset: 2px; }
 #wb-notes { width: 100%; box-sizing: border-box; border: 1px solid var(--hd-line); border-radius: 10px; padding: .6rem .7rem; font: inherit; resize: vertical; }
 
