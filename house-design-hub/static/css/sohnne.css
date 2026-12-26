@@ -1819,3 +1819,6 @@ html[data-theme="dark"] .reference-final-hero h1 .cap-red { color: #d92d20 !impo
 .bd-howto{list-style:none;padding-left:0;display:grid;gap:.9rem}
 .bd-howto li{display:flex;align-items:center;gap:.9rem}
 .bd-howto strong{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#2D8A5E;color:#fff!important;font-size:1.15rem;font-weight:800}
+
+/* 3D & Visualizations (Dec 2026): video hover preview in tile popups. */
+.tile-preview-pop video{width:100%;height:auto;display:block;background:#000}
