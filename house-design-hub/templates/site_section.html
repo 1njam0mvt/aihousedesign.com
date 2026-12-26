@@ -401,6 +401,16 @@
   <video class="wb-video-preview" data-hero-video controls autoplay muted loop playsinline preload="metadata" poster="{{ url_for('static', filename=workbench.hero_video_poster) }}" aria-label="{{ workbench.hero_video_alt|default('Preview video') }}">
     <source src="{{ url_for('static', filename=workbench.hero_video) }}" type="video/mp4">
   </video>
+  {% if workbench.example_images %}
+  {# Chosen-photo slot (Dec 27 2026, 3D Showroom): video pages have no
+     slider and no Before image, so a picked example or upload had no
+     [data-chosen-image] target — the pick did nothing visible. This
+     hidden image is that target; tools-v1.js unhides it and hides the
+     video when a photo is chosen, so the photo replaces the clip.
+     Only pages with the modal (example_images) render it — model-gen
+     and walkthrough keep their name-only view uploads. #}
+  <img data-chosen-image data-preview-image src="{{ url_for('static', filename=workbench.hero_video_poster) }}" alt="{{ workbench.hero_video_alt|default('Preview video') }}" hidden>
+  {% endif %}
   {# Day-and-night timelapse grade (Dec 2026): the Timelapse (day and
      night) pills grade the hero preview the way the studio editor
      grades its canvas — a dark-blue wash pulsing over the clip. #}
@@ -1053,7 +1063,10 @@
        strip opens this modal instead of the native picker. Uploads tab:
        "Upload from your device" row with Choose File, then Recent
        Uploads. Designs tab: "Your designs". Examples tab: the page's
-       real example photos as cards. The competitor gates Recent Uploads
+       real example photos as cards. Tab order is Uploads first, Designs
+       second, Examples last (Dec 27 2026: the pop-up opens on Uploads,
+       like the screenshot — it does NOT open straight on Examples).
+       The competitor gates Recent Uploads
        and Your designs behind sign-in ("Sign in to view…" + Log in
        button) — this site has no login and no private accounts, so
        those spots carry a Choose File button instead: same spot, same
@@ -1638,7 +1651,7 @@
 </article>
 {% endblock %}
 {% block scripts %}
-<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227b"></script>
+<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227f"></script>
 {% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}?v=20261226x"></script>{% endif %}
 {% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
 {% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}?v=20261226x"></script>{% endif %}
