@@ -119,21 +119,29 @@
     });
   });
 
-  // ---------- tile hover preview (Dec 2026, round 2) ----------
+  // ---------- tile hover preview (Dec 2026, round 2; modal tiles Dec 2026) ----------
   // Hovering an option/example tile pops up a large preview — the tile's
   // own still image, large, plus its full name — like the transition
   // tiles in the competitor video. Applies to the Furniture Visualizer
-  // example thumbnails and the image-to-video transition tiles. Still
-  // image only; no animation is faked; only our own images are shown.
-  // Modal picker tiles are skipped: a body-level popup renders below
-  // a <dialog>'s top layer. One shared div, positioned near the tile.
+  // example thumbnails, the image-to-video transition tiles, every
+  // Choose-modal option tile (design style, room type, space type,
+  // lighting, kitchen elements, ...), and the inline panel tile grids
+  // (Living Room Style, landscape / backyard styles, paint colours —
+  // the "tiles" option groups, rendered as .opt-grid.opt-tiles).
+  // Still image only; no animation is faked; only our own images are shown.
+  // Modal tiles live inside a <dialog> (top layer): a body-level popup
+  // would render BELOW the dialog, so the shared div is appended inside
+  // the tile's own dialog when there is one — it then paints in the top
+  // layer, above the dialog content. Tiles without an image (Model /
+  // ratio / count tiles, label-only lighting tiles) show nothing.
+  // One shared div, positioned near the tile.
   (function () {
     var pop = null;
     function hide() { if (pop) { pop.remove(); pop = null; } }
     function show(tile) {
       var img = tile.querySelector('img');
       if (!img || !img.getAttribute('src')) { return; }
-      var nameEl = tile.querySelector('figcaption') || tile.querySelector('span:last-child');
+      var nameEl = tile.querySelector('figcaption') || tile.querySelector('span:not(.wb-pick-sub)') || tile.querySelector('span:last-child');
       var name = nameEl ? nameEl.textContent.trim() : (img.getAttribute('alt') || '');
       if (!name) { return; }
       hide();
@@ -144,7 +152,8 @@
       var popName = document.createElement('span');
       popName.textContent = name;
       pop.appendChild(popImg); pop.appendChild(popName);
-      document.body.appendChild(pop);
+      var host = tile.closest('dialog') || document.body;
+      host.appendChild(pop);
       var rect = tile.getBoundingClientRect();
       var w = 235, h = pop.offsetHeight || 255;
       var left = rect.left + rect.width / 2 - w / 2;
@@ -154,7 +163,7 @@
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
     }
-    document.querySelectorAll('.wb-furniture-thumbs figure, .room-transition-tile').forEach(function (tile) {
+    document.querySelectorAll('.wb-furniture-thumbs figure, .room-transition-tile, .tool-modal .wb-pick-tile, .opt-grid.opt-tiles .wb-color-tile').forEach(function (tile) {
       tile.addEventListener('mouseenter', function () { show(tile); });
       tile.addEventListener('mouseleave', hide);
     });
