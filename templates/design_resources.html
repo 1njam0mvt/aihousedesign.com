@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title if section else 'Design tools and project resources' }} | {{ SITE_NAME }}{% endblock %}
+{% block desc %}{{ section.intro if section else 'Browse floor planning, room design, outdoor layouts, visualization and self-guided design challenges. Find a workflow and open the house design tool that fits it.' }}{% endblock %}
+{# Dec 2026, round 2: tools-v1.css carries the Explore-grid styles used below. #}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226p">{% endblock %}
+{% block content %}
+{% if section %}
+<article class="doc">
+  {# Dec 2026 final design, round 2: two-part header — red eyebrow above a
+     big bold black headline with ONE red keyword (the last word of the
+     section's own title). #}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
+  {# Dec 2026 hero fix: single-word titles render entirely black — see site_section.html. #}
+  <h1>{% set _t = section.title.split(' ') %}{% if _t|length > 1 %}{{ ' '.join(_t[:-1]) }} <span class="cap-red">{{ _t[-1] }}</span>{% else %}{{ section.title }}{% endif %}</h1>
+  <p class="lead">{{ section.intro }}</p>
+  {% if photo_tasks %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
+  <h2>Photo design tools</h2>
+  <div class="explore-grid">{% for task in photo_tasks %}<article class="explore-card"><div><h3>{{ task }}</h3><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">Open {{ task }} <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>{% endfor %}</div>
+  {% endif %}
+  {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
+  {% for heading, description in section.topics %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
+  <h2{% if slug == 'visualization' and loop.index == 3 %} id="video-planning"{% elif slug == 'access' and loop.index == 2 %} id="pricing"{% endif %}>{{ heading }}</h2>
+  <p>{{ description }}</p>
+  {% if slug == 'challenges' and not loop.last %}
+  <p><a href="{{ url_for('designer', prompt=description) }}">Start this brief in the designer</a></p>
+  {% endif %}
+  {% endfor %}
+  {% for heading, description in search_guides %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
+  <h2>{{ heading }}</h2>
+  <p>{{ description }}</p>
+  {% endfor %}
+  {% for lang, direction, heading, description in language_guides %}
+  <section lang="{{ lang }}" dir="{{ direction }}" class="doc-section">
+    <p class="section-eyebrow">{{ section.title|upper }}</p>
+    <h2>{{ heading }}</h2>
+    <p>{{ description }}</p>
+  </section>
+  {% endfor %}
+  {% if slug == 'interiors' %}
+  <section aria-labelledby="interior-design-workflow" class="doc-section">
+    <p class="section-eyebrow">{{ section.title|upper }}</p>
+    <h2 id="interior-design-workflow">AI interior design from a room photo</h2>
+    <p>{{ interior_page.summary }}</p>
+    <figure>
+      <img src="{{ url_for('static', filename='img/features/interior-design-after-768.webp') }}"
+           width="768" height="512" loading="lazy" alt="Japandi living room concept with a sage sofa and oak furniture" style="max-width:100%;height:auto">
+      <figcaption>AI-generated interior concept. Check furniture and opening dimensions on your measured drawing.</figcaption>
+    </figure>
+    {% for heading, body in interior_page.sections %}
+    <h3>{{ heading }}</h3><p>{{ body }}</p>
+    {% endfor %}
+      <h3>Interior reference examples</h3>
+    {% for filename, alt, caption, size in interior_references %}
+    <figure>
+      <img src="{{ url_for('static', filename='img/real-photos/' ~ filename) }}" width="{{ size[0] }}" height="{{ size[1] }}"
+           loading="lazy" decoding="async" alt="{{ alt }}" style="max-width:100%;height:auto">
+      <figcaption>{{ caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  <p><a href="{{ interior_page.action[1] }}">{{ interior_page.action[0] }}</a></p>
+  </section>
+  {% elif detail_page and slug not in ('solutions', 'comparisons') %}
+  <section aria-labelledby="expanded-workflow" class="doc-section">
+    <p class="section-eyebrow">{{ section.title|upper }}</p>
+    <h2 id="expanded-workflow">{{ detail_page.title }}</h2>
+    <p>{{ detail_page.summary }} <a href="{{ detail_path }}">Read the expanded guide</a></p>
+  </section>
+  {% endif %}
+  {% if slug == 'solutions' %}
+  {% for id, label, description, href in SOLUTIONS %}
+  <p class="section-eyebrow">Solutions</p>
+  <h2 id="{{ id }}">{{ label }}</h2><p>{{ description }}</p>
+  {% set solution = SECTION_NAV.PAGES.get(SECTION_NAV.SOLUTION_DESTINATIONS[id]) %}
+  {% if solution %}
+  {% for heading, body in solution.sections %}<h3>{{ heading }}</h3><p>{{ body }}</p>{% endfor %}
+  {% endif %}
+  {% set example = solution_examples.get(id) %}
+  {% if example %}
+  <p><a href="{{ url_for('design', design_id=example.id) }}">Open catalogue example {{ example.id }}</a>.
+    {{ example.w }} ? {{ example.d }} ft plot, {{ example.beds }} bedrooms, {{ example.floors }} {{ 'storey' if example.floors == 1 else 'storeys' }}.
+    The concept has {{ '{:,}'.format(example.built_area) }} sq ft of estimated built area. Open it to compare the labelled floor plan, 3D model, and front elevation.</p>
+  {% endif %}
+  <p><a href="{{ href }}">Open workflow</a></p>
+  {% endfor %}
+  {% elif slug == 'comparisons' %}
+  {% for label, description, href in COMPARISONS %}
+  <p class="section-eyebrow">Comparisons</p>
+  <h2 id="{{ label|lower }}">AI House Design vs {{ label }}</h2><p>{{ description }}</p><p><a href="{{ href }}">Explore the related workflow</a></p>
+  {% endfor %}
+  {% else %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
+  <h2>Tools and references</h2>
+  <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
+  <div class="explore-grid">{% for label, href in section.links %}<article class="explore-card"><div><h3>{{ label }}</h3><a href="{{ href }}">Open {{ label }} <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>{% endfor %}</div>
+  {% endif %}
+</article>
+{% else %}
+<div class="design-resources-hub">
+  <p class="section-eyebrow">Design resources</p>
+  <h1 class="doc-h1">Design tools and project <span class="cap-red">resources</span></h1>
+</div>
+<p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
+<p class="lead">Choose the part of your project you’re working on to find planning steps, examples and tools.</p>
+<div class="design-directory">{% include "_design_directory.html" %}</div>
+<section class="doc doc-section" aria-labelledby="feature-directory-title">
+  <p class="section-eyebrow">Design resources</p>
+  <h2 id="feature-directory-title">All features</h2>
+  {% for category, links in FEATURE_GROUPS %}
+  <h3>{{ category }}</h3>
+  <ul>{% for label, href in links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
