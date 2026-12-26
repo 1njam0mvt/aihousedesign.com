@@ -1244,6 +1244,15 @@ h2.underline::after {
     color: var(--ds-ink)
 }
 
+/* Design-resources hub directory cards (owner 26 Dec 2026): the card titles
+   ("Floor plans and CAD preparation", "Photo enhancement and restoration")
+   were the last serif headings on the hub. Scoped to .design-directory so
+   the homepage's identical .explore-card titles are NOT touched. */
+.design-directory .explore-card strong {
+    font-family: var(--ds-sans);
+    font-weight: 700;
+}
+
 .explore-card span {
     color: var(--ds-ink-2)
 }
@@ -1604,8 +1613,111 @@ html[data-theme="dark"] body :is(.btn.primary,.btn-primary,.ce-save button){bord
 html body :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #4A7CFF;outline-offset:2px}
 @media (max-width:767px){html body :is(.btn,.ce-btns3 button,.ce-save button,.studio-filters button,.studio-output-tabs button,select){min-height:44px}}
 /* estimator overrides (beats older id/!important rules) */
-html body #cost-estimator{padding-inline:1rem}
-html body #ceForm .ce-btns3 button{border-radius:9999px!important}
+html body #cost-estimator{padding-inline:1rem}html body #ceForm .ce-btns3 button{border-radius:9999px!important}
 html body #ceForm .ce-btns3 button[aria-pressed="true"]{background:#C8F5C8!important;color:#14452f!important;border-color:#2D8A5E!important}
 html body #cost-estimator #ceSave{border-radius:.75rem}
 html[data-theme="dark"] body #cost-estimator #ceSave{border-radius:9999px;background:linear-gradient(90deg,#fff 70%,#ffe9d6)!important;color:#0A0A0F!important}
+
+/* ==========================================================================
+   New format (owner 26 Dec 2026): content-section headings.
+   The old editorial serif headings, and the plain single line of text
+   sitting between two sections, looked unprofessional when scrolling up.
+   Content headings are now bold sans-serif ("R1": bigger, simpler, bolder),
+   and section headings get a two-part treatment: a small red label
+   (eyebrow) with the page/section name above a big bold black headline.
+   Scope is deliberately narrow so tool/workbench pages (tools-v1.css),
+   the FAQ split, the header/footer brand, cards and the homepage are NOT
+   touched: only article.doc content pages, the section-guide intro, and
+   sections explicitly marked .doc-section.
+   ========================================================================== */
+.doc .section-eyebrow {
+    font-family: var(--ds-sans) !important;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #d92d20;
+    margin: 0 0 .5rem;
+} /* Scoped .doc (26 Dec 2026): the bare .section-eyebrow rule lost to style.css ".doc p" (0,1,1), so the label rendered ink-black (#1A1A1A) instead of red — same cause as .cap-eyebrow. Every use sits inside a .doc ancestor. */
+
+/* Page titles on content-article pages (guides, resources, info, landing). */
+article.doc:not(.section-guide):not(.studio-guide):not(#planStudio) > h1 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 800 !important;
+    color: var(--ds-ink);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+}
+
+/* Section headings on content-article pages. */
+article.doc:not(.section-guide):not(.studio-guide):not(#planStudio) h2 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 800 !important;
+    color: var(--ds-ink);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    line-height: 1.25;
+}
+
+article.doc:not(.section-guide):not(.studio-guide):not(#planStudio) h3 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 700 !important;
+    color: var(--ds-ink);
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+/* Guides hub cards: card titles stay small, just sans + bold. */
+.landing .guide-card h2 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 700 !important;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+/* Section-guide hero title (non-workbench pages only: this header is not
+   rendered on workbench pages). */
+article.section-guide > header.section-guide-intro h1 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 800 !important;
+    color: var(--ds-ink);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+}
+
+/* Two-part section headings: .doc-section is added only on non-workbench
+   pages (template guard), plus the topic page and landing "Related pages".
+   The headline sits tight under its red eyebrow label. */
+section.doc-section > h2 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 800 !important;
+    color: var(--ds-ink);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+section.doc-section h3 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 700 !important;
+    color: var(--ds-ink);
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+/* Landing/guide pages (owner 26 Dec 2026): plain section headings outside
+   the article — "Frequently asked questions" and "Sample designs" on the
+   /resources/guides/* pages — were the last serif H2s there. */
+.landing > section > h2 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 800 !important;
+    color: var(--ds-ink);
+}
+
+/* Standalone page titles given the new format in their template. */
+.doc-h1 {
+    font-family: var(--ds-sans) !important;
+    font-weight: 800 !important;
+    color: var(--ds-ink);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+}

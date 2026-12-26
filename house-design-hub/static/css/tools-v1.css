@@ -23,7 +23,7 @@
 .tool-hero figure img { width: 100%; height: auto; border-radius: 14px; display: block; }
 .tool-hero figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .4rem; }
 .promo-label { background: var(--hd-green); color: #fff; border-radius: 999px; padding: .25rem .7rem; font-size: .85rem; font-weight: 600; }
-.badge-row { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .9rem 0 0; padding: 0; }
+.badge-row { display: flex; flex-wrap: wrap; gap: .8rem .65rem; list-style: none; margin: .9rem 0 0; padding: 0; }
 .badge-row li { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 999px;
   padding: .3rem .75rem; font-size: .85rem; font-weight: 600; color: var(--hd-green-dark); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
@@ -50,23 +50,37 @@
 .panel-field { margin: 0 0 1rem; }
 .panel-field > span, .panel-field > label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
 .panel-field .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
-.opt-grid { display: flex; flex-wrap: wrap; gap: .45rem; }
+/* Dec 2026 pop-up gap rule (owner): the option pills in every group sit
+   a little apart, like the competitor's (~4-8px both ways: Design Mode
+   tiles ~8px, Material pills ~4-5px) — the old live CSS had no gap rule
+   at all, so the pill rows nearly touched (vertical gap ~2px in the
+   owner's Room Type screenshot). gap here sets BOTH the column gap and
+   the row gap; small gap only, pill sizes unchanged. Shared rule, so
+   every option group on every tool page gets it, pills and tiles alike. */
+.opt-grid { display: flex; flex-wrap: wrap; gap: .8rem .65rem; }
 .opt-btn { border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 999px;
   padding: .42rem .8rem; font-size: .92rem; cursor: pointer; }
 .opt-btn[aria-pressed="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
 .opt-btn:hover { border-color: var(--hd-green); }
+/* Dec 2026 cabinet pattern — Custom-tab prompt chips: small pills that
+   insert their text into the Describe box (tools-v1.js), plus the
+   Enhance Prompt button below them. */
+.wb-chips { display: flex; flex-wrap: wrap; gap: .8rem .65rem; margin-top: .4rem; }
+.wb-chip { border-radius: 999px; padding: .42rem .8rem; font-size: .92rem; }
 .panel-field select, .panel-field input[type="text"], .panel-field textarea {
   width: 100%; padding: .55rem .65rem; border: 1px solid var(--hd-line); border-radius: 9px; font: inherit; color: var(--hd-ink); background: #fff; }
 .panel-field textarea { min-height: 5.5rem; resize: vertical; }
-.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
-/* Dec 2026 clean-image swap: the Design/Edit tabs are two side-by-side
-   cards (title + subtitle), like the competitor workbench — green when
-   selected, in our theme. .tab-sub is the second line ("Transform your
-   space" / "Make specific changes"). */
-.tab-btn { flex: 1; text-align: left; border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 10px;
+/* Dec 2026 boxed panel (owner, 2026-12-26 01:05 IST): the tabs are a
+   segmented control inside the panel card — a grey container holding
+   both tabs, active tab green (brand). The old side-by-side bordered
+   cards read as separate boxes; the segmented pair reads as one
+   control. .tab-sub is the second line ("Transform your space" /
+   "Make specific changes") where a tab carries one. */
+.tabs { display: flex; gap: .25rem; margin-bottom: 1rem; background: #f1f1f1; padding: .25rem; border-radius: 12px; }
+.tab-btn { flex: 1; text-align: left; border: none; background: transparent; color: var(--hd-ink); border-radius: 9px;
   padding: .6rem .75rem; font-weight: 700; cursor: pointer; }
 .tab-btn .tab-sub { display: block; font-size: .82rem; font-weight: 400; color: var(--hd-muted); margin-top: .1rem; }
-.tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .tab-btn[aria-selected="true"] .tab-sub { color: rgba(255,255,255,.85); }
 .tab-panel[hidden] { display: none; }
 .tool-status { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 10px;
@@ -74,17 +88,68 @@
 .tool-status strong { color: var(--hd-green-dark); }
 .preview-box { border: 1px dashed var(--hd-dash); border-radius: 16px; padding: .75rem; background: #fff; margin: 0; }
 
-/* Dec 2026 upload fix: the native file input alone did not reliably open
-   the picker for the owner, so the upload is now a visible dashed box with
-   a real button. Clicking anywhere on the box opens the picker via JS;
-   the input itself is visually hidden (never display:none, so the
+/* Dec 2026 upload rebuild (owner, from the competitor screenshots): the
+   strip is a short horizontal row, ~56px tall at a ~320px panel (the old
+   centred box was ~196px tall, 4:3) — pink icon square on the LEFT, bold
+   text + formats beside it, per-page label above the strip. Clicking the
+   strip opens the "Choose an Image" modal (JS, data-upload-box); the
+   modal's Choose File buttons open the native picker. The strip also
+   accepts a dropped file (JS drop handler, .dragging state). The native
+   input itself is visually hidden (never display:none, so the
    programmatic click still counts as a user gesture). */
-.upload-box { display: block; border: 1px dashed var(--hd-dash); border-radius: 12px; padding: .9rem; background: var(--hd-cream); cursor: pointer; text-align: center; }
-.upload-box-label { display: block; font-weight: 600; margin-bottom: .55rem; }
-.upload-box .upload-btn { margin: .1rem 0 .45rem; }
-.upload-box .hint { display: block; }
-.upload-name { display: block; margin-top: .45rem; font-size: .85rem; color: var(--hd-muted); }
+.upload-field-label { display: block; font-weight: 700; margin-bottom: .45rem; }
+.upload-box { display: flex; align-items: center; gap: .7rem; border: 2px dashed var(--hd-dash); border-radius: 12px; padding: .55rem .8rem; background: var(--hd-cream); cursor: pointer; text-align: left; min-height: 56px; }
+.upload-box:hover, .upload-box.dragging { border-color: var(--hd-green); background: #fff; }
+.upload-box:focus-visible { outline: 2px solid var(--hd-green); outline-offset: 2px; }
+.upload-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(217,45,32,.08); color: #d92d20; }
+.upload-icon svg { width: 22px; height: 22px; }
+.upload-box-text { flex: 1 1 auto; min-width: 0; }
+.upload-box-label { display: block; font-weight: 700; font-size: .98rem; }
+.upload-box .hint { display: block; color: var(--hd-muted); font-size: .88rem; }
+.upload-name { display: block; margin-top: .15rem; font-size: .85rem; font-weight: 600; color: var(--hd-green-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-name[hidden], .wb-modal-panel[hidden] { display: none; }
 .upload-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+/* "Choose an Image" modal (Dec 2026, competitor pattern): title +
+   subtitle, red-circle X, three tabs, upload row, empty states, example
+   grid, footer note. The competitor gates Recent Uploads / Your designs
+   behind sign-in — this site has no login and no private accounts, so
+   those spots carry a Choose File button instead (same spot, same
+   action as the row above); there is no sign-in text or Log in button
+   anywhere in the upload flow. */
+.wb-choose-image { max-width: 680px; }
+.wb-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.wb-modal-head h2 { margin: 0; }
+.wb-modal-sub { color: var(--hd-muted); margin: .25rem 0 0; }
+.wb-modal-x { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #d92d20; background: #fff; color: #d92d20; cursor: pointer; padding: 0; }
+.wb-modal-x svg { width: 16px; height: 16px; }
+.wb-modal-x:hover { background: rgba(217,45,32,.08); }
+/* Dec 2026 pop-up gap rule (owner): the option tabs in a pop-up sit a
+   little apart, like the competitor's — the three tab buttons touched
+   edge to edge before. Small gap only; tab sizes unchanged. */
+.wb-modal-tabs { display: flex; gap: .8rem .65rem; border-bottom: 1px solid var(--hd-line); margin-top: 1rem; }
+.wb-modal-tab { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--hd-muted); font-weight: 600; padding: .65rem .25rem; cursor: pointer; margin-bottom: -1px; }
+.wb-modal-tab svg { width: 16px; height: 16px; }
+.wb-modal-tab[aria-selected="true"] { color: #d92d20; border-bottom-color: #d92d20; }
+.wb-modal-panel { padding-top: 1rem; }
+.wb-upload-row { display: flex; align-items: center; gap: .8rem; border: 1px solid var(--hd-line); border-radius: 12px; padding: .8rem .9rem; background: #fff; }
+.wb-upload-row-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hd-line); color: #d92d20; }
+.wb-upload-row-icon svg { width: 20px; height: 20px; }
+.wb-upload-row-text { flex: 1 1 auto; min-width: 0; }
+.wb-upload-row-text strong { display: block; }
+.wb-upload-row-text .hint { display: block; color: var(--hd-muted); font-size: .88rem; }
+.btn.wb-choose-file { flex: 0 0 auto; border: 1.5px solid #d92d20; color: #d92d20; background: #fff; border-radius: 999px; padding: .45rem 1.1rem; font-weight: 700; cursor: pointer; }
+.btn.wb-choose-file:hover { background: rgba(217,45,32,.08); }
+.wb-modal-section { font-size: 1rem; font-weight: 700; margin: 1.1rem 0 .6rem; }
+.wb-examples-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.1rem 0 .6rem; }
+.wb-examples-head .wb-modal-section { margin: 0; }
+.wb-modal-empty { text-align: center; padding: 1.6rem 1rem 1.2rem; }
+.wb-modal-empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--hd-line); color: var(--hd-muted); margin-bottom: .8rem; }
+.wb-modal-empty-icon svg { width: 28px; height: 28px; }
+.wb-modal-empty-title { font-weight: 700; margin: 0 0 .25rem; }
+.wb-modal-empty .hint { margin: 0 0 1rem; color: var(--hd-muted); }
+.wb-modal-foot { display: flex; align-items: center; gap: .45rem; border-top: 1px solid var(--hd-line); margin: 1.1rem 0 0; padding-top: .8rem; color: var(--hd-muted); font-size: .9rem; }
+.wb-modal-foot .wb-foot-icon { display: inline-flex; color: #d92d20; }
+.wb-modal-foot .wb-foot-icon svg { width: 16px; height: 16px; }
 /* Dec 2026 preview-fit fix — the preview-box image must never show a
    black background: the old #1A1A1A showed as letterbox bars above and
    below the photo whenever the frame was taller than the image (e.g. the
@@ -92,7 +157,7 @@
    no background shows at all. */
 .preview-box img, .preview-box canvas, .preview-box video { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; transition: opacity .5s ease; }
 .preview-box figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .45rem; }
-.qa-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+.qa-row { display: flex; flex-wrap: wrap; gap: .8rem .65rem; margin-top: .6rem; }
 
 /* Before / after drag slider — SMOOTH transitions.
    The reveal eases (0.5s, ease-out cubic) when the position changes via the
@@ -131,14 +196,14 @@
 /* Mini sliders in idea cards (cabinet page, Dec 2026, competitor pattern):
    the pills sit at the TOP corners of the image instead of the bottom. */
 .ba-slider.ba-top-tags .ba-tag { top: .75rem; bottom: auto; }
-.tool-section { margin: 0 0 2.25rem; }
+.tool-section { margin: 0 0 1.25rem; } /* Section-to-section gap reduced 26 Dec 2026 (was 2.25rem) — owner: too much empty space between sections. */
 /* Dec 2026 look pass — alternating section backgrounds: the competitor
    alternates white and light-grey section bands. Grey sections bleed
    16px past the article column (the .wrap gutter) so the band reads
    full-width on mobile, and their content stays aligned with the
    white sections. Applied in the template (capabilities / how-it-works
    / explore), so the alternation stays white, grey, white, grey… */
-.tool-section.tool-section-alt { background: var(--hd-warm); margin: 0 -16px 2.25rem; padding: 2rem 16px; }
+.tool-section.tool-section-alt { background: var(--hd-warm); margin: 0 -16px 1.25rem; padding: 1.25rem 16px; } /* Gap reduced 26 Dec 2026 (was margin 2.25rem, padding 2rem). */
 .tool-section > h2 { font-family: var(--hd-sans); font-size: clamp(1.55rem, 3vw, 1.9rem); font-weight: 800 !important; letter-spacing: -.01em; margin-bottom: .4rem; color: var(--hd-ink); }
 .tool-section > .section-lead { color: var(--hd-muted); max-width: 46rem; }
 .cap-grid, .why-grid { display: grid; gap: .9rem; margin-top: 1rem; }
@@ -156,19 +221,23 @@
    square, our green). The glyph is a plain text character, not an emoji. */
 .customize-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 10px;
   background: #EAF3ED; color: var(--hd-green-dark); font-size: 1.35rem; font-weight: 700; margin-bottom: .6rem; }
-.cap-card h3, .why-card h3 { font-family: var(--hd-sans); margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700 !important; color: var(--hd-ink); }
-.cap-card p, .why-card p { margin: 0; color: var(--hd-muted); font-size: .96rem; }
+.cap-card h3, .why-card h3 { font-family: var(--hd-sans); margin: 0 0 .35rem; font-size: clamp(1.3rem, 2.2vw, 1.5rem); font-weight: 800 !important; line-height: 1.25; color: var(--hd-ink); }
+.cap-card p, .why-card p { margin: 0; color: var(--hd-ink); font-size: clamp(1rem, 1.4vw, 1.05rem); line-height: 1.65; }
 .steps { counter-reset: step; display: grid; gap: .9rem; margin-top: 1rem; padding: 0; list-style: none; }
 @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-/* Dec 2026 look pass — how-it-works: no cards, no borders, plain text
-   with solid green numbered circles (our theme green, not the
-   competitor's red). */
-.steps li { border: none; background: transparent; padding: 0; }
-.steps li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center;
-  width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.05rem; font-weight: 800; margin-bottom: .5rem; }
+/* Dec 2026 look pass — how-it-works: no cards, no borders, plain text.
+   26 Dec 2026, owner: copy the competitor's How it works section exactly
+   (centred steps, 48px circles above each heading, plain white background),
+   ONLY difference: the 1-2-3 circles are GREEN (our theme), not the
+   competitor's red. Section background is plain white — no tinted band. */
+#how-it-works { background: #fff; }
+#wb-how-title { text-align: center; font-size: 2.25rem; } /* Competitor's How it works heading is centred, ~36px; ours was left-aligned at the base ~25-30px. Section position on the page is unchanged. */
+.steps li { border: none; background: transparent; padding: 0; text-align: center; }
+.steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.25rem; font-weight: 800; margin: 0 auto .75rem; }
 .steps h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-weight: 700 !important; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
 .explore-grid { display: grid; gap: .9rem; margin-top: 1rem; }
-@media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } } /* 26 Dec 2026: auto-fit so 4-card pages (13) and 11-card cabinet fill the row — the old repeat(3,1fr) left 1 card + 2 empty columns on row 2. */
 .explore-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
 /* Dec 2026 preview-fit fix — card images show the FULL image at its
    natural aspect ratio: the old fixed 150px height + object-fit cover cut
@@ -237,7 +306,12 @@
 .tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 640px; width: calc(100vw - 2rem); }
 .tool-modal::backdrop { background: rgba(0,0,0,.55); }
 .tool-modal h2 { margin-top: 0; color: var(--hd-ink); }
-.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
+/* Dec 2026 pop-up gap rule (owner): the option tiles inside every
+   Choose modal sit a little apart, like the competitor's (~14px between
+   cards, measured from its Examples grid) — the old .6rem gap read as
+   stuck together against the pale tile borders. Small gap only; tile
+   sizes unchanged. Shared rule, so every pop-up on the site gets it. */
+.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0; }
 .modal-grid button { border: 1px solid var(--hd-line); border-radius: 10px; background: #fff;
   padding: .6rem .4rem; cursor: pointer; font-size: .92rem; color: var(--hd-ink); }
 .modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
@@ -261,9 +335,12 @@
 .wb-head .lead { max-width: none; }
 .wb-head .badge-row { justify-content: center; }
 .wb-grid { display: grid; gap: 1.25rem; }
-/* Dec 2026 look pass — the vertical divider between the controls panel
-   and the preview (the competitor's workbench has no outer box, only a
-   thin divider beside its left column). Desktop only; stacked below. */
+/* Dec 2026 boxed panel (owner, 2026-12-26 01:05 IST): the tool panel is
+   a contained card — the competitor's features sit INSIDE a box, so the
+   whole tool area reads as one section. This SUPERSEDES the Dec 2026
+   look-pass rule (thin divider beside the left column, no outer box):
+   the panel now has a full border, radius and padding at every width
+   (see .wb-controls below). Desktop only for the scroller; stacked below. */
 /* Dec 2026 preview-fit fix — THE core fix, per the owner's diagnosis:
    the two columns must size INDEPENDENTLY. The old grid stretched both
    columns to equal height (default align-items: stretch), so the preview
@@ -277,27 +354,41 @@
    the sections below the workbench. Mobile (<900px) is untouched — the
    panel stacks above the preview and flows naturally, no scroller. */
 @media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
-  .wb-controls { border-right: 1px solid var(--hd-line); padding-right: 1.25rem;
+  .wb-controls {
     max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; } }
-.wb-controls { display: flex; flex-direction: column; min-width: 0; }
+/* Dec 2026 — panel scrollbar (owner's instruction, 2026-12-25 23:46 IST):
+   the workbench panel's vertical scrollbar stays COMPLETELY HIDDEN until
+   the visitor actually tries to scroll inside that small tool panel —
+   then it shows as a thin pale whitish thumb while scrolling, and hides
+   again shortly after scrolling stops. Never a permanently visible dark
+   bar, never dark/black on hover. The .wb-scrolling class is added by
+   tools-v1.js on scroll and removed ~1s after scrolling stops. */
+.wb-controls { scrollbar-width: none; }
+.wb-controls.wb-scrolling { scrollbar-width: thin; scrollbar-color: #d9d9d9 transparent; }
+.wb-controls::-webkit-scrollbar { width: 0; }
+.wb-controls.wb-scrolling::-webkit-scrollbar { width: 6px; }
+.wb-controls.wb-scrolling::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 3px; }
+.wb-controls.wb-scrolling::-webkit-scrollbar-track { background: transparent; }
+.wb-controls { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--hd-line); border-radius: 16px; background: #fff; padding: 1.25rem; }
 .wb-controls > h2 { font-family: var(--hd-sans); font-size: 1.45rem; font-weight: 800 !important; margin-top: 0; }
 .wb-controls form, .wb-controls .wb-noform { display: flex; flex-direction: column; min-height: 0; }
 .wb-submit { margin-top: auto; padding-top: 1rem; }
 .wb-submit p { margin-bottom: .6rem; }
 .wb-submit p:last-child { margin-bottom: 0; }
+/* Submit stack (Dec 2026): the Generate button and the "See the worked
+   example" pill sit in one <p>, so they wrapped with no gap between
+   them. Flex + gap keeps a clear gap both ways, stacked or side by side. */
+.wb-submit p:has(> .btn) { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .wb-preview-col { display: flex; flex-direction: column; min-width: 0; }
-.wb-preview-tabs { display: flex; gap: .4rem; justify-content: center; margin-bottom: .75rem; }
+.wb-preview-tabs { display: flex; gap: .8rem .65rem; justify-content: center; margin-bottom: .75rem; }
 .wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
   border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
-/* Dec 2026 clean-image swap — preview headline: the page headline lives
-   inside the preview column, above the slider (competitor workbench
-   layout). Big bold black sans headline + muted lead, centred like the
-   competitor's preview. Text comes from the page's own hero_title /
-   hero_lead; it is NOT the removed full-width wb-head block. */
+/* Dec 2026 — preview heading is the competitor's "AI-Generated Result"
+   label, not a second copy of the page H1 (the H1 lives only in the hero
+   below, so the title and lead are never duplicated on the page). */
 .wb-preview-head { text-align: center; margin: .25rem 0 .9rem; }
-.wb-preview-head h1 { font-family: var(--hd-sans); font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800 !important; color: var(--hd-ink); margin: 0 0 .35rem; line-height: 1.2; }
-.wb-preview-head p { margin: 0; color: var(--hd-muted); font-size: .98rem; line-height: 1.5; }
+.wb-preview-head .wb-preview-label { font-family: var(--hd-sans); font-size: 1.05rem; font-weight: 800 !important; color: var(--hd-ink); margin: 0; line-height: 1.2; }
 /* Dec 2026 look pass — the outer preview container carries the thin
    dashed medium-light grey border (~16px radius) around a warm
    off-white padded area, matching the competitor's preview box. The
@@ -344,7 +435,7 @@
   border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
   color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
 .wb-furniture-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
-.wb-furniture-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .6rem; }
+.wb-furniture-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem .65rem; margin-top: .6rem; }
 /* Dec 2026 clean-image swap: furniture thumbs are minimal cards like the
    styles grid — white card, thin border, image on top, bold label below. */
 .wb-furniture-thumbs figure { margin: 0; border: 1px solid var(--hd-line); border-radius: 10px; background: #fff; padding: .45rem .45rem .4rem; }
@@ -358,12 +449,12 @@
    panel, the vaulted-room variant strip + swatch row, and the
    reference-image upload box. Green/white/black only — the gold pill
    is the one accent from the target screenshot. */
-.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem .65rem; }
 .opt-btn.wb-color-tile { display: block; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; }
-.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
-.opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; }
+.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: var(--hd-cream); }
+.opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
 .opt-btn.wb-color-tile[aria-pressed="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-green); box-shadow: 0 0 0 2px var(--hd-green); }
-.wb-variant-strip { display: flex; gap: .5rem; margin-top: .7rem; }
+.wb-variant-strip { display: flex; gap: .8rem .65rem; margin-top: .7rem; }
 .wb-variant-thumb { flex: 1; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; }
 .wb-variant-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
 .wb-variant-thumb span { display: block; padding: .3rem .4rem; font-size: .78rem; font-weight: 600; color: var(--hd-ink); text-align: center; }
@@ -388,9 +479,9 @@
 .wb-picker-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; border: 1px solid var(--hd-line); border-radius: 10px; padding: .5rem .6rem; background: #fff; }
 .wb-picker-value { color: var(--hd-ink); }
 .modal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-.wb-pick-tile span { display: block; }
+.wb-pick-tile img { background: var(--hd-cream); }
+.wb-pick-tile span { display: block; white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
 .wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); }
-.wb-pick-tile .wb-pick-blank { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #e8e8e8; margin-bottom: .35rem; }
 .wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
 /* Panel toggle (Bathroom Design, Dec 2026): a real on/off switch, green
    when on, grey when off. The checkbox itself is visually hidden; the
@@ -406,3 +497,174 @@
 .wb-toggle input:checked + .wb-toggle-track .wb-toggle-knob { left: 23px; }
 .wb-toggle input:focus-visible + .wb-toggle-track { outline: 2px solid var(--hd-green); outline-offset: 2px; }
 #wb-notes { width: 100%; box-sizing: border-box; border: 1px solid var(--hd-line); border-radius: 10px; padding: .6rem .7rem; font: inherit; resize: vertical; }
+
+/* ---- Dec 2026 — 7-point rebuild (competitor standard, every section) ----
+   Workbench Generate is RED — the owner's call 2026-12-25 23:17 IST:
+   "the red box is gonna pop, the color combinations would be nice."
+   Red #d92d20 against the green/white/black theme; scoped to the
+   workbench submit only — hero and CTA buttons stay as they are. The
+   !important is required for the same reason as the CTA band above:
+   sohnne.css forces .btn.primary black with !important. Picker-row
+   thumbnails (the competitor shows a thumbnail next to every picker
+   value). Capabilities alternating rows. */
+.wb-submit .btn.primary { background: #d92d20 !important; border-color: #d92d20 !important; color: #fff !important; }
+.wb-submit .btn.primary:hover { background: #b42318 !important; border-color: #b42318 !important; }
+.wb-picker-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--hd-line); flex: none; }
+.wb-picker-row .wb-picker-value { flex: 1; min-width: 0; }
+.panel-field .wb-picker-thumb { display: inline-block; vertical-align: middle; margin-right: .5rem; }
+/* Feature rows (competitor study, home-design.ai, 26 Dec 2026 — shared
+   pattern for EVERY section, via these classes): 2-column alternating
+   text/image rows, ~50/50, wide column gap 60-80px, generous row
+   spacing 80-110px, section padding 80-100px, backgrounds alternate
+   white / very light grey-blue #F8FAFC, no card or border around a
+   row. Section H2 36-40px weight 800 centred. Row H3 30-32px (top of
+   the competitor's 26-30px range, a touch bigger) weight 700
+   near-black — NO coloured word, NO highlight, NO underline stroke
+   inside H3s (verified absent on all three competitor pages; the
+   colour accent lives in the chip, the bullets and the H1, not the
+   H3). Body 16-17px medium grey, line-height 1.6. Bullets: 3 per row,
+   red dots ~8px, grey text 15-16px. Icon chip: pale pink rounded
+   square 52px, radius 12px, fill #FDE8EC, thin red line icon, left
+   of the H3. Images: full column, radius 18px, soft shadow
+   0 16px 32px rgba(0,0,0,.10), no border. Mobile stacks text above
+   the image with tighter gaps. Theme colours only: ink #1A1A1A, red
+   #d92d20, green #235d42 (figcaption brand accent), soft pink
+   #FDE8EC. Sizes use clamp() so the text scales with screen width. */
+.cap-row { display: flex; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; margin: clamp(3rem, 8vw, 6.5rem) 0; } /* Fit-check 26 Dec 2026: text column vertically CENTRED beside its photo (was flex-start, leaving 145-400px blank under the text). Mobile resets to stretch below. */
+.cap-row-flip { flex-direction: row-reverse; }
+.cap-row-copy { flex: 1; min-width: 0; }
+.cap-row-head { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1rem; }
+.cap-row-head h3 { margin: 0; }
+.cap-row-copy h3 { font-family: var(--hd-sans); font-size: clamp(1.875rem, 3vw, 2rem); font-weight: 700 !important; line-height: 1.2; color: var(--hd-ink); }
+.cap-accent { color: inherit; } /* Study correction (26 Dec 2026): no coloured word inside row H3s — the span renders plain if any entry ever sets accents again. */
+.cap-row-copy p { margin: 0 0 .7rem; color: var(--hd-muted); font-size: clamp(1rem, 1.4vw, 1.05rem); line-height: 1.6; }
+.cap-icon-chip { display: inline-flex; width: 3.25rem; height: 3.25rem; flex: none; border-radius: 12px; background: #FDE8EC; color: #d92d20; align-items: center; justify-content: center; }
+.cap-icon-chip svg { width: 26px; height: 26px; }
+.cap-bullets { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .65rem; }
+.cap-bullets li { position: relative; padding-left: 1.5rem; color: var(--hd-muted); font-size: clamp(.95rem, 1.3vw, 1rem); line-height: 1.55; }
+.cap-bullets li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: #d92d20; }
+.cap-row-figure { flex: 1; min-width: 0; margin: 0; }
+.cap-row-figure img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 16px 32px rgba(0,0,0,.10); }
+.cap-row-figure figcaption { margin-top: .5rem; color: #235d42; font-size: .93rem; }
+.cap-row-single .cap-row-copy { max-width: 46rem; margin: 0 auto; text-align: center; }
+/* Capabilities section shell (study pattern), scoped to this section
+   only: background very light grey-blue #F8FAFC, padding ~24-40px
+   top/bottom (reduced 26 Dec 2026 — the live fit-check found ~190px
+   of empty space above the H2 and ~240px below the last row). No
+   sub-paragraph under the H2: the entries carry no lead copy and no
+   new words may be added. */
+.tool-section.tool-section-alt[aria-labelledby="wb-cap-title"] { background: #F8FAFC; padding: clamp(1.5rem, 4vw, 2.5rem) 16px; }
+.tool-section .cap-eyebrow { text-align: center; font-family: var(--hd-sans); font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d92d20; margin: 0 0 .5rem; } /* Two-part master heading (owner 26 Dec 2026): small red label above the big black benefit headline — the single plain "What the tool does" line between two sections looked like normal text and unprofessional when scrolling up. Scoped .tool-section (26 Dec 2026): the bare .cap-eyebrow rule lost to style.css ".doc p" (0,1,1) inside <article class="doc">, so the label rendered ink-black, not red. */
+/* Red keyword inside the two-part headline (owner 26 Dec 2026): ONE word red, rest black — "I mean text", the word's letters only, no background. */
+.cap-red { color: #d92d20; }
+#wb-cap-title { text-align: center; font-family: var(--hd-sans); font-size: clamp(2.25rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; color: var(--hd-ink); margin: 0 0 1rem; } /* Big bold BLACK benefit headline, no pill, no red text (owner 26 Dec 2026: two-part header replaces the red-on-pink-pill single line). */
+/* Leftover plain section headings on site_section pages (owner 26 Dec 2026:
+   every section to the new format — bold sans, weight 800, black). These H2s
+   carry no .tool-section/.doc-section class, so the old global serif rule in
+   sohnne.css styled them: workbench page.sections ("Measure the furniture
+   first"), the CTA band, Continue exploring, the finish preview, the inline
+   photo studio ("Interior style transfer"), workflow/construction examples,
+   and the picker-modal titles. Deliberately NOT listed: the split-FAQ
+   heading (its 400 weight is the look the owner approved) and #wb-cap-title
+   (its own rule above). Font size/line-height untouched on purpose. */
+.tool-doc section[aria-labelledby^="topic-"] > h2,
+.tool-doc #wb-cta-title,
+.tool-doc #related-section,
+.tool-doc #finish-preview-title,
+.tool-doc #photoTitle,
+.tool-doc #workflow-examples,
+.tool-doc #construction-example,
+.tool-doc #room-reel-title,
+.tool-doc #room-animation-title,
+.tool-doc #audit-checklist,
+.tool-doc #takeoff-sample,
+.tool-doc #example-plans,
+.tool-doc #example-images-title,
+.tool-doc #choose-image-title,
+.tool-doc [id$="-modal-title"] { font-family: var(--hd-sans); font-weight: 800 !important; color: var(--hd-ink); }
+/* Leftover plain H3s on site_section pages (same round): modal section labels
+   ("Recent Uploads"), panel sections ("Material"), ideas-card titles
+   ("Modern Kitchen Cabinets"). Row H3s, steps H3s and explore H3s keep their
+   own rules (same family/weight values); the studio guide is a separate
+   template and is not touched by this article-scoped rule. */
+.tool-doc h3 { font-family: var(--hd-sans) !important; font-weight: 700 !important; color: var(--hd-ink); }
+@media (max-width: 699px) { .cap-row, .cap-row-flip { flex-direction: column; align-items: stretch; gap: 1.5rem; margin: 2.5rem 0; } }
+/* Capabilities rows, "media" layout (competitor pattern, 26 Dec 2026
+   screenshots image-6f58c9b5.png / image-db0528e5.png): opt-in per
+   section via capabilities.row_layout == "media" — the template adds
+   .cap-rows-media to the section, and ONLY that section renders this
+   look. Every other section keeps the base .cap-row rules above
+   untouched. Values from the competitor (typography re-measured on
+   the live competitor pages 03:37 IST): WHITE section background
+   (no #F8FAFC), two-part header: small red eyebrow label + big bold
+   BLACK H2 2.5rem (40px), no pill, no stroke, rows 2-column
+   alternating, text LEFT-aligned (never centred), column gap ~60px,
+   row gap 48px (3rem, reduced per owner 26 Dec), H3 1.75rem (28px)
+   weight 800 plain BLACK (red lives only in the eyebrow label, the
+   chip icon and the bullet dots; no stroke under the H2), body 16px
+   BLACK line-height 1.9,
+   bullets red dots ~8px with 16px BLACK text at ~30px pitch, icon
+   chip pink rounded square 56px (#FDE8EC) with a red line icon
+   ABOVE the H3 (chip on top, heading full-width below it),
+   images large radius 18px soft shadow, no border, NO figcaption, NO
+   green anywhere in the rows. Section start: eyebrow + H2, then row 1
+   — NO gap above the header, tiny gap H2 to row 1. Mobile stacks text above the image. */
+.tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: 0.25rem 16px clamp(1.5rem, 4vw, 2.5rem); margin-top: -1rem; } /* Top padding ~0 + pull-up, owner 26 Dec: NO gap above the master heading; bottom kept for the below-gap. */
+.tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2.5rem; margin-top: 0; margin-bottom: 0.25rem; color: var(--hd-ink); } /* Two-part header (owner 26 Dec): big bold BLACK benefit headline, no pill, no red text — applies to every section. */
+.cap-rows-media .cap-row { gap: 3.75rem; margin: 3rem 0; } /* Row gap reduced 26 Dec 2026 per owner: 5rem (80px) -> 3rem (48px) between the images. Column gap unchanged. */
+.cap-rows-media .cap-row:first-of-type { margin-top: 0.25rem; } /* First row hugs the heading, owner 26 Dec: very little gap between the master heading and the rows. */
+.cap-rows-media .cap-row-copy { text-align: left; }
+.cap-rows-media .cap-row-head { flex-direction: column; align-items: flex-start; gap: .75rem; margin-bottom: 1rem; } /* Chip ABOVE the H3 (competitor, 03:37 IST) so the H3 spans the full text column; was chip beside H3. */
+.cap-rows-media .cap-row-copy h3 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; color: var(--hd-ink); } /* H3 28px/800, plain BLACK (owner 26 Dec: row headings stay black; red lives in the eyebrow label only). */
+.cap-rows-media .cap-accent { color: inherit; }
+.cap-rows-media .cap-row-copy p { font-size: 1rem; color: var(--hd-ink); line-height: 1.9; } /* Body 16px/1.9, BLACK (ink) per owner 26 Dec: the row text is only in black; was grey muted. */
+.cap-rows-media .cap-icon-chip { width: 3.5rem; height: 3.5rem; } /* Chip 56px, competitor measured 03:37 IST (was 48px). */
+.cap-rows-media .cap-icon-chip svg { width: 28px; height: 28px; } /* Chip glyph 28px, competitor measured 03:37 IST (was 24px). */
+.cap-rows-media .cap-bullets { gap: 0; } /* Bullet pitch ~30px from line-height alone, competitor measured 03:37 IST (was .65rem gap, ~41px pitch). */
+.cap-rows-media .cap-bullets li { color: var(--hd-ink); font-size: 1rem; line-height: 1.9; } /* Bullet text 16px/1.9, BLACK (ink) per owner 26 Dec; was grey muted. */
+.cap-rows-media .cap-bullets li::before { background: #d92d20; }
+.cap-rows-media .cap-row-figure img { border-radius: 18px; box-shadow: 0 16px 32px rgba(0,0,0,.10); }
+.cap-rows-media .cap-row-figure figcaption { display: none; }
+.cap-rows-media .cap-row-single .cap-row-copy { text-align: left; }
+@media (max-width: 699px) { .cap-rows-media .cap-row, .cap-rows-media .cap-row-flip { flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; } }
+
+/* Split-layout numbered FAQ (26 Dec 2026, owner: researched beehiiv/OneHop
+   "Questions, Answered" pattern) — replaces the full-width FAQ cards, whose
+   short questions left ~900px of empty white card to their right.
+   Left ~35%: eyebrow + big heading ("questions" in red) + "Still stuck?"
+   card reusing the page's existing CTA button/link. Right ~65%: numbered
+   accordion (red number, 18-20px question, circular red plus that rotates
+   45deg into an X when open, hairline dividers, thin red rail on the open
+   row's left edge, 15-16px answers). Shared by BOTH FAQ blocks in
+   site_section.html (workbench + site-level), so every page gets it.
+   Literal hex values (not --hd-* vars) so the site-level block outside
+   .tool-page renders identically. Scoped under .faq-split so the
+   _studio_guide.html FAQ (plain .faq-item) is untouched. */
+.faq-split { display: grid; gap: 2rem; }
+@media (min-width: 900px) {
+  .faq-split { grid-template-columns: 35fr 65fr; gap: 3rem; align-items: start; }
+  .faq-split-intro { position: sticky; top: 1.5rem; }
+}
+.faq-split-intro .faq-eyebrow { margin: 0 0 .6rem; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #d92d20; }
+.faq-split-intro h2 { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; color: #1A1A1A; }
+.faq-split-intro h2 span { color: #d92d20; }
+.faq-stuck-card { margin-top: 1.5rem; border: 1px solid #E5E5E5; border-radius: 14px; background: #F6F6F6; padding: 1.25rem 1.25rem 1.35rem; }
+.faq-stuck-label { margin: 0 0 .8rem; font-size: 1.05rem; font-weight: 700; color: #1A1A1A; }
+.faq-stuck-card .btn.primary { display: inline-block; background: #235d42; border: 1px solid #235d42; color: #fff; border-radius: 10px; padding: .65rem 1.1rem; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.faq-stuck-card .btn.primary:hover { background: #1a4632; border-color: #1a4632; }
+.faq-split-list { min-width: 0; }
+.faq-split .faq-item { border: none; border-bottom: 1px solid #E5E5E5; border-radius: 0; background: transparent; padding: 0; margin-bottom: 0; }
+.faq-split .faq-item:first-child { border-top: 1px solid #E5E5E5; }
+.faq-split .faq-item[open] { box-shadow: inset 3px 0 0 #d92d20; }
+.faq-split .faq-item summary { display: flex; align-items: flex-start; gap: .9rem; padding: 1.1rem .25rem 1.1rem .9rem; font-weight: 600; cursor: pointer; color: #1A1A1A; list-style: none; }
+.faq-split .faq-item summary::-webkit-details-marker { display: none; }
+.faq-split .faq-item summary::marker { content: ""; }
+.faq-split .faq-num { flex: 0 0 auto; font-size: .95rem; font-weight: 800; color: #d92d20; line-height: 1.5; padding-top: .1rem; }
+.faq-split .faq-q { flex: 1 1 auto; font-size: 1.15rem; font-weight: 600; line-height: 1.45; color: #1A1A1A; }
+.faq-split .faq-toggle { flex: 0 0 auto; position: relative; width: 2rem; height: 2rem; border-radius: 50%; background: #d92d20; margin-top: .05rem; transition: transform .2s ease; }
+.faq-split .faq-toggle::before, .faq-split .faq-toggle::after { content: ""; position: absolute; top: 50%; left: 50%; background: #fff; border-radius: 2px; }
+.faq-split .faq-toggle::before { width: 14px; height: 2px; transform: translate(-50%, -50%); }
+.faq-split .faq-toggle::after { width: 2px; height: 14px; transform: translate(-50%, -50%); }
+.faq-split .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+.faq-split .faq-item summary:hover .faq-q { color: #d92d20; }
+.faq-split .faq-item p { color: #555555; font-size: .95rem; line-height: 1.7; margin: 0; padding: 0 3rem 1.15rem 3.1rem; }
