@@ -391,7 +391,10 @@ def section_page(page_path):
     # marketing sections from core/workbench_*.py (see BUILD-PLAN.md).
     workbench = site_sections.WORKBENCH.get(path)
     if workbench and workbench.get("hero_title"):
-        page = replace(page, title=workbench["hero_title"],
+        # Dec 2026 hero fix: hero_title may carry a <span class="cap-red">
+        # for the one red keyword (rendered |safe in the hero H1). The page
+        # title feeds <title>, breadcrumbs and JSON-LD, so it stays plain.
+        page = replace(page, title=re.sub(r"<[^>]+>", "", workbench["hero_title"]),
                        summary=workbench.get("hero_lead", page.summary))
     parts = path.strip("/").split("/")
     crumbs = [("Home", "/")]
