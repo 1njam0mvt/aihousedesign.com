@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226w">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226x">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -1086,11 +1086,12 @@
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
           {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
-        {# Dec 2026, 20:28 IST: the gold result pill is retired — it
-           repeated the "AI-Generated Result" label below it word for
-           word, so the preview column stacked tabs + pill + label +
-           headline. The Preview/History tabs and the label stay (they
-           are part of the process); the pill goes. #}
+        {# Gold result pill (Dec 2026, restored 20:54 IST): the
+           competitor shows the pill AND the "AI-Generated Result"
+           label below it — the 20:28 removal was wrong; the pill is
+           part of the process. Renders only when the entry sets
+           result_pill. #}
+        {% if workbench.result_pill %}<p class="wb-result-pill"><span>✦ {{ workbench.result_pill }} ✦</span></p>{% endif %}
         {# Preview heading (Dec 2026, competitor pattern): the preview
            column is headed "AI-Generated Result", like the competitor's
            workbench — the page H1 lives only in the hero below, so the
@@ -1557,9 +1558,9 @@
 </article>
 {% endblock %}
 {% block scripts %}
-<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}"></script>
-{% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}"></script>{% endif %}
+<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261226x"></script>
+{% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}?v=20261226x"></script>{% endif %}
 {% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
-{% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endif %}
+{% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}?v=20261226x"></script>{% endif %}
 {% if directory or comparison %}<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>{% endif %}
 {% endblock %}
