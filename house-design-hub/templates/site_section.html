@@ -1061,7 +1061,7 @@
       {% endif %}
     </dialog>
     {% endif %}
-    {% if workbench.example_images %}
+    {% if workbench.example_images or workbench.choose_image_uploads_only %}
     {# "Choose an Image" modal (Dec 2026, competitor pattern): the upload
        strip opens this modal instead of the native picker. Uploads tab:
        "Upload from your device" row with Choose File, then Recent
@@ -1076,8 +1076,14 @@
        action as the row above, opens the native picker directly. No
        sign-in text and no Log in button anywhere in the upload flow.
        Closes on the X or on a click outside (tools-v1.js, like every
-       other tool-modal). #}
-    <dialog class="tool-modal wb-choose-image" id="choose-image-modal" aria-labelledby="choose-image-title">
+       other tool-modal).
+       Dec 27 2026, 00:52 IST (3D Model Generator, his order): pages
+       with choose_image_uploads_only render this same modal with
+       Uploads and Designs ONLY — no Examples tab and no Examples
+       panel (both wrapped in {% if workbench.example_images %}). The
+       dialog carries data-choose-tabs="uploads-designs" so tools-v1.js
+       can tell it apart from the full three-tab modal. #}
+    <dialog class="tool-modal wb-choose-image" id="choose-image-modal" aria-labelledby="choose-image-title"{% if workbench.choose_image_uploads_only %} data-choose-tabs="uploads-designs"{% endif %}>
       <div class="wb-modal-head">
         <div>
           <h2 id="choose-image-title">Choose an Image</h2>
@@ -1088,7 +1094,7 @@
       <div class="wb-modal-tabs" role="tablist" aria-label="Image source">
         <button type="button" class="wb-modal-tab" data-choose-tab="uploads" aria-selected="true" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Uploads</button>
         <button type="button" class="wb-modal-tab" data-choose-tab="designs" aria-selected="false" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Designs</button>
-        <button type="button" class="wb-modal-tab" data-choose-tab="examples" aria-selected="false" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Examples</button>
+        {% if workbench.example_images %}<button type="button" class="wb-modal-tab" data-choose-tab="examples" aria-selected="false" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Examples</button>{% endif %}
       </div>
       <div class="wb-modal-panel" data-choose-panel="uploads">
         <div class="wb-upload-row">
@@ -1113,7 +1119,7 @@
           <button type="button" class="btn wb-choose-file" data-choose-file>Choose File</button>
         </div>
       </div>
-      <div class="wb-modal-panel" data-choose-panel="examples" hidden>
+      {% if workbench.example_images %}<div class="wb-modal-panel" data-choose-panel="examples" hidden>
         <div class="wb-examples-head">
           <h3 class="wb-modal-section">Example images</h3>
           <span class="hint">{{ workbench.example_images|length }} examples</span>
@@ -1123,7 +1129,7 @@
           <button type="button" class="wb-pick-tile" data-pick-image="{{ url_for('static', filename=src) }}" data-pick-alt="{{ alt }}"><img src="{{ url_for('static', filename=src) }}" alt="" loading="lazy"><span>{{ label }}</span><span class="wb-pick-sub">{{ src.rsplit('.', 1)[-1]|upper }}</span></button>
           {% endfor %}
         </div>
-      </div>
+      </div>{% endif %}
       <p class="wb-modal-foot"><span class="wb-foot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span data-choose-foot>Choose a completed design to use as your input image.</span></p>
     </dialog>
     {% endif %}
@@ -1654,7 +1660,7 @@
 </article>
 {% endblock %}
 {% block scripts %}
-<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227g"></script>
+<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227h"></script>
 {% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}?v=20261226x"></script>{% endif %}
 {% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
 {% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}?v=20261226x"></script>{% endif %}
