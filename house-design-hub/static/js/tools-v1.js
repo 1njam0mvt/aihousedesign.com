@@ -106,7 +106,13 @@
     reader.onload = function (e) {
       target.src = e.target.result; target.hidden = false;
       var hero = document.querySelector('[data-hero-video]');
-      if (hero) { hero.setAttribute('poster', e.target.result); try { hero.pause(); } catch (err) {} }
+      if (hero) {
+        hero.setAttribute('poster', e.target.result); try { hero.pause(); } catch (err) {}
+        /* Preview-image target (3D Showroom, Dec 27 2026): the chosen
+           photo replaces the clip — hide the video so the photo is
+           the preview, not a still stacked under it. */
+        if (target.hasAttribute('data-preview-image')) { hero.hidden = true; }
+      }
       var status = document.querySelector('[data-upload-status]');
       if (status) { status.hidden = false; status.textContent = 'Photo loaded. Choose your options, then press Generate.'; }
       var gen = document.querySelector('[data-generate]');
@@ -270,6 +276,17 @@
   $all('[data-choose-file]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var input = document.querySelector('[data-upload]');
+      if (!input) {
+        /* No main upload input (3D Showroom, Dec 27 2026 — its uploads
+           are tab-scoped panel inputs): use the first panel-upload
+           input in a visible tab panel, so Choose File opens the
+           picker for the tab the visitor is on. */
+        var panelInputs = document.querySelectorAll('[data-panel-upload]');
+        for (var i = 0; i < panelInputs.length; i++) {
+          var panel = panelInputs[i].closest('[data-tab-panel]');
+          if (!panel || !panel.hidden) { input = panelInputs[i]; break; }
+        }
+      }
       if (input) { input.click(); }
     });
   });
@@ -314,7 +331,15 @@
       var src = btn.getAttribute('data-pick-image');
       var alt = btn.getAttribute('data-pick-alt') || 'Chosen example photo';
       var target = document.querySelector('[data-chosen-image]');
-      if (target) { target.src = src; target.alt = alt; target.hidden = false; }
+      if (target) {
+        target.src = src; target.alt = alt; target.hidden = false;
+        /* Preview-image target (3D Showroom, Dec 27 2026): the chosen
+           photo replaces the clip — hide the video. */
+        if (target.hasAttribute('data-preview-image')) {
+          var hero = document.querySelector('[data-hero-video]');
+          if (hero) { hero.hidden = true; }
+        }
+      }
       var status = document.querySelector('[data-upload-status]');
       if (status) { status.hidden = false; status.textContent = 'Example photo chosen: ' + alt + '. You can still upload your own photo instead.'; }
       var dlg = btn.closest('dialog');
@@ -1062,12 +1087,24 @@
         name.hidden = false;
       } else { name.hidden = true; }
     }
+    /* Panel upload boxes open the "Choose an Image" modal when the page
+       has one AND no main upload strip (3D Showroom / Virtual Staging /
+       Walkthrough, Dec 27 2026 — their tab uploads went straight to the
+       folder because no modal existed). Pages with a main [data-upload]
+       strip (Image to Video, Interior, Exterior) keep the native picker
+       for panel uploads — those sections already work, do not touch. */
+    var chooser = document.getElementById('choose-image-modal');
+    var hasMainUpload = !!document.querySelector('[data-upload]');
+    function openChooser() {
+      if (chooser && chooser.showModal && !hasMainUpload) { chooser.showModal(); }
+      else { input.click(); }
+    }
     box.addEventListener('click', function (ev) {
       if (ev.target === input) { return; }
-      input.click();
+      openChooser();
     });
     box.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); input.click(); }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openChooser(); }
     });
     box.addEventListener('dragover', function (ev) { ev.preventDefault(); box.classList.add('dragging'); });
     box.addEventListener('dragleave', function () { box.classList.remove('dragging'); });
