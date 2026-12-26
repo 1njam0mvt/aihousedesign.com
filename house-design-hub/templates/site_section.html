@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226k">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226l">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -487,7 +487,6 @@
         </p>
         <p class="wb-submit-extra">
           <button type="button" class="wb-example-link" data-show-example>See the worked example</button>
-          <span id="photoStatus" class="tool-status" role="status">Press Generate to make a concept from your photo and the options above.</span>
         </p>
       </div>
     {% else %}

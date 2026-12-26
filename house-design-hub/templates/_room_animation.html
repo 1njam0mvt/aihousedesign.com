@@ -48,11 +48,11 @@
   <div data-room-effect>
     <span class="room-control-label">Transition</span>
     <div class="room-transition-tiles" data-room-pill-group="transition">
-      {% for value, label in [('fade','Crossfade'),('wipe','Wipe across'),('cut','Hard cut'),('light','Light sweep'),('drop','Drop reveal'),('bounce','Bounce reveal'),('iris','Iris reveal')] %}
-      <button type="button" class="room-transition-tile" data-room-pill="{{ value }}" aria-pressed="{{ 'true' if value == 'fade' else 'false' }}"><img src="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}" alt="Empty room before the transition" loading="lazy"><span>{{ label }}</span></button>
+      {% for value, label in [('fade','Classic'),('wipe','Explosive'),('cut','Workers Timelapse'),('light','Light Sweep'),('drop','Gravity Drop'),('bounce','Bounce'),('iris','Morphing')] %}
+      <button type="button" class="room-transition-tile" data-room-pill="{{ value }}" aria-pressed="{{ 'true' if value == 'drop' else 'false' }}"><img src="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}" alt="Empty room before the transition" loading="lazy"><span>{{ label }}</span></button>
       {% endfor %}
     </div>
-    <select data-room-transition hidden><option value="fade" selected>Crossfade</option><option value="wipe">Wipe across</option><option value="cut">Hard cut</option><option value="light">Light sweep</option><option value="drop">Drop reveal</option><option value="bounce">Bounce reveal</option><option value="iris">Iris reveal</option></select>
+    <select data-room-transition hidden><option value="fade">Classic</option><option value="wipe">Explosive</option><option value="cut">Workers Timelapse</option><option value="light">Light Sweep</option><option value="drop" selected>Gravity Drop</option><option value="bounce">Bounce</option><option value="iris">Morphing</option></select>
   </div>
   <div class="room-pill-group" data-room-pill-group="duration">
     <span class="room-control-label">Duration</span>
