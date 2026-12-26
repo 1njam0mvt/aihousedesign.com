@@ -1133,12 +1133,13 @@ WORKBENCH = {
         "hero_title": "Virtual <span class=\"cap-red\">Staging</span> AI",
         "page_title": "Virtual Staging AI",
         "hero_first": True,
-        # Preview first (Dec 2026, owner's order): the whole preview
-        # column ("Stage Your Empty Room with AI", Preview/History tabs,
-        # slider) comes first, and the controls panel ("Virtual Staging
-        # AI" ...) sits just below it, whole and unchanged — no text
-        # moved, nothing cut. The template + CSS do the swap.
-        "preview_first": True,
+        # Preview first REVERTED (Dec 2026, owner's order, competitor
+        # video): the page renders the standard two-column layout —
+        # controls panel on the left, preview on the right — exactly
+        # like the other 3D sections and the competitor's Virtual
+        # Staging. The 21:48 IST preview-first order is superseded.
+        # The template + CSS wb-preview-first rule stays (harmless
+        # when unused); this entry simply no longer sets the flag.
         "hero_lead": (
             "Furnish a vacant or dated room on a photo — a sofa, a table, a "
             "rug — while keeping a clear record of the room as it really is. "
@@ -1173,6 +1174,19 @@ WORKBENCH = {
         # showroom and walkthrough. Virtual Staging was the only 3D
         # page without it.
         "result_pill": "AI-Generated Result",
+        # Competitor panel fixes (Dec 2026, competitor mapping): the
+        # competitor panel has no Operation dropdown and no "Describe
+        # the result" box — both are ours-only, so hide them on this
+        # page only (the form still needs a mode + prompt carrier, so
+        # the template renders hidden inputs for them). Additional
+        # Information sits 4th, after Design Style — not 2nd, right
+        # after Upload — so the template renders the notes group after
+        # the selects. The selected Preview tab is a white pill, not
+        # our green-filled tab.
+        "hide_operation": True,
+        "hide_prompt_field": True,
+        "notes_after_selects": True,
+        "preview_tab_white": True,
         "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/virtual-staging"),
         "tabs": None,
         "upload": {
@@ -1266,33 +1280,32 @@ WORKBENCH = {
             "wood_tint": False,
         },
         # "Transform Your Virtual Staging with AI" CTA (Dec 2026,
-        # competitor mapping): H2 + body + before/after slider, below
-        # the workbench and before the capabilities rows. Rendered
-        # with the existing extra_sliders section (no template change).
-        # The two-column CTA layout — red-keyword H2, real buttons,
-        # checkmark list, image on the right — needs a template
-        # follow-up; until then this renders the content with the
-        # existing slider section. "Free Trial" is dropped (the site
-        # dropped all "Free to try" language). The slider reuses the
-        # page's own fireplace before/after pair (same as the preview
-        # column and the hero figure) — no competitor photo, no new
-        # image. "How It Works" is already the hero's second button.
-        "extra_sliders": [
-            {
-                "title": "Transform Your Virtual Staging with AI",
-                "lead": (
-                    "Professional AI-powered virtual staging tool that "
-                    "transforms your empty spaces into stunning designs. "
-                    "Upload your room photos and watch our virtual staging "
-                    "AI create beautiful, personalized spaces instantly."
-                ),
-                "before": "img/3d/living-room-fireplace-empty.png",
-                "after": "img/3d/living-room-fireplace-furnished.png",
-                "before_alt": "Empty living room with a stone fireplace, vaulted ceiling and large windows, before staging",
-                "after_alt": "The same living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
-                "caption": "Start Virtual Staging Now • AI Powered • Professional Quality",
-            },
-        ],
+        # competitor mapping): a proper two-column section — red-keyword
+        # H2, body, real buttons, checkmark list, before/after slider
+        # on the right. Replaces the interim extra_sliders entry (same
+        # H2, body and slider, now rendered by the template's
+        # cta_section block). "Free Trial" is dropped (the site dropped
+        # all "Free to try" language). The slider reuses the page's own
+        # fireplace before/after pair (same as the preview column and
+        # the hero figure) — no competitor photo, no new image.
+        # "How It Works" is already the hero's second button.
+        "cta_section": {
+            "title": "Transform Your Virtual Staging with AI",
+            "headline": 'Transform Your <span class="cap-red">Virtual Staging</span> with AI',
+            "lead": (
+                "Professional AI-powered virtual staging tool that "
+                "transforms your empty spaces into stunning designs. "
+                "Upload your room photos and watch our virtual staging "
+                "AI create beautiful, personalized spaces instantly."
+            ),
+            "primary_button": ("Start Virtual Staging Now \u2192", "#tool-panel"),
+            "secondary_button": ("How It Works", "#how-it-works"),
+            "checks": ["AI Powered", "Professional Quality"],
+            "before": "img/3d/living-room-fireplace-empty.png",
+            "after": "img/3d/living-room-fireplace-furnished.png",
+            "before_alt": "Empty living room with a stone fireplace, vaulted ceiling and large windows, before staging",
+            "after_alt": "The same living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
+        },
         "media": None,
         "capabilities": {
             "title": "Transform Empty Spaces into Stunning Homes",
