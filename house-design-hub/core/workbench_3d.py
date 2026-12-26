@@ -83,7 +83,10 @@ WORKBENCH = {
         "hero_video_poster": "img/3d/poster-model-3d-turntable.webp",
         "hero_video_alt": "3D model turntable preview",
         # No badges — the crawl lists none (SPEC-2026-12-26 section 2).
-        "preview_actions": ["download", "copy", "fullscreen"],
+        # No preview_actions (Dec 2026, 20:16 IST): the turntable video
+        # already carries the download / copy / fullscreen buttons baked
+        # into its frames — our overlay rendered a second set on top of
+        # them. The video's own buttons stay, exactly like the competitor.
         "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
         "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/3d-model-generator"),
         "tabs": [
@@ -253,8 +256,11 @@ WORKBENCH = {
             },
         ],
         # Generate navigates to the studio page, where generation works.
+        # Dec 2026, 20:20 IST: target is the studio URL itself — the
+        # visible "Open the studio" button is gone, so Generate can no
+        # longer click its anchor (tools-v1.js navigates on "/" targets).
         "trigger_buttons": [
-            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
+            {"label": "Generate ✦", "target": "/ai-3d-model-generator", "primary": True},
         ],
         "modal": None,
         "example_images": None,
@@ -549,21 +555,29 @@ WORKBENCH = {
         "photo_preset": None,
         "slider": None,
         "media": None,
-        # "Three Ways to Create Your 3D Showroom" (SPEC-2026-12-26
-        # section 3): a photo_cards grid, replacing the old capabilities
-        # rows and the mode_cards row (both duplicated these three ways).
-        "photo_cards": {
+        # "Three Ways to Create Your 3D Showroom" — Dec 2026, 20:34 IST:
+        # back to the final alternating text/image rows. The photo_cards
+        # grid was a new technique introduced in the 3D build; the rows
+        # pattern was already built. Same three ways, same copy, same
+        # images — only the layout changes, text/image/text/image.
+        "capabilities": {
             "title": "Three Ways to Create Your 3D Showroom",
+            "row_layout": "media",
             "items": [
-                {"image": "img/3d/bedroom-living-combo.png",
-                 "title": "Create a 3D Showroom from Images",
-                 "body": "Upload one photo of a room and step into the 3D world it becomes — the fastest way to explore a space in three dimensions."},
-                {"image": "img/3d/dining-room-navy-chairs.png",
-                 "title": "Generate Interactive 3D Spaces from Multiple Images",
-                 "body": "Upload up to four photos of the same space to cover more of it — every angle you add fills in more of the world."},
-                {"image": "img/3d/living-dining-grand-classical.png",
-                 "title": "Create a 3D World Concept from Text",
-                 "body": "Describe the room in words — its layout, furniture and light — and explore the 3D world it becomes, no photo needed."},
+                ("Create a 3D Showroom from Images",
+                 "Upload one photo of a room and step into the 3D world it becomes — the fastest way to explore a space in three dimensions."),
+                ("Generate Interactive 3D Spaces from Multiple Images",
+                 "Upload up to four photos of the same space to cover more of it — every angle you add fills in more of the world."),
+                ("Create a 3D World Concept from Text",
+                 "Describe the room in words — its layout, furniture and light — and explore the 3D world it becomes, no photo needed."),
+            ],
+            "images": [
+                ("img/3d/bedroom-living-combo.png",
+                 "Create a 3D Showroom from Images", ""),
+                ("img/3d/dining-room-navy-chairs.png",
+                 "Generate Interactive 3D Spaces from Multiple Images", ""),
+                ("img/3d/living-dining-grand-classical.png",
+                 "Create a 3D World Concept from Text", ""),
             ],
         },
         "why": {
@@ -697,8 +711,10 @@ WORKBENCH = {
             "primary": {"label": "Create Your 3D World", "url": "#tool-panel"},
             "secondary": {"label": "Contact Expert", "url": "/contact"},
         },
+        # Dec 2026, 20:20 IST: Generate navigates to the studio URL
+        # directly — the visible "Open the studio" button is gone.
         "trigger_buttons": [
-            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
+            {"label": "Generate ✦", "target": "/ai-studio", "primary": True},
         ],
         "studio_link": "/ai-studio",
     },
@@ -1909,24 +1925,34 @@ WORKBENCH = {
                 },
             ],
         },
-        # "3D Walkthroughs for Real Estate Developers and Designers"
-        # (SPEC-2026-12-26 section 6): a photo_cards grid with "Best
-        # for:" tags, replacing the old capabilities rows.
-        "photo_cards": {
+        # "3D Walkthroughs for Real Estate Developers and Designers" —
+        # Dec 2026, 20:34 IST: back to the final alternating text/image
+        # rows, same reason as the showroom Three Ways above. The
+        # "Best for:" line of each card becomes that row's bullet, so
+        # the copy stays word for word.
+        "capabilities": {
             "title": "3D Walkthroughs for Real Estate Developers and Designers",
+            "row_layout": "media",
             "items": [
-                {"image": "img/3d/living-room-white-sectional.png",
-                 "title": "Visualize Properties Before Construction",
-                 "body": "Walk through a property that is not built yet — see the rooms, the light and the layout before construction starts.",
-                 "tag": "Best for: real estate developers, property development teams, project planners."},
-                {"image": "img/3d/apartment-block-exterior.png",
-                 "title": "Present Interior Design Concepts to Clients",
-                 "body": "Show clients the design as a walkthrough they can look around, instead of a flat render they have to imagine.",
-                 "tag": "Best for: interior designers, design studios, client-facing teams."},
-                {"image": "img/3d/meeting-room-3d-floor-plan.png",
-                 "title": "Create More Engaging Property Presentations",
-                 "body": "A walkthrough holds a buyer's attention longer than a photo set — they move through the rooms instead of scrolling past them.",
-                 "tag": "Best for: real estate marketing teams, property sales teams, project consultants."},
+                ("Visualize Properties Before Construction",
+                 "Walk through a property that is not built yet — see the rooms, the light and the layout before construction starts."),
+                ("Present Interior Design Concepts to Clients",
+                 "Show clients the design as a walkthrough they can look around, instead of a flat render they have to imagine."),
+                ("Create More Engaging Property Presentations",
+                 "A walkthrough holds a buyer's attention longer than a photo set — they move through the rooms instead of scrolling past them."),
+            ],
+            "images": [
+                ("img/3d/living-room-white-sectional.png",
+                 "Visualize Properties Before Construction", ""),
+                ("img/3d/apartment-block-exterior.png",
+                 "Present Interior Design Concepts to Clients", ""),
+                ("img/3d/meeting-room-3d-floor-plan.png",
+                 "Create More Engaging Property Presentations", ""),
+            ],
+            "bullets": [
+                ["Best for: real estate developers, property development teams, project planners."],
+                ["Best for: interior designers, design studios, client-facing teams."],
+                ["Best for: real estate marketing teams, property sales teams, project consultants."],
             ],
         },
         "why": {
@@ -2058,8 +2084,10 @@ WORKBENCH = {
             "primary": {"label": "Create Your 3D Space", "url": "#tool-panel"},
             "secondary": {"label": "Contact Expert", "url": "/contact"},
         },
+        # Dec 2026, 20:20 IST: Generate navigates to the studio URL
+        # directly — the visible "Open the studio" button is gone.
         "trigger_buttons": [
-            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
+            {"label": "Generate ✦", "target": "/ai-studio", "primary": True},
         ],
         "studio_link": "/ai-studio",
     },

@@ -63,6 +63,15 @@ MENU_PREVIEWS = {
     "Sketch to render": CUTAWAY,
     "Paint color visualizer": EXTERIOR,
     "Room perspective": GLAZING,
+    # Dec 2026, 3D & Visualization: the six tools share one nav group
+    # (core/design_directory.py). Their labels must match the group
+    # exactly so each tool is findable by name.
+    "Image to Video": ROOM,
+    "3D Model Generator": MODEL,
+    "3D Showroom": DUSK,
+    "Room Perspective Changer": GLAZING,
+    "Virtual Staging AI": ROOM,
+    "Real Estate 3D Walkthrough": RENDER,
     "3D model generator": MODEL,
     "3D renders gallery": RENDER,
     "Home construction film": FILM,

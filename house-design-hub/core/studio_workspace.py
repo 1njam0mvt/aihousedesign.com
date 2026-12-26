@@ -6,9 +6,11 @@ import re
 import os
 import struct
 from contextlib import closing
+from dataclasses import replace
 from io import BytesIO, StringIO
+from pathlib import Path
 
-from flask import Blueprint, abort, jsonify, render_template, request, send_file
+from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file, url_for
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from core import ai, seo, site_sections
@@ -20,7 +22,7 @@ studio = Blueprint("studio", __name__)
 FLAGSHIPS = {
     "floor-plan-generator": ("Floor Plans", "AI Floor Plan Generator", "Generate a measured concept from plot size, rooms and floors.", "floorplan", "feature-2d.webp"),
     "ai-3d-model-generator": ("3D & Visualization", "3D Model Generator", "Generate a house massing model from a floor plan and export it as GLB.", "model", "builder-preview.webp"),
-    "image-to-video": ("Video", "Room Photo to Video", "Animate your photos in a landscape or portrait clip and download it.", "video", "features/interior-design-after-480.webp"),
+    "image-to-video": ("3D & Visualization", "Image to Video", "Animate your photos in a landscape or portrait clip and download it.", "video", "features/interior-design-after-480.webp"),
     "home-addition-visualizer": ("Exterior & Landscape", "Home Addition Visualizer", "Describe the addition and the existing architecture you want to preserve.", "photo", "house-white.webp"),
     "ai-furniture-generator": ("Furniture & Staging", "AI Furniture Generator", "Explore original furniture concepts or stage your own room photo.", "photo", "features/interior-design-after-480.webp"),
     "image-to-dxf": ("Image to CAD", "Image to DXF / DWG", "Trace horizontal and vertical lines from a clear drawing at a scale you set.", "cad", "collections/house-design-plan.webp"),
@@ -52,7 +54,54 @@ def hub():
                            ld=[seo.breadcrumb([("Home", "/"), ("AI Design Studio", "/ai-studio")])])
 
 
+def _image_to_video_feature():
+    """The /image-to-video studio URL renders the feature page itself
+    (Dec 2026, crawl rebuild): the old studio shell — sidebar, Switch
+    tool dropdown, 3-step guide, 2-question FAQ — is replaced by the
+    two-column workbench + preview video + hero loop + mode rows + why +
+    how + explore + 8 FAQs, the same content as
+    /features/image-to-video, canonicalised to it. The context mirrors
+    app.section_page for that path (photo_task/mode/prompt are None
+    there: the page action is "#room-animation", not a /design-studio/
+    preset, and the workbench has no photo_preset)."""
+    path = site_sections.ROOM_ANIMATION
+    workbench = site_sections.WORKBENCH[path]
+    page = site_sections.PAGES[path]
+    page = replace(page, title=re.sub(r"<[^>]+>", "", workbench.get("page_title") or workbench["hero_title"]),
+                   summary=workbench.get("hero_lead", page.summary))
+    parts = path.strip("/").split("/")
+    crumbs = [("Home", "/")]
+    for index in range(1, len(parts)):
+        parent = "/" + "/".join(parts[:index])
+        if parent in site_sections.HUBS:
+            crumbs.append((site_sections.HUBS[parent][0], parent))
+        elif parent in site_sections.PAGES:
+            crumbs.append((site_sections.PAGES[parent].title, parent))
+    crumbs.append((page.title, path))
+    faqs = tuple(workbench["faq"])
+    image_file = workbench["hero_image"].removeprefix("img/")
+    image = url_for("static", filename="img/" + image_file)
+    try:
+        with Image.open(Path(current_app.static_folder) / "img" / image_file) as im:
+            image_size = im.size
+    except OSError:
+        image_size = (1200, 800)
+    return render_template("site_section.html", page=page, path=path, crumbs=crumbs, faqs=faqs,
+                           ld=[seo.breadcrumb(crumbs), seo.faq_ld(faqs)],
+                           canonical=seo.url(path), preview=(image, workbench.get("hero_alt", page.alt)),
+                           image_size=image_size, comparison=None, photo_task=None, photo_mode=None,
+                           photo_prompt=None, photo_review=None,
+                           photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
+                           solution_plan=None, workbench=workbench, room_animation=True, kind="video",
+                           room_reel=True, media_examples=[], finish_surface=None,
+                           construction_reel=False, directory=site_sections.directory_items(path),
+                           plans=(), language_guides=(),
+                           robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
+
+
 def workspace(key, custom=None):
+    if key == "image-to-video" and not custom:
+        return _image_to_video_feature()
     if custom:
         path = "/features/tools/" + key
         match = next((item for item, candidate in site_sections.PHOTO_ROUTES.items() if candidate == path), None)

@@ -248,7 +248,6 @@ WORKBENCH = {
             {"label": "Generate ✦", "target": "[data-room-preview]", "primary": True},
         ],
         "slider": None,
-        "result_pill": "AI-Generated Result",
         "media": {"kind": "tour-editor"},
         "capabilities": {
             "title": "Powerful AI Animation Modes for Every Scenario",
