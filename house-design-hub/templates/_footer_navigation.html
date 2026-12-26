@@ -1,7 +1,12 @@
+{# Footer columns are coupled to FEATURE_GROUPS indices (core/design_directory.py):
+   col1 = Interior [0][:7] + Furniture and staging [3]; col2 = Floor plans [2][1:8];
+   col3 = Exterior [1] + Visualization [5][:2] + 3D [6][:1] + Image enhancement [8][:2];
+   Resources lists the Video group [7]. The "3D & Visualization" group [4] is NOT
+   in the footer — its six tools live in the header Features menu and the directory. #}
 {% set columns = [
   ('Interior and furnishing', FEATURE_GROUPS[0][1][:7] + FEATURE_GROUPS[3][1]),
   ('Floor plans and 3D', FEATURE_GROUPS[2][1][1:8]),
-  ('Exterior, rendering and enhancement', FEATURE_GROUPS[1][1] + FEATURE_GROUPS[4][1][:2] + FEATURE_GROUPS[5][1][:1] + FEATURE_GROUPS[7][1][:2]),
+  ('Exterior, rendering and enhancement', FEATURE_GROUPS[1][1] + FEATURE_GROUPS[5][1][:2] + FEATURE_GROUPS[6][1][:1] + FEATURE_GROUPS[8][1][:2]),
 ] %}
 {% for heading, links in columns %}
 <nav class="foot-col" aria-label="{{ heading }}">
@@ -22,6 +27,6 @@
     <li><a href="/solutions">Solutions</a></li>
     {% for label, description, href in RESOURCE_LINKS %}<li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}">{{ label }}</a></li>{% endfor %}
     <li><a href="/pricing">Pricing</a></li>
-    {% for label, href in FEATURE_GROUPS[6][1] %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}
+    {% for label, href in FEATURE_GROUPS[7][1] %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}
   </ul>
 </nav>

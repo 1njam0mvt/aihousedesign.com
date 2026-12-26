@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226t">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226w">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -241,27 +241,30 @@
               <textarea id="wb-custom-negative" rows="3" maxlength="500" placeholder="(optional) Describe the video you want to generate..."></textarea></p>
             </div>
 {%- endmacro %}
-{# Model box (Dec 2026, competitor pattern): the bare Model <select> is
-   replaced by a box — small-caps MODEL label, selected value bold + grey
-   description, chevron. It sits at the bottom of the panel, directly
-   ABOVE the Generate button, never among the other controls. Tap / click
-   opens the Model popup (wb-model-modal); the popup is hidden by default.
-   The hidden input feeds the prompt via [data-prompt-key="model"],
-   exactly as the select did. Tiles are Basic ("Fast & efficient"),
-   Advanced ("Balanced quality") and Pro ("Highest quality") — no credit
-   numbers exist on this site, and the backend engine is untouched (it
-   still ignores the choice; wiring is a follow-up). #}
+{# AI Model Mini / Plus (Dec 2026, 20:20 IST, competitor pattern): the
+   Model box + popup (Basic / Advanced / Pro) is replaced by the
+   competitor's inline selector — two stacked cards, Mini and Plus,
+   directly in the panel above Generate. Plus is selected by default
+   and carries the Recommended badge, as on the competitor. No credit
+   numbers anywhere on this site; Generate stays "Generate ✦" with no
+   number. The hidden input still feeds the prompt via
+   [data-prompt-key="model"]; a card click updates it (tools-v1.js,
+   [data-pick-model]). Backend still ignores the choice (follow-up). #}
 {% macro wb_model_box() -%}
-    <div class="wb-model-wrap">
-      <button type="button" class="wb-model-box" data-open-modal="wb-model-modal" aria-haspopup="dialog">
-        <span class="wb-model-label">Model</span>
-        <span class="wb-model-row">
-          <strong class="wb-model-value" data-modal-output="model">Basic</strong>
-          <span class="wb-model-desc" data-model-desc>Fast &amp; efficient</span>
-          <svg class="wb-model-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </span>
-      </button>
-      <input type="hidden" data-prompt-key="model" value="Basic">
+    <div class="wb-model-wrap wb-ai-model">
+      <span class="wb-model-label">AI Model</span>
+      <div class="wb-ai-model-cards" role="group" aria-label="AI Model">
+        <button type="button" class="wb-ai-model-card" data-pick-model="Mini" aria-pressed="false">
+          <span class="wb-ai-model-top"><span class="wb-ai-model-name">Mini</span><span class="wb-ai-model-time">~60 seconds</span></span>
+          <span class="wb-ai-model-desc">Fast generation, good quality</span>
+        </button>
+        <button type="button" class="wb-ai-model-card" data-pick-model="Plus" aria-pressed="true">
+          <span class="wb-ai-model-top"><span class="wb-ai-model-name">Plus</span><span class="wb-ai-model-time">~300 seconds</span></span>
+          <span class="wb-ai-model-desc">Higher quality, more details</span>
+          <span class="wb-ai-model-rec">Recommended</span>
+        </button>
+      </div>
+      <input type="hidden" data-prompt-key="model" value="Plus">
     </div>
 {%- endmacro %}
 {# Combined ratio+count button (Dec 2026, competitor pattern): ONE button
@@ -961,38 +964,9 @@
       <p class="wb-modal-actions"><button type="button" class="btn" data-close-modal>Done</button></p>
     </dialog>
     {% endif %}
-    {% if _model_sel %}
-    {# Model popup (Dec 2026): hidden by default — opens only from the
-       Model box. Three tiles, Basic, Advanced and Pro; no credit numbers.
-       A tile click only marks the pending selection; Confirm applies it
-       to the box and the hidden [data-prompt-key] input (tools-v1.js,
-       same picker-modal handlers as Lighting / Kitchen Elements). #}
-    <dialog class="tool-modal wb-model-modal" id="wb-model-modal" aria-labelledby="wb-model-modal-title">
-      <div class="wb-modal-head">
-        <h2 id="wb-model-modal-title">Model</h2>
-        <button type="button" class="wb-modal-x" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-      </div>
-      <div class="modal-grid wb-model-grid">
-        <button type="button" class="wb-pick-tile wb-model-tile" data-pick-option="Basic" data-value="Basic" data-desc="Fast &amp; efficient" aria-pressed="true">
-          <span class="wb-model-tile-name">Basic</span>
-          <span class="wb-pick-sub">Fast &amp; efficient</span>
-          <span class="wb-free-pill">Free</span>
-        </button>
-        <button type="button" class="wb-pick-tile wb-model-tile" data-pick-option="Advanced" data-value="Advanced" data-desc="Balanced quality" aria-pressed="false">
-          <span class="wb-model-tile-name">Advanced</span>
-          <span class="wb-pick-sub">Balanced quality</span>
-          <span class="wb-free-pill">Free</span>
-        </button>
-        <button type="button" class="wb-pick-tile wb-model-tile" data-pick-option="Pro" data-value="Pro" data-desc="Highest quality" aria-pressed="false">
-          <span class="wb-model-tile-name">Pro</span>
-          <span class="wb-pick-sub">Highest quality</span>
-          <span class="wb-free-pill">Free</span>
-        </button>
-      </div>
-      <p class="wb-modal-actions"><button type="button" class="btn" data-close-modal>Cancel</button>
-      <button type="button" class="btn primary" data-confirm-modal="model">Confirm</button></p>
-    </dialog>
-    {% endif %}
+    {# Model popup removed Dec 2026, 20:20 IST: the AI Model selector is
+       now the inline Mini / Plus cards in the panel (wb_model_box) — no
+       popup, no Basic / Advanced / Pro tiles. #}
     {% if _ratio_sel or _count_sel %}
     {# Ratio + count popup (Dec 2026, competitor pattern): ONE dialog
        opened by the combined button. "Image Ratio" grid (Auto first
@@ -1112,7 +1086,11 @@
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
           {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
-        {% if workbench.result_pill %}<p class="wb-result-pill"><span>&#10022; {{ workbench.result_pill }} &#10022;</span></p>{% endif %}
+        {# Dec 2026, 20:28 IST: the gold result pill is retired — it
+           repeated the "AI-Generated Result" label below it word for
+           word, so the preview column stacked tabs + pill + label +
+           headline. The Preview/History tabs and the label stay (they
+           are part of the process); the pill goes. #}
         {# Preview heading (Dec 2026, competitor pattern): the preview
            column is headed "AI-Generated Result", like the competitor's
            workbench — the page H1 lives only in the hero below, so the
@@ -1132,7 +1110,11 @@
         {% if workbench.preview_headline %}<h1 class="wb-preview-headline">{{ workbench.preview_headline|striptags }}</h1>{% endif %}
         {% if workbench.preview_lead %}<p class="wb-preview-lead">{{ workbench.preview_lead }}</p>{% endif %}
         {{ wb_preview() }}
-        {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio <span class="arr-r" aria-hidden="true">→</span></a></p>{% endif %}
+        {# Dec 2026, 20:20 IST: "Open the studio" removed at the user's
+           request — the competitor has no such button below the preview.
+           The 3D pages' Generate still reaches the studio: their
+           trigger_buttons navigate to the studio URL directly
+           (workbench_3d.py + tools-v1.js [data-trigger-click]). #}
         {# Dec 2026: "Play the room tour" removed at the user's request —
            the competitor has no such button below the preview. #}
       </div>
@@ -1201,28 +1183,11 @@
     </div>
   </section>
   {% endif %}
-  {% if workbench.photo_cards %}
-  {# Photo-card grid (3D & Visualizations, Dec 2026): 3 cards, image +
-     title + body (+ optional `tag` line, e.g. the "Best for:" line on
-     walkthrough). Renders in the capabilities position — where
-     `capabilities` would render — instead of the alternating rows.
-     Data is workbench.photo_cards: {title, lead?, items:[{image, title,
-     body, tag?}]}; a bare list of cards is also accepted (no heading). #}
-  {% set _pc = workbench.photo_cards %}
-  {% set _pc_items = _pc['items']|default(_pc.cards|default([])) if _pc is mapping else _pc %}
-  <section class="tool-section" aria-labelledby="wb-photo-cards-title">
-    {% if _pc is mapping and _pc.title %}<h2 id="wb-photo-cards-title">{{ _pc.title|safe }}</h2>{% endif %}
-    {% if _pc is mapping and _pc.lead %}<p class="section-lead">{{ _pc.lead }}</p>{% endif %}
-    <div class="wb-photo-grid">
-      {% for card in _pc_items %}
-      <article class="wb-photo-card">
-        <img src="{{ url_for('static', filename=card.image) }}" alt="{{ card.alt|default(card.title) }}" loading="lazy">
-        <div class="wb-photo-card-body"><h3>{{ card.title }}</h3><p>{{ card.body }}</p>{% if card.tag %}<p class="wb-photo-tag">{{ card.tag }}</p>{% endif %}</div>
-      </article>
-      {% endfor %}
-    </div>
-  </section>
-  {% elif workbench.capabilities %}
+  {# Dec 2026, 20:34 IST: the photo_cards grid is retired — it was a
+     new technique (three cards) where the final alternating text/image
+     rows already existed. Both pages that used it (showroom Three Ways,
+     walkthrough) now use `capabilities` rows instead. #}
+  {% if workbench.capabilities %}
   {# Capabilities as alternating text/image rows (Dec 2026, competitor
      pattern): H2, then row 1 text left / image right, row 2 image left
      / text right, and so on — no sub-paragraph under the H2, no new
