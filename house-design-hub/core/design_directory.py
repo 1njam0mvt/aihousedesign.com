@@ -100,7 +100,6 @@ SECTIONS = {
 PHOTO_TASKS = {
     "interiors": {
         "Interior style transfer": ("redesign", "Restyle this interior in warm contemporary materials. Keep the original openings and room dimensions."),
-        "Room cleaner": ("remove", "Remove loose clutter from surfaces and the floor. Keep the installed fixtures."),
         "Holiday decor": ("redesign", "Add seasonal decorations to this room while keeping doors and walkways clear."),
         "Furniture generator": ("generate", "Design a compact oak storage bench for an entryway. Show its joinery and scale."),
         "Furniture visualizer": ("redesign", "Stage this room with a sofa and coffee table sized for the available space."),
@@ -230,7 +229,7 @@ FEATURE_GROUPS = (
     ("Image enhancement", (
         ("Image upscaling guide", "/design-resources/enhancement/"),
         photo_link("Photo enhancer", "Photo enhancer", "visualization"),
-        photo_link("Object removal", "Room cleaner"),
+        photo_link("Object removal", "Furniture removal"),
     )),
 )
 

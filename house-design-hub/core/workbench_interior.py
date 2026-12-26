@@ -642,11 +642,13 @@ USER_BEDROOM_EXAMPLES = (
 # MAIN slider). 3-6 are single bathrooms (example cards only, in the
 # sections below the workbench). 1-32a7fd17..6-63335124 are the six
 # Bathroom Elements modal tiles (picker thumbnails only — never pairs,
-# never scroll-up singles). The Lighting modal reuses the kitchen's six
-# living-room lighting thumbnails (USER_KITCHEN_LIGHTING_TILES) — the
-# owner confirmed the same thumbnails are used in both the kitchen and
-# the bathroom Lighting modals and sent no new lighting images. See
-# docs/PHOTO-SOURCES.md section N and BATHROOM-SECTION.md.
+# never scroll-up singles). The Lighting modal reuses the kitchen's
+# lighting tiles (USER_KITCHEN_LIGHTING_TILES) in both the kitchen and
+# the bathroom Lighting modals. Dec 2026, round 2: the six lighting
+# photos were living-room photos (wrong room), so they were removed —
+# the tiles are label-only until the owner supplies real kitchen
+# lighting shots. See docs/PHOTO-SOURCES.md section N and
+# BATHROOM-SECTION.md.
 USER_BATHROOM_OLD_PINK = "img/tools/user-bathroom-old-pink.webp"
 USER_BATHROOM_RENOVATED_MARBLE = "img/tools/user-bathroom-renovated-marble.webp"
 USER_BATHROOM_TILE_SWATCHES = "img/tools/user-bathroom-tile-swatches.webp"
@@ -725,19 +727,28 @@ USER_KITCHEN_ELEMENT_PLANTS = "img/tools/user-kitchen-element-plants.webp"
 # no image (a blank tile, like the screenshot). The subtitles are plain
 # descriptions in our own words — the competitor's Kelvin numbers were
 # not copied.
+# Dec 2026, round 2 (owner rule, 13:54 IST): the six lighting photos were
+# living-room photos — the wrong room for a kitchen Lighting modal — so
+# they were removed. The tiles stay label-only until the owner supplies
+# real kitchen lighting shots (one real kitchen under each lighting).
+# Do NOT put the living-room photos back, do NOT reuse other photos, do
+# NOT use the competitor's images. The same set is reused by the bathroom
+# Lighting modal, which goes label-only too until real shots arrive.
+# The alt texts below still describe the removed photos — rewrite them
+# against the real shots when they arrive.
 USER_KITCHEN_LIGHTING_TILES = (
     {"label": "None", "image": None, "subtitle": "Natural room lighting"},
-    {"label": "Natural Daylight", "image": USER_KITCHEN_LIGHT_DAYLIGHT,
+    {"label": "Natural Daylight", "image": None,
      "alt": "Living room in soft natural daylight", "subtitle": "Soft sunlight"},
-    {"label": "Cool White Office Light", "image": USER_KITCHEN_LIGHT_COOL_WHITE,
+    {"label": "Cool White Office Light", "image": None,
      "alt": "Living room in cool white light", "subtitle": "Even and clear"},
-    {"label": "Ambient Evening", "image": USER_KITCHEN_LIGHT_EVENING,
+    {"label": "Ambient Evening", "image": None,
      "alt": "Living room in warm evening light, lamps on", "subtitle": "Layered warm light"},
-    {"label": "Golden Hour", "image": USER_KITCHEN_LIGHT_GOLDEN_HOUR,
+    {"label": "Golden Hour", "image": None,
      "alt": "Living room in warm golden sunlight", "subtitle": "Warm sunset"},
-    {"label": "Directional Spotlight", "image": USER_KITCHEN_LIGHT_SPOTLIGHT,
+    {"label": "Directional Spotlight", "image": None,
      "alt": "Living room with a strong sunbeam shadow", "subtitle": "Dramatic focus"},
-    {"label": "Warm Cozy Home", "image": USER_KITCHEN_LIGHT_COZY,
+    {"label": "Warm Cozy Home", "image": None,
      "alt": "Living room in the evening with the table lamp and arc lamp on", "subtitle": "Soft layered glow"},
 )
 # Kitchen Elements modal tiles (target screenshot, Dec 2026): one
@@ -1476,10 +1487,11 @@ WORKBENCH = {
             # a literal. Lighting is a single pick; elements is
             # multi-pick (Confirm applies the comma-joined list, or
             # "None" when nothing is picked).
-            # Lighting reuses the kitchen's six living-room lighting
-            # thumbnails (USER_KITCHEN_LIGHTING_TILES) — the owner
-            # confirmed the same thumbnails are used in both the kitchen
-            # and the bathroom Lighting modals and sent no new ones.
+            # Lighting reuses the kitchen's lighting tiles
+            # (USER_KITCHEN_LIGHTING_TILES) in both the kitchen and the
+            # bathroom Lighting modals — label-only since Dec 2026, round
+            # 2, when the living-room photos were removed; real kitchen
+            # lighting shots are awaited from the owner.
             {"id": "lighting", "label": "Lighting", "options": ["None", "Natural Daylight", "Cool White Office Light", "Ambient Evening", "Golden Hour", "Directional Spotlight", "Warm Cozy Home"], "default": "None", "modal": {"id": "bathroom-lighting-modal", "title": "Lighting", "tiles": USER_KITCHEN_LIGHTING_TILES, "pick": "option", "button_label": "Choose"}},
             {"id": "elements", "label": "Bathroom Elements", "options": ["None", "Bathtub", "Shower", "Toilet", "Sink", "Mirror", "Towel Rack"], "default": "None", "modal": {"id": "bathroom-elements-modal", "title": "Bathroom Elements", "tiles": USER_BATHROOM_ELEMENT_TILES, "pick": "element", "button_label": "Choose"}},
         ],

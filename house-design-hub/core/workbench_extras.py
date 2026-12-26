@@ -154,6 +154,12 @@ ALIASES_ADD = {
     # ("Room cleaner") with no workbench entry, while the canonical new
     # page is /features/declutter-empty-room. Redirect, do not rebuild.
     "/features/tools/room-cleaner": "/features/declutter-empty-room",
+    # 26 Dec 2026, round 2 (dead links from the full-site sweep): the
+    # guides hub was never built under /design-resources/ — the live hub
+    # is /resources/guides. The room-photo-to-video guide never existed
+    # either — the live tool is /image-to-video. Both 301.
+    "/design-resources/guides": "/resources/guides",
+    "/resources/guides/room-photo-to-video": "/image-to-video",
     "/features/tools/ai-renovation": "/features/interior-design",
     "/features/tools/barndominium": "/topic/farmhouse-design",
 }
