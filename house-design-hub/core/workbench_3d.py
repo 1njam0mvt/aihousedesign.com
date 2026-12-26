@@ -533,27 +533,14 @@ WORKBENCH = {
                 "placeholder": "Add details to guide the 3D generation...",
                 "tab": "multiple",
             },
-            {
-                "id": "ai-model",
-                "kind": "cards",
-                "label": "AI Model",
-                "options": [
-                    {"value": "mini", "label": "Mini",
-                     "sub": "Fast generation, good quality",
-                     "meta": "~60 seconds"},
-                    {"value": "plus", "label": "Plus",
-                     "sub": "Higher quality, more details",
-                     "meta": "~300 seconds", "tag": "Recommended"},
-                ],
-                "default": "plus",
-                "shared": True,
-            },
         ],
-        "selects": [],
+        "selects": [
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
         "modal": None,
         "example_images": None,
         "prompt_template": (
-            "Create a 3D world from this input using the {ai-model} "
+            "Create a 3D world from this input using the {model} "
             "model: {prompt}. Show the room from eye level and keep "
             "the layout as described."
         ),
@@ -1923,27 +1910,14 @@ WORKBENCH = {
                 "placeholder": "Add details to guide the 3D generation...",
                 "tab": "multiple",
             },
-            {
-                "id": "ai-model",
-                "kind": "cards",
-                "label": "AI Model",
-                "options": [
-                    {"value": "mini", "label": "Mini",
-                     "sub": "Fast generation, good quality",
-                     "meta": "~60 seconds"},
-                    {"value": "plus", "label": "Plus",
-                     "sub": "Higher quality, more details",
-                     "meta": "~300 seconds", "tag": "Recommended"},
-                ],
-                "default": "plus",
-                "shared": True,
-            },
         ],
-        "selects": [],
+        "selects": [
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
         "modal": None,
         "example_images": None,
         "prompt_template": (
-            "Walk through this property using the {ai-model} "
+            "Walk through this property using the {model} "
             "model: {prompt}. Show each room from eye level and keep "
             "the layout as described."
         ),
