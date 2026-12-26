@@ -181,6 +181,14 @@ def gallery():
 def design_resources(slug):
     section = SECTIONS.get(slug)
     if slug and section is None:
+        # 26 Dec 2026, round 2: a /design-resources/<slug> with an entry
+        # in site_sections.ALIASES (from workbench_extras.ALIASES_ADD)
+        # redirects instead of 404ing — e.g. /design-resources/guides/
+        # -> /resources/guides. The catch-all never sees these URLs
+        # because this route matches first.
+        target = site_sections.ALIASES.get("/design-resources/" + slug)
+        if target:
+            return redirect(target, code=301)
         abort(404)
     crumbs = [("Home", "/"), ("Design resources", url_for("design_resources"))]
     if section:
@@ -219,6 +227,12 @@ def design_studio():
     group_key = request.args.get("group")
     old_task = request.args.get("task")
     group = PHOTO_TASKS.get(group_key, {})
+    # Dec 2026, round 2: "Room cleaner" was unified into the canonical
+    # "Furniture removal" entry (declutter page) — the old task preset no
+    # longer exists, so old ?task=Room+cleaner links 301 to the canonical
+    # page instead of rendering the studio with no preset.
+    if old_task == "Room cleaner" and "preset" not in request.args:
+        return redirect("/features/declutter-empty-room#photo-studio", code=301)
     if old_task in group and "preset" not in request.args:
         key = group_key, old_task
         destination = site_sections.PHOTO_ENTRY_POINTS.get(key, site_sections.PHOTO_ROUTES[key])
