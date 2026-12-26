@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226z">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261227a">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -520,7 +520,7 @@
      the competitor's staging page. Same hero macro, same content. #}
   {{ wb_hero(workbench) }}
   {% endif %}
-  <div class="tool-page{% if workbench.red_selected %} wb-red-selected{% endif %}">
+  <div class="tool-page{% if workbench.red_selected %} wb-red-selected{% endif %}{% if workbench.preview_first %} wb-preview-first{% endif %}">
   <section class="tool-panel" id="tool-panel" data-tool-panel{% if workbench.panel_title %} aria-labelledby="tool-panel-title"{% endif %}>
     <div class="wb-grid">
       <div class="wb-controls">
