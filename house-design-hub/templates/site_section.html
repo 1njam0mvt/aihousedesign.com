@@ -429,7 +429,10 @@
      the New View (tools-v1.js); the chevron swaps the two views. #}
   <div class="wb-side-by-side" data-side-by-side>
     <figure class="wb-sbs-view" data-sbs-original>
-      <img src="{{ url_for('static', filename=workbench.slider.before) }}" alt="{{ workbench.slider.before_alt }}">
+      {# Dec 27 2026: data-chosen-image so a pick from the "Choose an
+         Image" modal (RPC is the 4th page with the WEBP 8) sets the
+         Original View. Side-by-side is Room Perspective Changer only. #}
+      <img data-chosen-image src="{{ url_for('static', filename=workbench.slider.before) }}" alt="{{ workbench.slider.before_alt }}">
       <span class="wb-sbs-tag">{{ workbench.slider.before_label|default('Before') }}</span>
     </figure>
     <button type="button" class="wb-sbs-swap" data-sbs-swap aria-label="Swap original and new views" title="Swap views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
@@ -1651,7 +1654,7 @@
 </article>
 {% endblock %}
 {% block scripts %}
-<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227f"></script>
+<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227g"></script>
 {% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}?v=20261226x"></script>{% endif %}
 {% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
 {% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}?v=20261226x"></script>{% endif %}
