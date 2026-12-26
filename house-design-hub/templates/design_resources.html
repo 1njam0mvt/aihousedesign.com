@@ -2,7 +2,7 @@
 {% block title %}{{ section.title if section else 'Design tools and project resources' }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ section.intro if section else 'Browse floor planning, room design, outdoor layouts, visualization and self-guided design challenges. Find a workflow and open the house design tool that fits it.' }}{% endblock %}
 {# Dec 2026, round 2: tools-v1.css carries the Explore-grid styles used below. #}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226o">{% endblock %}
 {% block content %}
 {% if section %}
 <article class="doc">

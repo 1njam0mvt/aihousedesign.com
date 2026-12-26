@@ -3,7 +3,7 @@
 {% block desc %}{{ p.desc }}{% endblock %}
 {% block ogtype %}{{ 'article' if p.kind == 'guide' else 'website' }}{% endblock %}
 {# Dec 2026, round 2: tools-v1.css carries the split-FAQ and Explore-grid styles used below. #}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226o">{% endblock %}
 {% block content %}
 <div class="landing">
     <article class="doc">

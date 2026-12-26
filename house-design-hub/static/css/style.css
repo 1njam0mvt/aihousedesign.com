@@ -1955,6 +1955,25 @@ a.feat:hover,
   cursor: ew-resize;
 }
 
+/* Mobile handle arrow (Dec 2026, owner report + comparison shots):
+   on phones the "&harr;" text glyph falls back to a thin symbol font —
+   small, grey, shifted off-centre — while desktop renders it big, bold
+   and dark. Mobile only: hide the text and draw a centred inline SVG of
+   two bold DARK arrows (matching the desktop #111 look, not the green
+   section-slider arrows). Desktop CSS above is untouched. This one rule
+   covers the homepage Morning vs. Night slider and every house-plan
+   detail page — both mount the same #videoExpMaster via cinematic.js. */
+@media (max-width: 699px) {
+  .split-drag-handle {
+    font-size: 0;
+    color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2024'%3E%3Cg%20fill='none'%20stroke='%23111'%20stroke-width='4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M22%2012H6M12%205l-6%207%206%207'/%3E%3Cpath%20d='M26%2012h16M36%205l6%207-6%207'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 90% auto;
+  }
+}
+
 .video-exp-controls {
   padding: 14px 18px;
   background: #0f1519;
