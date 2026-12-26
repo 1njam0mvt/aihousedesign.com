@@ -533,7 +533,7 @@
                          '/features/tools/furniture-generator': '/ai-furniture-generator'}.get(path) %}
   {% if studio_link and not workbench %}<p><a class="btn" href="{{ studio_link }}">Open split-screen Studio</a></p>{% endif %}
   {% if workbench %}
-  {% if workbench.hero_first and workbench.hero_title %}
+  {% if workbench.hero_first and workbench.hero_title and not workbench.hide_hero %}
   {# Hero first (Virtual Staging, Dec 2026): H1 above the workbench, like
      the competitor's staging page. Same hero macro, same content. #}
   {{ wb_hero(workbench) }}
@@ -1150,11 +1150,14 @@
         {% if workbench.result_pill %}<p class="wb-result-pill"><span>✦ {{ workbench.result_pill }} ✦</span></p>{% endif %}
         {# Preview heading (Dec 2026, competitor pattern): the preview
            column is headed "AI-Generated Result", like the competitor's
-           workbench — the page H1 lives only in the hero below, so the
-           title and lead are never duplicated on the page. #}
+           workbench — but ONLY when there is no gold pill above it.
+           The pill already says "AI-Generated Result", so rendering
+           this label too shows the same phrase twice in a row. #}
+        {% if not workbench.result_pill %}
         <div class="wb-preview-head">
           <p class="wb-preview-label">AI-Generated Result</p>
         </div>
+        {% endif %}
         {# Preview headline (Dec 2026, 3D & Visualizations, competitor
            pattern): the video pages head the preview column with their own
            H1 + subhead ("Animate Your Room into a Virtual Tour"), while the
@@ -1177,7 +1180,7 @@
       </div>
     </div>
   </section>
-  {% if workbench.hero_title and not workbench.hero_first %}
+  {% if workbench.hero_title and not workbench.hero_first and not workbench.hide_hero %}
   {# Hero below the workbench (Dec 2026 video flow): the competitor's
      page runs workbench -> hero -> capabilities -> why -> how -> explore
      -> FAQ -> CTA, one smooth scroll. Same headline as the preview
