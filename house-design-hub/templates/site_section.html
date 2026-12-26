@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226i">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226k">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -68,6 +68,52 @@
         <textarea id="wb-prompt" name="prompt" data-prompt-target required maxlength="1000" rows="4" cols="44" style="max-width:100%"{% if workbench.prompt_field and workbench.prompt_field.placeholder %} placeholder="{{ workbench.prompt_field.placeholder }}"{% endif %}>{{ photo_prompt }}</textarea>
       </p>
 {%- endmacro %}
+{# Model box (Dec 2026, competitor pattern): the bare Model <select> is
+   replaced by a box — small-caps MODEL label, selected value bold + grey
+   description, chevron. It sits at the bottom of the panel, directly
+   ABOVE the Generate button, never among the other controls. Tap / click
+   opens the Model popup (wb-model-modal); the popup is hidden by default.
+   The hidden input feeds the prompt via [data-prompt-key="model"],
+   exactly as the select did. Tiles are Basic ("Fast & efficient"),
+   Advanced ("Balanced quality") and Pro ("Highest quality") — no credit
+   numbers exist on this site, and the backend engine is untouched (it
+   still ignores the choice; wiring is a follow-up). #}
+{% macro wb_model_box() -%}
+    <div class="wb-model-wrap">
+      <button type="button" class="wb-model-box" data-open-modal="wb-model-modal" aria-haspopup="dialog">
+        <span class="wb-model-label">Model</span>
+        <span class="wb-model-row">
+          <strong class="wb-model-value" data-modal-output="model">Basic</strong>
+          <span class="wb-model-desc" data-model-desc>Fast &amp; efficient</span>
+          <svg class="wb-model-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </button>
+      <input type="hidden" data-prompt-key="model" value="Basic">
+    </div>
+{%- endmacro %}
+{# Combined ratio+count button (Dec 2026, competitor pattern): ONE button
+   left of Generate showing the current ratio + count ("Auto | 1", ratio
+   only, or count only). Tapping it opens the ratio popup
+   (wb-ratio-modal), whose tiles apply immediately. The hidden inputs
+   feed the prompt via collectPromptValues; the aspect variant keeps its
+   <select> (visually hidden) so its animation-editor sync keeps working
+   exactly as before. #}
+{% macro wb_ratio_count_btn(ratio_sel, count_sel) -%}
+          <button type="button" class="wb-ratio-count-btn" data-open-modal="wb-ratio-modal" aria-haspopup="dialog" aria-label="Image ratio and number of images">
+            <svg class="wb-ratio-count-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span data-ratio-count-label>{% if ratio_sel and count_sel %}{{ ratio_sel.options[0] }} | {{ count_sel.options[0] }}{% elif ratio_sel %}{{ ratio_sel.options[0] }}{% else %}{{ count_sel.options[0] }}{% endif %}</span>
+          </button>
+          {% if ratio_sel and ratio_sel.id == 'aspect' %}
+          <select id="wb-aspect" class="wb-hidden-select" data-prompt-key="aspect" data-sync-select="{{ ratio_sel.sync_select }}" data-sync-values='{{ ratio_sel.sync_values|tojson }}' aria-hidden="true" tabindex="-1">
+          {% for opt in ratio_sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}
+          </select>
+          {% elif ratio_sel %}
+          <input type="hidden" data-prompt-key="ratio" value="{{ ratio_sel.options[0] }}">
+          {% endif %}
+          {% if count_sel %}
+          <input type="hidden" data-prompt-key="count" value="{{ count_sel.options[0] }}">
+          {% endif %}
+{%- endmacro %}
 {% macro wb_preview() -%}
 {# Preview column (v2): the before/after slider when the page has a true
    pair, otherwise the page's large preview photo. No range input under
@@ -115,12 +161,19 @@
          last word). The red word comes from the page's own title only;
          no new copy is invented. #}
       <p class="section-eyebrow">{{ page.title|upper }}</p>
-      <h1>{% set _t = page.title.split(' ') %}{{ ' '.join(_t[:-1]) }}{% if _t|length > 1 %} {% endif %}<span class="cap-red">{{ _t[-1] }}</span></h1>
+      {# Dec 2026 hero fix: a single-word title (e.g. "Homeowners") cannot
+         carry one red keyword — the last-word-red pattern would paint the
+         whole word red. Single-word titles render entirely black instead.
+         No headline is invented here; a longer headline needs his wording. #}
+      <h1>{% set _t = page.title.split(' ') %}{% if _t|length > 1 %}{{ ' '.join(_t[:-1]) }} <span class="cap-red">{{ _t[-1] }}</span>{% else %}{{ page.title }}{% endif %}</h1>
       {% if page.kind == 'article' %}<p class="muted">AI House Design editorial team · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>{% endif %}
       <p class="lead">{{ page.summary }}</p>
       <div class="section-guide-actions">
         <a class="btn primary" href="{{ '#finish-preview' if finish_surface and not photo_service_configured else '#photo-studio' if photo_task else page.action[1] }}">{{ 'Try the finish preview' if finish_surface and not photo_service_configured else 'Try this image tool' if photo_task else page.action[0] }}</a>
-        <a class="btn" href="{{ '/designer' if path == '/pricing' else '/pricing' }}">{{ 'Open AI House Designer' if path == '/pricing' else 'Pricing' }}</a>
+        {# Dec 2026 hero fix: on /pricing the first button is already
+           "Open AI House Designer" (page.action), so this second button
+           would duplicate it — hide it there, keep "Pricing" elsewhere. #}
+        {% if path != '/pricing' %}<a class="btn" href="/pricing">Pricing</a>{% endif %}
       </div>
     </div>
     {% if comparison %}
@@ -228,7 +281,7 @@
             <textarea id="wb-notes" name="notes" data-prompt-notes rows="3" maxlength="500" placeholder="{{ workbench.notes.placeholder }}"></textarea></p>
             {% endif %}
             {% if workbench.prompt_tab and workbench.prompt_tab == first_tab %}{{ wb_prompt_field() }}{% endif %}
-            {% for sel in workbench.selects|default([]) if not sel.shared %}
+            {% for sel in workbench.selects|default([]) if not sel.shared and sel.id not in ('model', 'aspect') %}
             <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
             <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
             {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
@@ -383,7 +436,7 @@
           <p class="panel-field"><label for="wb-notes">{{ workbench.notes.label }} <span class="hint">{{ workbench.notes.hint }}</span></label>
           <textarea id="wb-notes" name="notes" data-prompt-notes rows="3" maxlength="500" placeholder="{{ workbench.notes.placeholder }}"></textarea></p>
           {% endif %}
-          {% for sel in workbench.selects|default([]) %}
+          {% for sel in workbench.selects|default([]) if sel.id not in ('model', 'ratio', 'count', 'aspect') %}
           <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
           <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
           {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
@@ -409,27 +462,54 @@
     {# Shared selects (Dec 2026, cabinet pattern): selects marked
        shared render once here, below the tab panels, so every tab sees
        them — no duplicate IDs, no stale-value bug. #}
-    {% for sel in workbench.selects|default([]) if sel.shared %}
+    {% for sel in workbench.selects|default([]) if sel.shared and sel.id not in ('model', 'ratio', 'count') %}
       <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
       <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
       {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
     {% endfor %}
     {% endif %}
+    {% set _model_sel = (workbench.selects|default([])|selectattr('id','equalto','model')|list)|first %}
+    {% set _ratio_sel = (workbench.selects|default([])|selectattr('id','equalto','ratio')|list)|first or (workbench.selects|default([])|selectattr('id','equalto','aspect')|list)|first %}
+    {% set _count_sel = (workbench.selects|default([])|selectattr('id','equalto','count')|list)|first %}
     {% if workbench.photo_preset %}
     {% if not workbench.prompt_tab %}
 {{ wb_prompt_field() }}
     {% endif %}
       <div class="wb-submit">
-        <p>
-          <button type="submit" class="btn primary">Generate concept</button>
-          <button type="button" class="btn" data-show-example>See the worked example</button>
+    {% if _model_sel %}
+    {{ wb_model_box() }}
+    {% endif %}
+        <p class="wb-generate-row">
+          {% if _ratio_sel or _count_sel %}
+          {{ wb_ratio_count_btn(_ratio_sel, _count_sel) }}
+          {% endif %}
+          <button type="submit" class="btn primary">Generate ✦</button>
         </p>
-        <p id="photoStatus" class="tool-status" role="status">Press Generate to make a concept from your photo and the options above.</p>
+        <p class="wb-submit-extra">
+          <button type="button" class="wb-example-link" data-show-example>See the worked example</button>
+          <span id="photoStatus" class="tool-status" role="status">Press Generate to make a concept from your photo and the options above.</span>
+        </p>
+      </div>
+    {% else %}
+    {% if _model_sel or _ratio_sel or _count_sel %}
+      <div class="wb-submit">
+    {% if _model_sel %}
+    {{ wb_model_box() }}
+    {% endif %}
+        <p class="wb-generate-row">
+          {% if _ratio_sel or _count_sel %}
+          {{ wb_ratio_count_btn(_ratio_sel, _count_sel) }}
+          {% endif %}
+      {% for btn in workbench.trigger_buttons|default([]) %}
+          <button type="button" class="btn{{ ' primary' if btn.primary else '' }}" data-trigger-click="{{ btn.target }}">{{ btn.label }}</button>
+      {% endfor %}
+        </p>
       </div>
     {% else %}
       {% for btn in workbench.trigger_buttons|default([]) %}
       <p><button type="button" class="btn{{ ' primary' if btn.primary else '' }}" data-trigger-click="{{ btn.target }}">{{ btn.label }}</button></p>
       {% endfor %}
+    {% endif %}
     {% endif %}
     {% if workbench.photo_preset %}</form>{% else %}</div>{% endif %}
     {% if workbench.modal %}
@@ -448,6 +528,68 @@
         {% endfor %}
       </div>
       <p class="wb-modal-actions"><button type="button" class="btn" data-close-modal>Done</button></p>
+    </dialog>
+    {% endif %}
+    {% if _model_sel %}
+    {# Model popup (Dec 2026): hidden by default — opens only from the
+       Model box. Three tiles, Basic, Advanced and Pro; no credit numbers.
+       A tile click only marks the pending selection; Confirm applies it
+       to the box and the hidden [data-prompt-key] input (tools-v1.js,
+       same picker-modal handlers as Lighting / Kitchen Elements). #}
+    <dialog class="tool-modal wb-model-modal" id="wb-model-modal" aria-labelledby="wb-model-modal-title">
+      <div class="wb-modal-head">
+        <h2 id="wb-model-modal-title">Model</h2>
+        <button type="button" class="wb-modal-x" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-grid wb-model-grid">
+        <button type="button" class="wb-pick-tile wb-model-tile" data-pick-option="Basic" data-value="Basic" data-desc="Fast &amp; efficient" aria-pressed="true">
+          <span class="wb-model-tile-name">Basic</span>
+          <span class="wb-pick-sub">Fast &amp; efficient</span>
+          <span class="wb-free-pill">Free</span>
+        </button>
+        <button type="button" class="wb-pick-tile wb-model-tile" data-pick-option="Advanced" data-value="Advanced" data-desc="Balanced quality" aria-pressed="false">
+          <span class="wb-model-tile-name">Advanced</span>
+          <span class="wb-pick-sub">Balanced quality</span>
+          <span class="wb-free-pill">Free</span>
+        </button>
+        <button type="button" class="wb-pick-tile wb-model-tile" data-pick-option="Pro" data-value="Pro" data-desc="Highest quality" aria-pressed="false">
+          <span class="wb-model-tile-name">Pro</span>
+          <span class="wb-pick-sub">Highest quality</span>
+          <span class="wb-free-pill">Free</span>
+        </button>
+      </div>
+      <p class="wb-modal-actions"><button type="button" class="btn" data-close-modal>Cancel</button>
+      <button type="button" class="btn primary" data-confirm-modal="model">Confirm</button></p>
+    </dialog>
+    {% endif %}
+    {% if _ratio_sel or _count_sel %}
+    {# Ratio + count popup (Dec 2026, competitor pattern): ONE dialog
+       opened by the combined button. "Image Ratio" grid (Auto first
+       where the page has it) and "Number of Images" (1–4, all free, no
+       premium marks). Tiles apply immediately — no Confirm; the dialog
+       closes on the X or an outside tap (generic tool-modal behaviour).
+       No credit numbers anywhere. #}
+    <dialog class="tool-modal wb-ratio-modal" id="wb-ratio-modal" aria-labelledby="wb-ratio-modal-title">
+      <div class="wb-modal-head">
+        <h2 id="wb-ratio-modal-title">Image settings</h2>
+        <button type="button" class="wb-modal-x" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      {% if _ratio_sel %}
+      <h3 class="wb-modal-section">Image Ratio</h3>
+      <div class="modal-grid wb-ratio-grid">
+        {% for opt in _ratio_sel.options %}
+        <button type="button" class="wb-pick-tile wb-ratio-tile" data-pick-ratio="{{ opt }}" data-value="{{ opt }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ opt }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if _count_sel %}
+      <h3 class="wb-modal-section">Number of Images</h3>
+      <div class="modal-grid wb-count-grid">
+        {% for opt in _count_sel.options %}
+        <button type="button" class="wb-pick-tile wb-count-tile" data-pick-count="{{ opt }}" data-value="{{ opt }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ opt }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
     </dialog>
     {% endif %}
     {% if workbench.example_images %}
@@ -564,7 +706,10 @@
      page's badges render as the green checkmark row. #}
   <section class="tool-hero" aria-labelledby="wb-hero-title">
     <div>
-      <h1 id="wb-hero-title">{{ workbench.hero_title }}</h1>
+      {# Dec 2026 hero fix: hero_title may carry the <span class="cap-red">
+         for the page's one red keyword — render it |safe. All other
+         hero_titles are plain text, so this is a no-op for them. #}
+      <h1 id="wb-hero-title">{{ workbench.hero_title|safe }}</h1>
       {% if workbench.hero_lead %}<p class="lead">{{ workbench.hero_lead }}</p>{% endif %}
       <p class="hero-actions">
         <a class="btn primary" href="#tool-panel">Start Designing →</a>

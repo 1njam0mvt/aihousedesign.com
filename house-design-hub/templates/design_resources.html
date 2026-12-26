@@ -10,7 +10,8 @@
      big bold black headline with ONE red keyword (the last word of the
      section's own title). #}
   <p class="section-eyebrow">{{ section.title|upper }}</p>
-  <h1>{% set _t = section.title.split(' ') %}{{ ' '.join(_t[:-1]) }}{% if _t|length > 1 %} {% endif %}<span class="cap-red">{{ _t[-1] }}</span></h1>
+  {# Dec 2026 hero fix: single-word titles render entirely black — see site_section.html. #}
+  <h1>{% set _t = section.title.split(' ') %}{% if _t|length > 1 %}{{ ' '.join(_t[:-1]) }} <span class="cap-red">{{ _t[-1] }}</span>{% else %}{{ section.title }}{% endif %}</h1>
   <p class="lead">{{ section.intro }}</p>
   {% if photo_tasks %}
   <p class="section-eyebrow">{{ section.title|upper }}</p>

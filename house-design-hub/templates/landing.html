@@ -11,7 +11,8 @@
            above a big bold black headline with ONE red keyword (the last
            word of the page's own H1). #}
         <p class="section-eyebrow">{{ p.h1|upper }}</p>
-        <h1>{% set _t = p.h1.split(' ') %}{{ ' '.join(_t[:-1]) }}{% if _t|length > 1 %} {% endif %}<span class="cap-red">{{ _t[-1] }}</span></h1>
+        {# Dec 2026 hero fix: single-word H1s render entirely black — see site_section.html. #}
+        <h1>{% set _t = p.h1.split(' ') %}{% if _t|length > 1 %}{{ ' '.join(_t[:-1]) }} <span class="cap-red">{{ _t[-1] }}</span>{% else %}{{ p.h1 }}{% endif %}</h1>
         <p class="lead">{{ p.lead }}</p>
         <p class="muted">Updated <time datetime="{{ SITE_UPDATED }}">{{ SITE_UPDATED }}</time></p>
         <div class="cta">
