@@ -540,26 +540,28 @@ WORKBENCH = {
         "modal": None,
         # "Choose an Image" modal (Dec 27 2026): the Showroom upload
         # opened the native file picker directly — no modal on the page
-        # — because example_images was None. Same 8 example rooms as
-        # Image to Video, so the modal renders and the upload boxes
+        # — because example_images was None. The WEBP 8 (Set B) in
+        # Examples — the same 8 rooms as the competitor's Examples.
+        # NOT Image to Video's PNG 8 (those stay on Image to Video
+        # only), so the modal renders and the upload boxes
         # open it (tools-v1.js) instead of the folder.
         "example_images": [
-            ("img/3d/living-room-fireplace-empty.png",
-             "Empty living room with fireplace", "Example room 1"),
-            ("img/3d/living-room-fireplace-furnished.png",
-             "Furnished living room with fireplace", "Example room 2"),
-            ("img/3d/bedroom-living-combo.png",
-             "Bedroom and living room combined", "Example room 3"),
-            ("img/3d/dining-room-navy-chairs.png",
-             "Dining room with navy chairs", "Example room 4"),
-            ("img/3d/living-dining-grand-classical.png",
-             "Grand classical living and dining room", "Example room 5"),
-            ("img/3d/living-room-white-sectional.png",
-             "Living room with white sectional sofa", "Example room 6"),
-            ("img/3d/kitchen-all-white-marble-island.png",
-             "All-white kitchen with marble island", "Example room 7"),
-            ("img/3d/living-room-beige-sofa-tv.png",
-             "Living room with beige sofa and TV", "Example room 8"),
+            ("img/3d/living-room-grey-sofa-monstera.png",
+             "Living room with grey sofa, TV and plants", "Example room 1"),
+            ("img/3d/bathroom-white-tub-wood-vanity.png",
+             "White bathroom with tub and wood vanity", "Example room 2"),
+            ("img/3d/bedroom-minimalist-slatted-bed.png",
+             "Minimalist bedroom with slatted bed", "Example room 3"),
+            ("img/3d/kitchen-red-blue-cabinets.png",
+             "Kitchen with red and blue cabinets", "Example room 4"),
+            ("img/3d/living-room-high-angle-curved-sofas.png",
+             "Living room from above with curved sofas", "Example room 5"),
+            ("img/3d/bedroom-wood-slat-wall.png",
+             "Bedroom with wood slat wall", "Example room 6"),
+            ("img/3d/kitchen-white-brick-island.png",
+             "Kitchen with brick wall and white island", "Example room 7"),
+            ("img/3d/bathroom-concrete-tub-skylight.png",
+             "Concrete bathroom with freestanding tub and skylight", "Example room 8"),
         ],
         "prompt_template": (
             "Create a 3D world from this input using the {model} "
@@ -1293,26 +1295,28 @@ WORKBENCH = {
         # Information is a plain textbox above.
         "preview_actions": ["download", "fullscreen"],
         "modal": None,
-        # "Choose an Image" modal (Dec 27 2026): same 8 example rooms as
-        # 3D Showroom and Image to Video — the pop-up opens on Uploads
+        # "Choose an Image" modal (Dec 27 2026): the WEBP 8 (Set B) in
+        # Examples — the same 8 rooms as the competitor's Examples.
+        # NOT Image to Video's PNG 8 (those stay on Image to Video
+        # only) — the pop-up opens on Uploads
         # first, Designs second, Examples last with these 8.
         "example_images": [
-            ("img/3d/living-room-fireplace-empty.png",
-             "Empty living room with fireplace", "Example room 1"),
-            ("img/3d/living-room-fireplace-furnished.png",
-             "Furnished living room with fireplace", "Example room 2"),
-            ("img/3d/bedroom-living-combo.png",
-             "Bedroom and living room combined", "Example room 3"),
-            ("img/3d/dining-room-navy-chairs.png",
-             "Dining room with navy chairs", "Example room 4"),
-            ("img/3d/living-dining-grand-classical.png",
-             "Grand classical living and dining room", "Example room 5"),
-            ("img/3d/living-room-white-sectional.png",
-             "Living room with white sectional sofa", "Example room 6"),
-            ("img/3d/kitchen-all-white-marble-island.png",
-             "All-white kitchen with marble island", "Example room 7"),
-            ("img/3d/living-room-beige-sofa-tv.png",
-             "Living room with beige sofa and TV", "Example room 8"),
+            ("img/3d/living-room-grey-sofa-monstera.png",
+             "Living room with grey sofa, TV and plants", "Example room 1"),
+            ("img/3d/bathroom-white-tub-wood-vanity.png",
+             "White bathroom with tub and wood vanity", "Example room 2"),
+            ("img/3d/bedroom-minimalist-slatted-bed.png",
+             "Minimalist bedroom with slatted bed", "Example room 3"),
+            ("img/3d/kitchen-red-blue-cabinets.png",
+             "Kitchen with red and blue cabinets", "Example room 4"),
+            ("img/3d/living-room-high-angle-curved-sofas.png",
+             "Living room from above with curved sofas", "Example room 5"),
+            ("img/3d/bedroom-wood-slat-wall.png",
+             "Bedroom with wood slat wall", "Example room 6"),
+            ("img/3d/kitchen-white-brick-island.png",
+             "Kitchen with brick wall and white island", "Example room 7"),
+            ("img/3d/bathroom-concrete-tub-skylight.png",
+             "Concrete bathroom with freestanding tub and skylight", "Example room 8"),
         ],
         "prompt_template": (
             "Furnish this vacant {room-type} for a listing in "
@@ -1646,7 +1650,30 @@ WORKBENCH = {
             },
         ],
         "modal": None,
-        "example_images": None,
+        # "Choose an Image" modal (Dec 27 2026): the four pages get the
+        # WEBP 8 (Set B) in Examples — same 8 rooms as the competitor's
+        # Examples. NOT Image to Video's PNG 8 (those stay on Image to
+        # Video only, Transition + Drone). Room Perspective Changer is
+        # the 4th page; its side-by-side Original View carries
+        # data-chosen-image (site_section.html) so a pick sets it.
+        "example_images": [
+            ("img/3d/living-room-grey-sofa-monstera.png",
+             "Living room with grey sofa, TV and plants", "Example room 1"),
+            ("img/3d/bathroom-white-tub-wood-vanity.png",
+             "White bathroom with tub and wood vanity", "Example room 2"),
+            ("img/3d/bedroom-minimalist-slatted-bed.png",
+             "Minimalist bedroom with slatted bed", "Example room 3"),
+            ("img/3d/kitchen-red-blue-cabinets.png",
+             "Kitchen with red and blue cabinets", "Example room 4"),
+            ("img/3d/living-room-high-angle-curved-sofas.png",
+             "Living room from above with curved sofas", "Example room 5"),
+            ("img/3d/bedroom-wood-slat-wall.png",
+             "Bedroom with wood slat wall", "Example room 6"),
+            ("img/3d/kitchen-white-brick-island.png",
+             "Kitchen with brick wall and white island", "Example room 7"),
+            ("img/3d/bathroom-concrete-tub-skylight.png",
+             "Concrete bathroom with freestanding tub and skylight", "Example room 8"),
+        ],
         "prompt_template": (
             "Show this photo from a new perspective: {rotate} by {angle} "
             "from the original camera angle, at {camera-height}. Keep the "
@@ -1985,26 +2012,28 @@ WORKBENCH = {
             {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
-        # "Choose an Image" modal (Dec 27 2026): same 8 example rooms as
-        # 3D Showroom and Image to Video — the pop-up opens on Uploads
+        # "Choose an Image" modal (Dec 27 2026): the WEBP 8 (Set B) in
+        # Examples — the same 8 rooms as the competitor's Examples.
+        # NOT Image to Video's PNG 8 (those stay on Image to Video
+        # only) — the pop-up opens on Uploads
         # first, Designs second, Examples last with these 8.
         "example_images": [
-            ("img/3d/living-room-fireplace-empty.png",
-             "Empty living room with fireplace", "Example room 1"),
-            ("img/3d/living-room-fireplace-furnished.png",
-             "Furnished living room with fireplace", "Example room 2"),
-            ("img/3d/bedroom-living-combo.png",
-             "Bedroom and living room combined", "Example room 3"),
-            ("img/3d/dining-room-navy-chairs.png",
-             "Dining room with navy chairs", "Example room 4"),
-            ("img/3d/living-dining-grand-classical.png",
-             "Grand classical living and dining room", "Example room 5"),
-            ("img/3d/living-room-white-sectional.png",
-             "Living room with white sectional sofa", "Example room 6"),
-            ("img/3d/kitchen-all-white-marble-island.png",
-             "All-white kitchen with marble island", "Example room 7"),
-            ("img/3d/living-room-beige-sofa-tv.png",
-             "Living room with beige sofa and TV", "Example room 8"),
+            ("img/3d/living-room-grey-sofa-monstera.png",
+             "Living room with grey sofa, TV and plants", "Example room 1"),
+            ("img/3d/bathroom-white-tub-wood-vanity.png",
+             "White bathroom with tub and wood vanity", "Example room 2"),
+            ("img/3d/bedroom-minimalist-slatted-bed.png",
+             "Minimalist bedroom with slatted bed", "Example room 3"),
+            ("img/3d/kitchen-red-blue-cabinets.png",
+             "Kitchen with red and blue cabinets", "Example room 4"),
+            ("img/3d/living-room-high-angle-curved-sofas.png",
+             "Living room from above with curved sofas", "Example room 5"),
+            ("img/3d/bedroom-wood-slat-wall.png",
+             "Bedroom with wood slat wall", "Example room 6"),
+            ("img/3d/kitchen-white-brick-island.png",
+             "Kitchen with brick wall and white island", "Example room 7"),
+            ("img/3d/bathroom-concrete-tub-skylight.png",
+             "Concrete bathroom with freestanding tub and skylight", "Example room 8"),
         ],
         "prompt_template": (
             "Walk through this property using the {model} "
