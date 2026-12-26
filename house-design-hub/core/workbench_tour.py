@@ -97,6 +97,10 @@ WORKBENCH = {
         "hero_primary_button": "Create Virtual Tour Free <span class=\"arr-r\" aria-hidden=\"true\">→</span>",
         "hero_primary_red": True,
         "hero_second_button": ("How It Works", "#how-it-works"),
+        # Gold result pill (Dec 2026, restored 20:54 IST): the competitor
+        # shows the pill AND the "AI-Generated Result" label — the 20:28
+        # removal was wrong; the pill is part of the process.
+        "result_pill": "AI-Generated Result",
         # Preview column headline (Dec 2026, crawl): ALL BLACK — no red
         # span (SPEC-2026-12-26 section 1).
         "preview_headline": "Animate Your Room into a Virtual Tour",

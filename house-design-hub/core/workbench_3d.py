@@ -562,6 +562,7 @@ WORKBENCH = {
         # images — only the layout changes, text/image/text/image.
         "capabilities": {
             "title": "Three Ways to Create Your 3D Showroom",
+            "headline": "Three Ways to Create Your 3D <span class=\"cap-red\">Showroom</span>",
             "row_layout": "media",
             "items": [
                 ("Create a 3D Showroom from Images",
@@ -579,6 +580,7 @@ WORKBENCH = {
                 ("img/3d/living-dining-grand-classical.png",
                  "Create a 3D World Concept from Text", ""),
             ],
+            "icons": ["sparkle", "scan", "magic-wand"],
         },
         "why": {
             "title": "Experience Your Designs in 3D",
@@ -1932,6 +1934,7 @@ WORKBENCH = {
         # the copy stays word for word.
         "capabilities": {
             "title": "3D Walkthroughs for Real Estate Developers and Designers",
+            "headline": "3D <span class=\"cap-red\">Walkthroughs</span> for Real Estate Developers and Designers",
             "row_layout": "media",
             "items": [
                 ("Visualize Properties Before Construction",
@@ -1954,6 +1957,7 @@ WORKBENCH = {
                 ["Best for: interior designers, design studios, client-facing teams."],
                 ["Best for: real estate marketing teams, property sales teams, project consultants."],
             ],
+            "icons": ["scan", "palette", "lightning"],
         },
         "why": {
             "title": "3D Walkthroughs for Real Estate Marketing and Development",
