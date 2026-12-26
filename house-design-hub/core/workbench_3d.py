@@ -1181,6 +1181,11 @@ WORKBENCH = {
         "hero_alt": "The fireplace living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
         "badges": ["Same-room staging"],
         "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
+        # Gold pill (Dec 2026, competitor mapping): the preview column
+        # shows the "AI-Generated Result" gold pill, like model-gen,
+        # showroom and walkthrough. Virtual Staging was the only 3D
+        # page without it.
+        "result_pill": "AI-Generated Result",
         "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/virtual-staging"),
         "tabs": None,
         "upload": {
@@ -1198,7 +1203,7 @@ WORKBENCH = {
             {
                 "kind": "notes",
                 "id": "additional-info",
-                "label": "Additional Information",
+                "label": "Additional Information (Optional)",
                 "placeholder": "e.g., Add specific requirements, color preferences, or furniture requests...",
             },
         ],
@@ -1273,6 +1278,34 @@ WORKBENCH = {
             "after_label": "After",
             "wood_tint": False,
         },
+        # "Transform Your Virtual Staging with AI" CTA (Dec 2026,
+        # competitor mapping): H2 + body + before/after slider, below
+        # the workbench and before the capabilities rows. Rendered
+        # with the existing extra_sliders section (no template change).
+        # The two-column CTA layout — red-keyword H2, real buttons,
+        # checkmark list, image on the right — needs a template
+        # follow-up; until then this renders the content with the
+        # existing slider section. "Free Trial" is dropped (the site
+        # dropped all "Free to try" language). The slider reuses the
+        # page's own fireplace before/after pair (same as the preview
+        # column and the hero figure) — no competitor photo, no new
+        # image. "How It Works" is already the hero's second button.
+        "extra_sliders": [
+            {
+                "title": "Transform Your Virtual Staging with AI",
+                "lead": (
+                    "Professional AI-powered virtual staging tool that "
+                    "transforms your empty spaces into stunning designs. "
+                    "Upload your room photos and watch our virtual staging "
+                    "AI create beautiful, personalized spaces instantly."
+                ),
+                "before": "img/3d/living-room-fireplace-empty.png",
+                "after": "img/3d/living-room-fireplace-furnished.png",
+                "before_alt": "Empty living room with a stone fireplace, vaulted ceiling and large windows, before staging",
+                "after_alt": "The same living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
+                "caption": "Start Virtual Staging Now • AI Powered • Professional Quality",
+            },
+        ],
         "media": None,
         "capabilities": {
             "title": "Transform Empty Spaces into Stunning Homes",
@@ -1588,10 +1621,10 @@ WORKBENCH = {
         # images: the glass-gable front faces left in 34-white (camera
         # on the house's right) and right in 34-other-side-white
         # (camera on the left); front-34-white is the 45° view from
-        # the right, 34-white-2 the 45° view from the left. NO rear
-        # photo exists — the Rear View thumbnail is the shared
-        # "Photo coming soon" placeholder, never a faked rear image;
-        # the FAQ says so. Needs a rear-view photo from him to close.
+        # the right, 34-white-2 the 45° view from the left. The Rear
+        # View thumbnail is the rear photo of the example house
+        # (house-model-a-rear.png, supplied by him Dec 2026) — a real
+        # rear view, never a faked one.
         "slider_thumbs": [
             ("img/3d/house-model-a-front-white.png",
              "Front View",
@@ -1602,9 +1635,9 @@ WORKBENCH = {
             ("img/3d/house-model-a-34-white.png",
              "Right View",
              "Right three-quarter view"),
-            ("img/tools/placeholder-photo-coming-soon.webp",
+            ("img/3d/house-model-a-rear.png",
              "Rear View",
-             "Rear view — photo coming soon"),
+             "Rear view"),
             ("img/3d/house-model-a-34-white-2.png",
              "45° Left",
              "45 degree view from the left"),
@@ -1770,10 +1803,8 @@ WORKBENCH = {
                 "How Does the Room Perspective Changer Work?",
                 "Upload a photo, pick Rotate Right or Rotate Left, set the "
                 "angle and the camera height, then press Generate. The new "
-                "view appears beside the original — front, left, right and "
-                "45° views of the example house. The Rear View thumbnail "
-                "shows a 'Photo coming soon' placeholder: no rear photo of "
-                "the example house exists yet, so no rear view is faked.",
+                "view appears beside the original — front, left, right, "
+                "rear and 45° views of the example house.",
             ),
             (
                 "Can I Change the Camera Height?",
