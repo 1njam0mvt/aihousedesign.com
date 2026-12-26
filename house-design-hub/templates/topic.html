@@ -3,7 +3,7 @@
 {% block desc %}{{ (t.blurb ~ ' Browse ' ~ '{:,}'.format(count) ~ ' plans with 2D, 3D and cost
 estimates.')|truncate(158) }}{% endblock %}
 {% block content %}
-<h1>{{ t.title }}</h1>
+<h1 class="doc-h1">{{ t.title }}</h1>
 <p class="lead">{{ t.blurb }}</p>
 <p class="muted"><strong>{{ '{:,}'.format(count) }}</strong> <span data-i18n="designs_count">{{ T('designs_count')
     }}</span></p>
@@ -13,7 +13,8 @@ estimates.')|truncate(158) }}{% endblock %}
 <noscript>
   <ul>{% for c in cards %}<li><a href="{{ url_for('design', design_id=c.id) }}">{{ c.name }}</a></li>{% endfor %}</ul>
 </noscript>
-<section class="doc">
+<section class="doc doc-section">
+  <p class="section-eyebrow">{{ t.title|upper }}</p>
   <h2>More house design collections</h2>
   <ul class="related">
     {% for o in TOPICS if o.slug != t.slug %}<li><a href="{{ url_for('topic', slug=o.slug) }}">{{ o.title }}</a></li>{%

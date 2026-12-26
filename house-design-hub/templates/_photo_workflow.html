@@ -1,4 +1,5 @@
 <section class="doc" id="photo-studio" aria-labelledby="photoTitle">
+  {% if inline_photo and page %}<p class="section-eyebrow">{{ page.title|upper }}</p>{% endif %}
   <h2 id="photoTitle">{{ photo_task if inline_photo else "AI photo studio" }}</h2>
   <p>Describe a room or exterior, redesign a reference photo, or remove an object. Submitting sends the description and selected photo to Pollinations.</p>
   {% if photo_task %}

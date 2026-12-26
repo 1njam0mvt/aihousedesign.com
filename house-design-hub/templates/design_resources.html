@@ -7,11 +7,13 @@
   <h1>{{ section.title }}</h1>
   <p class="lead">{{ section.intro }}</p>
   {% if photo_tasks %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
   <h2>Photo design tools</h2>
   <ul>{% for task in photo_tasks %}<li><a href="{{ url_for('design_studio', group=slug, task=task, _anchor='photo-studio') }}">{{ task }}</a></li>{% endfor %}</ul>
   {% endif %}
   {% if slug == 'challenges' %}<p><a href="{{ url_for('community.challenges') }}">Enter the weekly design challenge or vote</a></p>{% endif %}
   {% for heading, description in section.topics %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
   <h2{% if slug == 'visualization' and loop.index == 3 %} id="video-planning"{% elif slug == 'access' and loop.index == 2 %} id="pricing"{% endif %}>{{ heading }}</h2>
   <p>{{ description }}</p>
   {% if slug == 'challenges' and not loop.last %}
@@ -19,17 +21,20 @@
   {% endif %}
   {% endfor %}
   {% for heading, description in search_guides %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
   <h2>{{ heading }}</h2>
   <p>{{ description }}</p>
   {% endfor %}
   {% for lang, direction, heading, description in language_guides %}
-  <section lang="{{ lang }}" dir="{{ direction }}">
+  <section lang="{{ lang }}" dir="{{ direction }}" class="doc-section">
+    <p class="section-eyebrow">{{ section.title|upper }}</p>
     <h2>{{ heading }}</h2>
     <p>{{ description }}</p>
   </section>
   {% endfor %}
   {% if slug == 'interiors' %}
-  <section aria-labelledby="interior-design-workflow">
+  <section aria-labelledby="interior-design-workflow" class="doc-section">
+    <p class="section-eyebrow">{{ section.title|upper }}</p>
     <h2 id="interior-design-workflow">AI interior design from a room photo</h2>
     <p>{{ interior_page.summary }}</p>
     <figure>
@@ -51,13 +56,15 @@
   <p><a href="{{ interior_page.action[1] }}">{{ interior_page.action[0] }}</a></p>
   </section>
   {% elif detail_page and slug not in ('solutions', 'comparisons') %}
-  <section aria-labelledby="expanded-workflow">
+  <section aria-labelledby="expanded-workflow" class="doc-section">
+    <p class="section-eyebrow">{{ section.title|upper }}</p>
     <h2 id="expanded-workflow">{{ detail_page.title }}</h2>
     <p>{{ detail_page.summary }} <a href="{{ detail_path }}">Read the expanded guide</a></p>
   </section>
   {% endif %}
   {% if slug == 'solutions' %}
   {% for id, label, description, href in SOLUTIONS %}
+  <p class="section-eyebrow">Solutions</p>
   <h2 id="{{ id }}">{{ label }}</h2><p>{{ description }}</p>
   {% set solution = SECTION_NAV.PAGES.get(SECTION_NAV.SOLUTION_DESTINATIONS[id]) %}
   {% if solution %}
@@ -73,20 +80,23 @@
   {% endfor %}
   {% elif slug == 'comparisons' %}
   {% for label, description, href in COMPARISONS %}
+  <p class="section-eyebrow">Comparisons</p>
   <h2 id="{{ label|lower }}">AI House Design vs {{ label }}</h2><p>{{ description }}</p><p><a href="{{ href }}">Explore the related workflow</a></p>
   {% endfor %}
   {% else %}
+  <p class="section-eyebrow">{{ section.title|upper }}</p>
   <h2>Tools and references</h2>
   <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
   <ul>{% for label, href in section.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
   {% endif %}
 </article>
 {% else %}
-<h1>Design tools and project resources</h1>
+<h1 class="doc-h1">Design tools and project resources</h1>
 <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
 <p class="lead">Choose the part of your project you’re working on to find planning steps, examples and tools.</p>
-{% include "_design_directory.html" %}
-<section class="doc" aria-labelledby="feature-directory-title">
+<div class="design-directory">{% include "_design_directory.html" %}</div>
+<section class="doc doc-section" aria-labelledby="feature-directory-title">
+  <p class="section-eyebrow">Design resources</p>
   <h2 id="feature-directory-title">All features</h2>
   {% for category, links in FEATURE_GROUPS %}
   <h3>{{ category }}</h3>
