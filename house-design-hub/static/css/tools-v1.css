@@ -713,3 +713,45 @@
 .faq-split .faq-item[open] .faq-toggle { transform: rotate(45deg); }
 .faq-split .faq-item summary:hover .faq-q { color: #d92d20; }
 .faq-split .faq-item p { color: #555555; font-size: .95rem; line-height: 1.7; margin: 0; padding: 0 3rem 1.15rem 3.1rem; }
+/* Model box + popup (Dec 2026, competitor pattern): the bare Model
+   <select> is replaced by a box at the bottom of the panel, directly
+   ABOVE the Generate button — small-caps MODEL label, selected value
+   bold + grey description, chevron. The popup is a narrow dialog with
+   three tiles, Basic, Advanced and Pro; no credit numbers exist on
+   this site. */
+.wb-model-wrap { margin: 0 0 .6rem; }
+.wb-model-box { display: block; width: 100%; border: 1px solid var(--hd-line); border-radius: 10px; background: #fff; padding: .6rem .75rem; text-align: left; cursor: pointer; font: inherit; color: var(--hd-ink); }
+.wb-model-box:hover { border-color: var(--hd-green); }
+.wb-model-box:focus-visible { outline: 2px solid #d92d20; outline-offset: 2px; }
+.wb-model-label { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--hd-muted); }
+.wb-model-row { display: flex; align-items: center; gap: .6rem; margin-top: .15rem; }
+.wb-model-value { font-size: 1rem; font-weight: 800; color: var(--hd-ink); }
+.wb-model-desc { font-size: .9rem; color: var(--hd-muted); }
+.wb-model-chevron { width: 1.1rem; height: 1.1rem; margin-left: auto; flex: none; color: var(--hd-muted); }
+.tool-modal.wb-model-modal { max-width: 560px; }
+.wb-model-grid { grid-template-columns: repeat(3, 1fr); }
+.wb-model-tile { text-align: center; }
+.wb-model-tile .wb-model-tile-name { font-size: 1.05rem; font-weight: 800; color: var(--hd-ink); }
+.wb-pick-tile .wb-free-pill { display: inline-block; align-self: center; background: #FDE8EC; color: #d92d20; font-size: .78rem; font-weight: 700; border-radius: 999px; padding: .15rem .6rem; margin: .4rem auto .6rem; }
+/* Bottom facility (Dec 2026, competitor pattern): one clean stack at
+   the panel bottom — Model box, then the [ratio+count][Generate] row,
+   then a quiet example/status line. The combined button sits left of
+   the red Generate button; Generate fills the rest of the row. */
+.wb-submit p.wb-generate-row { display: flex; gap: .65rem; align-items: stretch; }
+.wb-generate-row .btn.primary { flex: 1 1 auto; }
+.wb-ratio-count-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--hd-line); border-radius: 10px; background: #fff; padding: .55rem .7rem; cursor: pointer; font: inherit; font-weight: 700; color: var(--hd-ink); white-space: nowrap; }
+.wb-ratio-count-btn:hover { border-color: var(--hd-green); }
+.wb-ratio-count-btn:focus-visible { outline: 2px solid #d92d20; outline-offset: 2px; }
+.wb-ratio-count-icon { width: 1.05rem; height: 1.05rem; flex: none; color: var(--hd-muted); }
+.wb-submit-extra { display: flex; flex-direction: column; gap: .15rem; align-items: flex-start; }
+.wb-example-link { background: none; border: none; padding: 0; cursor: pointer; font: inherit; font-size: .85rem; color: var(--hd-muted); text-decoration: underline; text-underline-offset: 2px; }
+.wb-example-link:hover { color: #d92d20; }
+.wb-submit-extra .tool-status { font-size: .85rem; color: var(--hd-muted); }
+.wb-hidden-select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* Ratio + count popup (Dec 2026): narrow dialog, ratio grid + count
+   row. Tiles apply immediately; the selected tile carries the red
+   border, like the other picker modals. */
+.tool-modal.wb-ratio-modal { max-width: 560px; }
+.wb-ratio-grid { grid-template-columns: repeat(5, 1fr); }
+.wb-count-grid { grid-template-columns: repeat(4, 1fr); }
+.wb-ratio-tile, .wb-count-tile { font-weight: 700; }

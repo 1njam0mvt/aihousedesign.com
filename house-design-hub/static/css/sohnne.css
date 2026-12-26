@@ -596,29 +596,33 @@ html:root[data-theme] .reference-final-hero .hero-v4-eyebrow {
     align-items: center;
     gap: 8px;
     margin: 0 0 20px;
-    padding: 6px 16px;
+    padding: 0 !important;
     font-size: .75rem;
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: .083em;
     text-transform: uppercase;
-    color: #fff !important;
-    background: rgba(255, 255, 255, .14) !important;
-    border: 1px solid rgba(255, 255, 255, .45) !important;
-    border-radius: 999px !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px)
+    color: #d92d20 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important
 }
 
 html:root[data-theme] .reference-final-hero .hero-v4-eyebrow .ic {
     color: #fff !important
 }
 
+/* Dec 2026 hero fix: the hero H1 sits over a dark construction photo
+   (dark shade gradient on the scene), so black text is unreadable here —
+   the text zone measures ~58/255 after the shade (~1.5:1 for black).
+   Bold sans with the one red keyword, but the rest stays WHITE, as the
+   round-2 hero rules already intended (they set font + weight only).
+   If the hero background ever goes light, switch color to #1A1A1A. */
 html:root[data-theme] .reference-final-hero h1 {
     margin: 0 0 16px;
     max-width: 900px;
-    font-family: var(--ds-serif) !important;
+    font-family: var(--ds-sans) !important;
     font-size: clamp(2.4rem, 5vw, 3.5rem) !important;
-    font-weight: 400 !important;
+    font-weight: 800 !important;
     line-height: 1.1 !important;
     letter-spacing: 0 !important;
     color: #fff !important;
@@ -629,7 +633,7 @@ html:root[data-theme] .reference-final-hero h1 .h1-a,
 html:root[data-theme] .reference-final-hero h1 em {
     display: block;
     font-style: normal;
-    font-weight: 400 !important;
+    font-weight: 800 !important;
     color: #fff !important;
     letter-spacing: 0 !important;
     white-space: normal
