@@ -939,6 +939,14 @@
 .wb-cards-group[data-cards-group="ai-model"] .wb-card-opt .wb-card-sub { grid-area: sub; }
 .wb-cards-group[data-cards-group="ai-model"] .wb-card-opt .wb-card-tag { position: absolute; top: -.55rem; right: .7rem; margin-top: 0; background: #d92d20; color: #fff; }
 .wb-cards-group[data-cards-group="ai-model"] .wb-card-opt[aria-pressed="true"] .wb-card-tag { background: #fff; color: #d92d20; }
+/* Selected AI Model card: solid red with white text, exactly like the
+   inline Mini/Plus cards (wb_model_box) on Room Perspective Changer.
+   Without these, the time and description stay grey on the red card
+   and are unreadable — that was the mismatch. */
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt[aria-pressed="true"] { background: #d92d20; border-color: #d92d20; color: #fff; box-shadow: none; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt[aria-pressed="true"] .wb-card-title { color: #fff; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt[aria-pressed="true"] .wb-card-meta { color: rgba(255,255,255,.85); }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt[aria-pressed="true"] .wb-card-sub { color: rgba(255,255,255,.9); }
 
 /* Before/After cards restyle: refresh icon top-left, trash icon
    top-right, "WEBP" label under the title. */
