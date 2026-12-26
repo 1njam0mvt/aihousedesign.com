@@ -515,10 +515,10 @@
    panel, the vaulted-room variant strip + swatch row, and the
    reference-image upload box. Green/white/black only — the gold pill
    is the one accent from the target screenshot. */
-.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem .65rem; }
+.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem .65rem; }
 .opt-btn.wb-color-tile { display: block; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; }
-.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: var(--hd-cream); }
-.opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
+.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; white-space: normal; overflow-wrap: break-word; line-height: 1.35; background: #FDE8EC; }
 .opt-btn.wb-color-tile[aria-pressed="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-green); box-shadow: 0 0 0 2px var(--hd-green); }
 .wb-variant-strip { display: flex; gap: .8rem .65rem; margin-top: .7rem; }
 .wb-variant-thumb { flex: 1; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; }
@@ -855,7 +855,7 @@
 
 /* ---- Preview slider view thumbnails (Room Perspective Changer, Dec 2026):
    six house-view thumbs below the comparison slider. ---- */
-.wb-slider-thumbs { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+.wb-slider-thumbs { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; justify-content: center; }
 .wb-slider-thumb { border: 2px solid transparent; border-radius: 10px; padding: 0; background: none; cursor: pointer; width: 84px; text-align: center; font: inherit; }
 .wb-slider-thumb[aria-pressed="true"] { border-color: var(--hd-green); }
 .wb-slider-thumb img { width: 100%; height: auto; display: block; border-radius: 8px; }
@@ -928,6 +928,17 @@
 .wb-card-opt .wb-card-meta { display: block; font-size: .85rem; font-weight: 600; color: var(--hd-muted); margin-top: .15rem; }
 .wb-card-opt .wb-card-tag { display: inline-block; background: #FDE8EC; color: #d92d20; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .15rem .55rem; margin-top: .4rem; }
 .wb-card-opt[aria-pressed="true"] { border-color: #d92d20; background: #fff; box-shadow: 0 0 0 2px #d92d20; }
+/* AI Model cards (3D Showroom + Walkthrough, Dec 2026): match the inline
+   Mini/Plus cards (wb_model_box) — time on the name row, right-aligned,
+   and the Recommended tag overlapping the top edge. The generic cards
+   group stacks title/sub/meta/tag; this grid puts title+meta on row 1
+   and sub on row 2, and lifts the tag out of the flow onto the top edge. */
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt { position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title meta" "sub sub"; align-items: baseline; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt .wb-card-title { grid-area: title; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt .wb-card-meta { grid-area: meta; margin-top: 0; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt .wb-card-sub { grid-area: sub; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt .wb-card-tag { position: absolute; top: -.55rem; right: .7rem; margin-top: 0; background: #d92d20; color: #fff; }
+.wb-cards-group[data-cards-group="ai-model"] .wb-card-opt[aria-pressed="true"] .wb-card-tag { background: #fff; color: #d92d20; }
 
 /* Before/After cards restyle: refresh icon top-left, trash icon
    top-right, "WEBP" label under the title. */
