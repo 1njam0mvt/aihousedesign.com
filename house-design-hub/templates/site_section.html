@@ -1142,19 +1142,13 @@
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
           {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
-        {# Gold result pill (Dec 2026, 23:30 IST, owner's order): the
-           preview column keeps the gold "AI-Generated Result" pill,
-           then the black label below it. Only the thin lead text
-           under the bold headline is removed — nothing else.
+        {# Gold result pill (Dec 2026, 23:41 IST, owner's order): the
+           preview column shows "AI-Generated Result" ONLY in the gold
+           pill. The black text below it said the same phrase a second
+           time ("double double" in the six 3D sections), so the black
+           label is removed completely — it is not rendered anywhere.
            Renders only when the entry sets result_pill. #}
         {% if workbench.result_pill %}<p class="wb-result-pill"><span>✦ {{ workbench.result_pill }} ✦</span></p>{% endif %}
-        {# Preview heading (Dec 2026, competitor pattern): the preview
-           column is headed "AI-Generated Result", like the competitor's
-           workbench — the page H1 lives only in the hero below, so the
-           title and lead are never duplicated on the page. #}
-        <div class="wb-preview-head">
-          <p class="wb-preview-label">AI-Generated Result</p>
-        </div>
         {# Preview headline (Dec 2026, 3D & Visualizations, competitor
            pattern): the video pages head the preview column with their own
            H1 + subhead ("Animate Your Room into a Virtual Tour"), while the
