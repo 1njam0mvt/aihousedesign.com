@@ -1089,14 +1089,19 @@
     }
     /* Panel upload boxes open the "Choose an Image" modal when the page
        has one AND no main upload strip (3D Showroom / Virtual Staging /
-       Walkthrough, Dec 27 2026 — their tab uploads went straight to the
-       folder because no modal existed). Pages with a main [data-upload]
-       strip (Image to Video, Interior, Exterior) keep the native picker
-       for panel uploads — those sections already work, do not touch. */
+       Walkthrough / Room Perspective Changer, Dec 27 2026 — their tab
+       uploads went straight to the folder because no modal existed).
+       EXCEPTION (Dec 27 2026): the Image to Video Drone tab's upload
+       (data-panel-upload="drone-upload") opens the modal too — the
+       user wants the Drone upload to show the same PNG 8 examples as
+       the Transition tab, not the file manager directly. Other pages
+       with a main [data-upload] strip (Interior, Exterior) keep the
+       native picker for panel uploads — those sections already work. */
     var chooser = document.getElementById('choose-image-modal');
     var hasMainUpload = !!document.querySelector('[data-upload]');
+    var isDroneUpload = input.getAttribute('data-panel-upload') === 'drone-upload';
     function openChooser() {
-      if (chooser && chooser.showModal && !hasMainUpload) { chooser.showModal(); }
+      if (chooser && chooser.showModal && (!hasMainUpload || isDroneUpload)) { chooser.showModal(); }
       else { input.click(); }
     }
     box.addEventListener('click', function (ev) {
