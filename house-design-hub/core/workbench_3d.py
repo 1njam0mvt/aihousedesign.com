@@ -1141,6 +1141,12 @@ WORKBENCH = {
         "hero_title": "Virtual <span class=\"cap-red\">Staging</span> AI",
         "page_title": "Virtual Staging AI",
         "hero_first": True,
+        # Preview first (Dec 2026, owner's order): the whole preview
+        # column ("Stage Your Empty Room with AI", Preview/History tabs,
+        # slider) comes first, and the controls panel ("Virtual Staging
+        # AI" ...) sits just below it, whole and unchanged — no text
+        # moved, nothing cut. The template + CSS do the swap.
+        "preview_first": True,
         "hero_lead": (
             "Furnish a vacant or dated room on a photo — a sofa, a table, a "
             "rug — while keeping a clear record of the room as it really is. "
