@@ -77,8 +77,13 @@ WORKBENCH = {
         "result_pill": "AI-Generated Result",
         "hero_image": "img/3d/poster-model-3d-turntable.webp",
         "hero_alt": "3D model turntable preview",
-        "hero_section_image": "img/3d/poster-model-3d-turntable.webp",
-        "hero_section_alt": "3D model turntable preview",
+        # Hero beside the "Design Your 3D Models..." H1 is the turntable
+        # VIDEO (the seamless loop), not the poster image — the competitor
+        # shows the full video there. Same pattern as showroom /
+        # walkthrough / tour (hero_section_video).
+        "hero_section_video": "video/3d/model-3d-turntable-loop.mp4",
+        "hero_section_video_poster": "img/3d/poster-model-3d-turntable.webp",
+        "hero_section_video_alt": "3D model turntable preview",
         "hero_video": "video/3d/model-3d-turntable-loop.mp4",
         "hero_video_poster": "img/3d/poster-model-3d-turntable.webp",
         "hero_video_alt": "3D model turntable preview",
