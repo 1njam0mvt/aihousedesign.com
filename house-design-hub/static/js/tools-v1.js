@@ -87,6 +87,35 @@
     });
   });
 
+  /* ---- Upload preview helper (Image to Video, Dec 2026): a chosen
+     photo previews into the Before card ([data-chosen-image]) and,
+     where the hero is a video, as the hero's poster — so the uploaded
+     photo is visible in both places. Shared by the main upload strip
+     ([data-upload]) and the tab upload cards ([data-panel-upload],
+     e.g. the Drone tab's Upload Room Image). The panel cards only
+     preview on pages with a [data-chosen-image] target (the tour
+     page); the model-generator view uploads have no such target, so
+     they keep their name-only behaviour. Returns false when there is
+     nothing to preview. ---- */
+  function previewUploadedPhoto(file) {
+    if (!file || !/^image\//.test(file.type)) { return false; }
+    if (file.size > 50 * 1024 * 1024) { return false; }
+    var target = document.querySelector('[data-chosen-image]');
+    if (!target) { return false; }
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      target.src = e.target.result; target.hidden = false;
+      var hero = document.querySelector('[data-hero-video]');
+      if (hero) { hero.setAttribute('poster', e.target.result); try { hero.pause(); } catch (err) {} }
+      var status = document.querySelector('[data-upload-status]');
+      if (status) { status.hidden = false; status.textContent = 'Photo loaded. Choose your options, then press Generate.'; }
+      var gen = document.querySelector('[data-generate]');
+      if (gen) { gen.disabled = false; }
+    };
+    reader.readAsDataURL(file);
+    return true;
+  }
+
   /* ---- Upload: preview the visitor's own photo locally ---- */
   $all('[data-upload]').forEach(function (input) {
     var target = document.querySelector(input.getAttribute('data-upload'));
@@ -104,14 +133,9 @@
         if (status) { status.hidden = false; status.textContent = 'That file is over 50MB. Please choose a smaller photo.'; }
         return;
       }
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        if (target) { target.src = e.target.result; target.hidden = false; }
-        var gen = document.querySelector('[data-generate]');
-        if (gen) { gen.disabled = false; }
-        if (status) { status.hidden = false; status.textContent = 'Photo loaded. Choose your options, then press Generate.'; }
-      };
-      reader.readAsDataURL(file);
+      /* The strip's data-upload target IS [data-chosen-image]; the
+         shared helper previews there and on the hero poster. */
+      if (target) { previewUploadedPhoto(file); }
     });
   });
 
@@ -746,6 +770,26 @@
     });
   });
 
+  /* Aspect reframe (Image to Video, Dec 2026): on the feature page
+     there is no editor framing select, so the Aspect pills reframe
+     the hero video with CSS — 9:16 narrows the preview to a portrait
+     frame (the video cover-crops to fill it), 16:9 restores the wide
+     frame. Called from the [data-sync-select] handler below when its
+     target does not exist. */
+  function reframeHeroAspect(btn) {
+    var hero = document.querySelector('[data-hero-video]');
+    if (!hero) { return; }
+    var wrap = document.querySelector('[data-preview-main]');
+    var v = btn.getAttribute('data-value') || btn.textContent.trim();
+    if (v === '9:16') {
+      if (wrap) { wrap.style.aspectRatio = '9 / 16'; wrap.style.maxWidth = '360px'; wrap.style.marginLeft = 'auto'; wrap.style.marginRight = 'auto'; }
+      hero.style.height = '100%'; hero.style.objectFit = 'cover';
+    } else {
+      if (wrap) { wrap.style.aspectRatio = ''; wrap.style.maxWidth = ''; wrap.style.marginLeft = ''; wrap.style.marginRight = ''; }
+      hero.style.height = ''; hero.style.objectFit = '';
+    }
+  }
+
   /* Control sync: an option button inside [data-sync-select="..."] also
      sets that control (a <select> or checkbox in the existing editor) to
      the button's data-sync-value and fires a change event. */
@@ -758,7 +802,14 @@
     try { syncMap = JSON.parse(group.getAttribute('data-sync-values') || '{}'); } catch (e) { syncMap = {}; }
     var apply = function (btn) {
       var target = document.querySelector(group.getAttribute('data-sync-select'));
-      if (!target) { return; }
+      if (!target) {
+        /* No editor control on this page (the feature page has no
+           [data-room-framing]): the Aspect pills reframe the hero
+           instead of doing nothing. Other groups without a target
+           simply have no visible effect. */
+        if (group.getAttribute('data-opt-group') === 'aspect') { reframeHeroAspect(btn); }
+        return;
+      }
       var value = btn.getAttribute('data-sync-value');
       if (value === null || value === undefined) { value = btn.getAttribute('data-value') || btn.textContent.trim(); }
       if (Object.prototype.hasOwnProperty.call(syncMap, value)) { value = syncMap[value]; }
@@ -824,12 +875,25 @@
      previews are unaffected. */
   var heroStopAt = null;
   var heroEl = document.querySelector('[data-hero-video]');
+  /* Clamp the stop point to the clip's own length (Dec 2026): the
+     drone clips are 5.875s, so a chosen 6s/8s stop would never fire
+     and the preview would loop forever. The clip's duration is only
+     known once its metadata loads, so re-clamp on loadedmetadata —
+     Generate swaps the hero src just before setting the stop. */
+  function clampStopAt(secs) {
+    if (!(secs > 0)) { return null; }
+    var d = heroEl && heroEl.duration && isFinite(heroEl.duration) ? heroEl.duration : 0;
+    return d > 0 ? Math.min(secs, Math.max(d - 0.2, 0.5)) : secs;
+  }
   if (heroEl) {
     heroEl.addEventListener('timeupdate', function () {
       if (heroStopAt !== null && heroEl.currentTime >= heroStopAt - 0.15) {
         heroStopAt = null;
         try { heroEl.pause(); } catch (e) {}
       }
+    });
+    heroEl.addEventListener('loadedmetadata', function () {
+      if (heroStopAt !== null) { heroStopAt = clampStopAt(heroStopAt); }
     });
   }
   /* Duration renders as radios ([data-radio-group]), not .opt-btn pills:
@@ -838,7 +902,7 @@
     radio.addEventListener('change', function () {
       if (heroStopAt !== null) {
         var v = Number(radio.value || '');
-        if (v > 0) { heroStopAt = v; }
+        if (v > 0) { heroStopAt = clampStopAt(v); }
       }
     });
   });
@@ -883,7 +947,7 @@
       var durRadio = document.querySelector('[data-radio-group="duration"] input[type="radio"]:checked');
       var durHidden = document.querySelector('input[data-prompt-key="duration"]');
       var durSecs = durRadio ? Number(durRadio.value || '') : (durHidden ? Number(durHidden.value || '') : 0);
-      heroStopAt = durSecs > 0 ? durSecs : null;
+      heroStopAt = clampStopAt(durSecs);
       hero.play().catch(function () {});
       var col = document.querySelector('[data-preview-col]');
       if (col && col.scrollIntoView) { col.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
@@ -979,8 +1043,11 @@
   /* ---- Panel upload zones (3D & Visualizations, Dec 2026): drop zones
      inside tabs (Drone upload, model-generator views). They open the
      native picker directly — never the Choose Image modal — and show the
-     chosen file name(s) in the zone. No preview target: these uploads
-     are collected for the design brief, like the furniture upload. ---- */
+     chosen file name(s) in the zone. Image to Video (Dec 2026): the
+     Drone tab's Upload Room Image also previews into the Before card
+     and the hero poster via previewUploadedPhoto (above) — the shared
+     helper no-ops on pages with no [data-chosen-image] target, so the
+     model-generator view uploads keep their name-only behaviour. ---- */
   $all('[data-panel-upload]').forEach(function (input) {
     var box = input.closest('[data-upload-box]');
     if (!box) { return; }
@@ -1012,7 +1079,7 @@
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
-    input.addEventListener('change', showNames);
+    input.addEventListener('change', function () { showNames(); previewUploadedPhoto(input.files && input.files[0]); });
   });
 
   /* ---- Reveal buttons (3D Model Generator, Dec 2026): "Show More Views
