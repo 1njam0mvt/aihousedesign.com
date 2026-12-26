@@ -219,13 +219,20 @@ FEATURE_GROUPS = (
         photo_link("Furniture try-on", "Furniture visualizer"),
         photo_link("Furniture removal", "Furniture removal"),
     )),
+    ("3D & Visualization", (
+        ("Image to Video", "/features/image-to-video"),
+        ("3D Model Generator", "/features/3d-model-generator"),
+        ("3D Showroom", "/features/3d-showroom"),
+        ("Room Perspective Changer", "/features/room-perspective-changer"),
+        ("Virtual Staging AI", "/features/virtual-staging"),
+        ("Real Estate 3D Walkthrough", "/features/3d-video-walkthrough"),
+    )),
     ("Visualization", (
         photo_link("Sketch to render", "Sketch to render", "visualization"),
         photo_link("Paint color visualizer", "Exterior paint", "outdoor-design"),
-        photo_link("Room perspective", "Room perspective", "visualization"),
     )),
-    ("3D", (("3D model generator", "/designer"), ("3D renders gallery", "/gallery/3d-renders"))),
-    ("Video", (("Home construction film", "/#buildModel"), ("Video planning guide", "/design-resources/visualization/#video-planning"), ("Room photo to video", "/features/image-to-video"))),
+    ("3D", (("3D renders gallery", "/gallery/3d-renders"),)),
+    ("Video", (("Home construction film", "/#buildModel"), ("Video planning guide", "/design-resources/visualization/#video-planning"))),
     ("Image enhancement", (
         ("Image upscaling guide", "/design-resources/enhancement/"),
         photo_link("Photo enhancer", "Photo enhancer", "visualization"),
