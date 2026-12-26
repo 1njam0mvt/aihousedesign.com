@@ -303,20 +303,31 @@
 .idea-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
 .idea-card p { margin: 0; color: var(--hd-muted); font-size: .93rem; }
 
-.tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 640px; width: calc(100vw - 2rem); }
+.tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 790px; width: calc(100vw - 2rem); }
 .tool-modal::backdrop { background: rgba(0,0,0,.55); }
-.tool-modal h2 { margin-top: 0; color: var(--hd-ink); }
+.tool-modal h2 { margin-top: 0; color: var(--hd-ink); font-size: 1rem; }
 /* Dec 2026 pop-up gap rule (owner): the option tiles inside every
-   Choose modal sit a little apart, like the competitor's (~14px between
-   cards, measured from its Examples grid) — the old .6rem gap read as
-   stuck together against the pale tile borders. Small gap only; tile
-   sizes unchanged. Shared rule, so every pop-up on the site gets it. */
-.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0; }
+   Choose modal sit a little apart, like the competitor's (~12px between
+   cards) — the old .6rem gap read as stuck together against the pale tile
+   borders. Small gap only; tile sizes unchanged. Shared rule, so every
+   pop-up on the site gets it. */
+.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1rem 0; }
 .modal-grid button { border: 1px solid var(--hd-line); border-radius: 10px; background: #fff;
   padding: .6rem .4rem; cursor: pointer; font-size: .92rem; color: var(--hd-ink); }
-.modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
+.modal-grid button:hover { border-color: var(--hd-green); background: var(--hd-warm); }
+/* Dec 2026 choose-modal comparison (home-design.ai, 26 Dec): the selected
+   tile carries a RED border, like the competitor's — the old dark-green
+   border read as a hover state. This supersedes the earlier "selected
+   styling green" note for these modal tiles. */
+.modal-grid button[aria-pressed="true"] { border-color: #d92d20; background: #fff; }
 .modal-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 8px; display: block; margin-bottom: .35rem; background: #fff; }
-.modal-close { margin-top: .5rem; }
+/* Dec 2026 choose-modal comparison: the picker-modal footer sits at the
+   bottom-right — white Cancel + red Confirm, like the competitor's.
+   The red Confirm needs !important for the same reason as the Generate
+   button below: sohnne.css forces .btn.primary black with !important. */
+.wb-modal-actions { display: flex; justify-content: flex-end; gap: .6rem; margin: .75rem 0 0; }
+.tool-page .tool-modal .btn.primary { background: #d92d20 !important; border-color: #d92d20 !important; color: #fff !important; }
+.tool-page .tool-modal .btn.primary:hover { background: #b42318 !important; border-color: #b42318 !important; }
 
 /* ---- v2 (Dec 2026 fix round) — full-width workbench layout ----
    The feature-page article was a 760px column with a ~570px blank band
@@ -431,10 +442,20 @@
 .wb-furniture-upload { border: 2px dashed var(--hd-line); border-radius: 12px; padding: .9rem; }
 .wb-furniture-upload > span { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
 .wb-furniture-upload .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
-.wb-furniture-upload .wb-dropzone { display: block; border: 1px dashed var(--hd-line);
+.wb-furniture-upload .wb-dropzone { display: block; position: relative; border: 1px dashed var(--hd-line);
   border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
   color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
-.wb-furniture-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+/* Dec 2026 double-choose fix: the native file input inside the dropzone
+   label rendered visibly (a second "Choose files" button + "No files
+   chosen"), so the box showed two choose prompts. The input is now
+   visually hidden — the same 1px/opacity-0 pattern as .upload-input —
+   and only the styled label shows. Clicking the label still opens the
+   native picker, because the label wraps the input. The chosen files
+   are shown in [data-dropzone-status] below (tools-v1.js). */
+.wb-furniture-upload .wb-dropzone input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.wb-furniture-upload .wb-dropzone:focus-within { outline: 2px solid var(--hd-green); outline-offset: 2px; }
+.wb-dropzone-status { display: block; margin-top: .4rem; font-size: .85rem; font-weight: 600; color: var(--hd-green-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-dropzone-status[hidden] { display: none; }
 .wb-furniture-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem .65rem; margin-top: .6rem; }
 /* Dec 2026 clean-image swap: furniture thumbs are minimal cards like the
    styles grid — white card, thin border, image on top, bold label below. */
@@ -465,10 +486,13 @@
 .wb-reference-upload { border: 2px dashed var(--hd-line); border-radius: 12px; padding: .9rem; }
 .wb-reference-upload > span { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
 .wb-reference-upload .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
-.wb-reference-upload .wb-dropzone { display: block; border: 1px dashed var(--hd-line);
+.wb-reference-upload .wb-dropzone { display: block; position: relative; border: 1px dashed var(--hd-line);
   border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
   color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
-.wb-reference-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+/* Dec 2026 double-choose fix, same as the furniture dropzone above: the
+   native input is visually hidden; only the styled label shows. */
+.wb-reference-upload .wb-dropzone input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.wb-reference-upload .wb-dropzone:focus-within { outline: 2px solid var(--hd-green); outline-offset: 2px; }
 
 /* Kitchen Design picker rows + modals (Dec 2026): the "Material" section
    heading, the Lighting / Kitchen Elements picker rows (current value +
@@ -477,12 +501,24 @@
    Information textarea. Only pages that use these features render them. */
 .wb-panel-section { font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--hd-muted); margin: .9rem 0 .3rem; }
 .wb-picker-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; border: 1px solid var(--hd-line); border-radius: 10px; padding: .5rem .6rem; background: #fff; }
-.wb-picker-value { color: var(--hd-ink); }
 .modal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-.wb-pick-tile img { background: var(--hd-cream); }
-.wb-pick-tile span { display: block; white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
-.wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); }
-.wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
+/* Dec 2026 choose-modal comparison (home-design.ai, 26 Dec): tiles are
+   ~175-185px (the modal is 790px wide) and the photo is full-bleed —
+   it spans the tile width with no inset padding, like the competitor's.
+   The photo is object-fit: contain, never cropped: 4:3 photos fill the
+   box exactly; 16:9 cabinet photos span the width with white bands that
+   blend into the white tile. Labels are single-line (the wider tiles fit
+   them) and the selected tile carries a red ring. */
+.modal-grid button.wb-pick-tile { padding: 0; overflow: hidden; }
+.modal-grid .wb-pick-tile img { border-radius: 0; margin-bottom: 0; background: #fff; }
+.wb-pick-tile img { background: #fff; }
+.wb-pick-tile span { display: block; white-space: nowrap; overflow: hidden; line-height: 1.35; padding: .5rem .3rem 0; }
+.wb-pick-tile span:last-child { padding-bottom: .6rem; }
+.wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); padding-top: .1rem; }
+.wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px #d92d20; }
+/* A tile with no photo (Lighting "None", TV Unit, Industrial, Japandi)
+   centres its label in the tall tile instead of sitting at the top. */
+.wb-pick-tile:not(:has(img)) { display: flex; flex-direction: column; justify-content: center; }
 /* Panel toggle (Bathroom Design, Dec 2026): a real on/off switch, green
    when on, grey when off. The checkbox itself is visually hidden; the
    track + knob carry the state. Only pages that set workbench.toggles
@@ -509,9 +545,18 @@
    value). Capabilities alternating rows. */
 .wb-submit .btn.primary { background: #d92d20 !important; border-color: #d92d20 !important; color: #fff !important; }
 .wb-submit .btn.primary:hover { background: #b42318 !important; border-color: #b42318 !important; }
-.wb-picker-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--hd-line); flex: none; }
-.wb-picker-row .wb-picker-value { flex: 1; min-width: 0; }
-.panel-field .wb-picker-thumb { display: inline-block; vertical-align: middle; margin-right: .5rem; }
+.wb-picker-thumb { width: 120px; height: 120px; object-fit: cover; border-radius: 6px; border: 1px solid var(--hd-line); flex: none; }
+/* Dec 2026 picker-row comparison (home-design.ai, 26 Dec): the picker row
+   is a wide row — thumbnail left, two-line value in the middle (bold
+   current value on top, grey "Choose [thing]" hint below), red-outlined
+   Choose button at the far right. The value + hint wrap in
+   .wb-picker-text, which takes the flexible middle space. */
+.wb-picker-text { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.wb-picker-row .wb-picker-text { flex: 1; }
+.wb-picker-value { color: var(--hd-ink); font-weight: 700; }
+.wb-picker-hint { font-size: .82rem; color: var(--hd-muted); }
+.tool-page .btn.wb-picker-choose { border: 1.5px solid #d92d20; color: #d92d20; background: #fff; border-radius: 999px; flex: none; }
+.tool-page .btn.wb-picker-choose:hover { background: rgba(217,45,32,.08); }
 /* Feature rows (competitor study, home-design.ai, 26 Dec 2026 — shared
    pattern for EVERY section, via these classes): 2-column alternating
    text/image rows, ~50/50, wide column gap 60-80px, generous row

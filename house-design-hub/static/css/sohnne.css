@@ -1238,8 +1238,8 @@ h2.underline::after {
 }
 
 .explore-card strong {
-    font-family: var(--ds-serif);
-    font-weight: 400;
+    font-family: var(--ds-sans);
+    font-weight: 700;
     font-size: 1.125rem;
     color: var(--ds-ink)
 }
@@ -1274,9 +1274,9 @@ h2.underline::after {
 }
 
 .sh-txt h3 {
-    font-family: var(--ds-serif);
+    font-family: var(--ds-sans);
     font-size: 1.125rem;
-    font-weight: 400
+    font-weight: 800
 }
 
 /* primary buttons everywhere = black pill; dark mode inverts */
@@ -1727,6 +1727,20 @@ section.doc-section h3 {
    section headlines can carry one red word without loading the tool
    stylesheet. Identical value, no conflict. */
 .cap-red { color: #d92d20; }
+/* Homepage hero (Dec 2026, round 2): the final design on the light hero —
+   red eyebrow label with no pill, big bold sans headline with ONE red
+   keyword ("dream"). The !important flags answer sohnne-recolor.css and
+   merge-v12.css, which force the eyebrow into a pale pill (light) and a
+   dark pill (dark) with !important. The dark-mode cap-red rule answers
+   merge-v12's rule that forces every hero H1 span near-white in dark
+   mode — without it the red word would turn white. */
+.reference-final-hero h1 { font-family: var(--ds-sans); font-weight: 800 !important; }
+.reference-final-hero h1 .h1-b { display: block; white-space: nowrap; }
+.reference-final-hero .hero-v4-eyebrow { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 0 !important; color: #d92d20 !important; }
+.reference-final-hero .hero-v4-eyebrow .ic { color: #d92d20; }
+html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow { background: transparent !important; border: none !important; color: #d92d20 !important; }
+html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow .ic { color: #d92d20; }
+html[data-theme="dark"] .reference-final-hero h1 .cap-red { color: #d92d20 !important; }
 
 /* Design resources hub header (26 Dec 2026): red eyebrow above the hub
    H1 — same treatment as the .doc .section-eyebrow labels. The hub
@@ -1740,3 +1754,64 @@ section.doc-section h3 {
     color: #d92d20;
     margin: 0 0 .5rem;
 }
+
+/* ---- File pickers, one styled control per upload (Dec 2026, round 2) ----
+   The studio templates wrap a native file input in a label, which
+   rendered TWO choose prompts (label text + the native "Choose files"
+   button). The label is now the single styled control; its input is
+   visually hidden (never display:none, so required-validation and the
+   label click still work) and the chosen file name shows beside it
+   ([data-file-name], filled by app.js). */
+.file-pick{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--ds-line,#E5E5E5);border-radius:10px;padding:.55rem .9rem;background:#fff;font-weight:600;cursor:pointer}
+.file-pick:hover{border-color:#2D8A5E}
+.file-pick:focus-within{outline:2px solid #2D8A5E;outline-offset:2px}
+.file-pick input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file-pick-name{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;margin-left:.5rem;font-size:.85rem;font-weight:600;color:#235d42}
+.file-pick-name[hidden]{display:none}
+
+/* ---- Room-animation option controls (Dec 2026, round 2) ----
+   The image-to-video controls are pills and visual tiles instead of
+   text dropdowns. The hidden <select> elements stay the source of
+   truth (room-animation.js reads them); a pill/tile click sets the
+   select value and fires 'change', so the animation logic is
+   unchanged. Selected = red, hovered = pink, like the competitor. */
+.room-control-label{display:block;font-weight:600;margin-bottom:.35rem}
+.room-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.room-pills button{border:1px solid var(--ds-line,#E5E5E5);border-radius:999px;background:#fff;padding:.45rem .9rem;font-weight:600;cursor:pointer}
+.room-pills button:hover{background:#FDE8EC}
+.room-pills button[aria-pressed="true"]{border-color:#d92d20;color:#d92d20;background:#FDE8EC}
+.room-transition-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.room-transition-tile{border:1px solid var(--ds-line,#E5E5E5);border-radius:12px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left}
+.room-transition-tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.room-transition-tile span{display:block;padding:.5rem .6rem;font-weight:700;font-size:.92rem;color:#1A1A1A}
+.room-transition-tile:hover span{background:#FDE8EC}
+.room-transition-tile[aria-pressed="true"]{border-color:#d92d20;box-shadow:0 0 0 2px #d92d20}
+.room-transition-tile[aria-pressed="true"] span{background:#d92d20;color:#fff}
+
+/* ---- Tile hover preview popup (Dec 2026, round 2) ----
+   Hovering an option/example tile pops up a large preview — the tile's
+   own still image, large, plus its full name. Still image only; no
+   animation is faked. Only our own images are ever shown. Built by
+   app.js as one fixed div; pointer-events:none so it never traps the
+   mouse. */
+.tile-preview-pop{position:fixed;z-index:9999;width:235px;background:#fff;border:1px solid var(--ds-line,#E5E5E5);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;pointer-events:none}
+.tile-preview-pop img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tile-preview-pop span{display:block;padding:.5rem .7rem;font-weight:700;font-size:.92rem;color:#1A1A1A}
+
+/* ---- Studio / app pages, two-part headers (Dec 2026, round 2) ----
+   The studio shell, designer, gallery, plan studio and photo workflow
+   pages were never covered by the section eyebrow/heading rules (PR #14
+   scoped them to .doc / .section-guide). Bold sans headings and a red
+   eyebrow here too. The bare .section-eyebrow rule only matters outside
+   .doc — inside .doc the (0,2,0) descendant rule above still wins. */
+.section-eyebrow{font-family:var(--ds-sans)!important;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d92d20;margin:0 0 .5rem}
+.studio-shell h1,.studio-shell h2,.studio-shell h3{font-family:var(--ds-sans)!important;font-weight:800!important}
+#planStudio h1{font-family:var(--ds-sans)!important;font-weight:800!important}
+#photo-studio h2{font-family:var(--ds-sans)!important;font-weight:800!important}
+#design-references h2{font-family:var(--ds-sans)!important;font-weight:800!important}
+
+/* ---- 3D builder page (Dec 2026, round 2) ---- */
+.bd-head h1{font-family:var(--ds-sans)!important}
+.bd-howto{list-style:none;padding-left:0;display:grid;gap:.9rem}
+.bd-howto li{display:flex;align-items:center;gap:.9rem}
+.bd-howto strong{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#2D8A5E;color:#fff!important;font-size:1.15rem;font-weight:800}
