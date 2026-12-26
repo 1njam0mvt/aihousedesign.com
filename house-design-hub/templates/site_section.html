@@ -100,6 +100,7 @@
   {% else %}
   <header class="section-guide-intro">
     <div>
+      {% if page.kind == 'solution' %}<p class="section-eyebrow">{{ page.title|upper }}</p>{% endif %}
       <h1>{{ page.title }}</h1>
       {% if page.kind == 'article' %}<p class="muted">AI House Design editorial team · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>{% endif %}
       <p class="lead">{{ page.summary }}</p>
@@ -920,7 +921,12 @@
   </section>
   {% endif %}
 
-  {% if page.related %}
+  {% if page.related and not (workbench and workbench.explore) %}
+  {# 26 Dec 2026: on workbench pages the Explore grid already links the
+     other tools, so the plain "Continue exploring" bullet list below it
+     is a leftover duplicate — suppress it there. Non-workbench pages
+     (solutions, guides, resources) keep the list: it is their only
+     explore navigation. #}
   <section aria-labelledby="related-section"{% if not workbench %} class="doc-section"{% endif %}><h2 id="related-section">Continue exploring</h2>
     <ul>{% for href in page.related if href != path %}
       {% set related_page = SECTION_NAV.PAGES.get(href) %}

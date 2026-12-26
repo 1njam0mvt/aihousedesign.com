@@ -91,7 +91,10 @@
   {% endif %}
 </article>
 {% else %}
-<h1 class="doc-h1">Design tools and project resources</h1>
+<div class="design-resources-hub">
+  <p class="section-eyebrow">Design resources</p>
+  <h1 class="doc-h1">Design tools and project <span class="cap-red">resources</span></h1>
+</div>
 <p><a href="{{ url_for('design_studio') }}">Open the plan and finish studio</a></p>
 <p class="lead">Choose the part of your project you’re working on to find planning steps, examples and tools.</p>
 <div class="design-directory">{% include "_design_directory.html" %}</div>
