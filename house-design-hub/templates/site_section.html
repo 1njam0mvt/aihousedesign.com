@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226x">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226y">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -100,7 +100,7 @@
 {% elif group.kind == 'switch' %}
           {# Switch group (3D & Visualizations, Dec 2026): Background
              Music, Timelapse day/night, Rebuild Mode. Same toggle markup
-             as workbench.toggles (green track when on). data-{{control}}
+             as workbench.toggles (red track when on (competitor pattern, Dec 2026)). data-{{control}}
              wires the legacy control (e.g. data-music-toggle unmutes the
              hero video); tools-v1.js also wires it by group id, and
              data-sync-select syncs the editor control. The checkbox
@@ -203,7 +203,7 @@
               {% set _ba = workbench.before_after[_side] %}
               <figure class="wb-ba-card">
                 <span class="wb-ba-media">
-                  <img src="{{ url_for('static', filename=_ba.image) }}" alt="{{ _ba.alt }}" loading="lazy" data-default-src="{{ url_for('static', filename=_ba.image) }}">
+                  <img src="{{ url_for('static', filename=_ba.image) }}" alt="{{ _ba.alt }}" loading="lazy" data-default-src="{{ url_for('static', filename=_ba.image) }}"{% if _side == 'before' %} data-chosen-image{% endif %}>
                   <button type="button" class="wb-ba-icon wb-ba-refresh" data-ba-refresh aria-label="Refresh {{ _ba.label }} image" title="Refresh image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
                   <button type="button" class="wb-ba-icon wb-ba-trash" data-remove-photo="{{ _side }}" aria-label="Remove {{ _ba.label }} image" title="Remove image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
                 </span>
