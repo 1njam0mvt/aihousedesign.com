@@ -5,8 +5,16 @@
     /* Dec 2026: #photoStatus no longer exists on tool pages (the status
        line below Generate was removed), but it still exists in the
        studio photo workflow (_photo_workflow.html). Guard the writes
-       so this script never throws on a missing element. */
-    const setStatus = t => { if (status) status.textContent = t; };
+       so this script never throws on a missing element.
+       Dec 2026, G9: a failed Generate (e.g. the 503 when no server key
+       is configured) failed silently on tool pages — the only status
+       line the visitor sees is [data-upload-status] under the upload
+       strip, so write the result there too, unhiding it. */
+    const uploadStatus = document.querySelector('[data-upload-status]');
+    const setStatus = t => {
+        if (status) status.textContent = t;
+        if (uploadStatus) { uploadStatus.hidden = false; uploadStatus.textContent = t; }
+    };
     const download = document.querySelector('#photoDownload');
     let objectUrl;
     function chooseMode() {

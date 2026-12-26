@@ -412,19 +412,19 @@
     });
   });
 
-  /* ---- Model popup (Dec 2026): the box description follows the
-     confirmed tile ("Fast & efficient" for Basic, "Highest quality"
-     for Pro). Tile marking, open-reset and Confirm apply reuse the
-     picker-modal handlers above (data-pick-option /
-     data-confirm-modal="model" + the hidden [data-prompt-key="model"]
-     input); this only mirrors the description into the box. ---- */
-  $all('[data-confirm-modal="model"]').forEach(function (btn) {
+  /* ---- AI Model Mini / Plus (Dec 2026, 20:20 IST, competitor
+     pattern): inline stacked cards in the panel — no popup. A card
+     click marks it selected (aria-pressed) and updates the hidden
+     [data-prompt-key="model"] input (Plus by default). ---- */
+  $all('[data-pick-model]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var dlg = btn.closest('dialog');
-      if (!dlg) { return; }
-      var sel = dlg.querySelector('[data-pick-option][aria-pressed="true"]');
-      var desc = document.querySelector('[data-model-desc]');
-      if (sel && desc) { desc.textContent = sel.getAttribute('data-desc') || ''; }
+      var wrap = btn.closest('.wb-ai-model');
+      if (!wrap) { return; }
+      wrap.querySelectorAll('[data-pick-model]').forEach(function (card) {
+        card.setAttribute('aria-pressed', card === btn ? 'true' : 'false');
+      });
+      var input = wrap.querySelector('input[data-prompt-key="model"]');
+      if (input) { input.value = btn.getAttribute('data-pick-model'); }
     });
   });
 
@@ -826,7 +826,14 @@
      the looping preview clip when no tile is pressed. */
   $all('[data-trigger-click]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var target = document.querySelector(btn.getAttribute('data-trigger-click'));
+      var spec = btn.getAttribute('data-trigger-click') || '';
+      /* Dec 2026, 20:20 IST: a target starting with "/" is a page URL,
+         not a selector — the 3D pages' Generate navigates straight to
+         the studio page (the visible "Open the studio" button is gone,
+         so there is no anchor left to click). */
+      if (spec.charAt(0) === '/') { window.location.href = spec; return; }
+      var target = null;
+      try { target = document.querySelector(spec); } catch (e) { target = null; }
       if (target) { target.click(); return; }
       var hero = document.querySelector('[data-hero-video]');
       if (!hero) { return; }
@@ -1239,7 +1246,11 @@
       var action = btn.getAttribute('data-preview-action');
       var main = document.querySelector('[data-preview-main]');
       if (action === 'fullscreen') {
-        if (main && main.requestFullscreen) { main.requestFullscreen().catch(function () {}); }
+        /* Dec 2026, 20:16 IST: toggle — the old handler only ever
+           requested fullscreen, so once opened it never closed. */
+        if (document.fullscreenElement) {
+          if (document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
+        } else if (main && main.requestFullscreen) { main.requestFullscreen().catch(function () {}); }
         return;
       }
       if (action === 'copy') {

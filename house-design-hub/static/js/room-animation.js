@@ -86,9 +86,11 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         if (!frames.before) return;
         const short = Number(field('quality').value);
         const long = Math.round(short * 16 / 9);
-        const portrait = field('framing').value === 'portrait';
-        canvas.width = portrait ? short : long;
-        canvas.height = portrait ? long : short;
+        const framing = field('framing').value;
+        const portrait = framing === 'portrait';
+        const square = framing === 'square';
+        canvas.width = square ? short : (portrait ? short : long);
+        canvas.height = square ? short : (portrait ? long : short);
         canvas.hidden = false;
         frame(0);
     }
@@ -163,13 +165,26 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
         const drone = field('mode').value === 'drone';
         editor.querySelector('[data-room-final-photo]').hidden = drone;
         editor.querySelector('[data-room-effect]').hidden = drone;
+        const motion = editor.querySelector('[data-room-motion]');
+        if (motion) motion.hidden = !drone;
         resize();
     });
+    /* Start in the panel's default tab mode (Dec 2026, crawl): the
+       Animate panel defaults to the Drone tab, so the editor opens on
+       the camera-motion tiles, not the transition tiles. */
+    const activeTab = document.querySelector('[data-tab-btn][data-sync-select="[data-room-mode]"][aria-selected="true"]');
+    if (activeTab && field('mode')) {
+        field('mode').value = activeTab.getAttribute('data-sync-value') || 'transition';
+        field('mode').dispatchEvent(new Event('change', {bubbles: true}));
+    }
     field('day-night')?.addEventListener('change', resize);
 
     function play() {
         const start = performance.now();
-        const duration = Number(field('duration').value) * 1000;
+        /* Dec 2026, N4: no duration is pre-selected (the select's
+           empty "Choose duration" option) — fall back to 4 seconds at
+           play time when nothing is picked, so playback still works. */
+        const duration = (Number(field('duration').value) || 4) * 1000;
         return new Promise(resolve => {
             function tick(now) {
                 const progress = Math.min(1, (now - start) / duration);
@@ -230,4 +245,49 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
     field('preview').addEventListener('click', () => run(false));
     field('download').addEventListener('click', () => run(true));
     sync();
+}
+
+/* Panel controls that live OUTSIDE the editor (site_section.html):
+   the before/after Remove buttons. They are wired here, document-wide,
+   because the editor loop above only sees [data-room-animation].
+   The Template/Custom toggle and the Background Music toggle moved to
+   tools-v1.js (Dec 2026, G4): they must also work on the feature page,
+   where this file does not load because the editor is studio-only. */
+
+const roomEditor = document.querySelector('[data-room-animation]');
+const roomDefaults = roomEditor
+    ? {before: roomEditor.dataset.before, after: roomEditor.dataset.after}
+    : {before: null, after: null};
+
+/* Remove photo: clear the editor file input for that side, reset the
+   editor dataset to the default photo (IMG-33 / IMG-09) and revert
+   the panel card image to it. */
+for (const btn of document.querySelectorAll('[data-remove-photo]')) {
+    btn.addEventListener('click', () => {
+        const side = btn.getAttribute('data-remove-photo');
+        if (!roomEditor || (side !== 'before' && side !== 'after')) return;
+        const input = roomEditor.querySelector(side === 'after' ? '[data-room-after]' : '[data-room-before]');
+        if (input) input.value = '';
+        roomEditor.dataset[side] = roomDefaults[side];
+        const img = btn.closest('figure')?.querySelector('img');
+        if (img && roomDefaults[side]) img.src = roomDefaults[side];
+    });
+}
+
+/* File-input change: show the chosen file in the matching panel card
+   image and update the editor dataset, so "Use the example photos"
+   and the preview use the new photo. */
+if (roomEditor) {
+    for (const key of ['before', 'after']) {
+        const input = roomEditor.querySelector('[data-room-' + key + ']');
+        input?.addEventListener('change', event => {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            roomEditor.dataset[key] = url;
+            const btn = document.querySelector('[data-remove-photo="' + key + '"]');
+            const img = btn?.closest('figure')?.querySelector('img');
+            if (img) img.src = url;
+        });
+    }
 }
