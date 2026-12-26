@@ -817,6 +817,32 @@
     });
   });
 
+  /* Duration stop for the hero preview (Image to Video, Dec 2026,
+     20:48 IST): Generate plays the selected clip only for the chosen
+     duration, then pauses — the clip itself is always 8s. One-shot:
+     cleared when it fires, so the ambient looping hero and the hover
+     previews are unaffected. */
+  var heroStopAt = null;
+  var heroEl = document.querySelector('[data-hero-video]');
+  if (heroEl) {
+    heroEl.addEventListener('timeupdate', function () {
+      if (heroStopAt !== null && heroEl.currentTime >= heroStopAt - 0.15) {
+        heroStopAt = null;
+        try { heroEl.pause(); } catch (e) {}
+      }
+    });
+  }
+  /* Duration renders as radios ([data-radio-group]), not .opt-btn pills:
+     a mid-play change of 4s/6s/8s moves the stop point. */
+  $all('[data-radio-group="duration"] input[type="radio"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      if (heroStopAt !== null) {
+        var v = Number(radio.value || '');
+        if (v > 0) { heroStopAt = v; }
+      }
+    });
+  });
+
   /* Trigger buttons: click another control (e.g. the editor's Play
      preview button) from the workbench panel. On pages without the
      editor (Image to Video feature page, Dec 2026, G1+G4) the target
@@ -849,6 +875,15 @@
         if (src && hero.getAttribute('src') !== src) { hero.src = src; hero.load(); }
       }
       try { hero.currentTime = 0; } catch (e) {}
+      /* Dec 2026, 20:48 IST: Duration (4s/6s/8s) was a dead control on
+         the feature page — the clip always played its full 8s. Read the
+         checked duration radio and stop the preview at that length
+         (heroStopAt, timeupdate above). No credits on this site, so
+         duration changes the preview length, not a price. */
+      var durRadio = document.querySelector('[data-radio-group="duration"] input[type="radio"]:checked');
+      var durHidden = document.querySelector('input[data-prompt-key="duration"]');
+      var durSecs = durRadio ? Number(durRadio.value || '') : (durHidden ? Number(durHidden.value || '') : 0);
+      heroStopAt = durSecs > 0 ? durSecs : null;
       hero.play().catch(function () {});
       var col = document.querySelector('[data-preview-col]');
       if (col && col.scrollIntoView) { col.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
