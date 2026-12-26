@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261227a">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261227c">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -211,15 +211,23 @@
                 <span class="wb-ba-format">WEBP</span>
                 {# Dec 2026, visual check: the competitor has no
                    "Preview" link under the Before/After cards — the
-                   link is removed. Change / Remove feed the editor, so
-                   they render on the studio page only (G4); on the
-                   feature page there is no actions row at all. #}
-                {% if room_animation %}
+                   link is removed. Change / Remove render on the
+                   feature page too: Change opens the "Choose an Image"
+                   modal there (the editor's [data-room-before] target
+                   does not exist on the feature page, so the studio
+                   trigger would do nothing); on the studio page Change
+                   keeps its editor trigger (G4). Remove resets the card
+                   to its default image on the feature page (tools-v1.js,
+                   [data-remove-photo]) and feeds the editor on the
+                   studio page. #}
                 <span class="wb-ba-actions">
+                  {% if room_animation %}
                   <button type="button" data-trigger-click="{{ _ba.change_target }}">Change Image</button>
+                  {% else %}
+                  <button type="button" data-open-modal="choose-image-modal">Change Image</button>
+                  {% endif %}
                   <button type="button" data-remove-photo="{{ _side }}">Remove</button>
                 </span>
-                {% endif %}
               </figure>
               {% endfor %}
             </div>
@@ -605,8 +613,12 @@
                file. The file name shows under the bold text once chosen. #}
             {# Dec 2026, G4: an upload strip that feeds the editor
                (upload_to) renders on the studio page only — the editor
-               lives there, not on the feature page. #}
-            {% if workbench.upload and (not workbench.upload_to or room_animation) %}
+               lives there, not on the feature page. EXCEPTION: an
+               upload with show_on_feature (Image to Video: the
+               competitor shows the "Upload a room photo" strip at the
+               top of the Transition tab on the feature page too)
+               renders on the feature page as well. #}
+            {% if workbench.upload and (not workbench.upload_to or room_animation or workbench.upload.show_on_feature) %}
             {% if workbench.upload %}
           <p class="panel-field"><span class="upload-field-label">{{ workbench.upload.label }}</span>
             <span class="upload-box" data-upload-box role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ workbench.upload.label }} — Choose an image">
@@ -1558,7 +1570,7 @@
 </article>
 {% endblock %}
 {% block scripts %}
-<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261226x"></script>
+<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}?v=20261227b"></script>
 {% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}?v=20261226x"></script>{% endif %}
 {% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
 {% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}?v=20261226x"></script>{% endif %}
