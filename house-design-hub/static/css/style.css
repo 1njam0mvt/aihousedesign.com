@@ -1967,10 +1967,81 @@ a.feat:hover,
   .split-drag-handle {
     font-size: 0;
     color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2024'%3E%3Cg%20fill='none'%20stroke='%23111'%20stroke-width='4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M22%2012H6M12%205l-6%207%206%207'/%3E%3Cpath%20d='M26%2012h16M36%205l6%207-6%207'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2016'%3E%3Cg%20fill='none'%20stroke='%23111'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3%208h18M7%204L3%208l4%204'/%3E%3Cpath%20d='M17%204l4%204-4%204'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 90% auto;
+    background-size: 55% auto;
+  }
+}
+
+/* Mobile text-arrow glyphs (Dec 2026, owner report): every text arrow
+   ("->", down, NE, caret) falls back to a thin symbol font on Android -
+   small, thin, shifted - while desktop renders them in the text font.
+   Mobile only: each arrow is wrapped in a span (.arr-*) and drawn as a
+   colour-inheriting SVG mask, so mobile matches desktop exactly (same
+   size, colour and position - the mask takes currentColor). Desktop CSS
+   is untouched: the spans render the plain text glyphs there. This one
+   block covers every section page, every popup, dropdown and link,
+   because style.css loads on every page via base.html. */
+@media (max-width: 699px) {
+  .arr-r, .arr-d, .arr-ne {
+    display: inline-block;
+    width: 1em; height: 1em;
+    overflow: hidden;
+    text-indent: -9999px;
+    white-space: nowrap;
+    vertical-align: -0.12em;
+    background-color: currentColor;
+    -webkit-mask-size: contain; mask-size: contain;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+  }
+  .arr-r {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%2012h15M13%206l6%206-6%206'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%2012h15M13%206l6%206-6%206'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .arr-d {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%204v15M6%2013l6%206%206-6'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%204v15M6%2013l6%206%206-6'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .arr-ne {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2019L19%205M10%205h9v9'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2019L19%205M10%205h9v9'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  /* Underlined links: keep the underline running under the arrow. */
+  .explore-card a .arr-r, a.section-link .arr-r, .faq-more a .arr-r { border-bottom: 1px solid currentColor; }
+  /* Language dropdown caret (own span already): same mask treatment. */
+  .lang-caret {
+    display: inline-block;
+    width: 1em; height: 1em;
+    overflow: hidden;
+    text-indent: -9999px;
+    white-space: nowrap;
+    vertical-align: -0.12em;
+    background-color: currentColor;
+    -webkit-mask-size: contain; mask-size: contain;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M6%209l6%206%206-6'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M6%209l6%206%206-6'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  /* Style-choice NE arrow (own span already): same mask treatment.
+     sohnne.css sets `background: transparent !important` on this chip and
+     loads AFTER style.css, so the mask colour needs both !important AND a
+     more specific selector (`a .style-choice-arrow`) or the arrow vanishes. */
+  a .style-choice-arrow {
+    display: inline-block;
+    width: 1em; height: 1em;
+    overflow: hidden;
+    text-indent: -9999px;
+    white-space: nowrap;
+    vertical-align: -0.12em;
+    background-color: currentColor !important;
+    -webkit-mask-size: 70% auto; mask-size: 70% auto;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2019L19%205M10%205h9v9'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2019L19%205M10%205h9v9'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 }
 

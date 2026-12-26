@@ -3556,3 +3556,37 @@ html[data-theme="dark"] .reference-final-hero h1 .h1-a {
 .reference-card .thumb img, #real-photos .thumb img, #renders-3d .thumb img,
 #interior-rooms .thumb img { object-fit: contain; }
 .trust-band { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 1rem 0; list-style: none; border-block: 1px solid currentColor; }
+
+/* Mobile text glyphs (Dec 2026, owner report): the play triangle, pause bars
+   and thumb separator chevron are text glyphs that fall back to a thin
+   symbol font on Android. Mobile only: swap them for SVGs so mobile
+   matches desktop. Desktop CSS above is untouched. */
+@media (max-width: 699px) {
+  html:root[data-theme] body .reference-final-hero .hero-v4-play::before {
+    content: "";
+    /* sohnne.css sets this circle `background: #fff !important` (black glyphs
+       on a white 32px circle) - the glyph SVG must be dark and !important
+       or the shorthand resets it to none. */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M8%205v14l11-7z'%20fill='%23000'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 15px auto;
+  }
+  html:root[data-theme] body .reference-final-hero .hero-v4-play[data-state="pause"]::before {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20x='7'%20y='5'%20width='3.5'%20height='14'%20fill='%23000'/%3E%3Crect%20x='13.5'%20y='5'%20width='3.5'%20height='14'%20fill='%23000'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 15px auto;
+  }
+  .reference-final-hero .hero-v4-thumbs button:not(:last-child)::after {
+    content: "";
+    width: 1.25rem; height: 1.25rem;
+    background-color: currentColor;
+    -webkit-mask-size: contain; mask-size: contain;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M9%206l6%206-6%206'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M9%206l6%206-6%206'%20fill='none'%20stroke='%23000'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}

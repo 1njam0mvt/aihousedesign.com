@@ -3,7 +3,7 @@
 {% block desc %}{{ p.desc }}{% endblock %}
 {% block ogtype %}{{ 'article' if p.kind == 'guide' else 'website' }}{% endblock %}
 {# Dec 2026, round 2: tools-v1.css carries the split-FAQ and Explore-grid styles used below. #}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226o">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226p">{% endblock %}
 {% block content %}
 <div class="landing">
     <article class="doc">
@@ -62,9 +62,9 @@
     <section class="doc doc-section">
         <h2>Related pages</h2>
         <div class="explore-grid">
-            {% for label, path in related %}<article class="explore-card"><div><h3>{{ label }}</h3><a href="{{ path }}">Open {{ label }} &rarr;</a></div></article>{% endfor %}
-            <article class="explore-card"><div><h3>AI house designer</h3><a href="{{ url_for('designer') }}">Open AI house designer &rarr;</a></div></article>
-            <article class="explore-card"><div><h3>All house designs</h3><a href="{{ url_for('gallery') }}">Open all house designs &rarr;</a></div></article>
+            {% for label, path in related %}<article class="explore-card"><div><h3>{{ label }}</h3><a href="{{ path }}">Open {{ label }} <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>{% endfor %}
+            <article class="explore-card"><div><h3>AI house designer</h3><a href="{{ url_for('designer') }}">Open AI house designer <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>
+            <article class="explore-card"><div><h3>All house designs</h3><a href="{{ url_for('gallery') }}">Open all house designs <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>
         </div>
     </section>
 </div>

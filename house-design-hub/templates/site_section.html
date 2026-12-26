@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226o">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226p">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -16,7 +16,7 @@
   <span class="opt-grid{% if group.tiles %} opt-tiles{% endif %}" data-opt-group="{{ group.id }}"{% if group.multi %} data-multi="true"{% endif %}{% if group.sync_select %} data-sync-select="{{ group.sync_select }}"{% endif %}>
     {% for opt in group.options %}
     {% if opt is mapping %}
-    <button type="button" class="opt-btn{% if opt.image is defined %} wb-color-tile{% endif %}" data-value="{{ opt.label }}" aria-pressed="{{ 'true' if (group.multi and opt.label in group.default) or (not group.multi and opt.label == group.default) else 'false' }}"{% if opt.sync is defined %} data-sync-value="{{ opt.sync }}"{% endif %}>{% if opt.image is defined %}<img src="{{ url_for('static', filename=opt.image) }}" alt="{{ opt.alt|default(opt.label) }}" loading="lazy"><span>{{ opt.label }}</span>{% else %}{{ opt.label }}{% endif %}</button>
+    <button type="button" class="opt-btn{% if opt.image is defined %} wb-color-tile{% endif %}" data-value="{{ opt.label }}" aria-pressed="{{ 'true' if (group.multi and opt.label in group.default) or (not group.multi and opt.label == group.default) else 'false' }}"{% if opt.sync is defined %} data-sync-value="{{ opt.sync }}"{% endif %}{% if opt.video is defined %} data-video-src="{{ url_for('static', filename=opt.video) }}"{% endif %}{% if opt.poster is defined %} data-poster="{{ url_for('static', filename=opt.poster) }}"{% endif %}>{% if opt.image is defined %}<img src="{{ url_for('static', filename=opt.image) }}" alt="{{ opt.alt|default(opt.label) }}" loading="lazy"><span>{{ opt.label }}</span>{% else %}{{ opt.label }}{% endif %}</button>
     {% else %}
     <button type="button" class="opt-btn" data-value="{{ opt }}" aria-pressed="{{ 'true' if (group.multi and opt in group.default) or (not group.multi and opt == group.default) else 'false' }}">{{ opt }}</button>
     {% endif %}
@@ -30,7 +30,11 @@
    (prompt-chip buttons + Enhance Prompt). Used by the tabbed branch and
    the no-tabs branch alike, so a modal group works in tabs too. #}
 {% macro wb_panel_group(group, wb=None) -%}
-{% if group.modal %}
+{# Dec 2026, G4: an upload group that feeds the editor (upload_to)
+   renders on the studio page only — the editor lives there, not on
+   the feature page. #}
+{% if group.kind == 'upload' and group.upload_to and not room_animation %}
+{% elif group.modal %}
           {# Dec 2026, round 2 (owner rule): a picker row ALWAYS shows a
              thumbnail — never a blank row. The default tile's photo is
              shown when it has one; otherwise the room's preset photo
@@ -117,8 +121,11 @@
                 <figcaption>{{ _ba.label }}</figcaption>
                 <span class="wb-ba-actions">
                   <a href="{{ url_for('static', filename=_ba.image) }}" target="_blank" rel="noopener">Preview</a>
-                  <button type="button" data-trigger-click="{{ _ba.change_target }}">Change Image</button>
-                  <button type="button" data-remove-photo="{{ _side }}">Remove</button>
+                  {# Dec 2026, G4: Change / Remove feed the editor, so
+                     they render on the studio page only — the editor
+                     lives there, not on the feature page. #}
+                  {% if room_animation %}<button type="button" data-trigger-click="{{ _ba.change_target }}">Change Image</button>
+                  <button type="button" data-remove-photo="{{ _side }}">Remove</button>{% endif %}
                 </span>
               </figure>
               {% endfor %}
@@ -201,9 +208,9 @@
       {% if wb.hero_lead %}<p class="lead">{{ wb.hero_lead }}</p>{% endif %}
       <p class="hero-actions">
         {% if wb.hero_primary_button %}
-        <a class="btn{% if wb.hero_primary_red %} btn-red{% else %} primary{% endif %}" href="#tool-panel">{{ wb.hero_primary_button }}</a>
+        <a class="btn{% if wb.hero_primary_red %} btn-red{% else %} primary{% endif %}" href="#tool-panel">{{ wb.hero_primary_button|safe }}</a>
         {% else %}
-        <a class="btn primary" href="#tool-panel">Start Designing →</a>
+        <a class="btn primary" href="#tool-panel">Start Designing <span class="arr-r" aria-hidden="true">→</span></a>
         {% endif %}
         {% if wb.hero_second_button %}
         <a class="btn" href="{{ wb.hero_second_button[1] }}">{{ wb.hero_second_button[0] }}</a>
@@ -400,7 +407,10 @@
                modal (JS, data-upload-box); the modal's Choose File buttons
                open the native picker. The strip also accepts a dropped
                file. The file name shows under the bold text once chosen. #}
-            {% if workbench.upload %}
+            {# Dec 2026, G4: an upload strip that feeds the editor
+               (upload_to) renders on the studio page only — the editor
+               lives there, not on the feature page. #}
+            {% if workbench.upload and (not workbench.upload_to or room_animation) %}
             {% if workbench.upload %}
           <p class="panel-field"><span class="upload-field-label">{{ workbench.upload.label }}</span>
             <span class="upload-box" data-upload-box role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ workbench.upload.label }} — Choose an image">
@@ -879,11 +889,11 @@
            H1 + subhead ("Animate Your Room into a Virtual Tour"), while the
            benefit headline stays in the hero below — the competitor repeats
            a near-identical headline in both places too. #}
-        {% if workbench.preview_headline %}<h1 class="wb-preview-headline">{{ workbench.preview_headline }}</h1>{% endif %}
+        {% if workbench.preview_headline %}<h1 class="wb-preview-headline">{{ workbench.preview_headline|safe }}</h1>{% endif %}
         {% if workbench.preview_lead %}<p class="wb-preview-lead">{{ workbench.preview_lead }}</p>{% endif %}
         {{ wb_preview() }}
-        {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio →</a></p>{% endif %}
-        {% if room_animation %}<p class="wb-studio-link"><a class="btn" href="#room-animation">Play the room tour ↓</a></p>{% endif %}
+        {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio <span class="arr-r" aria-hidden="true">→</span></a></p>{% endif %}
+        {% if room_animation %}<p class="wb-studio-link"><a class="btn" href="#room-animation">Play the room tour <span class="arr-d" aria-hidden="true">↓</span></a></p>{% endif %}
       </div>
     </div>
   </section>
@@ -1101,7 +1111,7 @@
       {% for label, body, image, href in workbench.explore.cards %}
       <div class="explore-card">
         <img src="{{ url_for('static', filename=image) }}" alt="{{ label }}" loading="lazy">
-        <div><h3>{{ label }}</h3><p>{{ body }}</p><a href="{{ href }}">Open {{ label }} →</a></div>
+        <div><h3>{{ label }}</h3><p>{{ body }}</p><a href="{{ href }}">Open {{ label }} <span class="arr-r" aria-hidden="true">→</span></a></div>
       </div>
       {% endfor %}
     </div>
@@ -1281,7 +1291,7 @@
       {% set _hub = SECTION_NAV.HUBS.get(href) %}
       {% set _title = related_page.title if related_page else (_hub[0] if _hub else href.strip('/').replace('-', ' ')|title) %}
       {% set _summary = related_page.summary if related_page else (_hub[1] if _hub else '') %}
-      <article class="explore-card"><div><h3>{{ _title }}</h3>{% if _summary %}<p>{{ _summary }}</p>{% endif %}<a href="{{ href }}">Open {{ _title }} &rarr;</a></div></article>
+      <article class="explore-card"><div><h3>{{ _title }}</h3>{% if _summary %}<p>{{ _summary }}</p>{% endif %}<a href="{{ href }}">Open {{ _title }} <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>
     {% endfor %}</div>
   </section>
   {% endif %}

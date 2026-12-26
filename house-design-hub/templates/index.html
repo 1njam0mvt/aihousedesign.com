@@ -3,7 +3,7 @@
 {% block desc %}Free AI house design generator: create 2D floor plans, 3D house plans and exterior designs in seconds.
 No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.{% endblock %}
 {# Dec 2026, round 2: tools-v1.css carries the split-FAQ styles used below. #}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226o">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226p">{% endblock %}
 {% block content %}
 <section class="hero hero-v4 reference-final-hero" aria-label="AI house design and construction preview">
   <div class="hero-v4-backdrop" aria-hidden="true"></div>
@@ -454,7 +454,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     </a>
     {% endfor %}
   </div>
-  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">See all {{ real_photos|length }} design references →</a></p>
+  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">See all {{ real_photos|length }} design references <span class="arr-r" aria-hidden="true">→</span></a></p>
 </section>
 
 <section id="styles" class="interactive-section">
@@ -462,7 +462,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     <div><span class="section-kicker">FIND YOUR AESTHETIC</span>
       <h2>Explore architectural styles</h2>
       <p class="muted">Choose a style to explore matching homes or start designing with it.</p>
-    </div><a class="section-link" href="{{ url_for('gallery') }}">Browse all designs →</a>
+    </div><a class="section-link" href="{{ url_for('gallery') }}">Browse all designs <span class="arr-r" aria-hidden="true">→</span></a>
   </div>
   {% set architecture_photos = {'modern':
   'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85', 'minimalist':
@@ -526,7 +526,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
         'Budget-friendly' if cat == 'budget' else ('Compact plot' if cat == 'compact' else ('Vastu inspiration' if cat
         == 'vastu' else 'House ideas')) }}</span>
       <h3><a href="{{ url_for('topic', slug=t.slug) }}">{{ t.title }}</a></h3>
-      <div class="collection-actions"><a href="{{ url_for('topic', slug=t.slug) }}">Explore →</a><a
+      <div class="collection-actions"><a href="{{ url_for('topic', slug=t.slug) }}">Explore <span class="arr-r" aria-hidden="true">→</span></a><a
           href="{{ url_for('designer') }}?prompt={{ ('Design a house inspired by ' ~ t.title ~ ' on a 30x40 ft plot')|urlencode }}">✦
           Try in AI Designer</a></div>
     </article>
@@ -603,7 +603,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     </a>
     {% endfor %}
   </div>
-  <div><a class="section-link" href="{{ url_for('renders_gallery') }}">Explore all 3D renders →</a></div>
+  <div><a class="section-link" href="{{ url_for('renders_gallery') }}">Explore all 3D renders <span class="arr-r" aria-hidden="true">→</span></a></div>
 </section>
 
 <section id="use-cases" aria-labelledby="ucTitle">
@@ -621,7 +621,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 <section id="design-resources" aria-labelledby="resources-title">
   <h2 id="resources-title">Design tools and project resources</h2>
   {% include "_design_directory.html" %}
-  <p><a class="section-link" href="{{ url_for('design_resources') }}">Browse all design resources →</a></p>
+  <p><a class="section-link" href="{{ url_for('design_resources') }}">Browse all design resources <span class="arr-r" aria-hidden="true">→</span></a></p>
 </section>
 
 <section id="testimonials" aria-labelledby="teTitle">
