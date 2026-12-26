@@ -2116,6 +2116,35 @@ WORKBENCH.update({
             "label": "Upload a room photo",
             "hint": "JPG, PNG or WebP.",
         },
+        # Dec 27 2026, 01:10 IST: the upload strip opens the "Choose an
+        # Image" modal. The 8 example images arrived from the owner
+        # (gemini-watermark-cleaned zip, 01:12 IST) and are listed here
+        # in the competitor's Examples-tab order: modern timber house,
+        # black modern house, blue house with garage, brick house at
+        # dusk, backyard with fire pit, garden with rose arch, pool
+        # and patio, courtyard with pond. Same "Choose an Image" modal
+        # as the other pages (Uploads / Designs / Examples), no sign-in.
+        # The strip handler in tools-v1.js already opens the modal
+        # when one exists; the modal's Choose File targets the main
+        # strip input — no JS change needed.
+        example_images=[
+            ("img/tools/user-window-example-01.png",
+             "Modern timber and concrete house with sliding glass doors", "Modern timber house"),
+            ("img/tools/user-window-example-02.png",
+             "Black modern house with a timber front door and large windows", "Black modern house"),
+            ("img/tools/user-window-example-03.png",
+             "Blue two-storey house with white trim, porch and garage", "Blue house with garage"),
+            ("img/tools/user-window-example-04.png",
+             "Brick house at dusk with lit windows and a pergola", "Brick house at dusk"),
+            ("img/tools/user-window-example-05.png",
+             "Brick house backyard with a fire pit sofa and string lights", "Backyard with fire pit"),
+            ("img/tools/user-window-example-06.png",
+             "White house garden with flowers and a rose arch", "Garden with rose arch"),
+            ("img/tools/user-window-example-07.png",
+             "Backyard swimming pool with loungers and umbrellas", "Pool and patio"),
+            ("img/tools/user-window-example-08.png",
+             "Modern courtyard with a pond, stepping stones and a fire pit", "Courtyard with pond"),
+        ],
         groups=[
             {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
             {"id": "window-treatment", "label": "Window treatment",
