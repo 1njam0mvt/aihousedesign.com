@@ -1721,3 +1721,22 @@ section.doc-section h3 {
     font-size: clamp(2rem, 4vw, 2.75rem);
     line-height: 1.15;
 }
+
+/* Red keyword word inside a headline (26 Dec 2026): the same class the
+   tool pages use in tools-v1.css, made available site-wide so hub and
+   section headlines can carry one red word without loading the tool
+   stylesheet. Identical value, no conflict. */
+.cap-red { color: #d92d20; }
+
+/* Design resources hub header (26 Dec 2026): red eyebrow above the hub
+   H1 — same treatment as the .doc .section-eyebrow labels. The hub
+   header sits outside any .doc ancestor, so it needs its own scope. */
+.design-resources-hub .section-eyebrow {
+    font-family: var(--ds-sans) !important;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #d92d20;
+    margin: 0 0 .5rem;
+}
