@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261227d">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261227e">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -186,10 +186,20 @@
    with prompt_tab renders this inside that tab's panel instead of the
    shared area below the tabs. #}
 {% macro wb_prompt_field() -%}
+    {% if workbench.hide_prompt_field %}
+      {# Hidden prompt carrier (Virtual Staging, Dec 2026, competitor
+         mapping): the competitor panel has no "Describe the result"
+         box, so the visible textarea is gone — but the form still
+         needs a prompt field (the server reads request.form["prompt"]
+         and tools-v1.js composes into [data-prompt-target]), so the
+         composed prompt rides in this hidden input instead. #}
+      <input type="hidden" name="prompt" data-prompt-target value="{{ photo_prompt }}">
+    {% else %}
       <p class="panel-field">
         <label for="wb-prompt">{% if workbench.prompt_field %}{{ workbench.prompt_field.label }}{% if workbench.prompt_field.hint %} <span class="hint">{{ workbench.prompt_field.hint }}</span>{% endif %}{% else %}Describe the result <span class="hint">Say what to keep first — the openings, the fixed furniture, the floor — then what to change.</span>{% endif %}</label>
         <textarea id="wb-prompt" name="prompt" data-prompt-target required maxlength="1000" rows="4" cols="44" style="max-width:100%"{% if workbench.prompt_field and workbench.prompt_field.placeholder %} placeholder="{{ workbench.prompt_field.placeholder }}"{% endif %}>{{ photo_prompt }}</textarea>
       </p>
+    {% endif %}
 {%- endmacro %}
 {# Before/After cards + Template/Custom toggle, extracted as macros so
    they can render in whichever tab the page configures
@@ -669,13 +679,21 @@
             <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
             {% if sel.no_default %}<option value="" disabled selected>{{ sel.placeholder|default('Choose') }}</option>{% endif %}{% for opt in sel.options %}<option{% if loop.first and not sel.no_default %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
             {% endfor %}
-            {% if workbench.photo_preset %}
+            {% if workbench.photo_preset and not workbench.hide_operation %}
             <p class="panel-field"><label for="wb-mode">Operation</label>
             <select id="wb-mode" name="mode">
               <option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option>
               <option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option>
               <option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option>
             </select></p>
+            {% endif %}
+            {% if workbench.photo_preset and workbench.hide_operation %}
+            {# Hidden mode carrier (Virtual Staging, Dec 2026): the
+               competitor panel has no Operation dropdown, so the
+               visible select is gone — but studio-images.js reads
+               form.elements.mode, so the current mode still rides in
+               this hidden input. #}
+            <input type="hidden" name="mode" value="{{ photo_mode|default('redesign') }}">
             {% endif %}
             {% if workbench.modal %}
             <p class="panel-field"><span>{{ workbench.modal.output_label }}</span>
@@ -784,7 +802,14 @@
           </div>
           {% endif %}
           {% set _pair = namespace(open=false, val='') %}
-          {% for group in workbench.groups %}
+          {# Notes groups after the selects (Virtual Staging, Dec 2026,
+             competitor mapping): the competitor has Additional
+             Information 4th, after Design Style — not 2nd, right after
+             Upload. When the entry sets notes_after_selects, notes-kind
+             groups are skipped here and rendered after the selects
+             loop below. Notes groups never use `pair`, so the pair
+             state is unaffected. #}
+          {% for group in workbench.groups if not (workbench.notes_after_selects and group.kind == 'notes') %}
           {% if group.section %}<h3 class="wb-panel-section">{{ group.section }}</h3>{% endif %}
           {# Picker row / notes / chips / pills — see wb_panel_group.
              Two groups sharing a `pair` value render side by side in
@@ -844,13 +869,27 @@
           <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
           {% if sel.no_default %}<option value="" disabled selected>{{ sel.placeholder|default('Choose') }}</option>{% endif %}{% for opt in sel.options %}<option{% if loop.first and not sel.no_default %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
           {% endfor %}
-          {% if workbench.photo_preset %}
+          {% if workbench.notes_after_selects %}
+          {# Additional Information after Design Style (see above) — the
+             notes-kind groups skipped in the groups loop render here,
+             between the selects and the submit stack. #}
+          {% for group in workbench.groups if group.kind == 'notes' %}{{ wb_panel_group(group, workbench) }}{% endfor %}
+          {% endif %}
+          {% if workbench.photo_preset and not workbench.hide_operation %}
           <p class="panel-field"><label for="wb-mode">Operation</label>
           <select id="wb-mode" name="mode">
             <option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option>
             <option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option>
             <option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option>
           </select></p>
+          {% endif %}
+          {% if workbench.photo_preset and workbench.hide_operation %}
+          {# Hidden mode carrier (Virtual Staging, Dec 2026): the
+             competitor panel has no Operation dropdown, so the
+             visible select is gone — but studio-images.js reads
+             form.elements.mode, so the current mode still rides in
+             this hidden input. #}
+          <input type="hidden" name="mode" value="{{ photo_mode|default('redesign') }}">
           {% endif %}
           {% if workbench.modal %}
           <p class="panel-field"><span>{{ workbench.modal.output_label }}</span>
@@ -1094,7 +1133,12 @@
     {% endfor %}
       </div>
       <div class="wb-preview-col" data-preview-col>
-        <div class="wb-preview-tabs" role="tablist" aria-label="Preview">
+        {# White Preview tab (Virtual Staging, Dec 2026, competitor
+           mapping): the competitor's selected Preview tab is a white
+           pill with dark text, not our green-filled tab. The entry
+           flag adds .wb-preview-tabs-white to scope it to this page
+           only; other pages keep the green selected tab. #}
+        <div class="wb-preview-tabs{% if workbench.preview_tab_white %} wb-preview-tabs-white{% endif %}" role="tablist" aria-label="Preview">
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
           {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
@@ -1181,6 +1225,37 @@
     {% if s.caption %}<p class="muted"{% if s.variants %} data-variant-caption{% endif %}>{{ s.caption }}</p>{% endif %}
   </section>
   {% endfor %}
+  {% endif %}
+  {% if workbench.cta_section %}
+  {# Two-column CTA (Virtual Staging, Dec 2026, competitor mapping):
+     red-keyword H2, body, real buttons, checkmark list, before/after
+     slider on the right. Replaces the interim extra_sliders entry
+     for this section (same H2, body and slider). The headline carries
+     the <span class="cap-red"> red keyword, rendered |safe like the
+     hero title and capabilities headlines. Buttons: red primary back
+     to the workbench (#tool-panel, same as the hero button) and an
+     outlined "How It Works" to #how-it-works. Checks reuse the hero
+     .hero-checks list (green checkmarks). The slider is the same
+     .ba-slider drag slider as extra_sliders, driven by tools-v1.js. #}
+  <section class="tool-section wb-cta-section" aria-labelledby="wb-cta-section-title">
+    <div class="wb-cta-copy">
+      <h2 id="wb-cta-section-title">{{ workbench.cta_section.headline|safe }}</h2>
+      {% if workbench.cta_section.lead %}<p class="lead">{{ workbench.cta_section.lead }}</p>{% endif %}
+      <p class="cta-buttons"><a class="btn primary" href="{{ workbench.cta_section.primary_button[1]|default('#tool-panel') }}">{{ workbench.cta_section.primary_button[0] }}</a><a class="btn" href="{{ workbench.cta_section.secondary_button[1]|default('#how-it-works') }}">{{ workbench.cta_section.secondary_button[0] }}</a></p>
+      {% if workbench.cta_section.checks %}
+      <ul class="hero-checks">
+        {% for check in workbench.cta_section.checks %}<li>{{ check }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <div class="ba-slider" data-ba-slider tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="{{ url_for('static', filename=workbench.cta_section.before) }}" alt="{{ workbench.cta_section.before_alt }}" loading="lazy">
+      <img class="ba-after" src="{{ url_for('static', filename=workbench.cta_section.after) }}" alt="{{ workbench.cta_section.after_alt }}" loading="lazy">
+      <span class="ba-tag before">Before</span>
+      <span class="ba-tag after">After</span>
+      <span class="ba-handle" aria-hidden="true"></span>
+    </div>
+  </section>
   {% endif %}
   {% if workbench.mode_cards %}
   {# Mode cards (3D & Visualizations, Dec 2026, competitor pattern): the
