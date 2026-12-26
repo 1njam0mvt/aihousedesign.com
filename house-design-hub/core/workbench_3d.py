@@ -269,6 +269,13 @@ WORKBENCH = {
         ],
         "modal": None,
         "example_images": None,
+        # Dec 27 2026, 00:52 IST (his order): the Image and Sketch
+        # uploads open the "Choose an Image" modal too — with Uploads
+        # and Designs tabs ONLY, no Examples tab. The modal renders
+        # because of this flag, not example_images (still None: the
+        # model generator has no example photos). Left / Right /
+        # Additional view uploads keep the native picker.
+        "choose_image_uploads_only": True,
         "photo_preset": None,
         "slider": None,
         "media": None,
