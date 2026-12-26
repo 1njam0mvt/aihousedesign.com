@@ -376,6 +376,68 @@
     });
   });
 
+  /* ---- Model popup (Dec 2026): the box description follows the
+     confirmed tile ("Fast & efficient" for Basic, "Highest quality"
+     for Pro). Tile marking, open-reset and Confirm apply reuse the
+     picker-modal handlers above (data-pick-option /
+     data-confirm-modal="model" + the hidden [data-prompt-key="model"]
+     input); this only mirrors the description into the box. ---- */
+  $all('[data-confirm-modal="model"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      var sel = dlg.querySelector('[data-pick-option][aria-pressed="true"]');
+      var desc = document.querySelector('[data-model-desc]');
+      if (sel && desc) { desc.textContent = sel.getAttribute('data-desc') || ''; }
+    });
+  });
+
+  /* ---- Ratio + count popup (Dec 2026, competitor pattern): the
+     combined button opens ONE dialog with an Image Ratio grid and a
+     Number of Images row. Tiles apply immediately (no Confirm): a ratio
+     tile updates the hidden [data-prompt-key="ratio"] input — or the
+     hidden aspect <select>, which keeps its animation-editor sync — and
+     a count tile updates the hidden [data-prompt-key="count"] input;
+     both refresh the combined button label ("Auto | 1", ratio only, or
+     count only). The dialog closes on the X or an outside tap (generic
+     tool-modal behaviour); picks are already applied, so there is
+     nothing to discard. ---- */
+  function refreshRatioCountLabel() {
+    var label = document.querySelector('[data-ratio-count-label]');
+    if (!label) { return; }
+    var ratio = document.querySelector('input[data-prompt-key="ratio"], select[data-prompt-key="aspect"]');
+    var count = document.querySelector('input[data-prompt-key="count"]');
+    var parts = [];
+    if (ratio && ratio.value) { parts.push(ratio.value); }
+    if (count && count.value) { parts.push(count.value); }
+    label.textContent = parts.join(' | ');
+  }
+  $all('[data-pick-ratio]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      $all('[data-pick-ratio]', dlg).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var value = btn.getAttribute('data-value');
+      var hidden = document.querySelector('input[data-prompt-key="ratio"]');
+      var sel = document.querySelector('select[data-prompt-key="aspect"]');
+      if (hidden) { hidden.value = value; hidden.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (sel) { sel.value = value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      refreshRatioCountLabel();
+    });
+  });
+  $all('[data-pick-count]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      $all('[data-pick-count]', dlg).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var hidden = document.querySelector('input[data-prompt-key="count"]');
+      if (hidden) { hidden.value = btn.getAttribute('data-value'); hidden.dispatchEvent(new Event('change', { bubbles: true })); }
+      refreshRatioCountLabel();
+    });
+  });
+
   /* ---- Virtual tour preview: canvas Ken Burns animation ---- */
   var tour = document.querySelector('[data-tour]');
   if (tour) {
