@@ -1142,12 +1142,6 @@
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
           {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
-        {# Gold result pill (Dec 2026, restored 20:54 IST): the
-           competitor shows the pill AND the "AI-Generated Result"
-           label below it — the 20:28 removal was wrong; the pill is
-           part of the process. Renders only when the entry sets
-           result_pill. #}
-        {% if workbench.result_pill %}<p class="wb-result-pill"><span>✦ {{ workbench.result_pill }} ✦</span></p>{% endif %}
         {# Preview heading (Dec 2026, competitor pattern): the preview
            column is headed "AI-Generated Result", like the competitor's
            workbench — the page H1 lives only in the hero below, so the
