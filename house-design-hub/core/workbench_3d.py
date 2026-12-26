@@ -1132,7 +1132,15 @@ WORKBENCH = {
     "/features/virtual-staging": {
         "hero_title": "Virtual <span class=\"cap-red\">Staging</span> AI",
         "page_title": "Virtual Staging AI",
-        "hero_first": True,
+        # Hero REMOVED (Dec 2026, owner's order): the hero above the
+        # workbench ("Virtual Staging AI" + Start Staging Your Room +
+        # How It Works + Before/After slider) was extra — every other
+        # section starts with Preview/History then the tools, and the
+        # sections below (Transform Your Virtual Staging with AI,
+        # Transform Empty Spaces into Stunning Homes) are already
+        # perfect. hero_title stays so <title>/summary still read
+        # page_title; the hero itself never renders.
+        "hide_hero": True,
         # Preview first REVERTED (Dec 2026, owner's order, competitor
         # video): the page renders the standard two-column layout —
         # controls panel on the left, preview on the right — exactly
@@ -1181,12 +1189,12 @@ WORKBENCH = {
         # the template renders hidden inputs for them). Additional
         # Information sits 4th, after Design Style — not 2nd, right
         # after Upload — so the template renders the notes group after
-        # the selects. The selected Preview tab is a white pill, not
-        # our green-filled tab.
+        # the selects. The selected Preview tab stays green, like the
+        # other pages (Walkthrough reference) — whichever tab is
+        # active stays green.
         "hide_operation": True,
         "hide_prompt_field": True,
         "notes_after_selects": True,
-        "preview_tab_white": True,
         "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/virtual-staging"),
         "tabs": None,
         "upload": {
