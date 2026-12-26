@@ -129,6 +129,25 @@
     });
   });
 
+  /* ---- Furniture / reference dropzones (Dec 2026, round 2) ----
+     The native file input inside the dropzone label is visually hidden
+     (tools-v1.css), so the styled label is the only choose control.
+     After a pick, the status line under the label shows the chosen file
+     name (one file) or count (several), and clears when the pick is
+     emptied. The label still wraps the input, so clicking it re-opens
+     the picker (that is the "change" action). */
+  $all('.wb-furniture-upload input[type="file"], .wb-reference-upload input[type="file"]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var box = input.closest('.wb-furniture-upload, .wb-reference-upload');
+      var status = box ? box.querySelector('[data-dropzone-status]') : null;
+      if (!status) { return; }
+      var n = input.files ? input.files.length : 0;
+      if (n === 0) { status.textContent = ''; status.hidden = true; }
+      else if (n === 1) { status.textContent = input.files[0].name; status.hidden = false; }
+      else { status.textContent = n + ' images selected'; status.hidden = false; }
+    });
+  });
+
   /* ---- Before / after drag slider ----
      The divider is dragged by the on-image circular handle, or moved
      with the arrow keys (the slider is focusable, role="slider").
@@ -251,13 +270,16 @@
       btn.setAttribute('aria-pressed', 'true');
       var out = document.querySelector('[data-room-output]');
       if (out) { out.textContent = room; }
-      /* Room-type tiles (Dec 2026): the picker row shows the chosen
-         room's thumbnail, like the competitor. Label-only tiles (no
-         fitting photo yet) hide the thumbnail instead of a grey box. */
+      /* Room-type tiles (Dec 2026, round 2 — owner rule): the picker row
+         shows the chosen room's thumbnail, like the competitor. A
+         label-only tile (no fitting photo yet) falls back to the room's
+         preset photo (data-fallback-src) — the row always shows a
+         thumbnail, never a blank. */
       var thumb = document.querySelector('[data-room-thumb]');
       if (thumb) {
         var tileImg = btn.querySelector('img');
         if (tileImg) { thumb.src = tileImg.src; thumb.alt = tileImg.alt || ''; thumb.hidden = false; }
+        else if (thumb.getAttribute('data-fallback-src')) { thumb.src = thumb.getAttribute('data-fallback-src'); thumb.alt = thumb.getAttribute('data-fallback-alt') || ''; thumb.hidden = false; }
         else { thumb.hidden = true; }
       }
       var dlg = btn.closest('dialog');
@@ -331,15 +353,23 @@
         label = value;
       }
       applyPickerValue(group, value, label);
-      /* Picker-row thumbnail (Dec 2026): show the confirmed tile's
-         image next to the value, like the competitor. Multi-pick
-         modals have no single tile, so the thumbnail stays as is. */
+      /* Picker-row thumbnail (Dec 2026, round 2 — owner rule): the row
+         ALWAYS shows a thumbnail. The confirmed tile's image is shown
+         when it has one; a tile with no photo ("None", or a label-only
+         tile) falls back to the room's preset photo (data-fallback-src
+         on the thumb) — never a blank row. Multi-pick uses the first
+         picked tile that has a photo, else the fallback. */
       var thumb = document.querySelector('[data-modal-thumb="' + group + '"]');
-      if (thumb && sel) {
-        var selImg = sel.querySelector('img');
-        if (selImg) { thumb.src = selImg.src; thumb.alt = selImg.alt || ''; thumb.hidden = false; }
-        /* Label-only tile (Dec 2026): hide the row thumbnail instead
-           of leaving the previous tile's photo next to the new value. */
+      if (thumb) {
+        var pickedImg = null;
+        if (dlg.querySelector('[data-pick-element]')) {
+          var withImg = $all('[data-pick-element][aria-pressed="true"]', dlg).map(function (b) { return b.querySelector('img'); }).filter(function (im) { return !!im; });
+          pickedImg = withImg.length ? withImg[0] : null;
+        } else if (sel) {
+          pickedImg = sel.querySelector('img');
+        }
+        if (pickedImg) { thumb.src = pickedImg.src; thumb.alt = pickedImg.alt || ''; thumb.hidden = false; }
+        else if (thumb.getAttribute('data-fallback-src')) { thumb.src = thumb.getAttribute('data-fallback-src'); thumb.alt = thumb.getAttribute('data-fallback-alt') || ''; thumb.hidden = false; }
         else { thumb.hidden = true; }
       }
       dlg.close();

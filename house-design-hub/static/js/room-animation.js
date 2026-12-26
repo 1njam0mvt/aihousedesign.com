@@ -138,6 +138,27 @@ for (const editor of document.querySelectorAll('[data-room-animation]')) {
     }));
     for (const key of ['motion', 'framing', 'quality', 'transition']) field(key).addEventListener('change', resize);
 
+    /* Pill / tile controls (Dec 2026, round 2): the Aspect Ratio,
+       Duration and Resolution pills and the Transition tiles are the
+       visible controls; the hidden <select> elements stay the source of
+       truth — a click sets the select's value and fires 'change', so the
+       animation logic above (resize, transition effects) runs
+       unchanged. */
+    for (const group of editor.querySelectorAll('[data-room-pill-group]')) {
+        const key = group.getAttribute('data-room-pill-group');
+        const select = field(key);
+        if (!select) continue;
+        for (const btn of group.querySelectorAll('[data-room-pill]')) {
+            btn.addEventListener('click', () => {
+                select.value = btn.getAttribute('data-room-pill');
+                select.dispatchEvent(new Event('change', {bubbles: true}));
+                for (const b of group.querySelectorAll('[data-room-pill]')) {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                }
+            });
+        }
+    }
+
     field('mode')?.addEventListener('change', () => {
         const drone = field('mode').value === 'drone';
         editor.querySelector('[data-room-final-photo]').hidden = drone;

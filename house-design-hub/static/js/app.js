@@ -101,6 +101,67 @@
       .replace('{w}', m.w).replace('{d}', m.d);
   };
 
+  // ---------- styled file picks (Dec 2026, round 2) ----------
+  // Studio file inputs sit inside a .file-pick label (the single styled
+  // choose control; the native input is visually hidden). Show the
+  // chosen file name beside the label; clear it when the pick is
+  // emptied. Clicking the label re-opens the picker (the "change"
+  // action). Single-file inputs only here; the workbench dropzones have
+  // their own status line in tools-v1.js.
+  document.querySelectorAll('.file-pick input[type="file"]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var wrap = input.closest('label');
+      var name = wrap && wrap.parentElement ? wrap.parentElement.querySelector('[data-file-name]') : null;
+      if (!name) { return; }
+      var file = input.files && input.files[0];
+      if (file) { name.textContent = file.name; name.hidden = false; }
+      else { name.textContent = ''; name.hidden = true; }
+    });
+  });
+
+  // ---------- tile hover preview (Dec 2026, round 2) ----------
+  // Hovering an option/example tile pops up a large preview — the tile's
+  // own still image, large, plus its full name — like the transition
+  // tiles in the competitor video. Applies to the Furniture Visualizer
+  // example thumbnails and the image-to-video transition tiles. Still
+  // image only; no animation is faked; only our own images are shown.
+  // Modal picker tiles are skipped: a body-level popup renders below
+  // a <dialog>'s top layer. One shared div, positioned near the tile.
+  (function () {
+    var pop = null;
+    function hide() { if (pop) { pop.remove(); pop = null; } }
+    function show(tile) {
+      var img = tile.querySelector('img');
+      if (!img || !img.getAttribute('src')) { return; }
+      var nameEl = tile.querySelector('figcaption') || tile.querySelector('span:last-child');
+      var name = nameEl ? nameEl.textContent.trim() : (img.getAttribute('alt') || '');
+      if (!name) { return; }
+      hide();
+      pop = document.createElement('div');
+      pop.className = 'tile-preview-pop';
+      var popImg = document.createElement('img');
+      popImg.src = img.src; popImg.alt = img.alt || name;
+      var popName = document.createElement('span');
+      popName.textContent = name;
+      pop.appendChild(popImg); pop.appendChild(popName);
+      document.body.appendChild(pop);
+      var rect = tile.getBoundingClientRect();
+      var w = 235, h = pop.offsetHeight || 255;
+      var left = rect.left + rect.width / 2 - w / 2;
+      left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+      var top = rect.top - h - 10;
+      if (top < 8) { top = rect.bottom + 10; }
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+    document.querySelectorAll('.wb-furniture-thumbs figure, .room-transition-tile').forEach(function (tile) {
+      tile.addEventListener('mouseenter', function () { show(tile); });
+      tile.addEventListener('mouseleave', hide);
+    });
+    window.addEventListener('scroll', hide, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); } });
+  })();
+
   var saved = 'en';
   try { saved = localStorage.getItem('hd-lang') || 'en'; } catch (e) { }
   HD.ready = HD.setLang(saved);
