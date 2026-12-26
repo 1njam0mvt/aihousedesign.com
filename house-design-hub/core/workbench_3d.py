@@ -1177,12 +1177,11 @@ WORKBENCH = {
         "hero_alt": "The fireplace living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
         "badges": ["Same-room staging"],
         "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
-        # No gold pill (Dec 2026, owner's order, Room Perspective
-        # Changer reference): the preview column shows "AI-Generated
-        # Result" as plain black text only, like Room Perspective
-        # Changer — the gold pill on top of the same black text
-        # showed the phrase twice. The template renders the black
-        # label when result_pill is absent, so this entry sets none.
+        # Gold pill (Dec 2026, competitor mapping): the preview column
+        # shows the "AI-Generated Result" gold pill, like model-gen,
+        # showroom and walkthrough. Virtual Staging was the only 3D
+        # page without it.
+        "result_pill": "AI-Generated Result",
         # Competitor panel fixes (Dec 2026, competitor mapping): the
         # competitor panel has no Operation dropdown and no "Describe
         # the result" box — both are ours-only, so hide them on this
