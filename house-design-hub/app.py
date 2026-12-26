@@ -394,7 +394,7 @@ def section_page(page_path):
         # Dec 2026 hero fix: hero_title may carry a <span class="cap-red">
         # for the one red keyword (rendered |safe in the hero H1). The page
         # title feeds <title>, breadcrumbs and JSON-LD, so it stays plain.
-        page = replace(page, title=re.sub(r"<[^>]+>", "", workbench["hero_title"]),
+        page = replace(page, title=re.sub(r"<[^>]+>", "", workbench.get("page_title") or workbench["hero_title"]),
                        summary=workbench.get("hero_lead", page.summary))
     parts = path.strip("/").split("/")
     crumbs = [("Home", "/")]
@@ -493,14 +493,26 @@ def section_page(page_path):
                            photo_prompt=photo_prompt, photo_review=site_sections.PHOTO_REVIEW.get(photo_mode),
                            photo_service_configured=bool(os.getenv("POLLINATIONS_API_KEY")),
                            solution_plan=solution_plan, workbench=workbench,
-                           room_animation=path == site_sections.ROOM_ANIMATION,
+                           # Dec 2026, G4: the room-video editor lives on the
+                           # studio page (/image-to-video) only — never on a
+                           # feature page. The feature page ends at FAQ + CTA
+                           # like the competitor's; its Generate plays the
+                           # selected animation in the hero preview instead.
+                           room_animation=False,
                            kind="video" if path == site_sections.ROOM_ANIMATION else None,
-                           room_reel=path in {site_sections.ROOM_ANIMATION, "/features/interior-design",
-                                              "/features/virtual-staging", "/resources/guides/video-planning"},
+                           # Dec 2026, G4/G5: the furnishing-transition reel
+                           # is legacy studio content — it renders on the
+                           # interior-design page and the video-planning
+                           # guide only, not on image-to-video or
+                           # virtual-staging (whose FAQ says the page has
+                           # no video, which is true again once the reel
+                           # is gone from it).
+                           room_reel=path in {"/features/interior-design",
+                                              "/resources/guides/video-planning"},
                            media_examples=[(filename, alt, resource_image_size(filename))
                                            for filename, alt in site_sections.MEDIA_EXAMPLES.get(path, ())],
                            finish_surface=site_sections.FINISH_SURFACES.get(path),
-                           construction_reel=path in {"/features/3d-video-walkthrough", "/resources/guides/video-planning",
+                           construction_reel=path in {"/resources/guides/video-planning",
                                                       "/resources/guides/visualization", "/resources/community-gallery"},
                            directory=site_sections.directory_items(path),
                            plans=example_plans() if path in {"/resources/floor-plan-examples", "/resources/templates",
