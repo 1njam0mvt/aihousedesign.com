@@ -1150,14 +1150,11 @@
         {% if workbench.result_pill %}<p class="wb-result-pill"><span>✦ {{ workbench.result_pill }} ✦</span></p>{% endif %}
         {# Preview heading (Dec 2026, competitor pattern): the preview
            column is headed "AI-Generated Result", like the competitor's
-           workbench — but ONLY when there is no gold pill above it.
-           The pill already says "AI-Generated Result", so rendering
-           this label too shows the same phrase twice in a row. #}
-        {% if not workbench.result_pill %}
+           workbench — the page H1 lives only in the hero below, so the
+           title and lead are never duplicated on the page. #}
         <div class="wb-preview-head">
           <p class="wb-preview-label">AI-Generated Result</p>
         </div>
-        {% endif %}
         {# Preview headline (Dec 2026, 3D & Visualizations, competitor
            pattern): the video pages head the preview column with their own
            H1 + subhead ("Animate Your Room into a Virtual Tour"), while the
