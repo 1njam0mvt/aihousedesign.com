@@ -421,6 +421,22 @@
 .wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
   border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+/* White Preview tab (Virtual Staging, Dec 2026, competitor mapping):
+   the competitor's selected Preview tab is a white pill with dark
+   text. Scoped to .wb-preview-tabs-white (entry flag) so other pages
+   keep the green selected tab. Applies to whichever tab is selected. */
+.wb-preview-tabs-white .wb-preview-tab[aria-selected="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-line); }
+/* Two-column CTA (Virtual Staging, Dec 2026, competitor mapping):
+   copy left, before/after slider right; stacks on narrow screens.
+   The primary button is red (#d92d20, hover #b42318) like the
+   Generate button — .tool-page .btn.primary is green by default, so
+   this scoped override (mirroring .wb-submit .btn.primary) makes
+   the CTA's "Start Virtual Staging Now" red. */
+.wb-cta-section { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 800px) { .wb-cta-section { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.wb-cta-section .cta-buttons { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+.wb-cta-section .btn.primary { background: #d92d20 !important; border-color: #d92d20 !important; color: #fff !important; }
+.wb-cta-section .btn.primary:hover { background: #b42318 !important; border-color: #b42318 !important; }
 /* Dec 2026 — preview heading is the competitor's "AI-Generated Result"
    label, not a second copy of the page H1 (the H1 lives only in the hero
    below, so the title and lead are never duplicated on the page). */
