@@ -79,7 +79,7 @@ WORKBENCH = {
         "hero_alt": "3D model turntable preview",
         "hero_section_image": "img/3d/poster-model-3d-turntable.webp",
         "hero_section_alt": "3D model turntable preview",
-        "hero_video": "video/3d/model-3d-turntable.mp4",
+        "hero_video": "video/3d/model-3d-turntable-loop.mp4",
         "hero_video_poster": "img/3d/poster-model-3d-turntable.webp",
         "hero_video_alt": "3D model turntable preview",
         # No badges — the crawl lists none (SPEC-2026-12-26 section 2).
@@ -243,7 +243,7 @@ WORKBENCH = {
             {
                 "id": "generate-type",
                 "label": "Generate Type",
-                "options": ["Normal"],
+                "options": ["Normal", "Geometry"],
                 "shared": True,
             },
         ],

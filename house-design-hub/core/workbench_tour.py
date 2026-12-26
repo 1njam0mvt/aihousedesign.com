@@ -240,7 +240,32 @@ WORKBENCH = {
              "shared": True},
         ],
         "modal": None,
-        "example_images": None,
+        # Example images for the "Choose an Image" modal (Dec 2026,
+        # 21:20 IST): the modal only renders when this list is set —
+        # it was None, so the modal never appeared on this page and the
+        # upload strip fell back to the raw native picker. Eight of OUR
+        # room photos from img/3d (all live in public/static): the
+        # fireplace pair first, then six more rooms. No sign-in, no
+        # Designs tab data — the modal's Designs tab is the empty
+        # "No designs yet" state with a Choose File button.
+        "example_images": [
+            ("img/3d/living-room-fireplace-empty.png",
+             "Empty living room with fireplace", "Example room 1"),
+            ("img/3d/living-room-fireplace-furnished.png",
+             "Furnished living room with fireplace", "Example room 2"),
+            ("img/3d/bedroom-living-combo.png",
+             "Bedroom and living room combined", "Example room 3"),
+            ("img/3d/dining-room-navy-chairs.png",
+             "Dining room with navy chairs", "Example room 4"),
+            ("img/3d/living-dining-grand-classical.png",
+             "Grand classical living and dining room", "Example room 5"),
+            ("img/3d/living-room-white-sectional.png",
+             "Living room with white sectional sofa", "Example room 6"),
+            ("img/3d/kitchen-all-white-marble-island.png",
+             "All-white kitchen with marble island", "Example room 7"),
+            ("img/3d/living-room-beige-sofa-tv.png",
+             "Living room with beige sofa and TV", "Example room 8"),
+        ],
         "prompt_template": None,
         # No photo form on this page: the panel drives the hero preview
         # (Generate plays the selected animation there) and the editor
