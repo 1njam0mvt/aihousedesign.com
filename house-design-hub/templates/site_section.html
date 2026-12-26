@@ -1142,6 +1142,12 @@
           <button type="button" class="wb-preview-tab" data-preview-tab="preview" aria-selected="true">Preview</button>
           {% if workbench.slider or workbench.hero_video %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
+        {# Gold result pill (Dec 2026, 23:30 IST, owner's order): the
+           preview column keeps the gold "AI-Generated Result" pill,
+           then the black label below it. Only the thin lead text
+           under the bold headline is removed — nothing else.
+           Renders only when the entry sets result_pill. #}
+        {% if workbench.result_pill %}<p class="wb-result-pill"><span>✦ {{ workbench.result_pill }} ✦</span></p>{% endif %}
         {# Preview heading (Dec 2026, competitor pattern): the preview
            column is headed "AI-Generated Result", like the competitor's
            workbench — the page H1 lives only in the hero below, so the
@@ -1159,7 +1165,6 @@
            markup, so no red span can ever render here (the red-word
            rule is for section H2s / hero H1s, not preview headlines). #}
         {% if workbench.preview_headline %}<h1 class="wb-preview-headline">{{ workbench.preview_headline|striptags }}</h1>{% endif %}
-        {% if workbench.preview_lead %}<p class="wb-preview-lead">{{ workbench.preview_lead }}</p>{% endif %}
         {{ wb_preview() }}
         {# Dec 2026, 20:20 IST: "Open the studio" removed at the user's
            request — the competitor has no such button below the preview.
