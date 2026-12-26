@@ -1,1 +1,8 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"app.py":{"excludeFiles":["static/img/tools/**","static/img/3d/**","static/img/features/**","static/img/real-photos/**","static/img/menu-previews/**","static/video/**"]}}}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "static/{img/tools,img/3d,img/features,img/real-photos,img/menu-previews,video}/**"
+    }
+  }
+}
