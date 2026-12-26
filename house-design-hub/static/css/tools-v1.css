@@ -424,7 +424,13 @@
    slider / photo inside it carries its own solid frame (see
    .ba-slider); the inner .preview-box drops its own border so the
    preview never shows a double border. */
-.wb-preview-main { flex: none; min-width: 0; border: 1px dashed var(--hd-dash); border-radius: 16px; background: var(--hd-cream); padding: .75rem; }
+.wb-preview-main { position: relative; flex: none; min-width: 0; border: 1px dashed var(--hd-dash); border-radius: 16px; background: var(--hd-cream); padding: .75rem; }
+/* Day-and-night timelapse grade (Dec 2026, image-to-video): a dark-blue
+   wash over the hero preview, opacity driven by tools-v1.js — the same
+   rgb(8,23,65) the studio editor draws on its canvas, pulsing
+   day → dusk → day over the clip. pointer-events none so the video
+   controls stay clickable. */
+.wb-day-night { position: absolute; inset: .75rem; border-radius: 16px; background: rgb(8, 23, 65); opacity: 0; pointer-events: none; }
 /* Dec 2026 clean-image swap: the preview frame hugs each photo's natural
    aspect (no fixed 420px height, no cover crop) — the slider / photo
    inside sets its own height from the image, so the whole photo shows
@@ -812,3 +818,171 @@
 .wb-slider-thumb[aria-pressed="true"] { border-color: var(--hd-green); }
 .wb-slider-thumb img { width: 100%; height: auto; display: block; border-radius: 8px; }
 .wb-slider-thumb span { display: block; font-size: .78rem; font-weight: 600; padding: .25rem 0; color: var(--hd-ink); }
+
+/* ---- 3D & Visualizations rebuild (Dec 2026): custom tool-switcher
+   dropdown, radio / pills / switch / cards option kinds, before/after
+   card icons, photo-card + use-case grids, preview actions, floating
+   edit button, perspective angle caption. Appended last so the
+   kind-specific selected styles below beat the generic .opt-btn green
+   selected rule above (same specificity, later wins). The .ba-handle
+   mobile SVG rules and the pop-up gap rules above are untouched. ---- */
+
+/* Custom Popular Tools dropdown (replaces the native tool-switcher
+   <select>): button showing the current tool + chevron; the card lists
+   the tools with a pink icon square, HOT badge, selected item pink bg
+   + red text, and a red "View All Tools ›" link. The card opens
+   downward inside the panel (the panel is its own scroller, so a tall
+   15-item card scrolls with it rather than clipping the page). */
+.wb-tool-switcher { position: relative; margin-bottom: 1rem; }
+.wb-tool-switcher-btn { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; border: 1px solid var(--hd-line); border-radius: 10px; background: #fff; padding: .6rem .75rem; font: inherit; font-weight: 700; color: var(--hd-ink); cursor: pointer; text-align: left; }
+.wb-tool-switcher-btn:hover { border-color: var(--hd-green); }
+.wb-tool-switcher-btn:focus-visible { outline: 2px solid #d92d20; outline-offset: 2px; }
+.wb-tool-switcher-btn[aria-expanded="true"] { border-color: #d92d20; }
+.wb-tool-switcher-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-tool-switcher-chevron { width: 1.1rem; height: 1.1rem; flex: none; color: var(--hd-muted); transition: transform .2s ease; }
+.wb-tool-switcher-btn[aria-expanded="true"] .wb-tool-switcher-chevron { transform: rotate(180deg); }
+.wb-tool-switcher-card { position: absolute; top: calc(100% + .4rem); left: 0; right: 0; z-index: 20; background: #fff; border: 1px solid var(--hd-line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.14); padding: .9rem; }
+.wb-tool-switcher-card[hidden] { display: none; }
+.wb-tool-switcher-title { font-weight: 800; margin: 0 0 .6rem; color: var(--hd-ink); }
+.wb-tool-switcher-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.wb-tool-switcher-item { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: 9px; text-decoration: none; color: var(--hd-ink); font-weight: 600; }
+.wb-tool-switcher-item:hover { background: var(--hd-warm); }
+.wb-tool-switcher-item.is-current { background: #FDE8EC; color: #d92d20; }
+.wb-tool-switcher-icon { flex: 0 0 auto; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: #FDE8EC; color: #d92d20; font-size: .95rem; }
+.wb-tool-switcher-item.is-current .wb-tool-switcher-icon { background: #fff; }
+.wb-tool-switcher-label { flex: 1 1 auto; min-width: 0; }
+.wb-tool-switcher-hot { flex: 0 0 auto; background: #d92d20; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .06em; border-radius: 999px; padding: .15rem .45rem; }
+.wb-tool-switcher-all { display: block; margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--hd-line); color: #d92d20; font-weight: 700; text-decoration: none; }
+.wb-tool-switcher-all:hover { text-decoration: underline; }
+
+/* Radio group (Duration 4s/6s/8s): red filled circle when selected. */
+.wb-radios { display: flex; flex-wrap: wrap; gap: .8rem .65rem; }
+.wb-radio { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; cursor: pointer; }
+.wb-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wb-radio-dot { width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 2px solid #c6c6c6; background: #fff; display: inline-grid; place-items: center; flex: none; }
+.wb-radio-dot::after { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: transparent; }
+.wb-radio input:checked + .wb-radio-dot { border-color: #d92d20; }
+.wb-radio input:checked + .wb-radio-dot::after { background: #d92d20; }
+.wb-radio input:focus-visible + .wb-radio-dot { outline: 2px solid #d92d20; outline-offset: 2px; }
+[data-radio-group][hidden] { display: none; }
+
+/* Pills group (Aspect / Resolution) + `pair` two-column row: selected =
+   white pill, unselected = grey text on light grey. The .wb-pill rules
+   beat the generic green .opt-btn selected style (same specificity,
+   later in the file). */
+.wb-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.wb-pair-row .panel-field { margin-bottom: 0; }
+.wb-pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wb-pill-row .wb-pill { border: 1px solid transparent; background: #f1f1f1; color: #555; border-radius: 999px; padding: .42rem .9rem; font-weight: 600; }
+.wb-pill-row .wb-pill:hover { border-color: var(--hd-line); }
+.wb-pill-row .wb-pill[aria-pressed="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-line); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+/* Cards group (Mini/Plus): selectable cards, title + sub + meta +
+   optional Recommended tag. No credit counts are rendered anywhere. */
+.wb-cards { display: grid; gap: .8rem .65rem; }
+.wb-card-opt { display: block; text-align: left; border: 1px solid var(--hd-line); border-radius: 12px; background: #fff; padding: .7rem .85rem; cursor: pointer; }
+.wb-card-opt .wb-card-title { display: block; font-weight: 800; font-size: 1rem; color: var(--hd-ink); }
+.wb-card-opt .wb-card-sub { display: block; font-size: .88rem; color: var(--hd-muted); margin-top: .15rem; }
+.wb-card-opt .wb-card-meta { display: block; font-size: .85rem; font-weight: 600; color: var(--hd-muted); margin-top: .15rem; }
+.wb-card-opt .wb-card-tag { display: inline-block; background: #FDE8EC; color: #d92d20; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .15rem .55rem; margin-top: .4rem; }
+.wb-card-opt[aria-pressed="true"] { border-color: #d92d20; background: #fff; box-shadow: 0 0 0 2px #d92d20; }
+
+/* Before/After cards restyle: refresh icon top-left, trash icon
+   top-right, "WEBP" label under the title. */
+.wb-ba-card { position: relative; }
+.wb-ba-media { position: relative; display: block; }
+.wb-ba-icon { position: absolute; top: .5rem; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid var(--hd-line); background: rgba(255,255,255,.94); color: var(--hd-ink); cursor: pointer; padding: 0; }
+.wb-ba-icon svg { width: 1rem; height: 1rem; }
+.wb-ba-icon:hover { border-color: #d92d20; color: #d92d20; }
+.wb-ba-refresh { left: .5rem; }
+.wb-ba-trash { right: .5rem; }
+.wb-ba-format { display: block; padding: 0 .7rem .6rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--hd-muted); }
+
+/* Photo-card grid (showroom "Three Ways", walkthrough "Developers"):
+   3 cards, image + title + body + optional tag line. */
+.wb-photo-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .wb-photo-grid { grid-template-columns: repeat(3, 1fr); } }
+.wb-photo-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
+.wb-photo-card > img { width: 100%; height: auto; display: block; }
+.wb-photo-card-body { padding: .85rem 1rem 1rem; }
+.wb-photo-card-body h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
+.wb-photo-card-body p { margin: 0 0 .6rem; color: var(--hd-muted); font-size: .93rem; }
+.wb-photo-card-body p:last-child { margin-bottom: 0; }
+.wb-photo-card-body .wb-photo-tag { font-weight: 600; color: var(--hd-ink); }
+
+/* Preview action icons (download / copy / fullscreen) and the red
+   circular floating edit button at the preview's bottom-right. */
+.wb-preview-actions { position: absolute; top: .9rem; right: .9rem; z-index: 5; display: flex; gap: .45rem; }
+.wb-preview-action { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--hd-line); background: rgba(255,255,255,.94); color: var(--hd-ink); cursor: pointer; padding: 0; }
+.wb-preview-action svg { width: 1.05rem; height: 1.05rem; }
+.wb-preview-action:hover { border-color: #d92d20; color: #d92d20; }
+.wb-preview-edit { position: absolute; right: 1.1rem; bottom: 1.1rem; z-index: 5; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #d92d20; color: #fff; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); text-decoration: none; }
+.wb-preview-edit:hover { background: #b42318; color: #fff; }
+.wb-preview-edit svg { width: 1.25rem; height: 1.25rem; }
+
+/* Generate button: full-width red, pinned at the panel bottom. The
+   .wb-submit already has margin-top: auto inside the panel's flex
+   column; this makes every button in the Generate row stretch, so a
+   lone Generate fills the row (the .btn.primary rule above already
+   does this for the ratio/count row). */
+.wb-generate-row > .btn { flex: 1 1 auto; }
+
+/* Perspective angle caption: "Rotate Right 30° from the original
+   camera angle" — filled by tools-v1.js, kept in sync with the angle
+   pills and the slider. */
+.wb-angle-caption { display: block; margin: .45rem 0 0; font-size: .92rem; font-weight: 600; color: var(--hd-ink); }
+
+/* CTA two-button row (primary + "Contact Expert"). */
+.cta-band .cta-buttons { display: flex; flex-wrap: wrap; gap: .65rem; justify-content: center; margin: 0; }
+
+/* Group heading (3D Model Generator, Dec 2026): label-only heading inside
+   a tab panel, e.g. "Optional Views" — bold, no controls. */
+.wb-group-heading { margin: .9rem 0 .2rem; }
+.wb-group-heading span { font-weight: 700; font-size: 1rem; }
+
+/* "Recommended" tag inside a customize why-card (3D Model Generator,
+   Dec 2026): same pink pill as the Mini/Plus card tag. */
+.why-card .wb-card-tag { display: inline-block; background: #FDE8EC; color: #d92d20; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .15rem .55rem; margin: .2rem 0 .4rem; }
+
+/* ---- Red selected states (Dec 2026, visual check G-A): on the six
+   3D pages the competitor uses RED for every selected state — tabs,
+   tiles, pills, toggles, sliders — not the site's green. The template
+   adds .wb-red-selected to .tool-page on those pages only, so the rest
+   of the site keeps its green selected states. Appended last with
+   higher specificity, so these beat the green rules above. ---- */
+.wb-red-selected .tab-btn[aria-selected="true"] { background: #d92d20; border-color: #d92d20; color: #fff; }
+.wb-red-selected .opt-btn[aria-pressed="true"] { background: #d92d20; border-color: #d92d20; color: #fff; }
+.wb-red-selected .opt-btn.wb-color-tile[aria-pressed="true"] { background: #fff; border-color: #d92d20; color: var(--hd-ink); box-shadow: 0 0 0 2px #d92d20; }
+.wb-red-selected .wb-pill-row .wb-pill[aria-pressed="true"] { background: #fff; color: #d92d20; border-color: #d92d20; }
+.wb-red-selected .wb-template-toggle button[aria-selected="true"] { background: #fff; color: #d92d20; }
+.wb-red-selected .wb-toggle input:checked + .wb-toggle-track { background: #d92d20; }
+.wb-red-selected .wb-slider-row input[type="range"] { accent-color: #d92d20; }
+.wb-red-selected .wb-slider-thumb[aria-pressed="true"] { border-color: #d92d20; }
+
+/* ---- Input Method card tabs (3D Showroom / Real Estate 3D
+   Walkthrough, Dec 2026, 18:40 IST screenshots): the three input tabs
+   render as icon+label cards in a 3-column row, not plain text tabs.
+   Selected: white bg, red border, red text/icon. ---- */
+.wb-tabs-label { margin: 0 0 .45rem; }
+.wb-tabs-label span { font-weight: 700; font-size: 1rem; }
+.tabs.tab-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.tab-btn.tab-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; padding: .7rem .4rem; border: 1px solid var(--hd-line); border-radius: 12px; background: #fff; color: var(--hd-ink); font-weight: 600; }
+.tab-btn.tab-card:hover { border-color: var(--hd-green); }
+.tab-card-icon { display: flex; color: var(--hd-muted); }
+.tab-card-icon svg { width: 1.35rem; height: 1.35rem; }
+.wb-red-selected .tab-cards .tab-btn[aria-selected="true"] { background: #fff; border-color: #d92d20; color: #d92d20; box-shadow: none; }
+.wb-red-selected .tab-cards .tab-btn[aria-selected="true"] .tab-card-icon { color: #d92d20; }
+
+/* ---- Side-by-side views (Room Perspective Changer, Dec 2026,
+   18:40 IST screenshot 7): Original View / New View next to each
+   other with a circular swap chevron overlapping the middle. Labels
+   are chips at the top-left of each image — Original dark, New red
+   (theme). ---- */
+.wb-side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.wb-sbs-view { position: relative; margin: 0; }
+.wb-sbs-view img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.wb-sbs-tag { position: absolute; top: .6rem; left: .6rem; background: rgba(0,0,0,.72); color: #fff; font-size: .78rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; }
+.wb-sbs-tag.wb-sbs-tag-new { background: #d92d20; }
+.wb-sbs-swap { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin: 0 -.85rem; border-radius: 50%; border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.18); padding: 0; }
+.wb-sbs-swap:hover { border-color: #d92d20; color: #d92d20; }
+.wb-sbs-swap svg { width: 1.2rem; height: 1.2rem; }

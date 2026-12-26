@@ -30,12 +30,47 @@
         }
         buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         btn.setAttribute('aria-pressed', 'true');
+        /* Dec 2026, N5: the same transition tiles render in two tab
+           panels (Image to Video + Transition) — mirror the pressed
+           state across every group that carries a button with the same
+           data-sync-value, so the two groups can never disagree. */
+        var syncVal = btn.getAttribute('data-sync-value');
+        if (syncVal) {
+          $all('[data-opt-group]').forEach(function (g) {
+            var twin = g.querySelector('.opt-btn[data-sync-value="' + syncVal + '"]');
+            if (!twin) { return; }
+            $all('.opt-btn', g).forEach(function (b) { b.setAttribute('aria-pressed', b === twin ? 'true' : 'false'); });
+          });
+        }
         group.setAttribute('data-value', btn.getAttribute('data-value') || btn.textContent.trim());
         var summary = document.querySelector('[data-summary-for="' + group.getAttribute('data-opt-group') + '"]');
         if (summary) { summary.textContent = btn.textContent.trim(); }
       });
     });
   });
+
+  /* ---- Hero preview swap on tab change (Image to Video, Dec 2026,
+     visual check): switching tabs swaps the hero preview to the newly
+     active tab's selected tile video — the Drone tab shows a different
+     room than the Transition tab, like the competitor. The pressed
+     tile in the newly shown panel decides the clip (falling back to
+     any pressed tile). Respects the Background Music toggle. ---- */
+  function swapHeroToActiveTab() {
+    var hero = document.querySelector('[data-hero-video]');
+    if (!hero) { return; }
+    var activePanel = document.querySelector('[data-tab-panel]:not([hidden])');
+    var tile = (activePanel && activePanel.querySelector('.opt-btn.wb-color-tile[aria-pressed="true"][data-video-src]'))
+      || document.querySelector('.opt-btn.wb-color-tile[aria-pressed="true"][data-video-src]');
+    if (!tile) { return; }
+    var music = document.querySelector('[data-music-toggle]');
+    hero.muted = !(music && music.checked);
+    var poster = tile.getAttribute('data-poster');
+    if (poster) { hero.setAttribute('poster', poster); }
+    var src = tile.getAttribute('data-video-src');
+    if (src && hero.getAttribute('src') !== src) { hero.src = src; hero.load(); }
+    try { hero.currentTime = 0; } catch (e) {}
+    hero.play().catch(function () {});
+  }
 
   /* ---- Tabs (Design / Edit, Transition / Drone) ---- */
   $all('[data-tabs]').forEach(function (tabs) {
@@ -47,6 +82,7 @@
         buttons.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
         btn.setAttribute('aria-selected', 'true');
         panels.forEach(function (p) { p.hidden = p.getAttribute('data-tab-panel') !== btn.getAttribute('data-tab-btn'); });
+        swapHeroToActiveTab();
       });
     });
   });
@@ -714,11 +750,18 @@
      sets that control (a <select> or checkbox in the existing editor) to
      the button's data-sync-value and fires a change event. */
   $all('[data-sync-select]').forEach(function (group) {
+    /* A group may also carry data-sync-values, a JSON map from the
+       button's value to the target control's value (e.g. the Aspect
+       pills map "16:9" -> "wide" for the editor's framing select) —
+       the same map the select handler below already applies. */
+    var syncMap = {};
+    try { syncMap = JSON.parse(group.getAttribute('data-sync-values') || '{}'); } catch (e) { syncMap = {}; }
     var apply = function (btn) {
       var target = document.querySelector(group.getAttribute('data-sync-select'));
       if (!target) { return; }
       var value = btn.getAttribute('data-sync-value');
       if (value === null || value === undefined) { value = btn.getAttribute('data-value') || btn.textContent.trim(); }
+      if (Object.prototype.hasOwnProperty.call(syncMap, value)) { value = syncMap[value]; }
       if (target.type === 'checkbox') { target.checked = (value === 'true' || value === 'on'); }
       else { target.value = value; }
       target.dispatchEvent(new Event('change', { bubbles: true }));
@@ -775,11 +818,231 @@
   });
 
   /* Trigger buttons: click another control (e.g. the editor's Play
-     preview button) from the workbench panel. */
+     preview button) from the workbench panel. On pages without the
+     editor (Image to Video feature page, Dec 2026, G1+G4) the target
+     does not exist — Generate then plays the selected animation in
+     the hero preview instead: the pressed transition/drone tile's own
+     video from the start, with sound when Background music is on, or
+     the looping preview clip when no tile is pressed. */
   $all('[data-trigger-click]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var target = document.querySelector(btn.getAttribute('data-trigger-click'));
-      if (target) { target.click(); }
+      if (target) { target.click(); return; }
+      var hero = document.querySelector('[data-hero-video]');
+      if (!hero) { return; }
+      var activePanel = document.querySelector('[data-tab-panel]:not([hidden])');
+      var tile = (activePanel && activePanel.querySelector('.opt-btn.wb-color-tile[aria-pressed="true"][data-video-src]'))
+        || document.querySelector('.opt-btn.wb-color-tile[aria-pressed="true"][data-video-src]');
+      var music = document.querySelector('[data-music-toggle]');
+      hero.muted = !(music && music.checked);
+      if (tile) {
+        var poster = tile.getAttribute('data-poster');
+        if (poster) { hero.setAttribute('poster', poster); }
+        var src = tile.getAttribute('data-video-src');
+        if (src && hero.getAttribute('src') !== src) { hero.src = src; hero.load(); }
+      }
+      try { hero.currentTime = 0; } catch (e) {}
+      hero.play().catch(function () {});
+      var col = document.querySelector('[data-preview-col]');
+      if (col && col.scrollIntoView) { col.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+  });
+
+  /* Template / Custom toggle (Image to Video, Dec 2026, G4): Template
+     shows the transition tiles; Custom replaces them with the Prompt /
+     Negative Prompt panel. Lives here, not room-animation.js, so it
+     works on the feature page too, where the editor script does not
+     load. The editor-only parts are guarded (no [data-room-effect]
+     or mode select on the feature page). */
+  $all('[data-template-toggle]').forEach(function (toggle) {
+    var buttons = $all('[data-template-mode]', toggle);
+    var toolPage = document.querySelector('.tool-page');
+    var customPanel = document.querySelector('[data-custom-panel]');
+    var transitionFields = $all('[data-opt-group="transition-type"], [data-opt-group="image-to-video-transition"]').map(function (el) { return el.closest('.panel-field'); });
+    var effectBlock = document.querySelector('[data-room-effect]');
+    var roomEditor = document.querySelector('[data-room-animation]');
+    var modeSelect = roomEditor && roomEditor.querySelector('[data-room-mode]');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var custom = b.getAttribute('data-template-mode') === 'custom';
+        buttons.forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-template-mode') === (custom ? 'custom' : 'template'))); });
+        if (toolPage) { toolPage.classList.toggle('wb-custom-mode', custom); }
+        transitionFields.forEach(function (f) { if (f) { f.hidden = custom; } });
+        if (effectBlock) { effectBlock.hidden = custom || (modeSelect && modeSelect.value === 'drone'); }
+        if (customPanel) { customPanel.hidden = !custom; }
+      });
+    });
+  });
+
+  /* Background Music toggle (Image to Video, Dec 2026, G4): unmutes the
+     looping hero preview video (the animate-your-room clip, which has
+     real music); off mutes it. Lives here, not room-animation.js, so
+     it works on the feature page too, where the editor script does
+     not load. */
+  $all('[data-music-toggle]').forEach(function (music) {
+    music.addEventListener('change', function () {
+      var video = document.querySelector('[data-hero-video]');
+      if (video) { video.muted = !music.checked; }
+    });
+  });
+
+  /* Timelapse (day and night) — Image to Video, Dec 2026: the panel
+     pills sync to the editor's day/night checkbox, which lives on the
+     studio page only (G4), so on the feature page they had no visible
+     effect. The hero preview now gets the same grade the editor draws
+     on its canvas: a dark-blue wash rgb(8,23,65) whose opacity pulses
+     a = 0.58 * sin(pi * progress)^2 over the clip — day, dusk, day —
+     driven by the hero video's timeupdate. Off clears it. */
+  var dayNightOverlay = document.querySelector('[data-day-night-overlay]');
+  var dayNightPressed = document.querySelector('[data-opt-group="timelapse"] .opt-btn[aria-pressed="true"]');
+  var dayNightSwitch = document.querySelector('[data-switch-group="timelapse"] input[type="checkbox"]');
+  var dayNightOn = dayNightSwitch ? dayNightSwitch.checked
+    : (dayNightPressed ? dayNightPressed.getAttribute('data-sync-value') === 'true' : false);
+  function applyDayNight() {
+    var hero = document.querySelector('[data-hero-video]');
+    if (!dayNightOverlay) { return; }
+    if (!dayNightOn || !hero || !hero.duration) { dayNightOverlay.style.opacity = '0'; return; }
+    var progress = hero.currentTime / hero.duration;
+    var alpha = 0.58 * Math.pow(Math.sin(Math.PI * progress), 2);
+    dayNightOverlay.style.opacity = String(alpha);
+  }
+  $all('[data-opt-group="timelapse"] .opt-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      dayNightOn = btn.getAttribute('data-sync-value') === 'true';
+      applyDayNight();
+    });
+  });
+  var dayNightHero = document.querySelector('[data-hero-video]');
+  if (dayNightHero) { dayNightHero.addEventListener('timeupdate', applyDayNight); }
+
+  /* ---- Panel sliders (3D & Visualizations, Dec 2026): Face Count /
+     Rotation Angle. Keep the formatted output and the hidden prompt
+     input in sync with the range value. ---- */
+  function formatSliderValue(value, format) {
+    var n = Number(value);
+    if (format === 'commas') { return n.toLocaleString('en-US'); }
+    if (format === 'degrees') { return n + '°'; }
+    return String(value);
+  }
+  $all('[data-slider]').forEach(function (input) {
+    var id = input.getAttribute('data-slider');
+    var output = document.querySelector('[data-slider-output="' + id + '"]');
+    var hidden = document.querySelector('input[type="hidden"][data-prompt-key="' + id + '"]');
+    input.addEventListener('input', function () {
+      if (output) { output.textContent = formatSliderValue(input.value, input.getAttribute('data-slider-format') || ''); }
+      if (hidden) { hidden.value = input.value; }
+    });
+  });
+
+  /* ---- Panel upload zones (3D & Visualizations, Dec 2026): drop zones
+     inside tabs (Drone upload, model-generator views). They open the
+     native picker directly — never the Choose Image modal — and show the
+     chosen file name(s) in the zone. No preview target: these uploads
+     are collected for the design brief, like the furniture upload. ---- */
+  $all('[data-panel-upload]').forEach(function (input) {
+    var box = input.closest('[data-upload-box]');
+    if (!box) { return; }
+    var name = box.querySelector('[data-upload-name]');
+    function showNames() {
+      if (!name) { return; }
+      var files = input.files;
+      if (files && files.length) {
+        var names = [];
+        for (var i = 0; i < files.length; i++) { names.push(files[i].name); }
+        name.textContent = names.join(', ');
+        name.hidden = false;
+      } else { name.hidden = true; }
+    }
+    box.addEventListener('click', function (ev) {
+      if (ev.target === input) { return; }
+      input.click();
+    });
+    box.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); input.click(); }
+    });
+    box.addEventListener('dragover', function (ev) { ev.preventDefault(); box.classList.add('dragging'); });
+    box.addEventListener('dragleave', function () { box.classList.remove('dragging'); });
+    box.addEventListener('drop', function (ev) {
+      ev.preventDefault();
+      box.classList.remove('dragging');
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        input.files = ev.dataTransfer.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+    input.addEventListener('change', showNames);
+  });
+
+  /* ---- Reveal buttons (3D Model Generator, Dec 2026): "Show More Views
+     (5 more)" toggles the upload groups carrying the same reveal id. ---- */
+  $all('button[data-reveal-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-reveal-toggle');
+      var groups = $all('[data-reveal-group="' + target + '"]');
+      var show = groups.length > 0 && groups[0].hidden;
+      groups.forEach(function (g) { g.hidden = !show; });
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+
+  /* ---- Reveal switches (Room Perspective Changer / Virtual Staging AI,
+     Dec 2026): an "Additional Information" switch shows or hides its
+     textbox. Button handler above is button-only so the two never fight. ---- */
+  $all('input[type="checkbox"][data-reveal-toggle]').forEach(function (box) {
+    var target = box.getAttribute('data-reveal-toggle');
+    function apply() {
+      $all('[data-reveal-group="' + target + '"]').forEach(function (g) { g.hidden = !box.checked; });
+    }
+    box.addEventListener('change', apply);
+    apply();
+  });
+
+  /* ---- Preview slider thumbnails (Room Perspective Changer, Dec 2026):
+     a view thumbnail swaps the comparison's After image to that view
+     (the Before image stays the original). On the side-by-side layout
+     (Dec 2026, visual check) there is no drag slider — the thumbnail
+     swaps the New View image instead. ---- */
+  $all('[data-slider-thumb]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var col = btn.closest('[data-preview-col]');
+      if (!col) { return; }
+      var sbs = col.querySelector('[data-side-by-side]');
+      if (sbs) {
+        var img = sbs.querySelector('[data-sbs-new-img]');
+        if (img) {
+          img.src = btn.getAttribute('data-slider-thumb');
+          img.alt = btn.getAttribute('data-slider-thumb-alt') || img.alt;
+        }
+      } else {
+        var slider = col.querySelector('[data-ba-slider]');
+        if (!slider) { return; }
+        var after = slider.querySelector('.ba-after');
+        if (after) {
+          after.src = btn.getAttribute('data-slider-thumb');
+          after.alt = btn.getAttribute('data-slider-thumb-alt') || after.alt;
+        }
+      }
+      $all('[data-slider-thumb]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    });
+  });
+
+  /* ---- Side-by-side view swap (Room Perspective Changer, Dec 2026,
+     visual check): the circular chevron between Original View and New
+     View swaps the two views — the whole figure contents (image +
+     label chip) trade places, so each label stays with its photo and
+     its chip colour, and the thumbnails keep swapping the New View
+     image (it carries data-sbs-new-img wherever it sits). ---- */
+  $all('[data-sbs-swap]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sbs = btn.closest('[data-side-by-side]');
+      if (!sbs) { return; }
+      var orig = sbs.querySelector('[data-sbs-original]');
+      var next = sbs.querySelector('[data-sbs-new]');
+      if (!orig || !next) { return; }
+      var oKids = Array.prototype.slice.call(orig.childNodes);
+      var nKids = Array.prototype.slice.call(next.childNodes);
+      oKids.forEach(function (n) { next.appendChild(n); });
+      nKids.forEach(function (n) { orig.appendChild(n); });
     });
   });
 
@@ -854,9 +1117,208 @@
     }, { passive: true });
   });
 
-  /* Tool switcher: a <select data-tool-switcher> at the top of a workbench
-     panel navigates to the chosen tool page (Furniture Visualizer, Dec 2026). */
-  $all('[data-tool-switcher]').forEach(function (sel) {
+  /* ---- Radio groups (Dec 2026, 3D & Visualizations): Duration 4s/6s/8s.
+     A pick updates the hidden [data-prompt-key] input and syncs the
+     editor's select ([data-sync-select], with an optional
+     data-sync-values map) and fires change, so the editor follows. ---- */
+  $all('[data-radio-group]').forEach(function (group) {
+    var id = group.getAttribute('data-radio-group');
+    var hidden = group.querySelector('input[type="hidden"][data-prompt-key="' + id + '"]');
+    var targetSel = group.getAttribute('data-sync-select');
+    var map = {};
+    try { map = JSON.parse(group.getAttribute('data-sync-values') || '{}'); } catch (e) { map = {}; }
+    $all('input[type="radio"]', group).forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (hidden) { hidden.value = radio.value; hidden.dispatchEvent(new Event('change', { bubbles: true })); }
+        if (targetSel) {
+          var target = document.querySelector(targetSel);
+          if (target) {
+            target.value = Object.prototype.hasOwnProperty.call(map, radio.value) ? map[radio.value] : radio.value;
+            target.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      });
+    });
+  });
+
+  /* ---- Switch groups (Dec 2026, 3D & Visualizations): Background Music,
+     Timelapse day/night, Rebuild Mode. A flip syncs the editor control
+     ([data-sync-select] — a checkbox or select). Music and Timelapse
+     also drive the hero preview directly, by group id, exactly like
+     the legacy toggles: music unmutes the looping preview video, and
+     timelapse drives the day/night grade (dayNightOn / applyDayNight
+     above). A switch that also carries a legacy data-* control (e.g.
+     data-music-toggle) gets the same effect twice — both set the same
+     value, so nothing fights. ---- */
+  $all('[data-switch-group] input[type="checkbox"]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      var targetSel = box.getAttribute('data-sync-select');
+      if (targetSel) {
+        var target = document.querySelector(targetSel);
+        if (target) {
+          if (target.type === 'checkbox') { target.checked = box.checked; }
+          else { target.value = box.checked ? 'true' : 'false'; }
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      var group = box.closest('[data-switch-group]');
+      var id = group && group.getAttribute('data-switch-group');
+      if (id === 'music') {
+        var video = document.querySelector('[data-hero-video]');
+        if (video) { video.muted = !box.checked; }
+      }
+      if (id === 'timelapse') { dayNightOn = box.checked; applyDayNight(); }
+    });
+  });
+
+  /* ---- Shared-controls visibility (image-to-video, Dec 2026):
+     Aspect / Resolution / Music / Timelapse / Duration are ALWAYS
+     visible on every tab and mode. The old hide-on-Transition-Template
+     rule for Duration was inferred from a cropped screenshot and is
+     WRONG — the 18:40 IST screenshots show Duration (4s selected) on
+     Transition Template too; the visual check caught it hidden. The
+     hiding code is deleted, not just disabled. ---- */
+
+  /* ---- Perspective angle cross-sync (Dec 2026): the angle pills
+     (15°/30°/45°/60°/90°) and the Fine-tune angle slider move together,
+     and the caption reads "Rotate Right 30° from the original camera
+     angle". Selecting a pill moves the slider (and its output + hidden
+     input, via the slider's own input handler); moving the slider
+     presses the matching pill and updates the group's value; changing
+     the rotation direction updates the caption. ---- */
+  var anglePills = document.querySelector('[data-opt-group="angle"]');
+  var angleSlider = document.querySelector('[data-slider="angle-slider"]');
+  var angleCaption = document.querySelector('[data-angle-caption]');
+  var rotatePills = document.querySelector('[data-opt-group="rotate"]');
+  function angleCaptionText() {
+    if (!angleCaption) { return; }
+    var rot = 'Rotate Right';
+    if (rotatePills) {
+      var pressed = rotatePills.querySelector('.opt-btn[aria-pressed="true"]');
+      if (pressed) { rot = pressed.getAttribute('data-value') || pressed.textContent.trim(); }
+    }
+    var deg = angleSlider ? angleSlider.value : '30';
+    angleCaption.textContent = rot + ' ' + deg + '° from the original camera angle';
+  }
+  if (anglePills && angleSlider) {
+    angleCaptionText();
+    $all('.opt-btn', anglePills).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var deg = parseInt(btn.getAttribute('data-value') || btn.textContent, 10);
+        if (!isNaN(deg)) {
+          angleSlider.value = String(deg);
+          angleSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        angleCaptionText();
+      });
+    });
+    angleSlider.addEventListener('input', function () {
+      var deg = angleSlider.value;
+      $all('.opt-btn', anglePills).forEach(function (b) {
+        var v = parseInt(b.getAttribute('data-value') || b.textContent, 10);
+        b.setAttribute('aria-pressed', String(v === Number(deg)));
+      });
+      anglePills.setAttribute('data-value', deg + '°');
+      angleCaptionText();
+    });
+  }
+  if (rotatePills) {
+    $all('.opt-btn', rotatePills).forEach(function (btn) {
+      btn.addEventListener('click', angleCaptionText);
+    });
+    angleCaptionText();
+  }
+
+  /* ---- Preview actions (Dec 2026, 3D & Visualizations): download /
+     copy / fullscreen icons on the preview (model-gen: all three;
+     virtual staging: download + fullscreen). Download saves the
+     preview video, or the comparison's After image on slider pages;
+     copy copies the page URL; fullscreen opens the preview column. ---- */
+  $all('[data-preview-action]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var action = btn.getAttribute('data-preview-action');
+      var main = document.querySelector('[data-preview-main]');
+      if (action === 'fullscreen') {
+        if (main && main.requestFullscreen) { main.requestFullscreen().catch(function () {}); }
+        return;
+      }
+      if (action === 'copy') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            btn.setAttribute('aria-label', 'Copied');
+            btn.setAttribute('title', 'Copied');
+          }, function () {});
+        }
+        return;
+      }
+      if (action === 'download') {
+        var video = main && main.querySelector('[data-hero-video]');
+        var src = '';
+        if (video) {
+          var s = video.querySelector('source');
+          src = video.currentSrc || (s && s.src) || video.getAttribute('src') || '';
+        } else {
+          var img = main && (main.querySelector('.ba-after') || main.querySelector('[data-chosen-image], img'));
+          if (img) { src = img.currentSrc || img.src || ''; }
+        }
+        if (!src) { return; }
+        var a = document.createElement('a');
+        a.href = src;
+        a.download = src.split('/').pop().split('?')[0] || 'preview';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    });
+  });
+
+  /* ---- Before/After card icons (Dec 2026, 3D & Visualizations): the
+     refresh icon restores the card's original image; the trash icon
+     removes a replacement photo. On the studio page the editor's own
+     [data-remove-photo] handler in room-animation.js also runs — both
+     reset to the same default image, so the feature-page fallback
+     below stands down whenever the editor exists. ---- */
+  $all('[data-ba-refresh]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.wb-ba-card');
+      var img = card && card.querySelector('img');
+      if (img && img.getAttribute('data-default-src')) { img.src = img.getAttribute('data-default-src'); }
+    });
+  });
+  $all('[data-remove-photo]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (document.querySelector('[data-room-animation]')) { return; }
+      var card = btn.closest('.wb-ba-card');
+      var img = card && card.querySelector('img');
+      if (img && img.getAttribute('data-default-src')) { img.src = img.getAttribute('data-default-src'); }
+    });
+  });
+
+  /* Tool switcher: custom Popular Tools dropdown (Dec 2026, 3D &
+     Visualizations) at the top of a workbench panel. The button shows
+     the current tool + chevron; the card lists the tools; picking one
+     navigates via its plain <a href>. Closes on outside click /
+     Escape. The old native <select data-tool-switcher> handler below
+     stays as a fallback — no such select renders any more, so it
+     binds to nothing. */
+  $all('[data-tool-switcher]').forEach(function (wrap) {
+    var btn = wrap.querySelector('[data-tool-switcher-btn]');
+    var card = wrap.querySelector('[data-tool-switcher-card]');
+    if (!btn || !card) { return; }
+    function closeCard() { card.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (card.hidden) { card.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      else { closeCard(); }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!card.hidden && !wrap.contains(ev.target)) { closeCard(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !card.hidden) { closeCard(); btn.focus(); }
+    });
+  });
+  $all('select[data-tool-switcher]').forEach(function (sel) {
     sel.addEventListener('change', function () {
       if (sel.value) { window.location.href = sel.value; }
     });

@@ -362,7 +362,6 @@ LEGACY_FEATURE_LABELS = {
     "Paint color visualizer": "/features/material-color-swap",
     "3D model generator": "/features/ai-house-design",
     "3D renders gallery": "/resources/community-gallery",
-    "Home construction film": "/features/3d-video-walkthrough",
     "Video planning guide": "/resources/guides/video-planning",
     "Image upscaling guide": "/features/image-enhancement",
     "Photo enhancer": "/features/image-enhancement",
@@ -537,14 +536,15 @@ FINISH_SURFACES = {
 
 
 ROOM_ANIMATION = "/features/image-to-video"
+# Dec 2026, visual check: the legacy three-topic guide ("Plan the shot"
+# / "Choose the framing" / "Prepare the export") below the FAQ is
+# removed — the feature page ends FAQ -> CTA -> footer, like the other
+# five 3D pages. The studio editor + reel still render below the FAQ on
+# /image-to-video via the room-animation include.
 PAGES[ROOM_ANIMATION] = Page(
-    "Room Photo to Video",
+    "Image to Video",
     "Turn your own room photo into a short camera move, or animate a transition between two photos. Preview and download the result in your browser.",
-    (
-        ("Plan the shot", "Use one photo for a pan or zoom. For a furnished-to-empty comparison, take both photos from the same position and height."),
-        ("Choose the framing", "Use landscape for presentations and portrait for a reel. Keep the main furniture or architectural detail near the middle before making a vertical crop."),
-        ("Prepare the export", "The editor records an eight-second, silent video. The original photos stay in your browser. This is a presentation made from two-dimensional images."),
-    ),
+    (),
     ("Open the animation editor", "#room-animation"), *ROOM,
     ("/features/interior-design", "/features/virtual-staging", "/resources/guides/video-planning"), "feature",
 )

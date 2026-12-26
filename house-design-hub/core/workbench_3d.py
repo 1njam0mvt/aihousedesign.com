@@ -27,240 +27,680 @@ Notes (verified 2026-12-24):
   No credits anywhere: the site is free.
 """
 
+# Dec 2026, 3D & Visualization: the six tools share one nav group
+# (core/design_directory.py). Every one of the six pages lists the six
+# in its panel tool switcher, so each tool is findable by name.
+# Tool-switcher items are {label, url, hot, current} (SPEC-2026-12-26,
+# Data <-> template contract). HOT only on Image to Video and Real
+# Estate 3D Walkthrough. Mirrors TOOL_SWITCHER_3D in
+# core/workbench_tour.py (this file stays import-free, per its header).
+TOOL_SWITCHER_3D = [
+    {"label": "Image to Video", "url": "/features/image-to-video", "hot": True, "current": False},
+    {"label": "AI 3D Model Generator", "url": "/features/3d-model-generator", "hot": False, "current": False},
+    {"label": "3D Showroom", "url": "/features/3d-showroom", "hot": False, "current": False},
+    {"label": "Room Perspective Changer", "url": "/features/room-perspective-changer", "hot": False, "current": False},
+    {"label": "Virtual Staging AI", "url": "/features/virtual-staging", "hot": False, "current": False},
+    {"label": "Real Estate 3D Walkthrough", "url": "/features/3d-video-walkthrough", "hot": True, "current": False},
+]
+
+
+def _with_current(items, current_url):
+    """Tool-switcher list with `current` set on the page using it."""
+    return [
+        {"label": item["label"], "url": item["url"], "hot": item["hot"],
+         "current": item["url"] == current_url}
+        for item in items
+    ]
 WORKBENCH = {
     "/features/3d-model-generator": {
-        "hero_title": "Turn a brief, a plan or a sketch into a 3D house model",
+        # Hero (Dec 2026, 18:40 IST screenshot 5 — the crawl's H1 was
+        # wrong): "Design Your 3D Models with AI 3D Generator Free",
+        # ONE red word ("Generator") per his final-design rule, buttons
+        # "Start 3D Generation Now" / "Watch 3D Model", checkmarks
+        # Free Trial / AI Powered / Professional Quality.
+        "hero_title": "Design Your 3D Models with AI 3D <span class=\"cap-red\">Generator</span> Free",
+        "page_title": "3D Model Generator",
         "hero_lead": (
-            "Write a house brief, upload a floor plan or trace a sketch, and "
-            "the studio builds a house massing model you can rotate in the "
-            "browser, check floor by floor, and download as a GLB file. "
-            "Free, no login, no signup."
+            "Describe a model in words, upload a photo, or sketch it by "
+            "hand — and get a detailed 3D model with realistic materials, "
+            "ready to view and download. Free, no login, no signup."
         ),
-        "hero_image": "img/builder-preview.webp",
-        "hero_alt": "3D house builder showing a furnished layout",
-        "hero_section_image": "img/feature-3d.webp",
-        "hero_section_alt": "3D house model",
-        "badges": ["Free to try", "No signup", "GLB export"],
-        "panel_title": "Generate your 3D model",
+        "hero_primary_button": "Start 3D Generation Now <span class=\"arr-r\" aria-hidden=\"true\">→</span>",
+        "hero_primary_red": True,
+        "hero_second_button": ("Watch 3D Model", "#tool-panel"),
+        "badges": ["Free Trial", "AI Powered", "Professional Quality"],
+        "preview_headline": "Generate 3D Models from Your Ideas",
+        "preview_lead": (
+            "Turn text, images, or sketches into detailed 3D models with "
+            "realistic textures."
+        ),
+        "result_pill": "AI-Generated Result",
+        "hero_image": "img/3d/poster-model-3d-turntable.webp",
+        "hero_alt": "3D model turntable preview",
+        "hero_section_image": "img/3d/poster-model-3d-turntable.webp",
+        "hero_section_alt": "3D model turntable preview",
+        "hero_video": "video/3d/model-3d-turntable.mp4",
+        "hero_video_poster": "img/3d/poster-model-3d-turntable.webp",
+        "hero_video_alt": "3D model turntable preview",
+        # No badges — the crawl lists none (SPEC-2026-12-26 section 2).
+        "preview_actions": ["download", "copy", "fullscreen"],
+        "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
+        "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/3d-model-generator"),
         "tabs": [
-            ("text-to-3d", "Text to 3D"),
-            ("image-to-3d", "Image to 3D"),
-            ("sketch-to-3d", "Sketch to 3D"),
+            ("text", "Text"),
+            ("image", "Image"),
+            ("sketch", "Sketch"),
         ],
-        "upload": {
-            "label": "Upload a floor plan or sketch",
-            "hint": "For Image to 3D and Sketch to 3D: an overhead drawing or plan image works best. Perspective photos need a separate reconstruction workflow.",
-        },
+        # NOTE (26 Dec 2026, crawl): no upload strip on this page — the
+        # Text tab is Title* + Prompt* only; the Image and Sketch tabs
+        # carry their own upload groups.
         "groups": [
+            # Text tab (Dec 2026, crawl): Title* + Prompt*.
             {
-                "id": "model",
-                "label": "Model",
-                "options": [
-                    "House massing", "Single-storey house",
-                    "Two-storey house", "Duplex",
-                ],
-                "default": "House massing",
+                "id": "title-text",
+                "kind": "text",
+                "label": "Title",
+                "required": True,
+                "placeholder": "e.g., Modern living room",
+                "tab": "text",
             },
             {
-                "id": "faces",
-                "label": "Face count",
-                "options": [
-                    "Low — fast preview", "Medium", "High — detailed",
-                ],
-                "default": "Medium",
+                "id": "prompt",
+                "kind": "notes",
+                "label": "Prompt",
+                "required": True,
+                "placeholder": "Describe the 3D model you want to create...",
+                "tab": "text",
+            },
+            # Image tab (Dec 2026, crawl): Title* + image + Optional Views
+            # (Left / Right) + "Show More Views (5 more)" revealing five
+            # more upload zones.
+            {
+                "id": "title-image",
+                "kind": "text",
+                "label": "Title",
+                "required": True,
+                "placeholder": "e.g., Modern living room",
+                "tab": "image",
             },
             {
-                "id": "pbr",
-                "label": "Materials (PBR)",
-                "options": ["PBR on", "PBR off"],
-                "default": "PBR on",
+                "id": "image",
+                "kind": "upload",
+                "label": "Image",
+                "tab": "image",
+            },
+            # "Optional Views" group heading (SPEC-2026-12-26 section 2).
+            {
+                "kind": "heading",
+                "label": "Optional Views",
+                "options": [],
+                "tab": "image",
+            },
+            {
+                "id": "left-view",
+                "kind": "upload",
+                "label": "Left View",
+                "tab": "image",
+            },
+            {
+                "id": "right-view",
+                "kind": "upload",
+                "label": "Right View",
+                "tab": "image",
+            },
+            {
+                "kind": "reveal",
+                "label": "Show More Views (5 more)",
+                "target": "more-views",
+                "tab": "image",
+            },
+            {
+                "id": "additional-view-1",
+                "kind": "upload",
+                "label": "Additional View 1",
+                "tab": "image",
+                "reveal": "more-views",
+            },
+            {
+                "id": "additional-view-2",
+                "kind": "upload",
+                "label": "Additional View 2",
+                "tab": "image",
+                "reveal": "more-views",
+            },
+            {
+                "id": "additional-view-3",
+                "kind": "upload",
+                "label": "Additional View 3",
+                "tab": "image",
+                "reveal": "more-views",
+            },
+            {
+                "id": "additional-view-4",
+                "kind": "upload",
+                "label": "Additional View 4",
+                "tab": "image",
+                "reveal": "more-views",
+            },
+            {
+                "id": "additional-view-5",
+                "kind": "upload",
+                "label": "Additional View 5",
+                "tab": "image",
+                "reveal": "more-views",
+            },
+            # Sketch tab (Dec 2026, crawl): Title* + sketch upload, no
+            # Prompt, no Optional Views.
+            {
+                "id": "title-sketch",
+                "kind": "text",
+                "label": "Title",
+                "required": True,
+                "placeholder": "e.g., Modern living room",
+                "tab": "sketch",
+            },
+            {
+                "id": "sketch",
+                "kind": "upload",
+                "label": "Sketch",
+                "tab": "sketch",
+            },
+            # Shared (all modes, Dec 2026, crawl): Face Count slider
+            # 10,000–500,000, default 500,000.
+            {
+                "id": "face-count",
+                "kind": "slider",
+                "label": "Face Count",
+                "min": 10000,
+                "max": 500000,
+                "step": 10000,
+                "default": 500000,
+                "display": "500,000",
+                "format": "commas",
+                "shared": True,
             },
         ],
+        # Shared selects (Dec 2026, crawl): the Model dropdown is the
+        # engine — Hunyuan3D 3.1 (multi-view) or Hunyuan3D 3 (sketch).
+        # Per-option descriptions cannot render in a <select>.
+        # above_tabs: the competitor puts the Model dropdown ABOVE the
+        # Text/Image/Sketch tabs (Dec 2026, visual check) — the template
+        # renders above_tabs selects before the tabs.
+        # settings_heading: the competitor's "Settings" heading above
+        # Generate Type (Dec 2026, visual check).
+        "settings_heading": "Settings",
         "selects": [
             {
-                "id": "input",
-                "label": "Start from",
-                "options": [
-                    "Written brief", "Uploaded floor plan",
-                    "Traced sketch",
-                ],
+                "id": "engine",
+                "label": "Model",
+                "options": ["Hunyuan3D 3.1", "Hunyuan3D 3"],
+                "shared": True,
+                "above_tabs": True,
             },
+            {
+                "id": "generate-type",
+                "label": "Generate Type",
+                "options": ["Normal"],
+                "shared": True,
+            },
+        ],
+        "toggles": [
+            {
+                "label": "PBR Materials",
+                "hint": "Add realistic materials and textures",
+                "default": False,
+                "shared": True,
+            },
+        ],
+        # Generate navigates to the studio page, where generation works.
+        "trigger_buttons": [
+            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
         ],
         "modal": None,
         "example_images": None,
-        "prompt_template": (
-            "Generate a {model} from this brief: {prompt}. Build the room "
-            "volumes from the floor plan, keep the reported plot dimensions, "
-            "and prepare a GLB export."
-        ),
         "photo_preset": None,
         "slider": None,
         "media": None,
-        "capabilities": {
-            "title": "What the 3D model generator does",
-            "eyebrow": "3D MODEL GENERATOR",
-            "headline": "Turn a brief into a 3D house <span class=\"cap-red\">model</span>",
+        # NOTE (26 Dec 2026): the crawl has no image rows for this page,
+        # so there is no capabilities key. No mode_cards either — the
+        # crawl lists no 3-card mode row; the H1 block is followed
+        # directly by "Supported AI Models" (SPEC-2026-12-26 section 2).
+        # Supported AI Models (26 Dec 2026, crawl): two engine cards,
+        # replacing the old six-card "Supported Model Types".
+        "customize": {
+            "title": "Supported AI Models",
             "items": [
-                (
-                    "Three ways to start",
-                    "Write a brief with plot size, rooms and floors; upload "
-                    "a floor plan; or trace a sketch. Each one becomes the "
-                    "same kind of massing model.",
-                ),
-                (
-                    "Rotate and check the massing",
-                    "Turn the model around, compare the relative heights and "
-                    "the stacked floor footprints, and open the floor plan "
-                    "for room names and dimensions.",
-                ),
-                (
-                    "Export the geometry as GLB",
-                    "Download the GLB and open it in your model viewer. The "
-                    "coordinates are in metres — use it as an early massing "
-                    "reference.",
-                ),
-            ],
-            "row_layout": "media",
-            # Temporary placeholder (26 Dec 2026): no own images yet —
-            # one shared "Photo coming soon" placeholder per row so each
-            # renders image+text. Swap the file reference for the real
-            # photo when it arrives; nothing else changes.
-            "images": [
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
+                {"icon": "▣", "title": "Hunyuan3D-2.1",
+                 "body": "The open-weights engine for reliable everyday 3D generation — a solid choice for furniture, decor and household objects."},
+                {"icon": "✦", "title": "Hunyuan3D 3.1", "tag": "Recommended",
+                 "body": "The latest engine — multi-view generation with GLB export and PBR materials, in about 30 seconds."},
             ],
         },
         "why": {
-            "title": "Why start a design as a 3D model",
+            "title": "Why Use Our AI 3D Model Generator",
             "items": [
                 (
-                    "Massing before materials",
-                    "Heights, footprints and stacked floors are the decisions "
-                    "that are expensive to change later. See them first.",
+                    "Text and Image to 3D",
+                    "Start from a written description, a photo, or a "
+                    "hand-drawn sketch — each one becomes the same kind of "
+                    "3D model.",
                 ),
                 (
-                    "A brief you can compare",
-                    "Generate a single-storey option from the same brief and "
-                    "compare the reported plot dimensions and building "
-                    "heights side by side.",
+                    "Fast and High-Quality",
+                    "Get a detailed model in about 30 seconds, with "
+                    "realistic materials and clean geometry.",
                 ),
                 (
-                    "From plan to model, one step",
-                    "The model is built from the same floor plan, so the "
-                    "rooms in the plan and the volumes in the model agree.",
+                    "No Software Needed",
+                    "Everything runs in the browser — no 3D software to "
+                    "install, learn or pay for.",
                 ),
                 (
-                    "Face count you control",
-                    "A low face count previews fast; a high count shows more "
-                    "detail. Pick what the step needs.",
+                    "Downloadable Files",
+                    "Download the result as a GLB file and open it in your "
+                    "model viewer or take it into the studio.",
                 ),
                 (
-                    "Free, no login",
-                    "Generate a massing model and export the GLB without an "
-                    "account or a payment.",
+                    "Rich Model Library",
+                    "Furniture, decor, architecture, appliances, outdoor "
+                    "pieces and custom objects — model almost anything you "
+                    "can describe.",
                 ),
                 (
-                    "An honest export",
-                    "The GLB holds room volumes from the generated plan or "
-                    "wall volumes extruded from an overhead drawing — an "
-                    "early reference, not a finished building.",
+                    "High Detail and Accuracy",
+                    "Set the face count up to 500,000 for fine detail, and "
+                    "add PBR materials so surfaces react to light like the "
+                    "real object.",
                 ),
             ],
         },
         "steps": {
-            "title": "How to generate a 3D house model",
+            "title": "How to Generate AI 3D Models",
             "items": [
                 (
-                    "Write a house brief",
-                    "Enter the plot width and depth in feet, room count, "
-                    "facing and number of floors — or upload a plan or "
-                    "sketch instead.",
+                    "Enter a Prompt or Upload an Image",
+                    "Write a title and describe the model, or upload a "
+                    "photo — or a sketch — of the object you want.",
                 ),
                 (
-                    "Check the massing",
-                    "Rotate the concept and inspect the relative heights and "
-                    "stacked floor footprints. Open the floor plan for room "
-                    "names and dimensions.",
+                    "Choose Your Settings and Model",
+                    "Pick the Hunyuan3D engine, the face count and whether "
+                    "to add PBR materials.",
                 ),
                 (
-                    "Export the geometry",
-                    "Download the GLB and import it into your model viewer. "
-                    "Use the export as an early massing reference.",
+                    "Generate and Download",
+                    "Press Generate, check the turntable preview, then "
+                    "download the model from the studio.",
                 ),
             ],
         },
+        # "Perfect for Every 3D Project" (SPEC-2026-12-26 section 2):
+        # a use_cases card grid rendered AFTER the steps.
+        "use_cases": {
+            "title": "Perfect for Every 3D Project",
+            "items": [
+                {"title": "Furniture Design",
+                 "body": "Model chairs, tables, sofas and storage to check the shape and proportions before anything is built."},
+                {"title": "Interior Designers",
+                 "body": "Show clients a piece from every angle inside a room concept, instead of a flat catalogue photo."},
+                {"title": "Game Development",
+                 "body": "Block out props, furniture and set pieces fast, then refine the ones that make the cut."},
+                {"title": "Product Prototyping",
+                 "body": "Turn an idea into a 3D shape you can rotate and inspect before committing to a prototype."},
+                {"title": "E-Commerce",
+                 "body": "Give shoppers a model they can turn around, so they can see the product the way it really looks."},
+                {"title": "Architects",
+                 "body": "Test a building form or a detail early, while the design is still cheap to change."},
+            ],
+        },
+        # Explore cards (Dec 2026, crawl): identical on all six 3D &
+        # Visualization pages — copied verbatim from the image-to-video
+        # entry in core/workbench_tour.py.
         "explore": {
-            "title": "Explore more 3D tools",
+            "title": "Explore AI Tools for Every Room in Your Home",
             "cards": [
                 (
-                    "2D Floor Plan to 3D",
-                    "Trace measured walls and inspect the same layout in 3D.",
-                    "img/collections/2-bhk-house-design.webp",
-                    "/features/floor-plan-to-3d",
+                    "AI Room Design",
+                    "Furnish an empty room photo and see how it could look.",
+                    "img/3d/living-room-beige-sofa-tv.png", "/features/interior-design",
                 ),
                 (
-                    "3D Room Planner",
-                    "Arrange furniture inside a model and check the routes.",
-                    "img/build-stage-2.webp",
-                    "/features/room-planner",
+                    "Floor Plan Generator",
+                    "Generate a measured floor plan from your plot size, rooms and floors.",
+                    "img/collections/20x30-house-design.webp", "/features/floor-plan-generator",
                 ),
                 (
-                    "Virtual Staging",
-                    "Furnish a vacant room on a photo, for a listing.",
-                    "img/tools/interior-bedroom-throw-pillow.jpg",
-                    "/features/virtual-staging",
+                    "Home Design AI",
+                    "Design a whole house with AI — plans, 3D models and room concepts in one place.",
+                    "img/3d/living-room-high-angle-curved-sofas.png", "/features/ai-house-design",
+                ),
+                (
+                    "Floor Planner",
+                    "Draw and arrange rooms in 3D, then walk through the plan.",
+                    "img/collections/2-bhk-house-design.webp", "/features/room-planner",
                 ),
             ],
         },
         "faq": [
             (
-                "Is the 3D model generator free?",
-                "Yes. Generate a house massing model and export the GLB "
-                "without an account, a payment or any credits.",
+                "What is an AI 3D Model Generator?",
+                "A tool that turns a written description, a photo, or a "
+                "sketch into a 3D model you can rotate, inspect and "
+                "download. You describe or show the object; the generator "
+                "builds the geometry and the materials.",
             ),
             (
-                "What geometry is in the GLB?",
-                "Room volumes from the generated floor plan, or wall volumes "
-                "extruded from an uploaded overhead drawing.",
+                "How accurate are the AI-generated 3D models?",
+                "The shape follows your description or photo closely, and "
+                "a higher face count shows more detail — but it is a design "
+                "reference, not a measured drawing. Confirm dimensions and "
+                "details with a professional before building from it.",
             ),
             (
-                "Can I use a photo of a house as the input?",
-                "Perspective photos need a separate reconstruction workflow. "
-                "Use an overhead drawing or a floor plan image for Image to "
-                "3D, or trace the sketch for Sketch to 3D.",
+                "What file formats are supported for download?",
+                "The studio exports the model as a GLB file, which opens "
+                "in most 3D viewers. Uploads accept JPG, PNG and WebP "
+                "images.",
             ),
             (
-                "What does the face count change?",
-                "How detailed the model geometry is. Low previews fast; high "
-                "shows more detail. It does not change the rooms or the "
-                "dimensions.",
+                "Can I use the generated models commercially?",
+                "Yes. The models are generated from your own description, "
+                "photo or sketch, so you can use them in your projects, "
+                "listings and client presentations.",
             ),
             (
-                "What is PBR?",
-                "Physically based rendering: materials that react to light "
-                "the way real surfaces do. Turn it off for a plain, faster "
-                "preview.",
+                "How long does it take to generate a 3D model?",
+                "About 30 seconds with the Hunyuan3D 3.1 engine. A higher "
+                "face count or extra views can take a little longer.",
             ),
             (
-                "Is the model ready to build from?",
-                "No. It is an early massing reference. The plan and geometry "
-                "are for early design — confirm structure, services and "
-                "dimensions with a professional.",
+                "Do I need 3D modeling experience?",
+                "No. Describe the model in words, upload a photo, or sketch "
+                "it — no 3D software and no modelling skills needed.",
             ),
         ],
         "cta": {
-            "title": "Ready to see your house in 3D?",
-            "body": "Write a brief and generate a massing model — free, no login.",
-            "button": "Try 3D Model Generator now",
+            "title": "Start Creating AI 3D Models Today",
+            "primary": {"label": "Create Your 3D Model", "url": "#tool-panel"},
+            "secondary": {"label": "Contact Expert", "url": "/contact"},
         },
         "studio_link": "/ai-3d-model-generator",
+    },
+    "/features/3d-showroom": {
+        "hero_title": "Walk Inside Your <span class=\"cap-red\">Designs</span> in 3D",
+        "page_title": "3D Showroom",
+        "hero_lead": (
+            "Upload a room photo or describe a room in words, and watch "
+            "it become an immersive 3D world — start from one image, "
+            "several images, or text alone. "
+            "Free, no login, no signup."
+        ),
+        "hero_primary_button": "Create Your 3D World",
+        "hero_primary_red": True,
+        "hero_second_button": ("How It Works", "#how-it-works"),
+        # Preview headline (Dec 2026, 18:40 IST screenshot 6): the
+        # competitor's is "Walk Through Your 3D Room Design", not
+        # "Step Inside Your 3D World".
+        "preview_headline": "Walk Through Your 3D Room Design",
+        "preview_lead": (
+            "Turn a single image or idea into an immersive 3D world you "
+            "can walk through and explore."
+        ),
+        "result_pill": "AI-Generated Result",
+        "hero_image": "img/3d/poster-showroom-3d.webp",
+        "hero_alt": "3D showroom walkthrough preview",
+        "hero_section_image": "img/3d/poster-showroom-3d.webp",
+        "hero_section_alt": "3D showroom walkthrough preview",
+        "hero_video": "video/3d/showroom-3d.mp4",
+        "hero_video_poster": "img/3d/poster-showroom-3d.webp",
+        "hero_video_alt": "3D showroom preview",
+        # Second copy of the 0:08 video beside the H1 (SPEC-2026-12-26
+        # section 3): hero_video is already the preview-column video,
+        # so the H1-beside loop uses the existing hero_section_video
+        # mechanism, as on image-to-video.
+        "hero_section_video": "video/3d/showroom-3d.mp4",
+        "hero_section_video_poster": "img/3d/poster-showroom-3d.webp",
+        "hero_section_video_alt": "3D showroom preview video",
+        "badges": ["Create a 3D Showroom from Images",
+                   "Generate Interactive 3D Spaces from Multiple Images",
+                   "Create a 3D World Concept from Text"],
+        "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
+        "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/3d-showroom"),
+        # Input Method (Dec 2026, 18:40 IST screenshot 6): the tabs carry
+        # the label "Input Method" and render as icon+label cards, not
+        # plain text tabs — tabs_label + tabs_style="cards" (template).
+        "tabs_label": "Input Method",
+        "tabs_style": "cards",
+        "tabs": [
+            ("image", "Image"),
+            ("text", "Text"),
+            ("multiple", "Multiple"),
+        ],
+        # NOTE (26 Dec 2026, crawl): no top-level upload strip — the
+        # Image and Multiple tabs carry their own upload groups.
+        "groups": [
+            {
+                "id": "image",
+                "kind": "upload",
+                "label": "Upload image",
+                "tab": "image",
+            },
+            {
+                "id": "prompt-image",
+                "kind": "notes",
+                "label": "Prompt (Optional)",
+                "placeholder": "Add details to guide the 3D generation...",
+                "tab": "image",
+            },
+            {
+                "id": "prompt-text",
+                "kind": "notes",
+                "label": "Prompt (Required)",
+                "required": True,
+                "placeholder": "Add details to guide the 3D generation...",
+                "tab": "text",
+            },
+            {
+                "id": "images",
+                "kind": "upload",
+                "label": "Upload Images",
+                "multiple": True,
+                "accept_hint": "Up to 4 images • Max 50MB each",
+                "tab": "multiple",
+            },
+            {
+                "id": "rebuild",
+                "kind": "switch",
+                "label": "Rebuild Mode",
+                "default": False,
+                "tab": "multiple",
+            },
+            {
+                "id": "prompt-multiple",
+                "kind": "notes",
+                "label": "Prompt (Optional)",
+                "placeholder": "Add details to guide the 3D generation...",
+                "tab": "multiple",
+            },
+            {
+                "id": "ai-model",
+                "kind": "cards",
+                "label": "AI Model",
+                "options": [
+                    {"value": "mini", "label": "Mini",
+                     "sub": "Fast generation, good quality",
+                     "meta": "~60 seconds"},
+                    {"value": "plus", "label": "Plus",
+                     "sub": "Higher quality, more details",
+                     "meta": "~300 seconds", "tag": "Recommended"},
+                ],
+                "default": "plus",
+                "shared": True,
+            },
+        ],
+        "selects": [],
+        "modal": None,
+        "example_images": None,
+        "prompt_template": (
+            "Create a 3D world from this input using the {ai-model} "
+            "model: {prompt}. Show the room from eye level and keep "
+            "the layout as described."
+        ),
+        "photo_preset": None,
+        "slider": None,
+        "media": None,
+        # "Three Ways to Create Your 3D Showroom" (SPEC-2026-12-26
+        # section 3): a photo_cards grid, replacing the old capabilities
+        # rows and the mode_cards row (both duplicated these three ways).
+        "photo_cards": {
+            "title": "Three Ways to Create Your 3D Showroom",
+            "items": [
+                {"image": "img/3d/bedroom-living-combo.png",
+                 "title": "Create a 3D Showroom from Images",
+                 "body": "Upload one photo of a room and step into the 3D world it becomes — the fastest way to explore a space in three dimensions."},
+                {"image": "img/3d/dining-room-navy-chairs.png",
+                 "title": "Generate Interactive 3D Spaces from Multiple Images",
+                 "body": "Upload up to four photos of the same space to cover more of it — every angle you add fills in more of the world."},
+                {"image": "img/3d/living-dining-grand-classical.png",
+                 "title": "Create a 3D World Concept from Text",
+                 "body": "Describe the room in words — its layout, furniture and light — and explore the 3D world it becomes, no photo needed."},
+            ],
+        },
+        "why": {
+            "title": "Experience Your Designs in 3D",
+            "items": [
+                (
+                    "Interactive 3D Exploration",
+                    "Move through the room instead of looking at a flat "
+                    "photo — explore the space the way a visitor would.",
+                ),
+                (
+                    "Immersive 360° Views",
+                    "Look around in every direction from inside the room, "
+                    "not just at the one angle the photo was taken from.",
+                ),
+                (
+                    "High-Quality Output",
+                    "A clear, detailed walkthrough that shows the furniture, "
+                    "the light and the layout as they really sit together.",
+                ),
+                (
+                    "Virtual Reality Ready",
+                    "The 3D world is built for immersive viewing — step in "
+                    "with a headset when you want the full sense of the "
+                    "space.",
+                ),
+                (
+                    "Easy to Use",
+                    "Upload a photo or write a few words, pick Mini or Plus, "
+                    "and press Generate. No 3D software needed.",
+                ),
+                (
+                    "Share with Anyone",
+                    "Send the walkthrough to a client or a builder so they "
+                    "see the same space you see.",
+                ),
+            ],
+        },
+        "steps": {
+            "title": "How to Create an Immersive 3D Showroom",
+            "lead": "Create an immersive 3D showroom in four simple steps",
+            "items": [
+                (
+                    "Upload Your Images or Enter a Text Prompt",
+                    "Start from a room photo, a written description, or "
+                    "several photos of the same space.",
+                ),
+                (
+                    "Select Your Generation Settings",
+                    "Choose Mini for a fast result in about 60 seconds, or "
+                    "Plus — recommended — for higher quality in about 300 "
+                    "seconds.",
+                ),
+                (
+                    "Generate and Explore Your 3D World",
+                    "Play the preview and walk through the 3D world — then "
+                    "share it or try another photo.",
+                ),
+            ],
+        },
+        "explore": {
+            "title": "Explore AI Tools for Every Room in Your Home",
+            "cards": [
+                (
+                    "AI Room Design",
+                    "Furnish an empty room photo and see how it could look.",
+                    "img/3d/living-room-beige-sofa-tv.png",
+                    "/features/interior-design",
+                ),
+                (
+                    "Floor Plan Generator",
+                    "Generate a measured floor plan from your plot size, rooms and floors.",
+                    "img/collections/20x30-house-design.webp",
+                    "/features/floor-plan-generator",
+                ),
+                (
+                    "Home Design AI",
+                    "Design a whole house with AI — plans, 3D models and room concepts in one place.",
+                    "img/3d/living-room-high-angle-curved-sofas.png",
+                    "/features/ai-house-design",
+                ),
+                (
+                    "Floor Planner",
+                    "Draw and arrange rooms in 3D, then walk through the plan.",
+                    "img/collections/2-bhk-house-design.webp",
+                    "/features/room-planner",
+                ),
+            ],
+        },
+        "faq": [
+            (
+                "What Is a 3D Showroom?",
+                "A walkthrough preview that shows a room as a 3D world "
+                "you can explore, instead of a flat photo.",
+            ),
+            (
+                "How Long Does It Take to Create a 3D Showroom?",
+                "Mini takes about 60 seconds; Plus takes about 300 seconds "
+                "for higher quality. The preview on this page plays right "
+                "away.",
+            ),
+            (
+                "Can I Create a 3D Showroom from Text Only?",
+                "Yes. Choose the Text tab and describe the room — its "
+                "layout, furniture and light — with no photo needed.",
+            ),
+            (
+                "What Image Formats Are Supported?",
+                "JPG, PNG and WebP images, up to 50MB each — one image, or "
+                "up to four images of the same space on the Multiple tab.",
+            ),
+            (
+                "Can I Share My 3D Showroom with Others?",
+                "Yes. Share the walkthrough with a client or a builder so "
+                "they see the same space you see.",
+            ),
+            (
+                "Is a 3D Showroom the Same as a 360° Photo?",
+                "No. A 360° photo shows one viewpoint you can look around "
+                "from; a 3D showroom is a world you move through, room by "
+                "room.",
+            ),
+            (
+                "Do I Need Special Software to View a 3D Showroom?",
+                "No. The walkthrough plays in the browser — no 3D software "
+                "and no account needed.",
+            ),
+        ],
+        "cta": {
+            "title": "Ready to Walk Inside Your Designs?",
+            "primary": {"label": "Create Your 3D World", "url": "#tool-panel"},
+            "secondary": {"label": "Contact Expert", "url": "/contact"},
+        },
+        "trigger_buttons": [
+            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
+        ],
+        "studio_link": "/ai-studio",
     },
     "/features/floor-plan-to-3d": {
         "hero_title": "Trace your plan, then walk through it in 3D",
@@ -274,7 +714,7 @@ WORKBENCH = {
         "hero_alt": "Split view of a house with a 2D floor plan on top and a 3D interior view below",
         "hero_section_image": "img/feature-4d.webp",
         "hero_section_alt": "4D house model preview",
-        "badges": ["Free to try", "No signup", "Same layout, two views"],
+        "badges": ["Same layout, two views"],
         "panel_title": "Turn your plan into 3D",
         "tabs": None,
         "upload": {
@@ -481,7 +921,7 @@ WORKBENCH = {
         "hero_alt": "3D view of a furnished apartment with living, dining and bedroom areas",
         "hero_section_image": "img/tools/interior-living-room-kitchen-zone.jpg",
         "hero_section_alt": "Living room and kitchen zones in one open plan",
-        "badges": ["Free to try", "No signup", "3D builder"],
+        "badges": ["3D builder"],
         "panel_title": "Plan your room",
         "tabs": None,
         "upload": {
@@ -680,457 +1120,1000 @@ WORKBENCH = {
         "studio_link": "/builder",
     },
     "/features/virtual-staging": {
-        "hero_title": "Show buyers what a vacant room could look like",
+        "hero_title": "Virtual <span class=\"cap-red\">Staging</span> AI",
+        "page_title": "Virtual Staging AI",
+        "hero_first": True,
         "hero_lead": (
             "Furnish a vacant or dated room on a photo — a sofa, a table, a "
             "rug — while keeping a clear record of the room as it really is. "
             "Free, no login, no signup."
         ),
-        "hero_image": "img/tools/interior-staged-living-room-neutral.jpg",
-        "hero_alt": "Staged living room with a grey sofa, wooden sideboard and TV unit",
-        "hero_section_image": "img/tools/interior-living-room-grey-sofa.jpg",
-        "hero_section_alt": "Staged living room with a grey sofa",
-        "badges": ["Free to try", "No signup", "Same-room staging"],
-        "panel_title": "Stage your room",
+        "hero_primary_button": "Start Staging Your Room",
+        "hero_primary_red": True,
+        "hero_second_button": ("How It Works", "#how-it-works"),
+        # Preview headline (Dec 2026, 18:40 IST screenshot 8): the
+        # competitor heads the preview column "Stage Your Empty Room
+        # with AI" — this page had no preview headline at all.
+        "preview_headline": "Stage Your Empty Room with AI",
+        "preview_lead": (
+            "Upload empty room photos to generate furnished virtual "
+            "staging designs in over 20 styles"
+        ),
+        # Hero figure (Dec 2026, visual check): the hero above the
+        # workbench is a Before/After pair of the same room (IMG-33/09),
+        # not a single static image — hero_slider renders the
+        # workbench.slider as a drag slider in the hero figure.
+        "hero_slider": True,
+        # Hero figure (Dec 2026 crawl): the furnished fireplace room
+        # (IMG-09). hero_section_image is left unset on purpose — the
+        # template's slider-page rule shows hero_image in the figure,
+        # and the old hero images were different staged rooms.
+        "hero_image": "img/3d/living-room-fireplace-furnished.png",
+        "hero_alt": "The fireplace living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
+        "badges": ["Same-room staging"],
+        "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
+        "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/virtual-staging"),
         "tabs": None,
         "upload": {
-            "label": "Upload a photo of the empty room",
+            "label": "Upload Your Room Image",
+            "accept": "image/jpeg,image/png,image/webp",
+            # Upload hint (Dec 2026, 18:40 IST screenshot 8): the
+            # competitor's is "Images and PDF • Max 50MB", not
+            # "JPG, PNG or WebP • Max 50MB".
+            "accept_hint": "Images and PDF • Max 50MB",
             "hint": "JPG, PNG or WebP. A level photo from a corner, in daylight, works best.",
         },
         "groups": [
+            # Additional Information is a plain textbox (SPEC-2026-12-26
+            # section 5) — no toggle, always visible.
             {
-                # Room was a <select> before (24 Dec 2026): selects do not
-                # feed the prompt — server values come from group defaults
-                # only, and tools-v1.js reads [data-opt-group] only — so
-                # {room} resolved to "" server-side ("Furnish this vacant
-                #  for a listing...") and to a literal "{room}" in the
-                # browser after any picker click. As a group it resolves
-                # both places; the panel shows chips instead of a dropdown.
-                "id": "room",
-                "label": "Room",
-                "options": ["Living room", "Bedroom", "Dining room", "Home office"],
-                "default": "Living room",
+                "kind": "notes",
+                "id": "additional-info",
+                "label": "Additional Information",
+                "placeholder": "e.g., Add specific requirements, color preferences, or furniture requests...",
+            },
+        ],
+        # Room Type / Design Style are <select>s (Dec 2026 crawl). The
+        # Dec 24 comment that selects do not feed the prompt is stale:
+        # collectPromptValues in tools-v1.js reads [data-prompt-key],
+        # which the template puts on every select, so {room-type} and
+        # {design-style} resolve. First option is the selected default.
+        # The old Furniture layout group is gone with the crawl panel.
+        "selects": [
+            {
+                "id": "room-type",
+                "label": "Room Type",
+                "options": [
+                    "Living room", "Dining room", "Bedroom", "Bathroom",
+                    "Study", "Kitchen", "Home Office", "Meeting room",
+                    "Home Theatre", "Reading room", "Library",
+                    "Gaming room", "Nursery", "Kids' room", "Teen's room",
+                    "Primary bedroom", "Attic", "Sunroom", "Basement",
+                    "Hallway", "Balcony", "Terrace", "Patio", "Garage",
+                    "Laundry room", "Mudroom", "Pantry", "Walk-in closet",
+                    "Foyer", "Family room", "Media room", "Music room",
+                    "Art studio", "Craft room", "Gym", "Home gym",
+                    "Yoga room", "Workshop", "Storage room", "Guest room",
+                    "Master suite", "Playroom", "Pet room", "Wine cellar",
+                    "Sauna", "Pool house", "Conservatory", "Greenhouse",
+                    "Veranda", "Porch", "Deck", "Courtyard", "Garden",
+                    "Outdoor kitchen", "BBQ area", "Fireplace room",
+                    "Loft", "Studio apartment", "One-bedroom apartment",
+                    "Two-bedroom apartment", "Penthouse", "Villa",
+                    "Cabin", "Treehouse", "Tiny house", "Prayer room",
+                ],
             },
             {
-                "id": "style",
-                "label": "Staging style",
+                "id": "design-style",
+                "label": "Design Style",
                 "options": [
-                    "Modern", "Japandi", "Scandinavian", "Minimalist",
-                    "Contemporary", "Coastal",
+                    "Scandinavian", "Eclectic", "Modern", "Contemporary",
+                    "Transitional", "Mediterranean", "Ikea", "Industrial",
+                    "Quiet Luxury", "Kids Room", "Shabby Chic", "Coastal",
+                    "Bauhaus", "Bohemian", "Traditional", "Rustic",
+                    "Minimalism", "Japandi", "Japanese design",
+                    "Modern Arabic", "Traditional Arabic", "Bali",
+                    "Tropical", "Asian Decor", "Zen", "Hollywood Regency",
+                    "Hollywood Glam", "Minimalist", "Christmas",
+                    "Futuristic", "Luxurious", "Midcentury modern",
+                    "Biophilic", "Cottage Core", "French Country",
+                    "Art Deco", "Art nouveau", "South Western",
+                    "Modern Farm House",
                 ],
-                "default": "Japandi",
+            },
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
+        # No Number of Views — the crawl's panel has none
+        # (SPEC-2026-12-26 section 5). No toggles either: Additional
+        # Information is a plain textbox above.
+        "preview_actions": ["download", "fullscreen"],
+        "modal": None,
+        "example_images": None,
+        "prompt_template": (
+            "Furnish this vacant {room-type} for a listing in "
+            "{design-style} style, retaining its existing finishes and "
+            "dimensions."
+        ),
+        "photo_preset": ("visualization", "Virtual staging"),
+        "slider": {
+            "before": "img/3d/living-room-fireplace-empty.png",
+            "after": "img/3d/living-room-fireplace-furnished.png",
+            "before_alt": "Empty living room with a stone fireplace, vaulted ceiling and large windows, before staging",
+            "after_alt": "The same living room furnished with a leather sofa, green velvet chairs and a bookcase wall",
+            "before_label": "Before",
+            "after_label": "After",
+            "wood_tint": False,
+        },
+        "media": None,
+        "capabilities": {
+            "title": "Transform Empty Spaces into Stunning Homes",
+            "eyebrow": "VIRTUAL STAGING",
+            "headline": "Transform Empty Spaces into <span class=\"cap-red\">Stunning</span> Homes",
+            "items": [
+                (
+                    "AI-Powered Style Customization",
+                    "Pick a room type and a design style — Scandinavian, "
+                    "Modern, Japandi and more — and the staging follows "
+                    "the style you chose, sized for the room in the photo.",
+                ),
+                (
+                    "Instant Professional Results",
+                    "Upload an empty-room photo and get a furnished concept "
+                    "to show buyers, without moving furniture or booking "
+                    "a photographer.",
+                ),
+                (
+                    "Flexible Room Staging Options",
+                    "Stage a living room, bedroom, kitchen or any of 66 "
+                    "room types, in the style that fits the listing.",
+                ),
+            ],
+            "bullets": [
+                [
+                    "66 room types, from living rooms to home offices",
+                    "39 design styles, from Scandinavian to Japandi",
+                    "Furniture sized for the room in the photo",
+                ],
+                [
+                    "A furnished concept in seconds, not days",
+                    "No furniture to move, no photographer to book",
+                    "Ready to show buyers right away",
+                ],
+                [
+                    "The same room in a different style in seconds",
+                    "Compare concepts before choosing one for the listing",
+                    "Keep the unaltered photo alongside the staged one",
+                ],
+            ],
+            "row_layout": "media",
+            # One own photo per row (SPEC-2026-12-26 section 5): row 1
+            # the empty room with floor-to-ceiling garden windows, row 2
+            # the warm living room with the holographic AI UI overlay,
+            # row 3 the bright white Scandinavian bedroom. None is the
+            # hero or the before/after slider image.
+            "images": [
+                ("img/3d/empty-room-garden-doors-wide.png",
+                 "Empty room with a wood floor and sliding glass doors to a garden",
+                 ""),
+                ("img/3d/living-room-ar-hologram.png",
+                 "Warm living room with a holographic AI interface overlay",
+                 ""),
+                ("img/3d/bedroom-minimalist-slatted-bed.png",
+                 "Bright white Scandinavian bedroom with a slatted wooden bed",
+                 ""),
+            ],
+        },
+        "why": {
+            "title": "Powerful AI Virtual Staging Capabilities",
+            "items": [
+                (
+                    "Smart Furniture Placement",
+                    "Furniture is placed where it fits the room — sized to "
+                    "the space, not pasted on top of it.",
+                ),
+                (
+                    "Multiple Design Styles",
+                    "Try the same room in Scandinavian, Modern, Japandi and "
+                    "36 more styles, and compare the concepts.",
+                ),
+                (
+                    "Room-Specific Staging",
+                    "A living room gets seating, a bedroom gets a bed — the "
+                    "staging follows the room type you pick.",
+                ),
+                (
+                    "Realistic Results",
+                    "The staged room keeps its existing finishes and "
+                    "dimensions, so the concept looks like the real room.",
+                ),
+                (
+                    "Fast Processing",
+                    "A furnished concept in seconds — no waiting for a "
+                    "designer or a photographer.",
+                ),
+                (
+                    "Easy to Use",
+                    "Upload an empty-room photo, pick a room type and a "
+                    "style, press Generate. No account needed.",
+                ),
+            ],
+        },
+        "steps": {
+            "title": "How to Use Virtual Staging AI",
+            "items": [
+                (
+                    "Upload Your Empty Room Photo",
+                    "Take a level photo of the empty room from a corner, "
+                    "in daylight, with the whole room in frame.",
+                ),
+                (
+                    "Choose Your Design Style",
+                    "Pick the room type — living room, bedroom, kitchen "
+                    "and more — and the design style for the listing.",
+                ),
+                (
+                    "Generate and Download",
+                    "Press Generate to see the furnished concept beside "
+                    "the original, and download the staged image for the "
+                    "listing.",
+                ),
+            ],
+        },
+        "explore": {
+            # Dec 2026 crawl: the same 4 Explore cards on all six
+            # 3D & Visualization pages — copied verbatim from
+            # image-to-video (core/workbench_tour.py).
+            "title": "Explore AI Tools for Every Room in Your Home",
+            "cards": [
+                (
+                    "AI Room Design",
+                    "Furnish an empty room photo and see how it could look.",
+                    "img/3d/living-room-beige-sofa-tv.png",
+                    "/features/interior-design",
+                ),
+                (
+                    "Floor Plan Generator",
+                    "Generate a measured floor plan from your plot size, rooms and floors.",
+                    "img/collections/20x30-house-design.webp",
+                    "/features/floor-plan-generator",
+                ),
+                (
+                    "Home Design AI",
+                    "Design a whole house with AI — plans, 3D models and room concepts in one place.",
+                    "img/3d/living-room-high-angle-curved-sofas.png",
+                    "/features/ai-house-design",
+                ),
+                (
+                    "Floor Planner",
+                    "Draw and arrange rooms in 3D, then walk through the plan.",
+                    "img/collections/2-bhk-house-design.webp",
+                    "/features/room-planner",
+                ),
+            ],
+        },
+        "faq": [
+            (
+                "What Is Virtual Staging AI?",
+                "A tool that furnishes a photo of an empty room — a sofa, "
+                "a table, a rug — in the style you choose, while keeping "
+                "the room's real finishes and dimensions.",
+            ),
+            (
+                "How Does Virtual Staging AI Work?",
+                "Upload an empty-room photo, pick the room type and a design "
+                "style, add any extra requirements, then press Generate. "
+                "The staged concept appears beside the original photo.",
+            ),
+            (
+                "What Types of Rooms Can I Stage?",
+                "Any of 66 room types — living rooms, bedrooms, kitchens, "
+                "dining rooms, home offices and more.",
+            ),
+            (
+                "Can I Choose Different Design Styles?",
+                "Yes — 39 styles, from Scandinavian and Modern to Japandi "
+                "and Coastal. Generate the same room in a second style and "
+                "compare both against the original.",
+            ),
+            (
+                "How Long Does Virtual Staging Take?",
+                "Seconds. Upload the photo, pick a style and press "
+                "Generate — the furnished concept appears right away.",
+            ),
+            (
+                "Is Virtual Staging AI Free to Use?",
+                "Yes. Upload an empty-room photo and generate a staging "
+                "concept without an account or a payment.",
+            ),
+        ],
+        "cta": {
+            "title": "Ready to Try Virtual Staging AI?",
+            "primary": {"label": "Start Staging Your Room", "url": "#tool-panel"},
+            "secondary": {"label": "Contact Expert", "url": "/contact"},
+        },
+        "studio_link": None,
+    },
+    "/features/room-perspective-changer": {
+        "hero_title": "Change Your Room <span class=\"cap-red\">Perspective</span> in Seconds",
+        "page_title": "Room Perspective Changer",
+        "hero_lead": (
+            "Upload a photo of a room or a house, pick a rotation direction "
+            "and an angle, and compare the original view with the new view "
+            "side by side."
+        ),
+        "hero_primary_button": "Change Perspective",
+        "hero_primary_red": True,
+        "hero_second_button": ("How It Works", "#how-it-works"),
+        # Hero figure (SPEC-2026-12-26 section 4): the house exterior
+        # front view. The spec names house-model-a-front.png, which does
+        # NOT exist in static/img/3d/ — the front view on disk is
+        # house-model-a-front-white.png (also the slider's Before image).
+        # hero_section_image is left unset on purpose — the template's
+        # slider-page rule shows hero_image in the figure.
+        "hero_image": "img/3d/house-model-a-front-white.png",
+        "hero_alt": "Modern two-storey house, front view",
+        "badges": ["Compare two views"],
+        "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
+        "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/room-perspective-changer"),
+        "tabs": None,
+        "upload": {
+            "label": "Upload Your Room Image",
+            "accept": "image/jpeg,image/png,image/webp",
+            # Upload hint (Dec 2026, 18:40 IST screenshot 7): the
+            # competitor's is "Images and PDF • Max 50MB", not
+            # "JPG, PNG or WebP • Max 50MB".
+            "accept_hint": "Images and PDF • Max 50MB",
+            "hint": "JPG, PNG or WebP. A level photo with the whole subject in frame works best.",
+        },
+        "groups": [
+            {
+                "id": "rotate",
+                "label": "Horizontal Rotation",
+                "options": ["Rotate Right", "Rotate Left"],
+                "default": "Rotate Right",
             },
             {
-                "id": "layout",
-                "label": "Furniture layout",
+                "id": "angle",
+                "label": "Rotation Angle",
+                "options": ["15°", "30°", "45°", "60°", "90°"],
+                "default": "30°",
+            },
+            {
+                # Range slider for the same angle (SPEC-2026-12-26
+                # section 4): the pills and the slider CROSS-SYNC —
+                # selecting a pill moves the slider and updates the
+                # caption, and vice versa. Caption below the slider.
+                "id": "angle-slider",
+                "kind": "slider",
+                "label": "Fine-tune angle",
+                "min": 0,
+                "max": 90,
+                "step": 15,
+                "default": 30,
+                "display": "30°",
+                "format": "degrees",
+                "caption": "Rotate Right 30° from the original camera angle",
+            },
+            {
+                "kind": "notes",
+                "id": "additional-info",
+                "label": "Additional Information",
+                "reveal": "additional-info",
+                "placeholder": "Tell us anything else about the angle or view...",
+            },
+        ],
+        "selects": [
+            {
+                "id": "camera-height",
+                "label": "Camera Height",
                 "options": [
-                    "Sofa and chairs", "Smaller seating layout",
-                    "Dining set", "Bed and side tables",
+                    "Eye level — natural human view",
+                    "Bird's eye — a high, top-down view",
+                    "Worm's eye — a low, upward view",
                 ],
-                "default": "Sofa and chairs",
+            },
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+            {
+                "id": "count",
+                "label": "Number of Views",
+                "options": ["1", "2", "3", "4"],
+            },
+        ],
+        "toggles": [
+            {
+                "label": "Additional Information",
+                "default": False,
+                "reveal": "additional-info",
+            },
+        ],
+        "modal": None,
+        "example_images": None,
+        "prompt_template": (
+            "Show this photo from a new perspective: {rotate} by {angle} "
+            "from the original camera angle, at {camera-height}. Keep the "
+            "same house and setting."
+        ),
+        "photo_preset": None,
+        "trigger_buttons": [
+            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
+        ],
+        "slider": {
+            "before": "img/3d/house-model-a-front-white.png",
+            "after": "img/3d/house-model-a-34-white.png",
+            "before_alt": "Modern two-storey house, front view on a white background",
+            "after_alt": "The same house from a three-quarter angle on a white background",
+            "before_label": "Original View",
+            "after_label": "New View",
+            "wood_tint": False,
+        },
+        "media": None,
+        # Preview layout (Dec 2026, 18:40 IST screenshot 7): TWO
+        # side-by-side images (Original View / New View) with a circular
+        # swap chevron between them — NOT a drag slider. slider_style
+        # switches the template's preview rendering (and the thumbnail
+        # JS) to that layout.
+        "slider_style": "side-by-side",
+        # Thumbnails below the preview (Dec 2026, 18:40 IST screenshot
+        # 7): Front View (selected) / Left View / Right View / Rear View
+        # / 45° Left / 45° Right. Left/right mapped by viewing the
+        # images: the glass-gable front faces left in 34-white (camera
+        # on the house's right) and right in 34-other-side-white
+        # (camera on the left); front-34-white is the 45° view from
+        # the right, 34-white-2 the 45° view from the left. NO rear
+        # photo exists — the Rear View thumbnail is the shared
+        # "Photo coming soon" placeholder, never a faked rear image;
+        # the FAQ says so. Needs a rear-view photo from him to close.
+        "slider_thumbs": [
+            ("img/3d/house-model-a-front-white.png",
+             "Front View",
+             "Front view"),
+            ("img/3d/house-model-a-34-other-side-white.png",
+             "Left View",
+             "Left three-quarter view"),
+            ("img/3d/house-model-a-34-white.png",
+             "Right View",
+             "Right three-quarter view"),
+            ("img/tools/placeholder-photo-coming-soon.webp",
+             "Rear View",
+             "Rear view — photo coming soon"),
+            ("img/3d/house-model-a-34-white-2.png",
+             "45° Left",
+             "45 degree view from the left"),
+            ("img/3d/house-model-a-front-34-white.png",
+             "45° Right",
+             "45 degree view from the right"),
+        ],
+        "capabilities": {
+            "title": "See Room Perspective Changer in Action",
+            "eyebrow": "ROOM PERSPECTIVE CHANGER",
+            "headline": "See Room Perspective Changer in <span class=\"cap-red\">Action</span>",
+            # Single images, not true before/after pairs — each row shows
+            # one view of one room or house.
+            "items": [
+                (
+                    "Smart Perspective Analysis",
+                    "The tool reads the depth and layout of your photo, so "
+                    "the new view keeps the same room — the same sofa, TV "
+                    "wall and plants — seen from an angle the first photo "
+                    "never showed.",
+                ),
+                (
+                    "Multiple Room Views",
+                    "One room, several viewpoints: compare the front view "
+                    "with three-quarter angles and dusk views, and pick the "
+                    "one that shows the space best.",
+                ),
+                (
+                    "Instant Perspective Change",
+                    "Pick a direction and an angle and the new view appears "
+                    "beside the original — the same furniture, a different "
+                    "view of how it sits in the room.",
+                ),
+            ],
+            "bullets": [
+                [
+                    "Reads depth and layout from your photo",
+                    "Keeps the same room and furniture in the new view",
+                    "Shows angles the first photo never showed",
+                ],
+                [
+                    "Front, three-quarter and dusk views of the same house",
+                    "Rotate left or right by 15° to 90°",
+                    "Compare views side by side before choosing",
+                ],
+                [
+                    "New view in seconds, no rendering wait",
+                    "Same furniture, different viewpoint",
+                    "Eye level, bird's eye or worm's eye camera height",
+                ],
+            ],
+            "row_layout": "media",
+            "images": [
+                ("img/3d/living-room-grey-sofa-monstera.png",
+                 "Living room with a grey sofa, TV on a wood stand and monstera plants",
+                 ""),
+                ("img/3d/living-room-two-beige-sofas.png",
+                 "Warm beige living room with two grey sofas",
+                 ""),
+                ("img/3d/living-room-dark-grey-sectional.png",
+                 "Living room with a dark grey sectional and a glass coffee table",
+                 ""),
+            ],
+        },
+        "why": {
+            "title": "Key Features of Room Perspective Changer",
+            "items": [
+                (
+                    "Multiple View Options",
+                    "The same house is shown from the front, from both "
+                    "three-quarter angles, and at dusk.",
+                ),
+                (
+                    "Precise Angle Control",
+                    "Turn the view a little or a lot — 15°, 30°, 45°, 60° "
+                    "or 90° — and see the difference each step makes.",
+                ),
+                (
+                    "Instant Results",
+                    "The new view appears beside the original in seconds — "
+                    "no render queue, no waiting.",
+                ),
+                (
+                    "Flexible Camera Heights",
+                    "Eye level for a natural human view, bird's eye for a "
+                    "high top-down view, or worm's eye for a low upward "
+                    "view.",
+                ),
+                (
+                    "AI-Powered Accuracy",
+                    "The new view keeps the same house and setting — the "
+                    "same walls, windows and furniture, from a new angle.",
+                ),
+                (
+                    "No Software Required",
+                    "Upload a photo and compare views in the browser — no "
+                    "3D software and no account needed.",
+                ),
+            ],
+        },
+        "steps": {
+            "title": "How It Works",
+            "items": [
+                (
+                    "Upload Your Room Image",
+                    "Upload a level photo of the room or house, with the "
+                    "whole subject in frame and the light even.",
+                ),
+                (
+                    "Select Your View Angle",
+                    "Pick Rotate Right or Rotate Left, set the angle from "
+                    "15° to 90°, and choose the camera height — eye level, "
+                    "bird's eye or worm's eye.",
+                ),
+                (
+                    "Generate New Perspective",
+                    "Press Generate to open the studio with the new view "
+                    "beside the original.",
+                ),
+            ],
+        },
+        "explore": {
+            # Dec 2026 crawl: the same 4 Explore cards on all six
+            # 3D & Visualization pages — copied verbatim from
+            # image-to-video (core/workbench_tour.py).
+            "title": "Explore AI Tools for Every Room in Your Home",
+            "cards": [
+                (
+                    "AI Room Design",
+                    "Furnish an empty room photo and see how it could look.",
+                    "img/3d/living-room-beige-sofa-tv.png",
+                    "/features/interior-design",
+                ),
+                (
+                    "Floor Plan Generator",
+                    "Generate a measured floor plan from your plot size, rooms and floors.",
+                    "img/collections/20x30-house-design.webp",
+                    "/features/floor-plan-generator",
+                ),
+                (
+                    "Home Design AI",
+                    "Design a whole house with AI — plans, 3D models and room concepts in one place.",
+                    "img/3d/living-room-high-angle-curved-sofas.png",
+                    "/features/ai-house-design",
+                ),
+                (
+                    "Floor Planner",
+                    "Draw and arrange rooms in 3D, then walk through the plan.",
+                    "img/collections/2-bhk-house-design.webp",
+                    "/features/room-planner",
+                ),
+            ],
+        },
+        "faq": [
+            (
+                "What Is a Room Perspective Changer?",
+                "A tool that shows the same house or room from a different "
+                "camera angle — rotated left or right by 15° to 90°, at the "
+                "camera height you choose — so you can compare the original "
+                "view with the new view.",
+            ),
+            (
+                "How Does the Room Perspective Changer Work?",
+                "Upload a photo, pick Rotate Right or Rotate Left, set the "
+                "angle and the camera height, then press Generate. The new "
+                "view appears beside the original — front, left, right and "
+                "45° views of the example house. The Rear View thumbnail "
+                "shows a 'Photo coming soon' placeholder: no rear photo of "
+                "the example house exists yet, so no rear view is faked.",
+            ),
+            (
+                "Can I Change the Camera Height?",
+                "Yes. Choose eye level for a natural human view, bird's eye "
+                "for a high top-down view, or worm's eye for a low upward "
+                "view.",
+            ),
+            (
+                "What Image Formats Are Supported?",
+                "JPG, PNG and WebP photos, up to 50MB. A level photo with "
+                "the whole house or room in frame, taken in daylight, "
+                "works best.",
+            ),
+            (
+                "Is the Room Perspective Changer Free to Use?",
+                "Yes. Compare the views on this page without an account "
+                "or a payment.",
+            ),
+        ],
+        "cta": {
+            "title": "Get Started with Room Perspective Changer Free",
+            "primary": {"label": "Start Free", "url": "#tool-panel"},
+            "secondary": {"label": "Contact Expert", "url": "/contact"},
+        },
+        "studio_link": "/ai-studio",
+    },
+    "/features/3d-video-walkthrough": {
+        "hero_title": "Real Estate 3D <span class=\"cap-red\">Walkthroughs</span> with AI",
+        "page_title": "Real Estate 3D Walkthrough",
+        "hero_lead": (
+            "Upload property photos or describe the space in words, then "
+            "walk through it room by room, the way a buyer would. Free, "
+            "no login, no signup."
+        ),
+        "hero_primary_button": "Create Your 3D Space",
+        "hero_primary_red": True,
+        "hero_second_button": ("How it Works", "#how-it-works"),
+        "preview_headline": "Walk Through Your 3D Property Design",
+        "preview_lead": (
+            "Turn property images and text descriptions into interactive "
+            "3D spaces for real estate visualization."
+        ),
+        "result_pill": "AI-Generated Result",
+        "hero_image": "img/3d/poster-showroom-3d.webp",
+        "hero_alt": "3D walkthrough preview of a modern living room at dusk",
+        "hero_section_image": "img/3d/poster-showroom-3d.webp",
+        "hero_section_alt": "3D walkthrough preview of a modern living room at dusk",
+        "hero_video": "video/3d/showroom-3d.mp4",
+        "hero_video_poster": "img/3d/poster-showroom-3d.webp",
+        "hero_video_alt": "3D walkthrough preview of a modern living room at dusk",
+        # Second copy of the 0:08 video beside the H1 (SPEC-2026-12-26
+        # section 6): hero_video is already the preview-column video,
+        # so the H1-beside loop uses the existing hero_section_video
+        # mechanism, as on image-to-video.
+        "hero_section_video": "video/3d/showroom-3d.mp4",
+        "hero_section_video_poster": "img/3d/poster-showroom-3d.webp",
+        "hero_section_video_alt": "3D walkthrough preview video",
+        "badges": ["Create a Real Estate 3D Walkthrough from Images",
+                   "Generate Interactive 3D Spaces from Multiple Images",
+                   "Create a 3D Property Concept from Text"],
+        "red_selected": True,  # Dec 2026, visual check G-A: selected states red, not green.
+        "tool_switcher": _with_current(TOOL_SWITCHER_3D, "/features/3d-video-walkthrough"),
+        # Input Method (Dec 2026, 18:40 IST screenshot 9): the tabs carry
+        # the label "Input Method" and render as icon+label cards, not
+        # plain text tabs — tabs_label + tabs_style="cards" (template).
+        "tabs_label": "Input Method",
+        "tabs_style": "cards",
+        "tabs": [
+            ("image", "Image"),
+            ("text", "Text"),
+            ("multiple", "Multiple"),
+        ],
+        # NOTE (26 Dec 2026, crawl): no top-level upload strip — the
+        # Image and Multiple tabs carry their own upload groups.
+        "groups": [
+            {
+                "id": "image",
+                "kind": "upload",
+                "label": "Upload image",
+                "tab": "image",
+            },
+            {
+                "id": "prompt-image",
+                "kind": "notes",
+                "label": "Prompt (Optional)",
+                "placeholder": "Add details to guide the 3D generation...",
+                "tab": "image",
+            },
+            {
+                "id": "prompt-text",
+                "kind": "notes",
+                "label": "Prompt (Required)",
+                "required": True,
+                "placeholder": "Add details to guide the 3D generation...",
+                "tab": "text",
+            },
+            {
+                "id": "images",
+                "kind": "upload",
+                "label": "Upload Images",
+                "multiple": True,
+                "accept_hint": "Up to 4 images • Max 50MB each",
+                "tab": "multiple",
+            },
+            {
+                "id": "rebuild",
+                "kind": "switch",
+                "label": "Rebuild Mode",
+                "default": False,
+                "tab": "multiple",
+            },
+            {
+                "id": "prompt-multiple",
+                "kind": "notes",
+                "label": "Prompt (Optional)",
+                "placeholder": "Add details to guide the 3D generation...",
+                "tab": "multiple",
+            },
+            {
+                "id": "ai-model",
+                "kind": "cards",
+                "label": "AI Model",
+                "options": [
+                    {"value": "mini", "label": "Mini",
+                     "sub": "Fast generation, good quality",
+                     "meta": "~60 seconds"},
+                    {"value": "plus", "label": "Plus",
+                     "sub": "Higher quality, more details",
+                     "meta": "~300 seconds", "tag": "Recommended"},
+                ],
+                "default": "plus",
+                "shared": True,
             },
         ],
         "selects": [],
         "modal": None,
         "example_images": None,
         "prompt_template": (
-            "Furnish this vacant {room} for a listing in {style} style with "
-            "a {layout}, retaining its existing finishes and dimensions."
-        ),
-        "photo_preset": ("visualization", "Virtual staging"),
-        "slider": None,
-        "media": None,
-        "capabilities": {
-            "title": "What virtual staging does",
-            "eyebrow": "VIRTUAL STAGING",
-            "headline": "Show buyers what a vacant <span class=\"cap-red\">room</span> could look like",
-            "items": [
-                (
-                    "Furnish a vacant room",
-                    "Add a sofa, chairs, a table and a rug to an empty room "
-                    "photo, sized for the space that is actually there.",
-                ),
-                (
-                    "Compare two layouts",
-                    "A full seating arrangement and a smaller layout look "
-                    "very different in the same room. Try both.",
-                ),
-                (
-                    "Keep the record straight",
-                    "The original photo stays untouched alongside the staged "
-                    "concept, so buyers see both.",
-                ),
-            ],
-            "row_layout": "media",
-            # Temporary placeholder (26 Dec 2026): no own images yet —
-            # one shared "Photo coming soon" placeholder per row so each
-            # renders image+text. Swap the file reference for the real
-            # photo when it arrives; nothing else changes.
-            "images": [
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-            ],
-        },
-        "why": {
-            "title": "Why stage a room virtually",
-            "items": [
-                (
-                    "Buyers need scale",
-                    "An empty room gives no sense of size. Furniture shows "
-                    "what fits and where people would sit.",
-                ),
-                (
-                    "Cheaper than moving furniture",
-                    "A staged photo costs nothing to try, and the room stays "
-                    "empty for viewings.",
-                ),
-                (
-                    "Two layouts, one photo",
-                    "Compare a sofa-and-chair arrangement with a smaller "
-                    "seating layout before choosing one for the listing.",
-                ),
-                (
-                    "Disclose it honestly",
-                    "Label the staged image as virtual staging and keep the "
-                    "unaltered photo with it.",
-                ),
-                (
-                    "Free, no login",
-                    "Upload an empty-room photo and stage it without an "
-                    "account.",
-                ),
-                (
-                    "Dimensions still matter",
-                    "Confirm furniture dimensions in person — a staged photo "
-                    "shows the idea, not the measurements.",
-                ),
-            ],
-        },
-        "steps": {
-            "title": "How to stage a room virtually",
-            "items": [
-                (
-                    "Photograph the empty room",
-                    "Take a level photo from a corner in daylight, and "
-                    "measure the usable width of the room.",
-                ),
-                (
-                    "Pick a style and layout",
-                    "Choose the staging style and the furniture arrangement "
-                    "you want to show.",
-                ),
-                (
-                    "Generate and disclose",
-                    "Generate the concept, keep the original photo, and label "
-                    "the staged image as virtual staging when you share it.",
-                ),
-            ],
-        },
-        "explore": {
-            "title": "Explore more tools for the room",
-            "cards": [
-                (
-                    "AI Interior Design",
-                    "Redesign the room first, then stage the result.",
-                    "img/tools/interior-living-room-plant-filled.jpg",
-                    "/features/interior-design",
-                ),
-                (
-                    "Declutter & Empty Room",
-                    "Remove furniture and clutter to see the empty room.",
-                    "img/tools/interior-bathroom-black-white.jpg",
-                    "/features/declutter-empty-room",
-                ),
-                (
-                    "3D Room Planner",
-                    "Arrange the staged furniture in a model and check the routes.",
-                    "img/build-stage-5.webp",
-                    "/features/room-planner",
-                ),
-            ],
-        },
-        "faq": [
-            (
-                "Is virtual staging free?",
-                "Yes. Upload an empty-room photo and generate a staging "
-                "concept without an account or a payment.",
-            ),
-            (
-                "What photo works best?",
-                "A level photo from a corner in daylight, with the whole "
-                "room in frame and the usable width measured.",
-            ),
-            (
-                "Must I say the photo is staged?",
-                "Yes. Disclose virtual staging on listings and keep the "
-                "unaltered photo alongside it.",
-            ),
-            (
-                "Can I compare two furniture layouts?",
-                "Yes — generate one layout, then a second with a different "
-                "arrangement, and compare both against the original photo.",
-            ),
-            (
-                "Are the furniture sizes real?",
-                "No. The staged image is a concept. Confirm furniture "
-                "dimensions in person before buying.",
-            ),
-            (
-                "Is there a staging video on this page?",
-                # Dec 2026 preview-fit fix — the old answer claimed a
-                # furnishing-transition video and a slider above; neither
-                # exists on this page (slider is None, the old video file
-                # is broken and unreferenced). The comparison here is
-                # between two still photos.
-                "No. There is no video on this page — the comparison is "
-                "between two still photos: your empty room and the staged "
-                "concept. Upload a photo, pick a style and layout, and "
-                "press Generate to see the furnished concept beside the "
-                "original.",
-            ),
-        ],
-        "cta": {
-            "title": "Ready to stage your vacant room?",
-            "body": "Upload a photo of the empty room and try a staging idea — free, no login.",
-            "button": "Try Virtual Staging now",
-        },
-        "studio_link": None,
-    },
-    "/features/3d-video-walkthrough": {
-        "hero_title": "Watch a house being built, then plan your walkthrough",
-        "hero_lead": (
-            "This page holds the Courtyard House construction film — six "
-            "stages, from the first work on site to the finished house — and "
-            "a way to plan a camera route for a design presentation. Free, "
-            "no login, no signup."
-        ),
-        "hero_image": "img/real-photos/modern-glass-two-storey-house-cutaway.jpg",
-        "hero_alt": "Cutaway view of a modern two-storey glass house",
-        "hero_section_image": "img/real-photos/two-storey-dollhouse-house-bedrooms-living.jpg",
-        "hero_section_alt": "Two-storey dollhouse view of a house",
-        "badges": ["Free to try", "No signup", "Six-stage film"],
-        "panel_title": "Plan your walkthrough route",
-        "tabs": None,
-        "upload": None,
-        "groups": [
-            {
-                "id": "route-stop",
-                "label": "Route stop",
-                "options": ["Entrance view", "Connecting view", "Destination"],
-                "default": "Entrance view",
-            },
-            {
-                "id": "eye-height",
-                "label": "Camera height",
-                "options": ["Eye level", "Slightly above", "Top view"],
-                "default": "Eye level",
-            },
-        ],
-        "selects": [
-            {
-                "id": "rooms",
-                "label": "Rooms on the route",
-                "options": ["One room", "Two rooms", "Whole house"],
-            },
-        ],
-        "modal": None,
-        "example_images": None,
-        "prompt_template": (
-            "Plan a walkthrough route with an {route-stop} at {eye-height}, "
-            "labelling the room shown at each stop."
+            "Walk through this property using the {ai-model} "
+            "model: {prompt}. Show each room from eye level and keep "
+            "the layout as described."
         ),
         "photo_preset": None,
         "slider": None,
         "media": None,
-        "capabilities": {
-            "title": "What the walkthrough page gives you",
-            "eyebrow": "3D VIDEO WALKTHROUGH",
-            "headline": "Watch a house being built, then plan your <span class=\"cap-red\">walkthrough</span>",
+        "mode_cards": {
             "items": [
-                (
-                    "A six-stage construction film",
-                    "Watch the Courtyard House go from the first stage on site to the finished house, in the construction film.",
-                ),
-                (
-                    "A camera route to plan",
-                    "Choose an entrance view, a connecting view and a "
-                    "destination, and label the room at each stop.",
-                ),
-                (
-                    "One eye height, all the way",
-                    "Keep the same eye height at every stop so the "
-                    "presentation feels like one walk, not separate photos.",
-                ),
+                {
+                    "icon": "▣",
+                    "title": "Create a Real Estate 3D Walkthrough from Images",
+                    "body": "Upload property photos and walk through the space they show.",
+                },
+                {
+                    "icon": "▦",
+                    "title": "Generate Interactive 3D Spaces from Multiple Images",
+                    "body": "Upload up to four images of the same property to cover more of it.",
+                },
+                {
+                    "icon": "✎",
+                    "title": "Create a 3D Property Concept from Text",
+                    "body": "Describe the property in words and walk through the concept.",
+                },
             ],
-            "row_layout": "media",
-            # Temporary placeholder (26 Dec 2026): no own images yet —
-            # one shared "Photo coming soon" placeholder per row so each
-            # renders image+text. Swap the file reference for the real
-            # photo when it arrives; nothing else changes.
-            "images": [
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
-                ("img/tools/placeholder-photo-coming-soon.webp",
-                 "Photo coming soon — temporary placeholder",
-                 ""),
+        },
+        # "3D Walkthroughs for Real Estate Developers and Designers"
+        # (SPEC-2026-12-26 section 6): a photo_cards grid with "Best
+        # for:" tags, replacing the old capabilities rows.
+        "photo_cards": {
+            "title": "3D Walkthroughs for Real Estate Developers and Designers",
+            "items": [
+                {"image": "img/3d/living-room-white-sectional.png",
+                 "title": "Visualize Properties Before Construction",
+                 "body": "Walk through a property that is not built yet — see the rooms, the light and the layout before construction starts.",
+                 "tag": "Best for: real estate developers, property development teams, project planners."},
+                {"image": "img/3d/apartment-block-exterior.png",
+                 "title": "Present Interior Design Concepts to Clients",
+                 "body": "Show clients the design as a walkthrough they can look around, instead of a flat render they have to imagine.",
+                 "tag": "Best for: interior designers, design studios, client-facing teams."},
+                {"image": "img/3d/meeting-room-3d-floor-plan.png",
+                 "title": "Create More Engaging Property Presentations",
+                 "body": "A walkthrough holds a buyer's attention longer than a photo set — they move through the rooms instead of scrolling past them.",
+                 "tag": "Best for: real estate marketing teams, property sales teams, project consultants."},
             ],
         },
         "why": {
-            "title": "Why plan the route before presenting",
+            "title": "3D Walkthroughs for Real Estate Marketing and Development",
             "items": [
                 (
-                    "A walkthrough needs an order",
-                    "Entrance, connection, destination — without that order "
-                    "the viewer does not know where they are.",
+                    "Explore Different Real Estate Design Directions",
+                    "Try another layout, another finish, another light — "
+                    "and compare the directions before choosing one.",
                 ),
                 (
-                    "Label every stop",
-                    "Name the room at each stop so the presentation can be "
-                    "followed without a narrator.",
+                    "Generate Interactive 3D Spaces from Multiple Images",
+                    "Upload up to four images of the same property to cover "
+                    "more of it — every angle you add fills in more of the "
+                    "space.",
                 ),
                 (
-                    "The film shows the process",
-                    "Six stages of real construction work explain what a "
-                    "still render cannot: the order things happen in.",
+                    "Visualize Property Design Concepts",
+                    "See the concept as a space you can walk through, not "
+                    "a flat render you have to imagine.",
                 ),
                 (
-                    "Same height, same walk",
-                    "A steady eye height keeps the route believable from the "
-                    "first frame to the last.",
+                    "Present Real Estate Projects with Interactive 3D",
+                    "Show buyers and clients the project as a walkthrough "
+                    "they can look around, instead of a photo set.",
                 ),
                 (
-                    "Free, no login",
-                    "Watch the film and plan a route without an account.",
+                    "Use 3D Spaces for Property Presentations",
+                    "A walkthrough holds a buyer's attention longer than "
+                    "photos — they move through the rooms instead of "
+                    "scrolling past them.",
                 ),
                 (
-                    "Honest about the limits",
-                    "The site has a construction film and interactive "
-                    "models. Custom video generation and timed video exports "
-                    "are unavailable.",
+                    "High-Quality Output",
+                    "A clear, detailed walkthrough that shows the rooms, "
+                    "the light and the layout as they really sit together.",
                 ),
             ],
         },
         "steps": {
-            "title": "How to plan a walkthrough",
+            "title": "How to Create 3D Walkthroughs",
             "items": [
                 (
-                    "Watch the six stages",
-                    "Watch the Courtyard House film through once, noting "
-                    "how each stage follows the last.",
+                    "Upload Property Images or Enter a Text Prompt",
+                    "Start from a property photo, a written description, or "
+                    "several photos of the same space.",
                 ),
                 (
-                    "Pick your three stops",
-                    "Choose an entrance view, a connecting view and a "
-                    "destination, and label the room at each stop.",
+                    "Choose Your Generation Settings",
+                    "Choose Mini for a fast result in about 60 seconds, or "
+                    "Plus — recommended — for higher quality in about 300 "
+                    "seconds.",
                 ),
                 (
-                    "Keep one eye height",
-                    "Use the same eye height at every stop when preparing "
-                    "your presentation.",
+                    "Generate and Explore Your 3D Space",
+                    "Play the preview and walk through the 3D space — then "
+                    "share it with buyers or try another photo.",
                 ),
             ],
         },
         "explore": {
-            "title": "Explore more 3D tools",
+            "title": "Explore AI Tools for Every Room in Your Home",
             "cards": [
                 (
-                    "3D Model Generator",
-                    "Turn a brief, a plan or a sketch into a 3D house model.",
-                    "img/build-stage-6.webp",
-                    "/features/3d-model-generator",
+                    "AI Room Design",
+                    "Furnish an empty room photo and see how it could look.",
+                    "img/3d/living-room-beige-sofa-tv.png",
+                    "/features/interior-design",
                 ),
                 (
-                    "2D Floor Plan to 3D",
-                    "Trace measured walls and inspect the same layout in 3D.",
+                    "Floor Plan Generator",
+                    "Generate a measured floor plan from your plot size, rooms and floors.",
                     "img/collections/20x30-house-design.webp",
-                    "/features/floor-plan-to-3d",
+                    "/features/floor-plan-generator",
                 ),
                 (
-                    "3D Room Planner",
-                    "Arrange furniture inside a model and check the routes.",
-                    "img/feature-3d.webp",
+                    "Home Design AI",
+                    "Design a whole house with AI — plans, 3D models and room concepts in one place.",
+                    "img/3d/living-room-high-angle-curved-sofas.png",
+                    "/features/ai-house-design",
+                ),
+                (
+                    "Floor Planner",
+                    "Draw and arrange rooms in 3D, then walk through the plan.",
+                    "img/collections/2-bhk-house-design.webp",
                     "/features/room-planner",
                 ),
             ],
         },
         "faq": [
             (
-                "Is the construction film free to watch?",
-                "Yes. The six-stage Courtyard House film plays on this page "
-                "without an account or a payment.",
+                "What Is a Real Estate 3D Walkthrough?",
+                "A walkthrough preview that shows a property as a 3D world "
+                "you can explore, room by room, instead of flat photos.",
             ),
             (
-                "What does the film show?",
-                "The Courtyard House being built in six stages, from the "
-                "first work on site to the finished house.",
+                "What's the difference between Mini and Plus models?",
+                "Mini is the fast option with good quality and takes about "
+                "60 seconds. Plus is recommended and gives higher quality; "
+                "it takes about 300 seconds.",
             ),
             (
-                "Can I generate my own walkthrough video here?",
-                "No. The site has the construction film and interactive "
-                "models. Custom video generation and timed video exports "
-                "are unavailable.",
+                "How Can I Create a 3D Walkthrough for a Real Estate Project?",
+                "Upload a property photo, write a description, or upload up "
+                "to four photos of the same space. Choose Mini or Plus, "
+                "then press Generate and play the walkthrough.",
             ),
             (
-                "How do I plan a camera route?",
-                "Pick an entrance view, a connecting view and a destination, "
-                "label the room at each stop, and keep the same eye height "
-                "throughout.",
+                "Can I Create a 3D Space from Multiple Images?",
+                "Yes. On the Multiple tab, upload up to four images of the "
+                "same property — every angle you add covers more of the "
+                "space.",
             ),
             (
-                "What is a connecting view for?",
-                "It links the entrance to the destination — a hallway, a "
-                "stair or a room passed through — so the walk feels "
-                "continuous.",
+                "Is an Interactive 3D Walkthrough the Same as a 360° Photo?",
+                "No. A 360° photo shows one viewpoint you can look around "
+                "from; an interactive 3D walkthrough is a space you move "
+                "through, room by room.",
             ),
             (
-                "Can I use this for a client presentation?",
-                "Yes. A labelled route with a steady eye height is a clear "
-                "way to present a design, even without a generated video.",
+                "How Can Property Developers Use 3D Visualization?",
+                "Show off-plan homes to buyers before construction starts, "
+                "present design concepts to clients, and make listings "
+                "stand out with a walkthrough instead of a photo set.",
             ),
         ],
         "cta": {
-            "title": "Ready to plan your walkthrough?",
-            "body": "Watch the six-stage film and plan your route — free, no login.",
-            "button": "Plan a walkthrough now",
+            "title": "Ready to Create Your First Interactive 3D Space?",
+            "primary": {"label": "Create Your 3D Space", "url": "#tool-panel"},
+            "secondary": {"label": "Contact Expert", "url": "/contact"},
         },
-        "studio_link": None,
+        "trigger_buttons": [
+            {"label": "Generate ✦", "target": ".wb-studio-link a", "primary": True},
+        ],
+        "studio_link": "/ai-studio",
     },
 }
 
 PAGE_ADDITIONS = {
     "/features/3d-model-generator": {
-        "title": "AI 3D Model Generator",
+        "title": "3D Model Generator",
         "summary": (
-            "Turn a brief, a floor plan or a sketch into a 3D house massing "
-            "model you can rotate in the browser and download as a GLB file."
+            "Turn text, images, or sketches into detailed 3D models with "
+            "realistic textures, ready to view and download as a GLB file."
         ),
         "sections": (
             (
                 "How it works",
-                "Write a house brief, upload a floor plan or trace a sketch. "
-                "Rotate the model, check the stacked floors, and export the GLB.",
+                "Describe a model in words, upload a photo, or sketch it. "
+                "Pick the Hunyuan3D engine and settings, then generate and "
+                "download the GLB.",
             ),
             (
                 "What to verify",
-                "The model is an early massing reference. Confirm structure, "
-                "services and dimensions with a professional.",
+                "The model is a design reference. Confirm dimensions and "
+                "details with a professional.",
             ),
         ),
         "action": ("Open the 3D model generator", "/ai-3d-model-generator"),
         "image": "builder-preview.webp",
         "alt": "3D house builder showing a furnished layout",
         "related": ("/features/floor-plan-to-3d", "/features/room-planner", "/features/virtual-staging"),
+        "kind": "feature",
+    },
+    "/features/3d-showroom": {
+        "title": "3D Showroom",
+        "summary": (
+            "Step into a 3D world built from a room photo, a description, "
+            "or up to four images of the same space."
+        ),
+        "sections": (
+            (
+                "How it works",
+                "Upload a room photo, write a description, or upload several "
+                "photos. Choose Mini for speed or Plus for higher quality, "
+                "then play the walkthrough preview.",
+            ),
+            (
+                "What to verify",
+                "The page shows a walkthrough preview of a room design. It "
+                "does not build a 3D model of your photo on the server.",
+            ),
+        ),
+        "action": ("Open the 3D showroom", "/features/3d-showroom"),
+        "image": "3d/poster-showroom-3d.webp",
+        "alt": "Modern living room at dusk, shown as a 3D walkthrough preview",
+        "related": ("/features/3d-model-generator", "/features/virtual-staging", "/features/floor-plan-to-3d"),
         "kind": "feature",
     },
     "/features/floor-plan-to-3d": {
@@ -1182,7 +2165,7 @@ PAGE_ADDITIONS = {
         "kind": "feature",
     },
     "/features/virtual-staging": {
-        "title": "AI Virtual Staging",
+        "title": "Virtual Staging AI",
         "summary": (
             "Explore furniture layouts for a vacant or dated room while "
             "keeping a clear record of its current condition."
@@ -1206,29 +2189,54 @@ PAGE_ADDITIONS = {
         "related": ("/features/interior-design", "/features/declutter-empty-room", "/features/room-planner"),
         "kind": "feature",
     },
-    "/features/3d-video-walkthrough": {
-        "title": "3D Walkthrough Planning",
+    "/features/room-perspective-changer": {
+        "title": "Room Perspective Changer",
         "summary": (
-            "Watch an original six-stage construction film and plan a camera "
-            "route for a design presentation."
+            "Compare a room or house photo from a new camera angle — rotate "
+            "left or right and check the view side by side."
         ),
         "sections": (
             (
                 "How it works",
-                "Choose an entrance view, a connecting view and a destination. "
-                "Label the room shown at each stop and use the same eye height "
-                "when preparing your presentation.",
+                "Upload a photo, pick a rotation direction and an angle, "
+                "then compare the original view with the new view.",
             ),
             (
                 "What to verify",
-                "The site has a construction film and interactive models. "
-                "Custom video generation and timed video exports are unavailable.",
+                "The page shows the original view beside a new view of the "
+                "example house. It does not rebuild your photo from a new "
+                "angle on the server.",
             ),
         ),
-        "action": ("Watch the construction film", "/features/3d-video-walkthrough"),
-        "image": "builder-preview.webp",
-        "alt": "3D house builder showing a furnished layout",
-        "related": ("/features/3d-model-generator", "/features/floor-plan-to-3d", "/features/room-planner"),
+        "action": ("Open the perspective changer", "/features/room-perspective-changer"),
+        "image": "3d/house-model-a-front-dusk.png",
+        "alt": "Modern two-storey house, front view at dusk",
+        "related": ("/features/3d-model-generator", "/features/3d-showroom", "/features/virtual-staging"),
+        "kind": "feature",
+    },
+    "/features/3d-video-walkthrough": {
+        "title": "Real Estate 3D Walkthrough",
+        "summary": (
+            "Walk buyers through a property in 3D — from photos or a "
+            "description, room by room, before construction starts."
+        ),
+        "sections": (
+            (
+                "How it works",
+                "Upload property photos, write a description, or upload "
+                "several photos. Choose Mini for speed or Plus for higher "
+                "quality, then play the walkthrough preview.",
+            ),
+            (
+                "What to verify",
+                "The page shows a walkthrough preview of a property design. "
+                "It does not build a 3D model of your photos on the server.",
+            ),
+        ),
+        "action": ("Open the 3D walkthrough", "/features/3d-video-walkthrough"),
+        "image": "3d/poster-showroom-3d.webp",
+        "alt": "Modern living room at dusk, shown as a 3D walkthrough preview",
+        "related": ("/features/3d-showroom", "/features/3d-model-generator", "/features/floor-plan-to-3d"),
         "kind": "feature",
     },
 }
@@ -1247,7 +2255,7 @@ COMPARISON_ADD = {}
 
 # No legacy-label corrections needed: "3D model generator" already resolves
 # through STUDIO_DESTINATIONS to the live /ai-3d-model-generator,
-# "Home construction film" to the live /features/3d-video-walkthrough,
+# "Home construction film" to the homepage film section /#buildModel
 # "Floor plan to 3D" and "Plan visualizer" to the live
 # /features/floor-plan-to-3d, and "Video planning guide" to the live
 # /resources/guides/video-planning.

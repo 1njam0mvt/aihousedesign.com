@@ -119,7 +119,8 @@
     });
   });
 
-  // ---------- tile hover preview (Dec 2026, round 2; modal tiles Dec 2026) ----------
+  // ---------- tile hover preview (Dec 2026, round 2; modal tiles Dec 2026;
+  // video tiles Dec 2026, 3D & Visualizations) ----------
   // Hovering an option/example tile pops up a large preview — the tile's
   // own still image, large, plus its full name — like the transition
   // tiles in the competitor video. Applies to the Furniture Visualizer
@@ -128,16 +129,77 @@
   // lighting, kitchen elements, ...), and the inline panel tile grids
   // (Living Room Style, landscape / backyard styles, paint colours —
   // the "tiles" option groups, rendered as .opt-grid.opt-tiles).
-  // Still image only; no animation is faked; only our own images are shown.
-  // Modal tiles live inside a <dialog> (top layer): a body-level popup
-  // would render BELOW the dialog, so the shared div is appended inside
-  // the tile's own dialog when there is one — it then paints in the top
-  // layer, above the dialog content. Tiles without an image (Model /
-  // ratio / count tiles, label-only lighting tiles) show nothing.
-  // One shared div, positioned near the tile.
+  // Still image only, except tiles that carry data-video-src (the
+  // transition / drone video tiles): those play their own video in the
+  // popup, muted and looping — no animation is faked, only our own
+  // videos are shown. Modal tiles live inside a <dialog> (top layer):
+  // a body-level popup would render BELOW the dialog, so the shared div
+  // is appended inside the tile's own dialog when there is one — it then
+  // paints in the top layer, above the dialog content. Tiles without an
+  // image (Model / ratio / count tiles, label-only lighting tiles) show
+  // nothing. One shared div, positioned near the tile.
   (function () {
     var pop = null;
-    function hide() { if (pop) { pop.remove(); pop = null; } }
+    /* Hero frame swap (Dec 2026, crawl): hovering a transition / drone
+       tile swaps the main preview video ([data-hero-video]) to that
+       tile's video at its mid-action frame, and restores the looping
+       preview when the hover ends. The poster is set first so the frame
+       shows at once; the video itself is paused on that frame. */
+    var heroState = null;
+    function heroSwap(videoSrc, posterSrc) {
+      var hero = document.querySelector('[data-hero-video]');
+      if (!hero || !videoSrc) { return; }
+      if (!heroState) {
+        var srcEl = hero.querySelector('source');
+        heroState = {
+          src: hero.currentSrc || (srcEl && srcEl.src) || '',
+          poster: hero.getAttribute('poster') || '',
+          wasPlaying: !hero.paused,
+          time: hero.currentTime || 0
+        };
+      }
+      hero.pause();
+      if (posterSrc) { hero.setAttribute('poster', posterSrc); }
+      hero.src = videoSrc;
+      hero.load();
+      var onMeta = function () {
+        hero.removeEventListener('loadedmetadata', onMeta);
+        try { hero.currentTime = Math.min(hero.duration * 0.5, Math.max(0, hero.duration - 0.1)); } catch (e) {}
+        hero.pause();
+      };
+      hero.addEventListener('loadedmetadata', onMeta);
+    }
+    function heroRestore() {
+      var hero = document.querySelector('[data-hero-video]');
+      if (!hero || !heroState) { return; }
+      var state = heroState; heroState = null;
+      hero.pause();
+      hero.setAttribute('poster', state.poster);
+      hero.src = state.src;
+      hero.load();
+      var onMeta = function () {
+        hero.removeEventListener('loadedmetadata', onMeta);
+        try { hero.currentTime = state.time; } catch (e) {}
+        if (state.wasPlaying) { hero.play().catch(function () {}); }
+      };
+      hero.addEventListener('loadedmetadata', onMeta);
+    }
+    var popTile = null;
+    var popTop = 0;
+    var popLeft = 0;
+    function hide() { if (pop) { pop.remove(); pop = null; } popTile = null; heroRestore(); }
+    /* Scroll-away hide (Dec 2026): the panel / page scroll with smooth
+       behaviour and scroll anchoring can jitter a few px for a second
+       after a scrollIntoView, and the hero video swap nudges it again.
+       A bare scroll listener hid the popup on that jitter — the 7th
+       transition tile (Workers Timelapse, below the fold) flashed and
+       vanished. Only hide when the tile has really moved away from
+       under the pointer (> 8px); jitter is ignored. */
+    function hideOnScroll() {
+      if (!pop || !popTile) { hide(); return; }
+      var r = popTile.getBoundingClientRect();
+      if (Math.abs(r.top - popTop) > 8 || Math.abs(r.left - popLeft) > 8) { hide(); }
+    }
     function show(tile) {
       var img = tile.querySelector('img');
       if (!img || !img.getAttribute('src')) { return; }
@@ -147,11 +209,21 @@
       hide();
       pop = document.createElement('div');
       pop.className = 'tile-preview-pop';
-      var popImg = document.createElement('img');
-      popImg.src = img.src; popImg.alt = img.alt || name;
+      var videoSrc = tile.getAttribute('data-video-src');
+      if (videoSrc) {
+        heroSwap(videoSrc, tile.getAttribute('data-poster'));
+        var popVideo = document.createElement('video');
+        popVideo.src = videoSrc; popVideo.poster = tile.getAttribute('data-poster') || img.src;
+        popVideo.autoplay = true; popVideo.muted = true; popVideo.loop = true; popVideo.playsInline = true;
+        pop.appendChild(popVideo);
+      } else {
+        var popImg = document.createElement('img');
+        popImg.src = img.src; popImg.alt = img.alt || name;
+        pop.appendChild(popImg);
+      }
       var popName = document.createElement('span');
       popName.textContent = name;
-      pop.appendChild(popImg); pop.appendChild(popName);
+      pop.appendChild(popName);
       var host = tile.closest('dialog') || document.body;
       host.appendChild(pop);
       var rect = tile.getBoundingClientRect();
@@ -160,14 +232,20 @@
       left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
       var top = rect.top - h - 10;
       if (top < 8) { top = rect.bottom + 10; }
+      /* Dec 2026, visual check: a tile near the viewport bottom pushed
+         the popup below the fold — clamp it inside the viewport. */
+      if (top + h > window.innerHeight - 8) { top = Math.max(8, window.innerHeight - h - 8); }
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
+      popTile = tile;
+      popTop = rect.top;
+      popLeft = rect.left;
     }
-    document.querySelectorAll('.wb-furniture-thumbs figure, .room-transition-tile, .tool-modal .wb-pick-tile, .opt-grid.opt-tiles .wb-color-tile').forEach(function (tile) {
+    document.querySelectorAll('.wb-furniture-thumbs figure, .room-transition-tile, .room-motion-tile, .tool-modal .wb-pick-tile, .opt-grid.opt-tiles .wb-color-tile').forEach(function (tile) {
       tile.addEventListener('mouseenter', function () { show(tile); });
       tile.addEventListener('mouseleave', hide);
     });
-    window.addEventListener('scroll', hide, true);
+    window.addEventListener('scroll', hideOnScroll, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); } });
   })();
 

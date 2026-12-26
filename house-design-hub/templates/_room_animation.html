@@ -6,13 +6,13 @@
     <source src="{{ url_for('static', filename='video/interior-furnishing-example.webm') }}" type="video/webm">
   </video>
   <p>The empty room fades into a furnished concept as the frame moves closer. Both frames use the original AI House Design room illustrations.</p>
-  {% if not room_animation %}<p><a href="/features/image-to-video#room-animation">Make a room video from your photos</a></p>{% endif %}
+  {% if not room_animation %}<p><a href="/image-to-video">Make a room video from your photos</a></p>{% endif %}
 </section>
 
 {% if room_animation %}
 <section id="room-animation" aria-labelledby="room-animation-title" data-room-animation
-         data-before="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}"
-         data-after="{{ url_for('static', filename='img/features/interior-design-after-1200.webp') }}">
+         data-before="{{ url_for('static', filename='img/3d/living-room-fireplace-empty.png') }}"
+         data-after="{{ url_for('static', filename='img/3d/living-room-fireplace-furnished.png') }}">
   <h2 id="room-animation-title">Create a short room video</h2>
   <p><label class="file-pick">Starting photo <input type="file" accept="image/jpeg,image/png,image/webp" data-room-before></label> <span class="file-pick-name" data-file-name hidden></span></p>
   {% if kind == 'video' %}
@@ -34,9 +34,11 @@
      competitor's controls. The hidden <select> elements stay the source
      of truth (room-animation.js reads them); a pill/tile click sets the
      select's value and fires 'change', so the animation logic is
-     unchanged. Transition tiles use the section's own before photo
-     (our image) — never a competitor image, never a faked video.
-     Motion stays a dropdown; no credits are added. #}
+     unchanged. Transition tiles show a poster frame of their own video
+     (data-video-src) and hover-play it; motion tiles do the same for
+     the drone videos. Tile order matches the panel group order
+     (Gravity Drop first). Motion stays a dropdown too; no credits are
+     added. #}
   <div class="room-pill-group" data-room-pill-group="framing">
     <span class="room-control-label">Aspect Ratio</span>
     <div class="room-pills">
@@ -48,28 +50,40 @@
   <div data-room-effect>
     <span class="room-control-label">Transition</span>
     <div class="room-transition-tiles" data-room-pill-group="transition">
-      {% for value, label in [('fade','Classic'),('wipe','Explosive'),('cut','Workers Timelapse'),('light','Light Sweep'),('drop','Gravity Drop'),('bounce','Bounce'),('iris','Morphing')] %}
-      <button type="button" class="room-transition-tile" data-room-pill="{{ value }}" aria-pressed="{{ 'true' if value == 'drop' else 'false' }}"><img src="{{ url_for('static', filename='img/features/interior-design-before-1200.webp') }}" alt="Empty room before the transition" loading="lazy"><span>{{ label }}</span></button>
+      {% for value, label, slug in [('drop','Gravity Drop','gravity-drop'),('bounce','Bounce','bounce'),('wipe','Explosive','explosive'),('light','Light sweep','light-sweep'),('iris','Morphing','morphing'),('fade','Classic','classic'),('cut','Workers timelapse','workers-timelapse')] %}
+      <button type="button" class="room-transition-tile" data-room-pill="{{ value }}" data-video-src="{{ url_for('static', filename='video/3d/transition-' + slug + '.mp4') }}" data-poster="{{ url_for('static', filename='img/3d/poster-transition-' + slug + '.webp') }}" aria-pressed="{{ 'true' if value == 'drop' else 'false' }}"><img src="{{ url_for('static', filename='img/3d/living-room-fireplace-furnished.png') }}" alt="{{ label }} transition preview" loading="lazy"><span>{{ label }}</span></button>
       {% endfor %}
     </div>
-    <select data-room-transition hidden><option value="fade">Classic</option><option value="wipe">Explosive</option><option value="cut">Workers Timelapse</option><option value="light">Light Sweep</option><option value="drop" selected>Gravity Drop</option><option value="bounce">Bounce</option><option value="iris">Morphing</option></select>
+    <select data-room-transition hidden><option value="drop" selected>Gravity Drop</option><option value="bounce">Bounce</option><option value="wipe">Explosive</option><option value="light">Light sweep</option><option value="iris">Morphing</option><option value="fade">Classic</option><option value="cut">Workers timelapse</option></select>
+  </div>
+  <div data-room-motion hidden>
+    <span class="room-control-label">Motion</span>
+    <div class="room-transition-tiles" data-room-pill-group="motion">
+      {% for value, label, slug in [('push','Zoom in','zoom-in'),('pull','Zoom out','zoom-out'),('move-up','Move up','move-up'),('move-down','Move down','move-down'),('pan-left','Crab left shot','crab-left'),('pan','Crab right shot','crab-right'),('push-left','Zoom In & Pan Left','zoom-in-pan-left'),('push-right','Zoom In & Pan Right','zoom-in-pan-right')] %}
+      <button type="button" class="room-transition-tile room-motion-tile" data-room-pill="{{ value }}" data-video-src="{{ url_for('static', filename='video/3d/drone-' + slug + '.mp4') }}" data-poster="{{ url_for('static', filename='img/3d/poster-drone-' + slug + '.webp') }}" aria-pressed="{{ 'true' if value == 'push' else 'false' }}"><img src="{{ url_for('static', filename='img/3d/drone-villa-still.webp') }}" alt="{{ label }} camera motion preview" loading="lazy"><span>{{ label }}</span></button>
+      {% endfor %}
+    </div>
   </div>
   <div class="room-pill-group" data-room-pill-group="duration">
     <span class="room-control-label">Duration</span>
     <div class="room-pills">
-      <button type="button" data-room-pill="4" aria-pressed="false">4 seconds</button>
+      <button type="button" data-room-pill="4" aria-pressed="true">4 seconds</button>
       <button type="button" data-room-pill="6" aria-pressed="false">6 seconds</button>
-      <button type="button" data-room-pill="8" aria-pressed="true">8 seconds</button>
+      <button type="button" data-room-pill="8" aria-pressed="false">8 seconds</button>
     </div>
-    <select data-room-duration hidden><option value="4">4 seconds</option><option value="6">6 seconds</option><option value="8" selected>8 seconds</option></select>
+    {# Dec 2026, 3D rebuild: Duration is 4s / 6s / 8s with 4s selected,
+       matching the panel's radio group (which syncs here via
+       data-sync-select). The old 4s/8s/10s set with no pre-selection
+       ("Choose duration") is gone; play() still falls back to 4s. #}
+    <select data-room-duration hidden><option value="4" selected>4 seconds</option><option value="6">6 seconds</option><option value="8">8 seconds</option></select>
   </div>
   <div class="room-pill-group" data-room-pill-group="quality">
     <span class="room-control-label">Resolution</span>
     <div class="room-pills">
-      <button type="button" data-room-pill="720" aria-pressed="true">720p</button>
-      <button type="button" data-room-pill="1080" aria-pressed="false">1080p</button>
+      <button type="button" data-room-pill="720" aria-pressed="true">720P</button>
+      <button type="button" data-room-pill="1080" aria-pressed="false">1080P</button>
     </div>
-    <select data-room-quality hidden><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+    <select data-room-quality hidden><option value="720" selected>720P</option><option value="1080">1080P</option></select>
   </div>
   </p>
   <canvas data-room-canvas width="1280" height="720" hidden style="width:100%;max-width:960px;height:auto"

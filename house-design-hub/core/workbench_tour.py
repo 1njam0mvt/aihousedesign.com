@@ -24,14 +24,51 @@ INTERIOR_AFTER = "img/features/interior-design-after-1200.webp"
 
 # Dec 2026, 3D & Visualization: mirrors TOOL_SWITCHER_3D in
 # core/workbench_3d.py (this file stays import-free, per its header).
+# Tool-switcher items are {label, url, hot, current} (SPEC-2026-12-26,
+# Data <-> template contract). HOT only on Image to Video and Real
+# Estate 3D Walkthrough. The 9 non-3D items map to the site's real
+# feature routes (verified against core/site_sections.py + the
+# workbench modules: interior-design, floor-plan-generator,
+# virtual-staging, floor-plan-creator, material-color-swap — the
+# canonical slug behind the /features/paint-color-visualizer alias —
+# exterior-design, room-planner, garden-landscape-design, which serves
+# both Garden and Landscape Design AI).
 TOOL_SWITCHER_3D = [
-    ("Image to Video", "/features/image-to-video"),
-    ("3D Model Generator", "/features/3d-model-generator"),
-    ("3D Showroom", "/features/3d-showroom"),
-    ("Room Perspective Changer", "/features/room-perspective-changer"),
-    ("Virtual Staging AI", "/features/virtual-staging"),
-    ("Real Estate 3D Walkthrough", "/features/3d-video-walkthrough"),
+    {"label": "Image to Video", "url": "/features/image-to-video", "hot": True, "current": False},
+    {"label": "AI 3D Model Generator", "url": "/features/3d-model-generator", "hot": False, "current": False},
+    {"label": "3D Showroom", "url": "/features/3d-showroom", "hot": False, "current": False},
+    {"label": "Room Perspective Changer", "url": "/features/room-perspective-changer", "hot": False, "current": False},
+    {"label": "Virtual Staging AI", "url": "/features/virtual-staging", "hot": False, "current": False},
+    {"label": "Real Estate 3D Walkthrough", "url": "/features/3d-video-walkthrough", "hot": True, "current": False},
 ]
+# Page 1 (/features/image-to-video) uses the 15-item list, in the
+# spec's exact order.
+TOOL_SWITCHER_ALL = [
+    {"label": "AI Room Design", "url": "/features/interior-design", "hot": False, "current": False},
+    {"label": "AI Floor Plan Generator", "url": "/features/floor-plan-generator", "hot": False, "current": False},
+    {"label": "Virtual Staging AI", "url": "/features/virtual-staging", "hot": False, "current": False},
+    {"label": "AI Floor Plan Creator", "url": "/features/floor-plan-creator", "hot": False, "current": False},
+    {"label": "Paint Color Visualizer", "url": "/features/material-color-swap", "hot": False, "current": False},
+    {"label": "Exterior Design AI", "url": "/features/exterior-design", "hot": False, "current": False},
+    {"label": "Image to Video", "url": "/features/image-to-video", "hot": True, "current": False},
+    {"label": "AI 3D Model Generator", "url": "/features/3d-model-generator", "hot": False, "current": False},
+    {"label": "3D Showroom", "url": "/features/3d-showroom", "hot": False, "current": False},
+    {"label": "Room Perspective Changer", "url": "/features/room-perspective-changer", "hot": False, "current": False},
+    {"label": "Real Estate 3D Walkthrough", "url": "/features/3d-video-walkthrough", "hot": True, "current": False},
+    {"label": "AI Floor Planner", "url": "/features/room-planner", "hot": False, "current": False},
+    {"label": "Garden Design AI", "url": "/features/garden-landscape-design", "hot": False, "current": False},
+    {"label": "Landscape Design AI", "url": "/features/garden-landscape-design", "hot": False, "current": False},
+    {"label": "Interior Design AI", "url": "/features/interior-design", "hot": False, "current": False},
+]
+
+
+def _with_current(items, current_url):
+    """Tool-switcher list with `current` set on the page using it."""
+    return [
+        {"label": item["label"], "url": item["url"], "hot": item["hot"],
+         "current": item["url"] == current_url}
+        for item in items
+    ]
 WORKBENCH = {
     "/features/image-to-video": {
         "hero_title": "Create Stunning AI Virtual <span class=\"cap-red\">Tours</span> in Seconds",
@@ -59,28 +96,35 @@ WORKBENCH = {
         "hero_section_video_alt": "Animated loop of the fireplace room cycling through furnished states",
         "hero_primary_button": "Create Virtual Tour Free <span class=\"arr-r\" aria-hidden=\"true\">→</span>",
         "hero_primary_red": True,
-        # Preview column headline (Dec 2026, crawl): the preview plays
-        # the proper video; the headline is the benefit line, not the H1.
-        "preview_headline": "Animate Your Room into a Virtual <span class=\"cap-red\">Tour</span>",
+        "hero_second_button": ("How It Works", "#how-it-works"),
+        # Preview column headline (Dec 2026, crawl): ALL BLACK — no red
+        # span (SPEC-2026-12-26 section 1).
+        "preview_headline": "Animate Your Room into a Virtual Tour",
         "preview_lead": (
-            "Turn two room images into a smooth animation that reveals "
-            "your before-and-after design transformation."
+            "Turn room photos into virtual tour videos with walkthrough "
+            "and furniture animation effects"
         ),
         "badges": ["Free Trial", "AI Powered", "Professional Quality"],
-        "panel_title": "Make a room video",
-        "tool_switcher": TOOL_SWITCHER_3D,
-        "tabs": [("image-to-video", "Image to Video"), ("transition", "Transition"), ("drone", "Drone")],
-        # Crawl (Dec 2026): three mode tabs, Drone is the default on load.
-        "default_tab": "drone",
+        # No panel title (Dec 2026, visual check): the competitor has no
+        # title above the controls; the template only renders one when
+        # panel_title is set. Red selected states (Dec 2026, visual
+        # check G-A): tabs / tiles / pills / toggles / sliders use red,
+        # not green, on this page.
+        "red_selected": True,
+        "tool_switcher": _with_current(TOOL_SWITCHER_ALL, "/features/image-to-video"),
+        # "View All Tools ›" goes to the site's tools/features directory.
+        "tool_switcher_view_all": "/features",
+        "tabs": [("transition", "Transition"), ("drone", "Drone")],
+        # Two mode tabs only (SPEC-2026-12-26 section 1): the old
+        # "image-to-video" tab and its duplicate tile group are gone.
+        # Default: Transition.
+        "default_tab": "transition",
         # The Before/After cards and the Template/Custom toggle live in
         # the Transition tab, not the first tab.
         "before_after_tab": "transition",
         "template_custom_tab": "transition",
         # Clicking a tab also sets the editor's animation-mode select.
-        # The Image to Video tab animates one photo with the transition
-        # effects, so it sets the same transition mode as the Transition tab.
         "tab_sync": {
-            "image-to-video": ("[data-room-mode]", "transition"),
             "transition": ("[data-room-mode]", "transition"),
             "drone": ("[data-room-mode]", "drone"),
         },
@@ -105,50 +149,41 @@ WORKBENCH = {
         },
         "template_custom": True,
         "groups": [
-            # Image to Video tab (Dec 2026, crawl): one photo, animated
-            # with the seven transition effects. Same tiles as the
-            # Transition tab, without the Before/After cards or the
-            # Template/Custom toggle.
-            {"id": "image-to-video-transition", "label": "Animation",
-             "tiles": True,
-             "options": [
-                 {"label": "Gravity Drop", "sync": "drop", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Gravity Drop transition preview", "video": "video/3d/transition-gravity-drop.mp4", "poster": "img/3d/poster-transition-gravity-drop.webp"},
-                 {"label": "Bounce", "sync": "bounce", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Bounce transition preview", "video": "video/3d/transition-bounce.mp4", "poster": "img/3d/poster-transition-bounce.webp"},
-                 {"label": "Explosive", "sync": "wipe", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Explosive transition preview", "video": "video/3d/transition-explosive.mp4", "poster": "img/3d/poster-transition-explosive.webp"},
-                 {"label": "Light Sweep", "sync": "light", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Light Sweep transition preview", "video": "video/3d/transition-light-sweep.mp4", "poster": "img/3d/poster-transition-light-sweep.webp"},
-                 {"label": "Morphing", "sync": "iris", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Morphing transition preview", "video": "video/3d/transition-morphing.mp4", "poster": "img/3d/poster-transition-morphing.webp"},
-                 {"label": "Classic", "sync": "fade", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Classic transition preview", "video": "video/3d/transition-classic.mp4", "poster": "img/3d/poster-transition-classic.webp"},
-                 {"label": "Workers Timelapse", "sync": "cut", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Workers Timelapse transition preview", "video": "video/3d/transition-workers-timelapse.mp4", "poster": "img/3d/poster-transition-workers-timelapse.webp"},
-             ],
-             "default": "Gravity Drop",
-             "sync_select": "[data-room-transition]",
-             "tab": "image-to-video"},
+            # Transition tiles (SPEC-2026-12-26 section 1): all seven
+            # share the FURNISHED fireplace room image (IMG-09) — the
+            # competitor's tiles show the furnished room, not the empty
+            # room. Exact casing: "Light sweep", "Workers timelapse".
             {"id": "transition-type", "label": "Transition type",
              "tiles": True,
              "options": [
-                 {"label": "Gravity Drop", "sync": "drop", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Gravity Drop transition preview", "video": "video/3d/transition-gravity-drop.mp4", "poster": "img/3d/poster-transition-gravity-drop.webp"},
-                 {"label": "Bounce", "sync": "bounce", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Bounce transition preview", "video": "video/3d/transition-bounce.mp4", "poster": "img/3d/poster-transition-bounce.webp"},
-                 {"label": "Explosive", "sync": "wipe", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Explosive transition preview", "video": "video/3d/transition-explosive.mp4", "poster": "img/3d/poster-transition-explosive.webp"},
-                 {"label": "Light Sweep", "sync": "light", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Light Sweep transition preview", "video": "video/3d/transition-light-sweep.mp4", "poster": "img/3d/poster-transition-light-sweep.webp"},
-                 {"label": "Morphing", "sync": "iris", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Morphing transition preview", "video": "video/3d/transition-morphing.mp4", "poster": "img/3d/poster-transition-morphing.webp"},
-                 {"label": "Classic", "sync": "fade", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Classic transition preview", "video": "video/3d/transition-classic.mp4", "poster": "img/3d/poster-transition-classic.webp"},
-                 {"label": "Workers Timelapse", "sync": "cut", "image": "img/3d/transition-empty-room.webp", "alt": "Empty room, Workers Timelapse transition preview", "video": "video/3d/transition-workers-timelapse.mp4", "poster": "img/3d/poster-transition-workers-timelapse.webp"},
+                 {"label": "Gravity Drop", "sync": "drop", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Gravity Drop transition preview", "video": "video/3d/transition-gravity-drop.mp4", "poster": "img/3d/poster-transition-gravity-drop.webp"},
+                 {"label": "Bounce", "sync": "bounce", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Bounce transition preview", "video": "video/3d/transition-bounce.mp4", "poster": "img/3d/poster-transition-bounce.webp"},
+                 {"label": "Explosive", "sync": "wipe", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Explosive transition preview", "video": "video/3d/transition-explosive.mp4", "poster": "img/3d/poster-transition-explosive.webp"},
+                 {"label": "Light sweep", "sync": "light", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Light sweep transition preview", "video": "video/3d/transition-light-sweep.mp4", "poster": "img/3d/poster-transition-light-sweep.webp"},
+                 {"label": "Morphing", "sync": "iris", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Morphing transition preview", "video": "video/3d/transition-morphing.mp4", "poster": "img/3d/poster-transition-morphing.webp"},
+                 {"label": "Classic", "sync": "fade", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Classic transition preview", "video": "video/3d/transition-classic.mp4", "poster": "img/3d/poster-transition-classic.webp"},
+                 {"label": "Workers timelapse", "sync": "cut", "image": "img/3d/living-room-fireplace-furnished.png", "alt": "Furnished living room, Workers timelapse transition preview", "video": "video/3d/transition-workers-timelapse.mp4", "poster": "img/3d/poster-transition-workers-timelapse.webp"},
              ],
              "default": "Gravity Drop",
              "sync_select": "[data-room-transition]",
              "tab": "transition"},
             # Drone tab upload card (Dec 2026, crawl): the file feeds the
             # editor's starting-photo input, like the main upload strip.
+            # show_on_feature: the competitor shows this card on the
+            # feature page too, so the template's G4 gate (which hides
+            # editor-feeding uploads from feature pages) must not hide
+            # it — the visual check caught it missing (Dec 2026).
             {"id": "drone-upload", "kind": "upload", "label": "Upload Room Image",
              "accept": "image/jpeg,image/png,image/webp,application/pdf,.pdf",
              "accept_hint": "Images and PDF • Max 50MB",
              "upload_to": "[data-room-before]",
+             "show_on_feature": True,
              "tab": "drone"},
-            {"id": "drone-motion", "label": "Camera motion",
+            {"id": "drone-motion", "label": "Motion",
              "tiles": True,
              "options": [
-                 {"label": "Zoom In", "sync": "push", "image": "img/3d/drone-villa-still.webp", "alt": "Zoom In camera motion preview", "video": "video/3d/drone-zoom-in.mp4", "poster": "img/3d/poster-drone-zoom-in.webp"},
-                 {"label": "Zoom Out", "sync": "pull", "image": "img/3d/drone-villa-still.webp", "alt": "Zoom Out camera motion preview", "video": "video/3d/drone-zoom-out.mp4", "poster": "img/3d/poster-drone-zoom-out.webp"},
+                 {"label": "Zoom in", "sync": "push", "image": "img/3d/drone-villa-still.webp", "alt": "Zoom in camera motion preview", "video": "video/3d/drone-zoom-in.mp4", "poster": "img/3d/poster-drone-zoom-in.webp"},
+                 {"label": "Zoom out", "sync": "pull", "image": "img/3d/drone-villa-still.webp", "alt": "Zoom out camera motion preview", "video": "video/3d/drone-zoom-out.mp4", "poster": "img/3d/poster-drone-zoom-out.webp"},
                  {"label": "Move up", "sync": "move-up", "image": "img/3d/drone-villa-still.webp", "alt": "Move up camera motion preview", "video": "video/3d/drone-move-up.mp4", "poster": "img/3d/poster-drone-move-up.webp"},
                  {"label": "Move down", "sync": "move-down", "image": "img/3d/drone-villa-still.webp", "alt": "Move down camera motion preview", "video": "video/3d/drone-move-down.mp4", "poster": "img/3d/poster-drone-move-down.webp"},
                  {"label": "Crab left shot", "sync": "pan-left", "image": "img/3d/drone-villa-still.webp", "alt": "Crab left shot camera motion preview", "video": "video/3d/drone-crab-left.mp4", "poster": "img/3d/poster-drone-crab-left.webp"},
@@ -156,44 +191,48 @@ WORKBENCH = {
                  {"label": "Zoom In & Pan Left", "sync": "push-left", "image": "img/3d/drone-villa-still.webp", "alt": "Zoom In & Pan Left camera motion preview", "video": "video/3d/drone-zoom-in-pan-left.mp4", "poster": "img/3d/poster-drone-zoom-in-pan-left.webp"},
                  {"label": "Zoom In & Pan Right", "sync": "push-right", "image": "img/3d/drone-villa-still.webp", "alt": "Zoom In & Pan Right camera motion preview", "video": "video/3d/drone-zoom-in-pan-right.mp4", "poster": "img/3d/poster-drone-zoom-in-pan-right.webp"},
              ],
-             "default": "Zoom In",
+             "default": "Zoom in",
              "sync_select": "[data-room-motion]",
              "tab": "drone"},
-            {"id": "timelapse", "label": "Timelapse (day and night)",
-             "options": [
-                 {"label": "Off", "sync": "false"},
-                 {"label": "On", "sync": "true"},
-             ],
-             "default": "Off",
-             "sync_select": "[data-room-day-night]",
-             "shared": True},
-        ],
-        # Background music (off by default): unmutes the looping hero
-        # preview video, which has real music. No prompt_text — this
-        # toggle is not part of any composed prompt.
-        "toggles": [
-            {"label": "Background music", "control": "music-toggle", "default": False, "shared": True},
-        ],
-        # First option of each select is the editor's own default, so the
-        # panel and the editor agree before anything is changed.
-        "selects": [
-            {"id": "aspect", "label": "Aspect ratio",
-             "options": ["16:9", "9:16", "1:1"],
+            # Shared controls (SPEC-2026-12-26 section 1, corrected Dec
+            # 2026 by the 18:40 IST screenshots): Aspect / Resolution /
+            # Music / Timelapse / Duration are ALWAYS visible on every
+            # tab and mode — Duration shows on Transition Template too.
+            # The old hide-on-Transition-Template rule was inferred from
+            # a cropped screenshot and is WRONG; the visual check
+            # (Dec 2026) caught Duration hidden there. Aspect is 16:9 /
+            # 9:16 only (no 1:1); Duration is radios 4s / 6s / 8s,
+            # default 4s. The old 4s/8s/10s <select> with "Choose
+            # duration" is deleted. Background Music (off by default)
+            # unmutes the looping hero preview video, which has real
+            # music.
+            {"id": "aspect", "kind": "pills", "label": "Aspect Ratio",
+             "pair": "ar",
+             "options": [{"value": "16:9", "label": "16:9"},
+                         {"value": "9:16", "label": "9:16"}],
+             "default": "16:9",
              "sync_select": "[data-room-framing]",
-             "sync_values": {"16:9": "wide", "9:16": "portrait", "1:1": "square"}},
-            # Crawl (Dec 2026): Duration is 4s / 8s / 10s and none is
-            # pre-selected — the placeholder stays until a length is picked.
-            {"id": "duration", "label": "Duration",
-             "options": ["4s", "8s", "10s"],
-             "no_default": True,
-             "placeholder": "Choose duration",
-             "sync_select": "[data-room-duration]",
-             "sync_values": {"8s": "8", "4s": "4", "10s": "10"},
+             "sync_values": {"16:9": "wide", "9:16": "portrait"},
              "shared": True},
-            {"id": "resolution", "label": "Resolution",
-             "options": ["720P", "1080P"],
+            {"id": "resolution", "kind": "pills", "label": "Resolution",
+             "pair": "ar",
+             "options": [{"value": "720P", "label": "720P"},
+                         {"value": "1080P", "label": "1080P"}],
+             "default": "720P",
              "sync_select": "[data-room-quality]",
              "sync_values": {"720P": "720", "1080P": "1080"},
+             "shared": True},
+            {"id": "music", "kind": "switch", "label": "Background Music",
+             "default": False, "control": "music-toggle", "shared": True},
+            {"id": "timelapse", "kind": "switch", "label": "Timelapse day/night",
+             "default": False, "sync_select": "[data-room-day-night]",
+             "shared": True},
+            {"id": "duration", "kind": "radio", "label": "Duration",
+             "options": [{"value": "4", "label": "4s"},
+                         {"value": "6", "label": "6s"},
+                         {"value": "8", "label": "8s"}],
+             "default": "4",
+             "sync_select": "[data-room-duration]",
              "shared": True},
         ],
         "modal": None,
@@ -206,25 +245,25 @@ WORKBENCH = {
         # page — the studio page has its own Record button.
         "photo_preset": None,
         "trigger_buttons": [
-            {"label": "Generate", "target": "[data-room-preview]", "primary": True},
+            {"label": "Generate ✦", "target": "[data-room-preview]", "primary": True},
         ],
         "slider": None,
         "result_pill": "AI-Generated Result",
         "media": {"kind": "tour-editor"},
         "capabilities": {
-            "title": "Powerful Animation Modes",
-            "headline": "Powerful <span class=\"cap-red\">Animation</span> Modes",
+            "title": "Powerful AI Animation Modes for Every Scenario",
+            "headline": "Powerful AI <span class=\"cap-red\">Animation</span> Modes for Every Scenario",
             "lead": (
                 "Create stunning room tour videos, before-and-after staging "
                 "animations, and multi-room virtual property tours with "
                 "flexible AI-powered tools"
             ),
             "items": [
-                ("Room Tour",
+                ("Room Tour Animation",
                  "Transform any static room photo into an immersive virtual tour video. Our AI analyzes depth, perspective, and spatial relationships to generate smooth, professional camera movements that make viewers feel like they're actually walking through the space."),
-                ("Home Staging Animation",
+                ("Staging Transformation",
                  "Create captivating before-and-after animations that show empty spaces transforming into beautifully furnished rooms. Perfect for real estate agents, interior designers, and property developers who want to showcase the potential of any space."),
-                ("Multi-Room Showcase",
+                ("Multi-Room Virtual Tours",
                  "Combine multiple room animations into a seamless property tour video. Upload photos of different rooms and let the AI stitch them together with smooth transitions, creating a comprehensive virtual tour that guides viewers through the entire property."),
             ],
             "bullets": [
@@ -252,7 +291,7 @@ WORKBENCH = {
                     "Export in multiple formats – MP4, WebM, and GIF for different platforms",
                 ],
             ],
-            "icons": ["palette", "sparkle", "scan"],
+            "icons": ["palette", "lightning", "magic-wand"],
             "row_layout": "media",
             # One real photo per row (Dec 2026, crawl): row 1 the white
             # kitchen — all-white cabinets, marble island, three pendants
@@ -274,35 +313,54 @@ WORKBENCH = {
             ],
         },
         "why": {
-            "title": "Why Choose Our Animation Tool?",
+            "title": "Why Choose Our AI Room Tour Generator",
+            "lead": (
+                "Create professional virtual home tours and animated staging "
+                "presentations with cutting-edge AI technology"
+            ),
             "items": [
-                ("Instant Animation",
-                 "Your tour plays in the browser as soon as your photos are loaded — no render queue, no waiting for an export."),
-                ("Realistic Motion Effects",
-                 "Furniture drops, bounces and sweeps into place with motion that looks like a camera move, not a slideshow."),
-                ("Camera Movement Options",
-                 "Zoom, pan, tilt and crab shots — pick the camera move that suits the room, or let a transition do the work."),
-                ("Music & Timelapse",
-                 "Switch on background music for the preview and the day-and-night timelapse to show the room in both lights."),
-                ("High-Quality Output",
-                 "Record the preview and download it at 720p or 1080p, ready to share or put on a listing."),
-                ("Easy to Use",
-                 "Upload a photo, pick an effect, press play. No video editing skills and no account needed."),
+                ("AI Virtual Tour Creation",
+                 "Transform any room photo into a professional virtual tour "
+                 "video with cinematic camera movements and smooth "
+                 "transitions."),
+                ("Smart Motion Effects",
+                 "Choose from 8 different camera motions including zoom, "
+                 "pan, and crab shots to create engaging room walkthroughs."),
+                ("Staging Transformation",
+                 "Animate the transition from empty rooms to fully staged "
+                 "spaces with stunning visual effects like bounce, "
+                 "morphing, and light sweep."),
+                ("Instant Generation",
+                 "Create professional home tour videos in seconds. No video "
+                 "editing skills or expensive software required."),
+                ("Custom Animations",
+                 "Use custom prompts to create unique transition effects "
+                 "that match your creative vision and brand style."),
+                ("HD Video Export",
+                 "Download your AI-generated virtual tours in high "
+                 "definition quality, ready for social media or client "
+                 "presentations."),
             ],
         },
         "steps": {
-            "title": "How to Create a Room Tour Animation?",
+            "title": "How to Create AI Virtual Tours Online",
             "lead": (
                 "Generate professional home tour videos and room walkthrough "
                 "animations in 4 simple steps"
             ),
             "items": [
-                ("Upload Your Room Images",
-                 "Choose a starting photo and, for a transition, a final photo of the same room from the same viewpoint — or use the example photos to try it first."),
-                ("Choose Your Animation Style",
-                 "Pick one of the seven transitions, or switch to the Drone tab for camera motion only, then set the aspect, duration and resolution."),
+                ("Upload Your Images",
+                 "Upload a single room photo for virtual tour, or two images "
+                 "(before & after) for staging transformation."),
+                ("Choose Animation Style",
+                 "Select from camera motion types like zoom, pan, crab shots, "
+                 "or transition effects like bounce, morphing, and light "
+                 "sweep."),
                 ("Generate & Download",
-                 "Press Play preview to watch the tour, then Record and download to save it as a video file."),
+                 "Our AI quickly transforms your images into a virtual tour "
+                 "or animated staging video. Download your HD video ready "
+                 "for social media, client presentations, or property "
+                 "listings."),
             ],
         },
         "explore": {
@@ -323,27 +381,43 @@ WORKBENCH = {
             ],
         },
         "faq": [
-            ("What is the Room Tour Animation Tool?",
-             "A tool that turns room photos into short virtual tour videos. Upload one photo for a camera move, or two photos of the same room for a transition that reveals the before-and-after change."),
-            ("How do I create a room tour animation?",
-             "Upload a room photo, pick a transition or a camera motion, set the aspect, duration and resolution, then press Play preview — and Record and download to save the video."),
-            ("What are the different animation styles?",
-             "Seven transitions — Gravity Drop, Bounce, Explosive, Light Sweep, Morphing, Classic and Workers Timelapse — plus eight drone camera motions, from a slow zoom in to a crab shot across the room."),
-            ("Can I animate outdoor spaces?",
-             "Yes — upload a photo of a garden, patio or exterior and pick a camera motion. The transitions work best on two photos of the same space taken from the same viewpoint."),
+            ("What is Image to Video Animation?",
+             "A tool that turns room photos into short virtual tour videos. "
+             "Upload one photo for a camera move, or two photos of the same "
+             "room for a transition that reveals the before-and-after change."),
+            ("How long does it take to generate an animated video?",
+             "Seconds. Pick a transition or a camera motion and press "
+             "Generate — the preview plays right away in your browser, with "
+             "no render queue and no account."),
             ("What image formats are supported?",
-             "JPG, PNG and WebP photos, up to 50MB. The editor works in your browser, so the original photos stay on your device."),
-            ("Can I add music to my animation?",
-             "Switch on Background music and the looping preview plays with music. The clip you record from the editor is silent — add music in your video editor if you want it."),
-            ("What is the Timelapse day/night feature?",
-             "A switch that shifts the light in the room as the tour plays, so buyers see the space in daylight and at night in one clip."),
-            ("What resolution and aspect ratio should I choose?",
-             "Landscape 16:9 suits presentations and listings; portrait 9:16 suits reels and feeds; square 1:1 suits a grid post. Export at 720p for a quick share or 1080p for the sharpest result."),
+             "JPG, PNG and WebP photos, up to 50MB. The editor works in your "
+             "browser, so the original photos stay on your device."),
+            ("Can I add music to my animated videos?",
+             "Switch on Background Music and the looping preview plays with "
+             "music. The clip you record from the editor is silent — add "
+             "music in your video editor if you want it."),
+            ("What animation styles are available?",
+             "Seven transitions — Gravity Drop, Bounce, Explosive, Light "
+             "sweep, Morphing, Classic and Workers timelapse — plus eight "
+             "drone camera motions, from a slow zoom in to a crab shot "
+             "across the room."),
+            ("Can I use the animated videos for commercial purposes?",
+             "Yes. The videos are made from your own room photos, so you "
+             "can use them in listings, on social media and in client "
+             "presentations."),
+            ("What is the maximum video length?",
+             "Videos are 4, 6 or 8 seconds long — pick the length with the "
+             "Duration control. That is the right length for a single room "
+             "tour; play the room tours in order for a tour of the whole "
+             "house."),
+            ("Do I need video editing experience?",
+             "No. Upload a photo, pick an effect, press Generate. No video "
+             "editing skills and no account needed."),
         ],
         "cta": {
             "title": "Ready to Bring Your Room Designs to Life?",
-            "body": "Upload a room photo, pick a transition, and watch the room come alive.",
-            "button": "Create Your Animation",
+            "primary": {"label": "Start Creating Now", "url": "#tool-panel"},
+            "secondary": {"label": "Contact Expert", "url": "/contact"},
         },
         "studio_link": None,
     },
