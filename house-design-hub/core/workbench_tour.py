@@ -135,6 +135,11 @@ WORKBENCH = {
         "upload": {
             "label": "Upload a room photo",
             "hint": "JPG, PNG or WebP. This is the starting frame of your tour; the editor below uses it as the first photo.",
+            # show_on_feature (Dec 2026): the competitor shows the
+            # "Upload a room photo" strip at the top of the Transition
+            # tab on the feature page too — exempt it from the G4 gate
+            # (site_section.html), like the Drone tab's upload card.
+            "show_on_feature": True,
         },
         # The upload feeds the editor's starting-photo input.
         "upload_to": "[data-room-before]",
