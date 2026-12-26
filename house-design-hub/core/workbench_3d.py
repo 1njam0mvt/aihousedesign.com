@@ -538,7 +538,29 @@ WORKBENCH = {
             {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
-        "example_images": None,
+        # "Choose an Image" modal (Dec 27 2026): the Showroom upload
+        # opened the native file picker directly — no modal on the page
+        # — because example_images was None. Same 8 example rooms as
+        # Image to Video, so the modal renders and the upload boxes
+        # open it (tools-v1.js) instead of the folder.
+        "example_images": [
+            ("img/3d/living-room-fireplace-empty.png",
+             "Empty living room with fireplace", "Example room 1"),
+            ("img/3d/living-room-fireplace-furnished.png",
+             "Furnished living room with fireplace", "Example room 2"),
+            ("img/3d/bedroom-living-combo.png",
+             "Bedroom and living room combined", "Example room 3"),
+            ("img/3d/dining-room-navy-chairs.png",
+             "Dining room with navy chairs", "Example room 4"),
+            ("img/3d/living-dining-grand-classical.png",
+             "Grand classical living and dining room", "Example room 5"),
+            ("img/3d/living-room-white-sectional.png",
+             "Living room with white sectional sofa", "Example room 6"),
+            ("img/3d/kitchen-all-white-marble-island.png",
+             "All-white kitchen with marble island", "Example room 7"),
+            ("img/3d/living-room-beige-sofa-tv.png",
+             "Living room with beige sofa and TV", "Example room 8"),
+        ],
         "prompt_template": (
             "Create a 3D world from this input using the {model} "
             "model: {prompt}. Show the room from eye level and keep "
@@ -1271,7 +1293,27 @@ WORKBENCH = {
         # Information is a plain textbox above.
         "preview_actions": ["download", "fullscreen"],
         "modal": None,
-        "example_images": None,
+        # "Choose an Image" modal (Dec 27 2026): same 8 example rooms as
+        # 3D Showroom and Image to Video — the pop-up opens on Uploads
+        # first, Designs second, Examples last with these 8.
+        "example_images": [
+            ("img/3d/living-room-fireplace-empty.png",
+             "Empty living room with fireplace", "Example room 1"),
+            ("img/3d/living-room-fireplace-furnished.png",
+             "Furnished living room with fireplace", "Example room 2"),
+            ("img/3d/bedroom-living-combo.png",
+             "Bedroom and living room combined", "Example room 3"),
+            ("img/3d/dining-room-navy-chairs.png",
+             "Dining room with navy chairs", "Example room 4"),
+            ("img/3d/living-dining-grand-classical.png",
+             "Grand classical living and dining room", "Example room 5"),
+            ("img/3d/living-room-white-sectional.png",
+             "Living room with white sectional sofa", "Example room 6"),
+            ("img/3d/kitchen-all-white-marble-island.png",
+             "All-white kitchen with marble island", "Example room 7"),
+            ("img/3d/living-room-beige-sofa-tv.png",
+             "Living room with beige sofa and TV", "Example room 8"),
+        ],
         "prompt_template": (
             "Furnish this vacant {room-type} for a listing in "
             "{design-style} style, retaining its existing finishes and "
@@ -1943,7 +1985,27 @@ WORKBENCH = {
             {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
-        "example_images": None,
+        # "Choose an Image" modal (Dec 27 2026): same 8 example rooms as
+        # 3D Showroom and Image to Video — the pop-up opens on Uploads
+        # first, Designs second, Examples last with these 8.
+        "example_images": [
+            ("img/3d/living-room-fireplace-empty.png",
+             "Empty living room with fireplace", "Example room 1"),
+            ("img/3d/living-room-fireplace-furnished.png",
+             "Furnished living room with fireplace", "Example room 2"),
+            ("img/3d/bedroom-living-combo.png",
+             "Bedroom and living room combined", "Example room 3"),
+            ("img/3d/dining-room-navy-chairs.png",
+             "Dining room with navy chairs", "Example room 4"),
+            ("img/3d/living-dining-grand-classical.png",
+             "Grand classical living and dining room", "Example room 5"),
+            ("img/3d/living-room-white-sectional.png",
+             "Living room with white sectional sofa", "Example room 6"),
+            ("img/3d/kitchen-all-white-marble-island.png",
+             "All-white kitchen with marble island", "Example room 7"),
+            ("img/3d/living-room-beige-sofa-tv.png",
+             "Living room with beige sofa and TV", "Example room 8"),
+        ],
         "prompt_template": (
             "Walk through this property using the {model} "
             "model: {prompt}. Show each room from eye level and keep "
