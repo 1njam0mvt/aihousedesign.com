@@ -1506,6 +1506,13 @@ WORKBENCH = {
     "/features/room-perspective-changer": {
         "hero_title": "Change Your Room <span class=\"cap-red\">Perspective</span> in Seconds",
         "page_title": "Room Perspective Changer",
+        # Dec 2026, 23:33 IST, owner's order: preview column gets the
+        # gold pill + the black bold tagline "Change Your Room
+        # Perspective in Seconds" (plain text — the template strips
+        # markup, so it renders all black, as he asked). No thin lead
+        # text below it — the entry never sets preview_lead.
+        "result_pill": "AI-Generated Result",
+        "preview_headline": "Change Your Room Perspective in Seconds",
         "hero_lead": (
             "Upload a photo of a room or a house, pick a rotation direction "
             "and an angle, and compare the original view with the new view "
