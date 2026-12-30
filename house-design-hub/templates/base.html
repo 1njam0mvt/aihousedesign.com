@@ -266,7 +266,7 @@
     <div class="wrap bar">
       <a class="brand" href="{{ url_for('index') }}"><img class="logo"
           src="{{ url_for('static', filename='img/favicon-96x96.png') }}" alt="" width="34" height="34"> <span
-          class="brand-text">{{ SITE_NAME }}</span></a>
+          class="brand-text">{{ SITE_NAME }}</span><span class="brand-text-mobile">House Design</span></a>
       <nav class="nav" id="nav" aria-label="Primary navigation">
         <a href="{{ url_for('index') }}" data-i18n="nav_home">{{ T('nav_home') }}</a>
         {% include "_header_navigation.html" %}
