@@ -28,10 +28,15 @@
     max-height: 76vh;
     overflow: auto;
     padding: 1.35rem;
-    background: var(--polish-card, var(--ds-paper));
+    background: rgb(255 255 255 / 84%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.25);
     border: 1px solid var(--ds-border);
     border-radius: 1rem;
     box-shadow: 0 16px 40px #0003;
+}
+html[data-theme="dark"] .site-menu-panel {
+    background: rgb(27 27 27 / 82%);
 }
 .resources-panel { width: min(28rem, 82%); inset-inline-start: 28%; }
 .features-panel { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: 1.25rem; }
