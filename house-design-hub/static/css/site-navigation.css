@@ -326,6 +326,9 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
         max-height: calc(100dvh - 58px);
         overflow-y: auto;
         overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: auto;
+        scroll-behavior: smooth;
         box-sizing: border-box;
     }
     .site-header .site-menu-panel {
@@ -403,11 +406,11 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
     /* Features panel: scrollable within itself, shifted down a little. */
     .site-header .features-panel {
         margin-top: 8px;
-        /* Single scroll: the nav itself scrolls up and down, so Home and
-           every category stay reachable. No separate panel scroll that
-           would trap the gesture and hide Home above. */
-        max-height: none;
-        overflow-y: visible;
+        max-height: calc(100vh - 180px);
+        max-height: calc(100dvh - 180px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: auto;
     }
 }
 
