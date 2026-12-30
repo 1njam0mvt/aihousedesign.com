@@ -6,50 +6,50 @@
   {% endif %}
 {%- endmacro %}
 <details class="site-menu">
-  <summary>Features</summary>
+  <summary data-i18n="nav_features">{{ T('nav_features') }}</summary>
   <div class="site-menu-panel features-panel">
     <div class="feature-picker" aria-label="Feature categories" hidden>
       {% for category, links in FEATURE_GROUPS %}
-      <button type="button" aria-controls="feature-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>
+      <button type="button" aria-controls="feature-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span data-i18n="{{ category }}">{{ T(category) }}</span></button>
       {% endfor %}
     </div>
     <div class="feature-content">
       {% for category, links in FEATURE_GROUPS %}
       <section id="feature-{{ loop.index }}" class="feature-group">
-        <h2>{{ category }}</h2>
+        <h2 data-i18n="{{ category }}">{{ T(category) }}</h2>
         <ul class="menu-link-grid">
-          {% for label, href in links %}<li><a class="menu-preview-link" href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ preview(label) }}{{ label }}</a></li>{% endfor %}
+          {% for label, href in links %}<li><a class="menu-preview-link" href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ preview(label) }}<span data-i18n="{{ label }}">{{ T(label) }}</span></a></li>{% endfor %}
         </ul>
       </section>
       {% endfor %}
-      <a class="menu-all" href="/features">View all features</a>
+      <a class="menu-all" href="/features" data-i18n="view_all_features">{{ T('view_all_features') }}</a>
     </div>
   </div>
 </details>
 <details class="site-menu">
-  <summary>Solutions</summary>
+  <summary data-i18n="nav_solutions">{{ T('nav_solutions') }}</summary>
   <div class="site-menu-panel solutions-panel">
     <ul class="menu-link-grid">
       {% for id, label, description, href in SOLUTIONS %}
       <li><a href="{{ SECTION_NAV.SOLUTION_DESTINATIONS[id] }}" class="menu-preview-link">{{ preview(label) }}
-        <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
+        <div class="menu-preview-copy"><strong data-i18n="{{ label }}">{{ T(label) }}</strong><span data-i18n="{{ description }}">{{ T(description) }}</span></div></a></li>
       {% endfor %}
     </ul>
-    <a class="menu-all" href="/solutions">View all solutions</a>
+    <a class="menu-all" href="/solutions" data-i18n="view_all_solutions">{{ T('view_all_solutions') }}</a>
   </div>
 </details>
 <details class="site-menu">
-  <summary>Resources</summary>
+  <summary data-i18n="nav_resources">{{ T('nav_resources') }}</summary>
   <div class="site-menu-panel resources-panel">
     <ul>
       {% for label, description, href in RESOURCE_LINKS %}
       <li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}" class="menu-preview-link">{{ preview(label) }}
         <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
       {% endfor %}
-      <li><a href="/ai-studio">AI Design Studio</a></li>
-      <li><a href="/resources" class="menu-preview-link">{{ preview('Design resources') }}Design resources</a></li>
-      <li><a href="{{ url_for('index', _anchor='cost-estimator') }}" class="menu-preview-link">{{ preview('Construction cost estimator') }}Construction cost estimator</a></li>
+      <li><a href="/ai-studio" data-i18n="ai_studio">{{ T('ai_studio') }}</a></li>
+      <li><a href="/resources" class="menu-preview-link">{{ preview('Design resources') }}<span data-i18n="res_title">{{ T('res_title') }}</span></a></li>
+      <li><a href="{{ url_for('index', _anchor='cost-estimator') }}" class="menu-preview-link">{{ preview('Construction cost estimator') }}<span data-i18n="ce_title">{{ T('ce_title') }}</span></a></li>
     </ul>
   </div>
 </details>
-<a href="/pricing">Pricing</a>
+<a href="/pricing" data-i18n="nav_pricing">{{ T('nav_pricing') }}</a>

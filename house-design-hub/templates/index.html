@@ -8,28 +8,28 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 <section class="hero hero-v4 reference-final-hero" aria-label="AI house design and construction preview">
   <div class="hero-v4-backdrop" aria-hidden="true"></div>
   <div class="hero-v4-copy">
-    <div class="eyebrow hero-v4-eyebrow">YOUR HOME, REIMAGINED</div>
-    <h1><span class="h1-a">Design your</span> <span class="h1-b"><span class="cap-red">dream</span> house</span></h1>
-    <p class="lead">From your idea to a 2D plan, 3D model and 4D construction timeline.</p>
+    <div class="eyebrow hero-v4-eyebrow" data-i18n="hero_eyebrow">{{ T('hero_eyebrow') }}</div>
+    <h1>{% if CURRENT_LANG == 'en' %}<span class="h1-a">Design your</span> <span class="h1-b"><span class="cap-red">dream</span> house</span>{% else %}{{ T('hero_title') }}{% endif %}</h1>
+    <p class="lead" data-i18n="hero_lead">{{ T('hero_lead') }}</p>
     <form class="hero-v4-form" action="{{ url_for('designer') }}" method="get">
-      <label class="sr-only" for="heroDesignPrompt">Describe your dream house</label>
+      <label class="sr-only" for="heroDesignPrompt" data-i18n="hero_prompt_ph">{{ T('hero_prompt_ph') }}</label>
       <span aria-hidden="true">✦</span><input id="heroDesignPrompt" name="prompt"
-        placeholder="Describe your dream house..." maxlength="300" autocomplete="off">
-      <button type="submit">Generate with AI</button>
+        placeholder="{{ T('hero_prompt_ph') }}" data-i18n-ph="hero_prompt_ph" maxlength="300" autocomplete="off">
+      <button type="submit" data-i18n="hero_generate">{{ T('hero_generate') }}</button>
     </form>
     <div class="hero-v4-trust"><span><svg class="ic" aria-hidden="true">
           <use href="#i-zap" />
-        </svg>No signup required</span><span><svg class="ic" aria-hidden="true">
+        </svg><span data-i18n="hero_trust1">{{ T('hero_trust1') }}</span></span><span><svg class="ic" aria-hidden="true">
           <use href="#i-box" />
-        </svg>2D &amp; 3D previews</span><span><svg class="ic" aria-hidden="true">
+        </svg><span data-i18n="hero_trust2">{{ T('hero_trust2') }}</span></span><span><svg class="ic" aria-hidden="true">
           <use href="#i-gift" />
-        </svg>Free to explore</span></div>
+        </svg><span data-i18n="hero_trust3">{{ T('hero_trust3') }}</span></span></div>
   </div>
   <div class="hero-v4-experience" id="buildHero" data-step="0"
     aria-label="Six-stage conceptual house construction preview">
     <div class="hero-v4-stage-menu" aria-label="Construction stages">
-      {% for label in ['Foundation','Structure','Walls','Roof','Finishing','Completed'] %}
-      <button type="button" data-build-step="{{ loop.index0 }}"><span>{{ loop.index }}</span>{{ label }}</button>
+      {% for key in ['stage_foundation','stage_structure','stage_walls','stage_roof','stage_finish','stage_completed'] %}
+      <button type="button" data-build-step="{{ loop.index0 }}"><span>{{ loop.index }}</span><span data-i18n="{{ key }}">{{ T(key) }}</span></button>
       {% endfor %}
     </div>
     <div class="hero-v4-scene">
@@ -41,16 +41,16 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       <div class="hero-v4-stage-badge" id="buildStageText" aria-live="polite">01 / Foundation</div>
       <div class="hero-build-actions">
         <button type="button" class="hero-v4-play" id="buildToggle" data-state="play"
-        aria-label="Pause construction preview">Watch the Construction Process</button>
-        <a class="hero-v4-3d" id="openBuildModel" href="#buildModel">View 3D build</a>
+        aria-label="Pause construction preview"><span data-i18n="hero_watch">{{ T('hero_watch') }}</span></button>
+        <a class="hero-v4-3d" id="openBuildModel" href="#buildModel" data-i18n="hero_view3d">{{ T('hero_view3d') }}</a>
       </div>
     </div>
     <div class="hero-v4-thumbs" aria-label="Choose construction stage">
-      {% for label in ['Foundation','Structure','Walls','Roof','Finishing','Completed'] %}
+      {% for key in ['stage_foundation','stage_structure','stage_walls','stage_roof','stage_finish','stage_completed'] %}
       <button type="button" data-build-step="{{ loop.index0 }}"
         data-build-image="{{ url_for('static', filename='img/build-stage-' ~ loop.index ~ '-hd.webp') }}"><span
           class="thumb-photo"><img src="{{ url_for('static', filename='img/build-stage-' ~ loop.index ~ '.webp') }}"
-            alt="{{ BUILD_STAGES[loop.index0].image_alt }}" loading="lazy" decoding="async"></span><span>{{ label }}</span></button>
+            alt="{{ BUILD_STAGES[loop.index0].image_alt }}" loading="lazy" decoding="async"></span><span data-i18n="{{ key }}">{{ T(key) }}</span></button>
       {% endfor %}
     </div>
     <div class="hero-v4-progress" aria-hidden="true"><span id="buildProgress"></span></div>
@@ -58,29 +58,29 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 </section>
 
 <section id="buildModel" aria-labelledby="modelTitle">
-  <h2 id="modelTitle">Courtyard House in six stages</h2>
+  <h2 id="modelTitle" data-i18n="model_title">{{ T('model_title') }}</h2>
   <div id="constructionFilmSlot">
     <div class="construction-player">
   <video id="constructionFilm" controls autoplay muted loop playsinline preload="auto"
     poster="{{ url_for('static', filename='img/courtyard-foundation.jpg') }}"
     width="1120" height="630" aria-label="Rotating 3D construction sequence from foundation to completed Courtyard House">
     <source src="{{ url_for('static', filename='video/courtyard-construction.mp4') }}" type="video/mp4">
-    <a href="{{ url_for('static', filename='video/courtyard-construction.mp4') }}">Watch the construction film</a>
+    <a href="{{ url_for('static', filename='video/courtyard-construction.mp4') }}" data-i18n="hero_watch_film">{{ T('hero_watch_film') }}</a>
   </video>
       <img class="film-loop" data-src="{{ url_for('static', filename='video/courtyard-construction-loop.webp') }}"
         alt="Rotating Courtyard House from foundation to completion" hidden>
-      <button class="loop-pause" type="button" hidden>Pause animation</button>
+      <button class="loop-pause" type="button" hidden data-i18n="hero_pause_anim">{{ T('hero_pause_anim') }}</button>
       <button class="dismiss-mini" type="button" aria-label="Close mini player" hidden>&times;</button>
     </div>
   </div>
   <ol class="film-stages" aria-label="Construction sequence">
-    {% for stage in BUILD_STAGES %}<li>{{ stage.name }}</li>{% endfor %}
+    {% set _sk = {'Foundation': 'stage_foundation', 'Structure': 'stage_structure', 'Walls': 'stage_walls', 'Roof': 'stage_roof', 'Finishing': 'stage_finish', 'Completed': 'stage_completed'} %}{% for stage in BUILD_STAGES %}<li data-i18n="{{ _sk[stage.name] }}">{{ T(_sk[stage.name]) }}</li>{% endfor %}
   </ol>
 </section>
 <section class="tools-v4">
   <div class="tools-v4-heading">
     <div>
-      <h2>2D · 3D · 4D · AI</h2>
+      <h2 data-i18n="dims_title">{{ T('dims_title') }}</h2>
     </div>
   </div>
   <div class="sh-grid">
@@ -94,8 +94,8 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       </div>
       <div class="sh-foot">
         <div class="sh-txt">
-          <h3>2D Floor Plan</h3>
-          <p>Detailed floor layout with dimensions</p>
+          <h3 data-i18n="card_2d_title">{{ T('card_2d_title') }}</h3>
+          <p data-i18n="card_2d_desc">{{ T('card_2d_desc') }}</p>
         </div><span class="sh-go" aria-hidden="true"><svg class="ic">
             <use href="#i-arrow" />
           </svg></span>
@@ -115,8 +115,8 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       </div>
       <div class="sh-foot">
         <div class="sh-txt">
-          <h3>3D Model</h3>
-          <p>Interactive 3D view with full rotation</p>
+          <h3 data-i18n="card_3d_title">{{ T('card_3d_title') }}</h3>
+          <p data-i18n="card_3d_desc">{{ T('card_3d_desc') }}</p>
         </div><span class="sh-go" aria-hidden="true"><svg class="ic">
             <use href="#i-arrow" />
           </svg></span>
@@ -133,8 +133,8 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       </div>
       <div class="sh-foot">
         <div class="sh-txt">
-          <h3>4D Timeline</h3>
-          <p>Step-by-step construction animation</p>
+          <h3 data-i18n="card_4d_title">{{ T('card_4d_title') }}</h3>
+          <p data-i18n="card_4d_desc">{{ T('card_4d_desc') }}</p>
         </div><span class="sh-go" aria-hidden="true"><svg class="ic">
             <use href="#i-arrow" />
           </svg></span>
@@ -150,22 +150,22 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
         <span class="sh-styles" role="group" aria-label="Open the house designer with a style">
           <button type="button" class="on" data-style-pick="modern"><svg class="ic" aria-hidden="true">
               <use href="#i-home" />
-            </svg>Modern</button>
+            </svg><span data-i18n="style.modern">{{ T('style.modern') }}</span></button>
           <button type="button" data-style-pick="traditional"><svg class="ic" aria-hidden="true">
               <use href="#i-house-trad" />
-            </svg>Traditional</button>
+            </svg><span data-i18n="style.traditional">{{ T('style.traditional') }}</span></button>
           <button type="button" data-style-pick="minimalist"><svg class="ic" aria-hidden="true">
               <use href="#i-house-min" />
-            </svg>Minimalist</button>
+            </svg><span data-i18n="style.minimalist">{{ T('style.minimalist') }}</span></button>
           <button type="button" data-style-pick="luxury"><svg class="ic" aria-hidden="true">
               <use href="#i-gem" />
-            </svg>Luxury</button>
+            </svg><span data-i18n="style_luxury">{{ T('style_luxury') }}</span></button>
         </span>
       </div>
       <div class="sh-foot">
         <div class="sh-txt">
-          <h3>AI House Designer</h3>
-          <p>Generate &amp; customize your house</p>
+          <h3 data-i18n="card_ai_title">{{ T('card_ai_title') }}</h3>
+          <p data-i18n="card_ai_desc">{{ T('card_ai_desc') }}</p>
         </div><span class="sh-go" aria-hidden="true"><svg class="ic">
             <use href="#i-arrow" />
           </svg></span>
@@ -181,72 +181,68 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     <div>
       <span class="vh-pill"><svg class="ic" aria-hidden="true">
           <use href="#i-dash" />
-        </svg>Project Hub &amp; Mobile Dashboard</span>
-      <h2 id="vhTitle">Villa Horizon — Construction &amp; AI Studio</h2>
-      <p class="vh-sub">Contractor sync, 4D stage tracking, CAD floor plans &amp; generative renders</p>
+        </svg><span data-i18n="vh_pill">{{ T('vh_pill') }}</span></span>
+      <h2 id="vhTitle" data-i18n="vh_title">{{ T('vh_title') }}</h2>
+      <p class="vh-sub" data-i18n="vh_sub">{{ T('vh_sub') }}</p>
     </div>
     <a class="vh-btn" href="{{ url_for('designer') }}"><svg class="ic" aria-hidden="true">
         <use href="#i-sparkles" />
-      </svg>New AI Render</a>
+      </svg><span data-i18n="vh_new_render">{{ T('vh_new_render') }}</span></a>
   </div>
 
   <div class="vh-kpis">
     <div class="vh-kpi">
-      <div class="vh-kpi-top"><span>Active Stage</span><svg class="ic amber" aria-hidden="true">
+      <div class="vh-kpi-top"><span data-i18n="vh_kpi_stage">{{ T('vh_kpi_stage') }}</span><svg class="ic amber" aria-hidden="true">
           <use href="#i-hardhat" />
         </svg></div>
       <strong id="vhKStage">{{ st.id }}. {{ st.name }}</strong><em class="green" id="vhKProg">{{ st.progress }}% Target
         Completed</em>
     </div>
     <div class="vh-kpi">
-      <div class="vh-kpi-top"><span>Planned Budget</span><svg class="ic green" aria-hidden="true">
+      <div class="vh-kpi-top"><span data-i18n="vh_kpi_budget">{{ T('vh_kpi_budget') }}</span><svg class="ic green" aria-hidden="true">
           <use href="#i-dollar" />
         </svg></div>
       <strong>{{ BUILD_TOTAL_BUDGET }}</strong><em id="vhKCum">Cumulative: {{ st.cost }}</em>
     </div>
     <div class="vh-kpi">
-      <div class="vh-kpi-top"><span>Timeline</span><svg class="ic sky" aria-hidden="true">
+      <div class="vh-kpi-top"><span data-i18n="vh_kpi_timeline">{{ T('vh_kpi_timeline') }}</span><svg class="ic sky" aria-hidden="true">
           <use href="#i-clock" />
         </svg></div>
       <strong id="vhKDays">{{ st.days }} / {{ BUILD_TOTAL_DAYS }} Days</strong><em class="sky" id="vhKPhase">On Schedule
         (Phase {{ st.id }} of 6)</em>
     </div>
     <div class="vh-kpi">
-      <div class="vh-kpi-top"><span>Sustainability</span><svg class="ic green" aria-hidden="true">
+      <div class="vh-kpi-top"><span data-i18n="vh_kpi_sustain">{{ T('vh_kpi_sustain') }}</span><svg class="ic green" aria-hidden="true">
           <use href="#i-shield" />
         </svg></div>
       <strong class="green">A+ Net-Zero</strong><em>Passive Solar + Glulam</em>
     </div>
   </div>
 
-  <h3 class="vh-h3">Interactive Project Launchpad</h3>
+  <h3 class="vh-h3" data-i18n="vh_launchpad">{{ T('vh_launchpad') }}</h3>
   <div class="vh-launch">
     <a class="vh-lc" href="{{ url_for('design', design_id=featured[0].id) }}#plan"><span class="vh-lc-body"><span
           class="vh-ico sky"><svg class="ic" aria-hidden="true">
             <use href="#i-layers" />
-          </svg></span><strong>2D Floor Plan</strong><small>Inspect rooms, dimensions &amp; export CAD
-          drawings</small></span><svg class="ic vh-chev" aria-hidden="true">
+          </svg></span><strong data-i18n="card_2d_title">{{ T('card_2d_title') }}</strong><small data-i18n="vh_lc_2d_desc">{{ T('vh_lc_2d_desc') }}</small></span><svg class="ic vh-chev" aria-hidden="true">
         <use href="#i-chev-r" />
       </svg></a>
     <a class="vh-lc" href="{{ url_for('design', design_id=featured[0].id) }}#model"><span class="vh-lc-body"><span
           class="vh-ico green"><svg class="ic" aria-hidden="true">
             <use href="#i-rotate" />
-          </svg></span><strong>3D Model (360°)</strong><small>Full Three.js WebGL rotation &amp; daylight
-          simulation</small></span><svg class="ic vh-chev" aria-hidden="true">
+          </svg></span><strong data-i18n="vh_lc_3d">{{ T('vh_lc_3d') }}</strong><small data-i18n="vh_lc_3d_desc">{{ T('vh_lc_3d_desc') }}</small></span><svg class="ic vh-chev" aria-hidden="true">
         <use href="#i-chev-r" />
       </svg></a>
     <a class="vh-lc" href="{{ url_for('design', design_id=featured[0].id) }}#timeline"><span class="vh-lc-body"><span
           class="vh-ico amber"><svg class="ic" aria-hidden="true">
             <use href="#i-calendar" />
-          </svg></span><strong>4D Construction Timeline</strong><small>Step-by-step timelapse, milestones &amp;
-          materials</small></span><svg class="ic vh-chev" aria-hidden="true">
+          </svg></span><strong data-i18n="vh_lc_4d">{{ T('vh_lc_4d') }}</strong><small data-i18n="vh_lc_4d_desc">{{ T('vh_lc_4d_desc') }}</small></span><svg class="ic vh-chev" aria-hidden="true">
         <use href="#i-chev-r" />
       </svg></a>
     <a class="vh-lc" href="{{ url_for('designer') }}"><span class="vh-lc-body"><span class="vh-ico purple"><svg
             class="ic" aria-hidden="true">
             <use href="#i-brain" />
-          </svg></span><strong>High-Thinking AI</strong><small>Gemini 4 Argon deep reasoning structural load
-          solver</small></span><svg class="ic vh-chev" aria-hidden="true">
+          </svg></span><strong data-i18n="vh_lc_ai">{{ T('vh_lc_ai') }}</strong><small data-i18n="vh_lc_ai_desc">{{ T('vh_lc_ai_desc') }}</small></span><svg class="ic vh-chev" aria-hidden="true">
         <use href="#i-chev-r" />
       </svg></a>
   </div>
@@ -262,8 +258,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       <div class="vh-tabs" role="group" aria-label="Choose construction stage">
         {% for x in BUILD_STAGES %}<button type="button" data-vh-stage="{{ x.id }}"
           data-img="{{ url_for('static', filename='img/build-stage-' ~ x.id ~ '-hd.webp') }}"
-          aria-pressed="{{ 'true' if x.id == 3 else 'false' }}" class="{{ 'on' if x.id == 3 }}">{{ x.id }}. {{ x.name
-          }}</button>{% endfor %}
+          aria-pressed="{{ 'true' if x.id == 3 else 'false' }}" class="{{ 'on' if x.id == 3 }}">{{ x.id }}. <span data-i18n="{{ _sk[x.name] }}">{{ T(_sk[x.name]) }}</span></button>{% endfor %}
       </div>
     </div>
     <div class="vh-cols">
@@ -272,28 +267,28 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
           data-base="{{ url_for('static', filename='img/') }}" alt="{{ st.name }} stage of the Villa Horizon build"
           width="1376" height="768" loading="lazy" decoding="async"></figure>
       <div>
-        <h5>Stage Milestones Checklist</h5>
+        <h5 data-i18n="vh_milestones">{{ T('vh_milestones') }}</h5>
         <ul class="vh-mile" id="vhMile">{% for m in st.milestones %}<li><svg class="ic" aria-hidden="true">
               <use href="#i-check" />
             </svg><span>{{ m }}</span></li>{% endfor %}</ul>
       </div>
       <div>
-        <h5>Engineering Specifications</h5>
+        <h5 data-i18n="vh_specs">{{ T('vh_specs') }}</h5>
         <dl class="vh-specs">
           <div>
-            <dt>Concrete mix</dt>
+            <dt data-i18n="vh_spec_concrete">{{ T('vh_spec_concrete') }}</dt>
             <dd id="vhSpecC">{{ st.concrete }}</dd>
           </div>
           <div>
-            <dt>Structural steel</dt>
+            <dt data-i18n="vh_spec_steel">{{ T('vh_spec_steel') }}</dt>
             <dd id="vhSpecS">{{ st.steel }}</dd>
           </div>
           <div>
-            <dt>Safety protocol</dt>
+            <dt data-i18n="vh_spec_safety">{{ T('vh_spec_safety') }}</dt>
             <dd class="green" id="vhSpecF">{{ st.safety }}</dd>
           </div>
           <div>
-            <dt>Inspection sign-off</dt>
+            <dt data-i18n="vh_spec_inspect">{{ T('vh_spec_inspect') }}</dt>
             <dd id="vhSpecI">{{ st.inspection }}</dd>
           </div>
         </dl>
@@ -303,15 +298,13 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 </section>
 
 <section class="cinema-home editorial-section">
-  <h2>See your home come to life</h2>
-  <p class="muted">Scrub from blueprint to finished home, peel back the six roof layers, slide from morning to night, or
-    take
-    a cinematic walkthrough, room by room.</p>
+  <h2 data-i18n="cinema_title">{{ T('cinema_title') }}</h2>
+  <p class="muted" data-i18n="cinema_sub">{{ T('cinema_sub') }}</p>
   <div id="videoExpMaster"></div>
 </section>
 
 <section id="before-after" aria-labelledby="baTitle">
-  <h2 id="baTitle">Before &amp; after</h2>
+  <h2 id="baTitle" data-i18n="ba_title">{{ T('ba_title') }}</h2>
   <div class="grid comparison-grid">
     {% for p in before_after %}
     <figure class="card">
@@ -329,7 +322,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
           alt="Villa Horizon at the {{ BUILD_STAGES[number - 1].name|lower }} stage" loading="lazy">
         {% endfor %}
       </div>
-      <figcaption class="body">{{ caption }}</figcaption>
+      <figcaption class="body" data-i18n="{{ {'From foundation footings to a concrete frame': 'ba_cap1', 'From brick walls to the roof structure': 'ba_cap2', 'From exterior finishing to the landscaped house': 'ba_cap3'}[caption] }}">{{ T({'From foundation footings to a concrete frame': 'ba_cap1', 'From brick walls to the roof structure': 'ba_cap2', 'From exterior finishing to the landscaped house': 'ba_cap3'}[caption]) }}</figcaption>
     </figure>
     {% endfor %}
   </div>
@@ -339,64 +332,61 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <div class="ce-head">
     <span class="vh-pill"><svg class="ic" aria-hidden="true">
         <use href="#i-calc" />
-      </svg>Interactive Estimator</span>
-    <h2 id="ceTitle">Real-Time Construction Cost Estimator</h2>
-    <p>Calculate your building investment by square footage, finish tier, and 4D construction stages.</p>
+      </svg><span data-i18n="ce_pill">{{ T('ce_pill') }}</span></span>
+    <h2 id="ceTitle" data-i18n="ce_title">{{ T('ce_title') }}</h2>
+    <p data-i18n="ce_sub">{{ T('ce_sub') }}</p>
   </div>
   <div class="ce-grid">
     <div class="ce-panel" id="ceForm">
       <div>
-        <div class="ce-row"><label for="ceArea">Total Floor Area (Living Space)</label><output id="ceAreaVal"
+        <div class="ce-row"><label for="ceArea" data-i18n="ce_area">{{ T('ce_area') }}</label><output id="ceAreaVal"
             for="ceArea">3,850 sq ft (358 m²)</output></div>
         <input type="range" id="ceArea" min="1500" max="8500" step="50" value="3850">
         <div class="ce-step"><button type="button" aria-label="Decrease floor area" data-area-step="down">−</button><button type="button" aria-label="Increase floor area" data-area-step="up">+</button></div>
         <div class="ce-scale"><span>1,500 sq ft</span><span>5,000 sq ft</span><span>8,500 sq ft</span></div>
       </div>
       <div>
-        <p class="ce-lab" id="ceFloorsLab">Levels / Floors</p>
+        <p class="ce-lab" id="ceFloorsLab" data-i18n="ce_floors">{{ T('ce_floors') }}</p>
         <div class="ce-btns3" role="group" aria-labelledby="ceFloorsLab">
-          <button type="button" data-floors="1" aria-pressed="false">1 Floor (Ranch)</button>
-          <button type="button" data-floors="2" aria-pressed="true" class="on">2 Floors</button>
-          <button type="button" data-floors="3" aria-pressed="false">3 Floors</button>
+          <button type="button" data-floors="1" aria-pressed="false" data-i18n="ce_floor1">{{ T('ce_floor1') }}</button>
+          <button type="button" data-floors="2" aria-pressed="true" class="on" data-i18n="ce_floor2">{{ T('ce_floor2') }}</button>
+          <button type="button" data-floors="3" aria-pressed="false" data-i18n="ce_floor3">{{ T('ce_floor3') }}</button>
         </div>
       </div>
       <div>
-        <p class="ce-lab" id="ceTierLab">Architectural Finish Quality</p>
+        <p class="ce-lab" id="ceTierLab" data-i18n="ce_tier">{{ T('ce_tier') }}</p>
         <div class="ce-btns3" role="group" aria-labelledby="ceTierLab">
-          <button type="button" data-tier="standard" data-rate="185" aria-pressed="false"><b>Standard</b><small>$185/sq
-              ft</small></button>
-          <button type="button" data-tier="luxury" data-rate="275" aria-pressed="true" class="on"><b>Luxury
-              Villa</b><small>$275/sq ft</small></button>
-          <button type="button" data-tier="ultra" data-rate="420" aria-pressed="false"><b>Ultra
-              High-End</b><small>$420/sq ft</small></button>
+          <button type="button" data-tier="standard" data-rate="185" aria-pressed="false"><b data-i18n="ce_tier_std">{{ T('ce_tier_std') }}</b><small>$185/sq ft</small></button>
+          <button type="button" data-tier="luxury" data-rate="275" aria-pressed="true" class="on"><b data-i18n="ce_tier_lux">{{ T('ce_tier_lux') }}</b><small>$275/sq ft</small></button>
+          <button type="button" data-tier="ultra" data-rate="420" aria-pressed="false"><b data-i18n="ce_tier_ultra">{{ T('ce_tier_ultra') }}</b><small>$420/sq ft</small></button>
         </div>
       </div>
       <div class="ce-addons">
-        <label><span>Infinity Lap Pool &amp; Teak Deck (+$45,000)</span><input type="checkbox" id="cePool"
+        <label><span data-i18n="ce_pool">{{ T('ce_pool') }}</span><input type="checkbox" id="cePool"
             checked></label>
-        <label><span>Solar PV System &amp; Home Battery (+$22,000)</span><input type="checkbox" id="ceSolar"
+        <label><span data-i18n="ce_solar">{{ T('ce_solar') }}</span><input type="checkbox" id="ceSolar"
             checked></label>
       </div>
     </div>
     <div class="ce-result">
       <div>
-        <span class="ce-eyebrow">Estimated Turnkey Investment</span>
+        <span class="ce-eyebrow" data-i18n="ce_invest">{{ T('ce_invest') }}</span>
         <div class="ce-total"><span id="ceTotal">$1,210,450</span><small>USD</small></div>
-        <p id="ceDesc">Estimated build cost for a 3850 sq ft luxury architectural home.</p>
+        <p id="ceDesc" data-i18n="ce_desc">{{ T('ce_desc') }}</p>
       </div>
       <div class="ce-stages">
-        <span class="ce-eyebrow">Construction Stage Allocation</span>
-        <div><span>Stage 1: Foundation &amp; Excavation</span><b data-ce-stage="0.12">$137,214</b></div>
-        <div><span>Stage 2: Concrete Frame &amp; Structure</span><b data-ce-stage="0.22">$251,559</b></div>
-        <div><span>Stage 3: Thermal Brick Walls</span><b data-ce-stage="0.15">$171,518</b></div>
-        <div><span>Stage 4: Flat Roof Deck &amp; Waterproofing</span><b data-ce-stage="0.16">$182,952</b></div>
-        <div><span>Stage 5: Glazing &amp; Architectural Finishes</span><b data-ce-stage="0.25">$285,863</b></div>
-        <div><span>Stage 6: MEP, Electrical &amp; Smart Home</span><b data-ce-stage="0.10">$114,345</b></div>
+        <span class="ce-eyebrow" data-i18n="ce_alloc">{{ T('ce_alloc') }}</span>
+        <div><span data-i18n="ce_stage1">{{ T('ce_stage1') }}</span><b data-ce-stage="0.12">$137,214</b></div>
+        <div><span data-i18n="ce_stage2">{{ T('ce_stage2') }}</span><b data-ce-stage="0.22">$251,559</b></div>
+        <div><span data-i18n="ce_stage3">{{ T('ce_stage3') }}</span><b data-ce-stage="0.15">$171,518</b></div>
+        <div><span data-i18n="ce_stage4">{{ T('ce_stage4') }}</span><b data-ce-stage="0.16">$182,952</b></div>
+        <div><span data-i18n="ce_stage5">{{ T('ce_stage5') }}</span><b data-ce-stage="0.25">$285,863</b></div>
+        <div><span data-i18n="ce_stage6">{{ T('ce_stage6') }}</span><b data-ce-stage="0.10">$114,345</b></div>
       </div>
       <div class="ce-save">
         <button type="button" id="ceSave"><svg class="ic" aria-hidden="true">
             <use href="#i-sparkles" />
-          </svg>Save Estimate to Project</button>
+          </svg><span data-i18n="ce_save">{{ T('ce_save') }}</span></button>
         <p id="ceSaved" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
@@ -407,32 +397,30 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <div>
     <span class="vh-pill"><svg class="ic" aria-hidden="true">
         <use href="#i-box" />
-      </svg>New · 3D House Builder</span>
-    <h2 id="bdpTitle">Build your dream house in 3D and download the blueprint</h2>
-    <p>Free AI house maker: start from 7 base floors, add 16 boundary styles, over 30 pieces of furniture and
-      appliances, marble, wood and paint finishes, then add a sea-view balcony. Save it as an image or a PDF report with
-      your cost allocation.</p>
+      </svg><span data-i18n="bdp_pill">{{ T('bdp_pill') }}</span></span>
+    <h2 id="bdpTitle" data-i18n="bdp_title">{{ T('bdp_title') }}</h2>
+    <p data-i18n="bdp_desc">{{ T('bdp_desc') }}</p>
     <ul>
       <li><svg class="ic" aria-hidden="true">
           <use href="#i-check" />
-        </svg>7 base floor layouts</li>
+        </svg><span data-i18n="bdp_li1">{{ T('bdp_li1') }}</span></li>
       <li><svg class="ic" aria-hidden="true">
           <use href="#i-check" />
-        </svg>16 walls, fences and hedges</li>
+        </svg><span data-i18n="bdp_li2">{{ T('bdp_li2') }}</span></li>
       <li><svg class="ic" aria-hidden="true">
           <use href="#i-check" />
-        </svg>Sofas, beds, kitchen, bath</li>
+        </svg><span data-i18n="bdp_li3">{{ T('bdp_li3') }}</span></li>
       <li><svg class="ic" aria-hidden="true">
           <use href="#i-check" />
-        </svg>Marble, wood and paint</li>
+        </svg><span data-i18n="bdp_li4">{{ T('bdp_li4') }}</span></li>
       <li><svg class="ic" aria-hidden="true">
           <use href="#i-check" />
-        </svg>Roof styles and sea view</li>
+        </svg><span data-i18n="bdp_li5">{{ T('bdp_li5') }}</span></li>
       <li><svg class="ic" aria-hidden="true">
           <use href="#i-check" />
-        </svg>PNG, JPG and PDF export</li>
+        </svg><span data-i18n="bdp_li6">{{ T('bdp_li6') }}</span></li>
     </ul>
-    <a class="bdp-cta" href="{{ url_for('builder') }}">Open the 3D builder<svg class="ic" aria-hidden="true">
+    <a class="bdp-cta" href="{{ url_for('builder') }}"><span data-i18n="bdp_cta">{{ T('bdp_cta') }}</span><svg class="ic" aria-hidden="true">
         <use href="#i-arrow" />
       </svg></a>
   </div>
@@ -443,8 +431,8 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 
 
 <section id="real-photos" aria-labelledby="rpTitle">
-  <h2 id="rpTitle">Community design gallery</h2>
-  <p class="muted">Explore floor plans and cutaways from the site owner’s collection. Choose an image to start a design brief.</p>
+  <h2 id="rpTitle" data-i18n="rp_title">{{ T('rp_title') }}</h2>
+  <p class="muted" data-i18n="rp_sub">{{ T('rp_sub') }}</p>
   <div class="grid">
     {% for p in real_photos[:16] %}
     <a class="card" href="{{ url_for('designer') }}?prompt={{ ('Design a house like ' ~ p.caption)|urlencode }}">
@@ -454,15 +442,15 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
     </a>
     {% endfor %}
   </div>
-  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">See all {{ real_photos|length }} design references <span class="arr-r" aria-hidden="true">→</span></a></p>
+  <p><a class="section-link" href="{{ url_for('gallery') }}#design-references">{{ T('rp_seeall').replace('{n}', (real_photos|length)|string) }} <span class="arr-r" aria-hidden="true">→</span></a></p>
 </section>
 
 <section id="styles" class="interactive-section">
   <div class="section-intro">
-    <div><span class="section-kicker">FIND YOUR AESTHETIC</span>
-      <h2>Explore architectural styles</h2>
-      <p class="muted">Choose a style to explore matching homes or start designing with it.</p>
-    </div><a class="section-link" href="{{ url_for('gallery') }}">Browse all designs <span class="arr-r" aria-hidden="true">→</span></a>
+    <div><span class="section-kicker" data-i18n="styles_kicker">{{ T('styles_kicker') }}</span>
+      <h2 data-i18n="styles_title">{{ T('styles_title') }}</h2>
+      <p class="muted" data-i18n="styles_sub">{{ T('styles_sub') }}</p>
+    </div><a class="section-link" href="{{ url_for('gallery') }}"><span data-i18n="styles_browse">{{ T('styles_browse') }}</span> <span class="arr-r" aria-hidden="true">→</span></a>
   </div>
   {% set architecture_photos = {'modern':
   'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85', 'minimalist':
@@ -492,7 +480,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       </a>
       <a class="preset-link"
         href="{{ url_for('designer') }}?prompt={{ ('Design a ' ~ style_en(k) ~ ' 3 bedroom house on a 30x40 ft plot')|urlencode }}">✦
-        Try in AI Designer</a>
+        <span data-i18n="styles_try">{{ T('styles_try') }}</span></a>
     </article>
     {% endfor %}
   </div>
@@ -500,16 +488,16 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 
 <section id="collections" class="interactive-section collections-section">
   <div class="section-intro">
-    <div><span class="section-kicker">CURATED INSPIRATION</span>
-      <h2>Explore house collections</h2>
-      <p class="muted">Find the right inspiration for your plot and budget.</p>
+    <div><span class="section-kicker" data-i18n="coll_kicker">{{ T('coll_kicker') }}</span>
+      <h2 data-i18n="coll_title">{{ T('coll_title') }}</h2>
+      <p class="muted" data-i18n="coll_sub">{{ T('coll_sub') }}</p>
     </div>
   </div>
   <div class="collection-filter-bar" aria-label="Filter collections">
-    <button class="collection-filter active" data-collection-filter="all" aria-pressed="true">All collections</button>
-    <button class="collection-filter" data-collection-filter="budget" aria-pressed="false">Budget-friendly</button>
-    <button class="collection-filter" data-collection-filter="compact" aria-pressed="false">Compact plots</button>
-    <button class="collection-filter" data-collection-filter="vastu" aria-pressed="false">Vastu ideas</button>
+    <button class="collection-filter active" data-collection-filter="all" aria-pressed="true" data-i18n="coll_all">{{ T('coll_all') }}</button>
+    <button class="collection-filter" data-collection-filter="budget" aria-pressed="false" data-i18n="coll_budget">{{ T('coll_budget') }}</button>
+    <button class="collection-filter" data-collection-filter="compact" aria-pressed="false" data-i18n="coll_compact">{{ T('coll_compact') }}</button>
+    <button class="collection-filter" data-collection-filter="vastu" aria-pressed="false" data-i18n="coll_vastu">{{ T('coll_vastu') }}</button>
   </div>
   <div class="collection-grid">
     {% for t in TOPICS %}
@@ -522,13 +510,13 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
           src="{{ photo_for(t.slug) or (architecture_photos['minimalist'] if cat == 'compact' else (architecture_photos['traditional'] if cat == 'vastu' else (architecture_photos['luxury'] if cat == 'budget' else architecture_photos['modern']))) }}"
           alt="{{ t.title }}: house plan and 3D design ideas from AI House Design" title="{{ t.title }}" loading="lazy"
           decoding="async" width="960" height="600"
-          data-fallback="{{ url_for('static', filename='img/feature-3d.webp') }}"></div><span class="collection-tag">{{
-        'Budget-friendly' if cat == 'budget' else ('Compact plot' if cat == 'compact' else ('Vastu inspiration' if cat
-        == 'vastu' else 'House ideas')) }}</span>
+          data-fallback="{{ url_for('static', filename='img/feature-3d.webp') }}"></div><span class="collection-tag" data-i18n="{{ 'coll_budget' if cat == 'budget' else ('coll_tag_compact' if cat == 'compact' else ('coll_tag_vastu' if cat == 'vastu' else 'coll_tag_other')) }}">{{
+        T('coll_budget') if cat == 'budget' else (T('coll_tag_compact') if cat == 'compact' else (T('coll_tag_vastu') if cat
+        == 'vastu' else T('coll_tag_other'))) }}</span>
       <h3><a href="{{ url_for('topic', slug=t.slug) }}">{{ t.title }}</a></h3>
-      <div class="collection-actions"><a href="{{ url_for('topic', slug=t.slug) }}">Explore <span class="arr-r" aria-hidden="true">→</span></a><a
+      <div class="collection-actions"><a href="{{ url_for('topic', slug=t.slug) }}"><span data-i18n="coll_explore">{{ T('coll_explore') }}</span> <span class="arr-r" aria-hidden="true">→</span></a><a
           href="{{ url_for('designer') }}?prompt={{ ('Design a house inspired by ' ~ t.title ~ ' on a 30x40 ft plot')|urlencode }}">✦
-          Try in AI Designer</a></div>
+          <span data-i18n="try_designer">{{ T('try_designer') }}</span></a></div>
     </article>
     {% endfor %}
   </div>
@@ -537,12 +525,12 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 <section>
   <h2 data-i18n="nav_gallery">{{ T('nav_gallery') }}</h2>
   <div class="grid" id="featured" data-cards='{{ featured|tojson|forceescape }}'></div>
-  <p class="muted">Featured images illustrate design ideas. Open a plan for its dimensions and 3D model, or <a href="{{ url_for('gallery') }}">browse all concept plans</a>.</p>
+  <p class="muted"><span data-i18n="gallery_note">{{ T('gallery_note') }}</span> <a href="{{ url_for('gallery') }}" data-i18n="gallery_browse">{{ T('gallery_browse') }}</a>.</p>
 </section>
 
 <section id="interior-rooms" aria-labelledby="irTitle">
-  <h2 id="irTitle">Design every room inside</h2>
-  <p class="muted">House design does not stop at the front door. Start from a room and let the AI plan the rest of the house around it.</p>
+  <h2 id="irTitle" data-i18n="ir_title">{{ T('ir_title') }}</h2>
+  <p class="muted" data-i18n="ir_sub">{{ T('ir_sub') }}</p>
   <div class="grid">
     {% for r in room_cards %}
     <a class="card" href="{{ r.tool }}">
@@ -555,59 +543,59 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 </section>
 
 <section id="outdoor-design" aria-labelledby="odTitle">
-  <h2 id="odTitle">Design the outside too</h2>
-  <p class="muted">Roof, fence, pool, driveway, garden and backyard — plan the plot around the house, not after it.</p>
+  <h2 id="odTitle" data-i18n="od_title">{{ T('od_title') }}</h2>
+  <p class="muted" data-i18n="od_sub">{{ T('od_sub') }}</p>
   <div class="grid">
     <a class="card" href="/resources/roof-elevation-guides">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/house-white.webp') }}" alt="Modern two-storey house with timber cladding and a covered opening" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">Roof &amp; elevations</div>
-      <div class="facts"><span>Roof lines and front elevations</span></div></div>
+      <div class="body"><div class="name" data-i18n="Roof &amp; elevations">{{ T('Roof &amp; elevations') }}</div>
+      <div class="facts"><span data-i18n="Roof lines and front elevations">{{ T('Roof lines and front elevations') }}</span></div></div>
     </a>
     <a class="card" href="/features/tools/fence-design">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/house-dusk.webp') }}" alt="Landscaped modern house with terrace lighting at dusk" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">Fence design</div>
-      <div class="facts"><span>Height, materials and the gate</span></div></div>
+      <div class="body"><div class="name" data-i18n="Fence design">{{ T('Fence design') }}</div>
+      <div class="facts"><span data-i18n="Height, materials and the gate">{{ T('Height, materials and the gate') }}</span></div></div>
     </a>
     <a class="card" href="/features/tools/pool-design">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/modern-villa-swimming-pool-terrace-3d.jpg') }}" alt="Covered terrace and pool beside a contemporary home" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">Pool design</div>
-      <div class="facts"><span>Terrace, shade and the route in</span></div></div>
+      <div class="body"><div class="name" data-i18n="Pool design">{{ T('Pool design') }}</div>
+      <div class="facts"><span data-i18n="Terrace, shade and the route in">{{ T('Terrace, shade and the route in') }}</span></div></div>
     </a>
     <a class="card" href="/features/tools/driveway-design">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/features/exterior-design-after-1200.webp') }}" alt="Renovated house exterior with stone veneer and taupe render" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">Driveway design</div>
-      <div class="facts"><span>Vehicle, turning space and the walk to the door</span></div></div>
+      <div class="body"><div class="name" data-i18n="Driveway design">{{ T('Driveway design') }}</div>
+      <div class="facts"><span data-i18n="Vehicle, turning space and the walk to the door">{{ T('Vehicle, turning space and the walk to the door') }}</span></div></div>
     </a>
     <a class="card" href="/features/tools/garden-design">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/tools/garden-patio-seating.jpg') }}" alt="Garden patio with secluded seating" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">Garden design</div>
-      <div class="facts"><span>Paths, planting and a patio</span></div></div>
+      <div class="body"><div class="name" data-i18n="Garden design">{{ T('Garden design') }}</div>
+      <div class="facts"><span data-i18n="Paths, planting and a patio">{{ T('Paths, planting and a patio') }}</span></div></div>
     </a>
     <a class="card" href="/use/ai-backyard-design">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/tools/backyard-wooden-deck.jpg') }}" alt="Wooden deck in the backyard of a house" width="400" height="300" loading="lazy" decoding="async"></div>
-      <div class="body"><div class="name">Backyard design</div>
-      <div class="facts"><span>Decking, seating and shade</span></div></div>
+      <div class="body"><div class="name" data-i18n="Backyard design">{{ T('Backyard design') }}</div>
+      <div class="facts"><span data-i18n="Decking, seating and shade">{{ T('Decking, seating and shade') }}</span></div></div>
     </a>
   </div>
 </section>
 
 <section id="renders-3d" aria-labelledby="r3Title">
-  <h2 id="r3Title">3D renders gallery</h2>
-  <p class="muted">Exteriors, cutaways and night renders in 3D. Every design on this site also opens as a rotatable 3D model.</p>
+  <h2 id="r3Title" data-i18n="r3_title">{{ T('r3_title') }}</h2>
+  <p class="muted" data-i18n="r3_sub">{{ T('r3_sub') }}</p>
   <div class="grid">
     {% for p in renders[:8] %}
     <a class="card" href="{{ url_for('renders_gallery') }}#{{ p.file.split('.')[0] }}">
       <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" decoding="async"></div>
       <div class="body"><div class="name">{{ p.caption }}</div>
-      <div class="facts"><span>3D render</span></div></div>
+      <div class="facts"><span data-i18n="r3_tag">{{ T('r3_tag') }}</span></div></div>
     </a>
     {% endfor %}
   </div>
-  <div><a class="section-link" href="{{ url_for('renders_gallery') }}">Explore all 3D renders <span class="arr-r" aria-hidden="true">→</span></a></div>
+  <div><a class="section-link" href="{{ url_for('renders_gallery') }}"><span data-i18n="r3_explore">{{ T('r3_explore') }}</span> <span class="arr-r" aria-hidden="true">→</span></a></div>
 </section>
 
 <section id="use-cases" aria-labelledby="ucTitle">
-  <h2 id="ucTitle">Who it's for</h2>
+  <h2 id="ucTitle" data-i18n="uc_title">{{ T('uc_title') }}</h2>
   <div class="grid">
     {% for u in use_cases %}
     <a class="card" href="{{ u.href }}">
@@ -619,34 +607,29 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 </section>
 
 <section id="design-resources" aria-labelledby="resources-title">
-  <h2 id="resources-title">Design tools and project resources</h2>
+  <h2 id="resources-title" data-i18n="res_title">{{ T('res_title') }}</h2>
   {% include "_design_directory.html" %}
-  <p><a class="section-link" href="{{ url_for('design_resources') }}">Browse all design resources <span class="arr-r" aria-hidden="true">→</span></a></p>
+  <p><a class="section-link" href="{{ url_for('design_resources') }}"><span data-i18n="res_browse">{{ T('res_browse') }}</span> <span class="arr-r" aria-hidden="true">→</span></a></p>
 </section>
 
 <section id="testimonials" aria-labelledby="teTitle">
-  <h2 id="teTitle">Homeowner stories</h2>
-  <p>Have you used a plan for your home? <a href="{{ url_for('contact') }}">Share your project</a>. We’ll publish homeowner stories here with each contributor’s permission.</p>
+  <h2 id="teTitle" data-i18n="te_title">{{ T('te_title') }}</h2>
+  <p><span data-i18n="te_q">{{ T('te_q') }}</span> <a href="{{ url_for('contact') }}" data-i18n="te_share">{{ T('te_share') }}</a>. <span data-i18n="te_note">{{ T('te_note') }}</span></p>
   <ul class="trust-band" aria-label="Design library facts">
-    <li><strong>{{ '{:,}'.format(stats.total) }}</strong> house designs</li>
-    <li><strong>{{ STYLE_KEYS|length }}</strong> architectural styles</li>
-    <li>Free to use</li><li>No login required</li>
+    <li><strong>{{ '{:,}'.format(stats.total) }}</strong> <span data-i18n="te_designs">{{ T('te_designs') }}</span></li>
+    <li><strong>{{ STYLE_KEYS|length }}</strong> <span data-i18n="te_styles">{{ T('te_styles') }}</span></li>
+    <li data-i18n="te_free">{{ T('te_free') }}</li><li data-i18n="te_nologin">{{ T('te_nologin') }}</li>
   </ul>
 </section>
 
 <section class="doc seo-text" id="about">
-  <h2>Free AI house design for every plot</h2>
-  <p>{{ SITE_NAME }} is a free AI house design tool and a library of {{ '{:,}'.format(stats.total) }} ready-made house
-    designs. Tell the AI designer your plot size, number of bedrooms, floors and style, and it draws a floor plan with
-    room sizes, a 3D model you can rotate and a rough construction cost in seconds. There is no login and nothing to
-    install.</p>
-  <p>Whether you are looking for modern houses design ideas, a small house design for a compact plot, a simple single
-    floor home design or a low cost village house plan, every design opens in 2D, 3D and as a 4D construction timeline.
-    Compare options, download the plan and take your favourite to an architect.</p>
+  <h2 data-i18n="about_title">{{ T('about_title') }}</h2>
+  <p>{{ SITE_NAME }} {{ T('about_p1').replace('{n}', '{:,}'.format(stats.total)) }}</p>
+  <p data-i18n="about_p2">{{ T('about_p2') }}</p>
 </section>
 
 <section id="guides">
-  <h2>Explore house design ideas and guides</h2>
+  <h2 data-i18n="guides_title">{{ T('guides_title') }}</h2>
   <div class="explore">
     {% for e in explore %}
     <a class="explore-card" href="{{ e.path }}"><strong>{{ e.nav }}</strong><span>{{ e.lead }}</span></a>
@@ -658,39 +641,22 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
   <div class="bg-head">
     <span class="vh-pill"><svg class="ic" aria-hidden="true">
         <use href="#i-book" />
-      </svg>Building Knowledge</span>
-    <h2 id="bgTitle">Architectural &amp; Building Guides</h2>
-    <p>Essential knowledge written by licensed architects and structural engineers.</p>
+      </svg><span data-i18n="bg_pill">{{ T('bg_pill') }}</span></span>
+    <h2 id="bgTitle" data-i18n="bg_title">{{ T('bg_title') }}</h2>
+    <p data-i18n="bg_sub">{{ T('bg_sub') }}</p>
   </div>
   <div class="bg-list">
     {% set bguides = [
-    ('Project Management', '4 min read', 'How 4D Construction Sequencing Prevents Budget Overruns', '4D BIM links 3D
-    spatial models directly to project scheduling. By simulating when concrete cures and when materials arrive,
-    contractors avoid costly trade congestion on site.', ['Establish the critical path: Excavation -> Slab Cure (14 days
-    minimum) -> Truss load bearing.', 'Sequence trades logically: Rough-in MEP (Mechanical, Electrical, Plumbing) prior
-    to insulation closure.', 'Buffer for adverse weather: Allow 10% contingency in foundation and roof phases.']),
-    ('Permits & Compliance', '6 min read', 'Zoning, Setbacks & Municipal Building Permit Checklist', 'Before pouring
-    footings, ensure your 2D plans comply with local maximum lot coverage, height limits, side-yard setbacks, and
-    environmental stormwater retention laws.', ['Obtain certified topographic land survey showing property boundary
-    markers.', 'Verify residential height restrictions (standard residential is typically 8.5m - 10.5m).', 'Submit
-    engineering stamped structural calculations and soil bearing pressure test certificates.']),
-    ('Sustainable Architecture', '5 min read', 'Designing for Passive Solar & Net-Zero Energy Performance', 'Harness
-    free environmental heating and cooling. Orient primary living zones and double-glazed facades within 15 degrees of
-    true solar south with calibrated cantilevered overhangs.', ['Calculate summer vs. winter sun angles to design eaves
-    that block high summer sun while inviting low winter warmth.', 'Specify High-SHGC glass on south facades and low-U
-    argon double/triple glazing on north exposures.', 'Incorporate thermal mass (such as polished concrete or stone) to
-    absorb daytime heat and radiate it at night.']),
-    ('Structural Engineering', '5 min read', 'Understanding Soil Load-Bearing Capacity for RAFT Foundations', 'A
-    building is only as sound as the ground it rests upon. Learn how geotechnical boreholes determine whether strip
-    footings, raft slabs, or deep friction piles are required.', ['Perform standard penetration tests (SPT) at minimum 3
-    plot corners down to 3 meters.', 'For clay soils with shrink-swell potential, specify a reinforced ribbed raft
-    footing.', 'Install perimeter geotextile French drains with gravity discharge away from foundations.'])
+    (T('bg1_cat'), T('bg1_mins'), T('bg1_title'), T('bg1_summary'), [T('bg1_s1'), T('bg1_s2'), T('bg1_s3')]),
+    (T('bg2_cat'), T('bg2_mins'), T('bg2_title'), T('bg2_summary'), [T('bg2_s1'), T('bg2_s2'), T('bg2_s3')]),
+    (T('bg3_cat'), T('bg3_mins'), T('bg3_title'), T('bg3_summary'), [T('bg3_s1'), T('bg3_s2'), T('bg3_s3')]),
+    (T('bg4_cat'), T('bg4_mins'), T('bg4_title'), T('bg4_summary'), [T('bg4_s1'), T('bg4_s2'), T('bg4_s3')])
     ] %}
     {% for cat, mins, title, summary, steps in bguides %}
     <article class="bg-item{{ ' open' if loop.first }}">
       <button type="button" class="bg-toggle" id="bgBtn{{ loop.index }}"
         aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="bgPanel{{ loop.index }}">
-        <span><span class="bg-meta"><b>{{ cat }}</b><i>•</i><span>{{ mins }}</span></span><strong>{{ title
+        <span><span class="bg-meta"><b data-i18n="bg{{ loop.index }}_cat">{{ cat }}</b><i>•</i><span data-i18n="bg{{ loop.index }}_mins">{{ mins }}</span></span><strong data-i18n="bg{{ loop.index }}_title">{{ title
             }}</strong></span>
         <span class="bg-chev" aria-hidden="true"><svg class="ic">
             <use href="#i-chev-d" />
@@ -698,11 +664,11 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
       </button>
       <div class="bg-panel" id="bgPanel{{ loop.index }}" role="region" aria-labelledby="bgBtn{{ loop.index }}" {{ '' if
         loop.first else ' hidden' }}>
-        <p>{{ summary }}</p>
-        <div class="bg-take"><span>Core Takeaways</span>
+        <p data-i18n="bg{{ loop.index }}_summary">{{ summary }}</p>
+        <div class="bg-take"><span data-i18n="bg_take">{{ T('bg_take') }}</span>
           <ul>{% for st in steps %}<li><svg class="ic" aria-hidden="true">
                 <use href="#i-check" />
-              </svg>{{ st }}</li>{% endfor %}</ul>
+              </svg><span data-i18n="bg{{ loop.index }}_s{{ loop.index }}">{{ st }}</span></li>{% endfor %}</ul>
         </div>
       </div>
     </article>
@@ -712,22 +678,22 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 
 <section class="faq-split" aria-labelledby="section-faq">
   <div class="faq-split-intro">
-    <p class="faq-eyebrow">FAQ</p>
-    <h2 id="section-faq">Frequently asked <span>questions</span></h2>
+    <p class="faq-eyebrow" data-i18n="faq_eyebrow">{{ T('faq_eyebrow') }}</p>
+    <h2 id="section-faq"><span data-i18n="faq_title_a">{{ T('faq_title_a') }}</span> <span data-i18n="faq_title_b">{{ T('faq_title_b') }}</span></h2>
     <div class="faq-stuck-card">
-      <p class="faq-stuck-label">Still stuck?</p>
-      <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
+      <p class="faq-stuck-label" data-i18n="faq_stuck">{{ T('faq_stuck') }}</p>
+      <a class="btn primary" href="{{ url_for('designer') }}" data-i18n="faq_start">{{ T('faq_start') }}</a>
     </div>
   </div>
   <div class="faq-split-list">
-    {% for question, answer in faqs %}
-    <details class="faq-item"><summary><span class="faq-num">{{ "%02d" | format(loop.index) }}</span><span class="faq-q">{{ question }}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p>{{ answer }}</p></details>
+    {% for en_q, en_a, question, answer in faqs %}
+    <details class="faq-item"><summary><span class="faq-num">{{ "%02d" | format(loop.index) }}</span><span class="faq-q" data-i18n="{{ en_q }}">{{ question }}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p data-i18n="{{ en_a }}">{{ answer }}</p></details>
     {% endfor %}
   </div>
 </section>
 
 <section class="popsearch" aria-label="Popular searches">
-  <h3>Popular searches</h3>
+  <h3 data-i18n="pop_title">{{ T('pop_title') }}</h3>
   <div>
     <a href="{{ url_for('designer') }}">AI house design free</a>
     <a href="{{ url_for('gallery') }}">3D house design AI free</a>

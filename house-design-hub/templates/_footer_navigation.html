@@ -10,23 +10,23 @@
 ] %}
 {% for heading, links in columns %}
 <nav class="foot-col" aria-label="{{ heading }}">
-  <h2 class="foot-h">{{ heading }}</h2>
-  <ul>{% for label, href in links %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}</ul>
+  <h2 class="foot-h" data-i18n="{{ heading }}">{{ T(heading) }}</h2>
+  <ul>{% for label, href in links %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}"><span data-i18n="{{ label }}">{{ T(label) }}</span></a></li>{% endfor %}</ul>
 </nav>
 {% endfor %}
 <nav class="foot-col" aria-label="Software comparisons">
-  <h2 class="foot-h">Software comparisons</h2>
-  <ul>{% for label, description, href in COMPARISONS %}<li><a href="{{ url_for('design_resources', slug='comparisons', _anchor=label|lower) }}">vs {{ label }}</a></li>{% endfor %}</ul>
+  <h2 class="foot-h" data-i18n="foot_col4">{{ T('foot_col4') }}</h2>
+  <ul>{% for label, description, href in COMPARISONS %}<li><a href="{{ url_for('design_resources', slug='comparisons', _anchor=label|lower) }}">vs <span data-i18n="{{ label }}">{{ T(label) }}</span></a></li>{% endfor %}</ul>
 </nav>
 <nav class="foot-col" aria-label="Design resources">
-  <h2 class="foot-h">Resources</h2>
+  <h2 class="foot-h" data-i18n="nav_resources">{{ T('nav_resources') }}</h2>
   <ul>
-    <li><a href="/features">All design tools</a></li>
-    <li><a href="/ai-studio">AI Design Studio</a></li>
-    <li><a href="/image-to-dxf">Image to DXF / DWG</a></li>
-    <li><a href="/solutions">Solutions</a></li>
-    {% for label, description, href in RESOURCE_LINKS %}<li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}">{{ label }}</a></li>{% endfor %}
-    <li><a href="/pricing">Pricing</a></li>
-    {% for label, href in FEATURE_GROUPS[7][1] %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ label }}</a></li>{% endfor %}
+    <li><a href="/features" data-i18n="foot_all_tools">{{ T('foot_all_tools') }}</a></li>
+    <li><a href="/ai-studio" data-i18n="ai_studio">{{ T('ai_studio') }}</a></li>
+    <li><a href="/image-to-dxf" data-i18n="foot_dxf">{{ T('foot_dxf') }}</a></li>
+    <li><a href="/solutions" data-i18n="nav_solutions">{{ T('nav_solutions') }}</a></li>
+    {% for label, description, href in RESOURCE_LINKS %}<li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}"><span data-i18n="{{ label }}">{{ T(label) }}</span></a></li>{% endfor %}
+    <li><a href="/pricing" data-i18n="nav_pricing">{{ T('nav_pricing') }}</a></li>
+    {% for label, href in FEATURE_GROUPS[7][1] %}<li><a href="{{ SECTION_NAV.feature_destination(label, href) }}"><span data-i18n="{{ label }}">{{ T(label) }}</span></a></li>{% endfor %}
   </ul>
 </nav>

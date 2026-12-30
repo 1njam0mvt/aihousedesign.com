@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="{{ CURRENT_LANG }}" dir="{{ LANG_DIR }}">
 
 <head>
   <meta charset="utf-8">
@@ -252,10 +252,9 @@
       </symbol>
     </defs>
   </svg>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">{{ T('skip_link') }}</a>
   <div class="promo-bar" id="promoBar" role="region" aria-label="Announcement">
-    <p><span class="promo-label">Free · No login</span><span class="promo-msg">Design your house with AI, or build it in
-        3D.</span><a href="{{ url_for('builder') }}">Open the 3D builder <span class="arr-r" aria-hidden="true">→</span></a></p>
+    <p><span class="promo-label" data-i18n="promo_label">{{ T('promo_label') }}</span><span class="promo-msg" data-i18n="promo_msg">{{ T('promo_msg') }}</span><a href="{{ url_for('builder') }}"><span data-i18n="promo_cta">{{ T('promo_cta') }}</span> <span class="arr-r" aria-hidden="true">→</span></a></p>
     <button type="button" class="promo-x" id="promoClose" aria-label="Dismiss announcement"><svg class="ic"
         aria-hidden="true">
         <use href="#i-x" />
@@ -292,7 +291,7 @@
         <button class="icon-btn theme-switch-v4" id="themeBtn" aria-label="Toggle dark / light theme" title="Theme">
           <span class="sun">☀</span><span class="moon">☾</span>
         </button>
-        <a class="header-start-v4" href="{{ url_for('designer') }}">Start Designing <span class="arr-r" aria-hidden="true">→</span></a>
+        <a class="header-start-v4" href="{{ url_for('designer') }}"><span data-i18n="nav_start">{{ T('nav_start') }}</span> <span class="arr-r" aria-hidden="true">→</span></a>
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -307,20 +306,19 @@
           <use href="#i-search" />
         </svg>
         <input id="hdSearchInput" name="q" type="search" autocomplete="off"
-          placeholder="Search plans, stages, 3D, styles, materials..." aria-label="Search">
+          placeholder="{{ T('search_ph2') }}" data-i18n-ph="search_ph2" aria-label="Search">
         <button class="hd-search-close" id="hdSearchClose" type="button" aria-label="Close search"><svg class="ic"
             aria-hidden="true">
             <use href="#i-x" />
           </svg></button>
       </form>
       <div class="hd-search-body" id="hdSearchBody">
-        <p class="hd-search-h" data-group="show">Core architectural showcases</p>
+        <p class="hd-search-h" data-group="show" data-i18n="search_group_show">{{ T('search_group_show') }}</p>
         <a class="hd-search-item" data-group="show" data-text="2d plan floor plan layout dimensions drawing"
           href="{{ url_for('design', design_id=FIRST_DESIGN_ID) }}#plan">
           <img src="{{ url_for('static', filename='img/feature-2d.webp') }}" alt="Colour floor plan with room dimensions" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">2D</span><span class="hd-search-t"><strong>2D Plan</strong><small>Detailed floor
-              layout with dimensions</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">2D</span><span class="hd-search-t"><strong data-i18n="card_2d_title">{{ T('card_2d_title') }}</strong><small data-i18n="card_2d_desc">{{ T('card_2d_desc') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -328,8 +326,7 @@
           href="{{ url_for('design', design_id=FIRST_DESIGN_ID) }}#model">
           <img src="{{ url_for('static', filename='img/feature-3d.webp') }}" alt="Rendered exterior of a two-storey house" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">3D</span><span class="hd-search-t"><strong>3D Model</strong><small>Interactive 3D
-              view with full rotation</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">3D</span><span class="hd-search-t"><strong data-i18n="card_3d_title">{{ T('card_3d_title') }}</strong><small data-i18n="card_3d_desc">{{ T('card_3d_desc') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -337,8 +334,7 @@
           href="{{ url_for('design', design_id=FIRST_DESIGN_ID) }}#timeline">
           <img src="{{ url_for('static', filename='img/feature-4d.webp') }}" alt="House construction from foundations to final finishes" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">4D</span><span class="hd-search-t"><strong>4D Timeline</strong><small>Step-by-step
-              construction animation</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">4D</span><span class="hd-search-t"><strong data-i18n="card_4d_title">{{ T('card_4d_title') }}</strong><small data-i18n="card_4d_desc">{{ T('card_4d_desc') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -347,30 +343,30 @@
           href="{{ url_for('designer') }}">
           <img src="{{ url_for('static', filename='img/feature-ai.webp') }}" alt="Modern house exterior design concept" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">AI</span><span class="hd-search-t"><strong>AI House
-              Designer</strong><small>Generate &amp; customize your house</small></span><svg class="ic hd-search-go"
+          <span class="hd-search-tag">AI</span><span class="hd-search-t"><strong data-i18n="card_ai_title">{{ T('card_ai_title') }}</strong><small data-i18n="card_ai_desc">{{ T('card_ai_desc') }}</small></span><svg class="ic hd-search-go"
             aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
-        <p class="hd-search-h" data-group="stage">Construction stages (1-6)</p>
+        <p class="hd-search-h" data-group="stage" data-i18n="search_group_stage">{{ T('search_group_stage') }}</p>
+        {% set _sk = {'Foundation': 'stage_foundation', 'Structure': 'stage_structure', 'Walls': 'stage_walls', 'Roof': 'stage_roof', 'Finishing': 'stage_finish', 'Completed': 'stage_completed'} %}
         {% for st in BUILD_STAGES %}
         <a class="hd-search-item" data-group="stage" data-sstage="{{ st.id }}"
           data-text="{{ (st.name ~ ' ' ~ st.subtitle ~ ' ' ~ st.materials|join(' '))|lower|forceescape }}"
           href="{{ url_for('index') }}?stage={{ st.id }}#villa-horizon">
           <img src="{{ url_for('static', filename='img/build-stage-' ~ st.id ~ '.webp') }}" alt="{{ st.image_alt }}" width="64"
             height="64" loading="lazy" decoding="async">
-          <span class="hd-search-num">{{ st.id }}</span><span class="hd-search-t"><strong>{{ st.name }} ({{ st.phase
-              }})</strong><small>{{ st.subtitle }}</small></span><span class="hd-search-cost">{{ st.cost }}</span>
+          <span class="hd-search-num">{{ st.id }}</span><span class="hd-search-t"><strong><span data-i18n="{{ _sk[st.name] }}">{{ T(_sk[st.name]) }}</span> ({{ st.phase
+              }})</strong><small data-i18n="{{ st.subtitle }}">{{ T(st.subtitle) }}</small></span><span class="hd-search-cost">{{ st.cost }}</span>
         </a>
         {% endfor %}
-        <p class="hd-search-h" data-group="feature">Features</p>
+        <p class="hd-search-h" data-group="feature" data-i18n="nav_features">{{ T('nav_features') }}</p>
         <a class="hd-search-item" data-group="feature"
           data-text="ai interior design redesign a room from a photo while giving the studio clear instructions about which features to preserve. feature"
           href="/features/interior-design">
           <img src="{{ url_for('static', filename='img/tools/user-interior-after.webp') }}" alt="AI Interior Design" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI Interior Design</strong><small>Redesign a room from a photo while giving the studio clear instructions about which features to preserve.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI Interior Design">{{ T('AI Interior Design') }}</strong><small data-i18n="Redesign a room from a photo while giving the studio clear instructions about which features to preserve.">{{ T('Redesign a room from a photo while giving the studio clear instructions about which features to preserve.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -379,7 +375,7 @@
           href="/features/exterior-design">
           <img src="{{ url_for('static', filename='img/features/exterior-design-after-480.webp') }}" alt="AI Exterior Design" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI Exterior Design</strong><small>Compare facade finishes, cladding, porch details and exterior colours using a photograph of the house.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI Exterior Design">{{ T('AI Exterior Design') }}</strong><small data-i18n="Compare facade finishes, cladding, porch details and exterior colours using a photograph of the house.">{{ T('Compare facade finishes, cladding, porch details and exterior colours using a photograph of the house.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -388,7 +384,7 @@
           href="/features/garden-landscape-design">
           <img src="{{ url_for('static', filename='img/real-photos/aerial-3d-floor-plan-modern-house-garden.jpg') }}" alt="AI Garden &amp; Landscape Design" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI Garden &amp; Landscape Design</strong><small>Plan paths, planting, patios and outdoor seating with a garden photo and a measured site sketch.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI Garden &amp; Landscape Design">{{ T('AI Garden & Landscape Design') }}</strong><small data-i18n="Plan paths, planting, patios and outdoor seating with a garden photo and a measured site sketch.">{{ T('Plan paths, planting, patios and outdoor seating with a garden photo and a measured site sketch.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -397,7 +393,7 @@
           href="/features/virtual-staging">
           <img src="{{ url_for('static', filename='img/real-photos/3d-apartment-living-dining-bedrooms.jpg') }}" alt="AI Virtual Staging" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI Virtual Staging</strong><small>Explore furniture layouts for a vacant or dated room while keeping a clear record of its current condition.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI Virtual Staging">{{ T('AI Virtual Staging') }}</strong><small data-i18n="Explore furniture layouts for a vacant or dated room while keeping a clear record of its current condition.">{{ T('Explore furniture layouts for a vacant or dated room while keeping a clear record of its current condition.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -406,7 +402,7 @@
           href="/features/declutter-empty-room">
           <img src="{{ url_for('static', filename='img/features/interior-design-before-480.webp') }}" alt="Declutter &amp; Empty Room" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Declutter &amp; Empty Room</strong><small>Remove selected furniture and visual clutter from a room photo to explore how the available space could work.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Declutter &amp; Empty Room">{{ T('Declutter & Empty Room') }}</strong><small data-i18n="Remove selected furniture and visual clutter from a room photo to explore how the available space could work.">{{ T('Remove selected furniture and visual clutter from a room photo to explore how the available space could work.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -415,7 +411,7 @@
           href="/features/floor-plan-to-3d">
           <img src="{{ url_for('static', filename='img/real-photos/2d-floor-plan-3d-interior-split-view.jpg') }}" alt="2D Floor Plan to 3D" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>2D Floor Plan to 3D</strong><small>Trace measured walls in the Plan Studio and inspect the same layout as an adjustable 3D preview.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="2D Floor Plan to 3D">{{ T('2D Floor Plan to 3D') }}</strong><small data-i18n="Trace measured walls in the Plan Studio and inspect the same layout as an adjustable 3D preview.">{{ T('Trace measured walls in the Plan Studio and inspect the same layout as an adjustable 3D preview.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -424,7 +420,7 @@
           href="/features/floor-plan-generator">
           <img src="{{ url_for('static', filename='img/feature-2d.webp') }}" alt="AI Floor Plan Generator" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI Floor Plan Generator</strong><small>Compare concept layouts using plot dimensions, room count, storeys and facing direction.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI Floor Plan Generator">{{ T('AI Floor Plan Generator') }}</strong><small data-i18n="Compare concept layouts using plot dimensions, room count, storeys and facing direction.">{{ T('Compare concept layouts using plot dimensions, room count, storeys and facing direction.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -433,7 +429,7 @@
           href="/features/3d-video-walkthrough">
           <img src="{{ url_for('static', filename='img/real-photos/modern-house-exterior-pool-3d-render.webp') }}" alt="3D Walkthrough Planning" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>3D Walkthrough Planning</strong><small>Watch an original six-stage construction film and plan a camera route for a design presentation.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="3D Walkthrough Planning">{{ T('3D Walkthrough Planning') }}</strong><small data-i18n="Watch an original six-stage construction film and plan a camera route for a design presentation.">{{ T('Watch an original six-stage construction film and plan a camera route for a design presentation.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -442,7 +438,7 @@
           href="/features/image-enhancement">
           <img src="{{ url_for('static', filename='img/features/image-enhancement-after-480.webp') }}" alt="AI Image Enhancement" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI Image Enhancement</strong><small>Use the photo studio to test exposure and colour corrections, then inspect the result at full size.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI Image Enhancement">{{ T('AI Image Enhancement') }}</strong><small data-i18n="Use the photo studio to test exposure and colour corrections, then inspect the result at full size.">{{ T('Use the photo studio to test exposure and colour corrections, then inspect the result at full size.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -451,7 +447,7 @@
           href="/features/material-color-swap">
           <img src="{{ url_for('static', filename='img/real-photos/modern-two-storey-loft-house-glass.jpg') }}" alt="Material &amp; Colour Swap" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Material &amp; Colour Swap</strong><small>Test paint and finish directions in a photo or compare plan finishes in the design studio.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Material &amp; Colour Swap">{{ T('Material & Colour Swap') }}</strong><small data-i18n="Test paint and finish directions in a photo or compare plan finishes in the design studio.">{{ T('Test paint and finish directions in a photo or compare plan finishes in the design studio.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -460,7 +456,7 @@
           href="/features/sketch-to-render">
           <img src="{{ url_for('static', filename='img/builder-preview.webp') }}" alt="Sketch to Render" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Sketch to Render</strong><small>Interpret an architectural sketch as a concept image while retaining the sketch as a reference for geometry.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Sketch to Render">{{ T('Sketch to Render') }}</strong><small data-i18n="Interpret an architectural sketch as a concept image while retaining the sketch as a reference for geometry.">{{ T('Interpret an architectural sketch as a concept image while retaining the sketch as a reference for geometry.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -469,7 +465,7 @@
           href="/features/furniture-finder-shopping">
           <img src="{{ url_for('static', filename='img/tools/user-furniture-living-new.webp') }}" alt="Furniture Planning &amp; Shopping List" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Furniture Planning &amp; Shopping List</strong><small>Build a shortlist from room measurements and visualize furniture placement before comparing retailer products.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Furniture Planning &amp; Shopping List">{{ T('Furniture Planning & Shopping List') }}</strong><small data-i18n="Build a shortlist from room measurements and visualize furniture placement before comparing retailer products.">{{ T('Build a shortlist from room measurements and visualize furniture placement before comparing retailer products.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -478,7 +474,7 @@
           href="/features/ai-house-design">
           <img src="{{ url_for('static', filename='img/feature-ai.webp') }}" alt="AI House Design" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>AI House Design</strong><small>Start with a plot and brief, then inspect a dimensioned floor plan, rotatable 3D model and elevation from the generated concept.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="AI House Design">{{ T('AI House Design') }}</strong><small data-i18n="Start with a plot and brief, then inspect a dimensioned floor plan, rotatable 3D model and elevation from the generated concept.">{{ T('Start with a plot and brief, then inspect a dimensioned floor plan, rotatable 3D model and elevation from the generated concept.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -487,7 +483,7 @@
           href="/features/chat-edit-design">
           <img src="{{ url_for('static', filename='img/real-photos/before-after-living-room-sketch-furnished.jpg') }}" alt="Design Revisions by Brief" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Design Revisions by Brief</strong><small>Move a measured wall or repaint a selected object with a plain-language command in Plan Studio.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Design Revisions by Brief">{{ T('Design Revisions by Brief') }}</strong><small data-i18n="Move a measured wall or repaint a selected object with a plain-language command in Plan Studio.">{{ T('Move a measured wall or repaint a selected object with a plain-language command in Plan Studio.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -496,7 +492,7 @@
           href="/features/layout-self-audit">
           <img src="{{ url_for('static', filename='img/real-photos/top-down-three-bedroom-apartment-plan.jpg') }}" alt="Layout Review &amp; Clearance Checks" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Layout Review &amp; Clearance Checks</strong><small>Check measured door swings, furniture overlaps and object clearance in the Plan Studio drawing.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Layout Review &amp; Clearance Checks">{{ T('Layout Review & Clearance Checks') }}</strong><small data-i18n="Check measured door swings, furniture overlaps and object clearance in the Plan Studio drawing.">{{ T('Check measured door swings, furniture overlaps and object clearance in the Plan Studio drawing.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -505,7 +501,7 @@
           href="/features/photoreal-render">
           <img src="{{ url_for('static', filename='img/house-white.webp') }}" alt="Photoreal Concept Rendering" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Photoreal Concept Rendering</strong><small>Browse architectural reference renders or turn a sketch and material brief into a concept image.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Photoreal Concept Rendering">{{ T('Photoreal Concept Rendering') }}</strong><small data-i18n="Browse architectural reference renders or turn a sketch and material brief into a concept image.">{{ T('Browse architectural reference renders or turn a sketch and material brief into a concept image.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -514,7 +510,7 @@
           href="/features/moodboard">
           <img src="{{ url_for('static', filename='img/house-dusk.webp') }}" alt="Design Moodboard Guide" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Design Moodboard Guide</strong><small>Collect a room image, finish samples and short notes into a board that explains the choices behind a design.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Design Moodboard Guide">{{ T('Design Moodboard Guide') }}</strong><small data-i18n="Collect a room image, finish samples and short notes into a board that explains the choices behind a design.">{{ T('Collect a room image, finish samples and short notes into a board that explains the choices behind a design.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -523,7 +519,7 @@
           href="/features/custom-texture-material">
           <img src="{{ url_for('static', filename='img/real-photos/modern-glass-two-storey-house-cutaway.jpg') }}" alt="Custom Texture &amp; Material Guide" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Custom Texture &amp; Material Guide</strong><small>Explore material directions and prepare repeat, scale and lighting notes before applying a textured finish.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Custom Texture &amp; Material Guide">{{ T('Custom Texture & Material Guide') }}</strong><small data-i18n="Explore material directions and prepare repeat, scale and lighting notes before applying a textured finish.">{{ T('Explore material directions and prepare repeat, scale and lighting notes before applying a textured finish.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -532,7 +528,7 @@
           href="/features/project-space-collaboration">
           <img src="{{ url_for('static', filename='img/collections/house-design-plan.webp') }}" alt="Project Sharing Workflow" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Project Sharing Workflow</strong><small>Share a Plan Studio drawing with a viewer link and a separate private editor link.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Project Sharing Workflow">{{ T('Project Sharing Workflow') }}</strong><small data-i18n="Share a Plan Studio drawing with a viewer link and a separate private editor link.">{{ T('Share a Plan Studio drawing with a viewer link and a separate private editor link.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -541,7 +537,7 @@
           href="/features/quantity-takeoff-shopping-list">
           <img src="{{ url_for('static', filename='img/build-stage-2.webp') }}" alt="Quantity Takeoff Guide" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Quantity Takeoff Guide</strong><small>Prepare a measured list for flooring and paint, pair each quantity with a unit and compare supplier quotes.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Quantity Takeoff Guide">{{ T('Quantity Takeoff Guide') }}</strong><small data-i18n="Prepare a measured list for flooring and paint, pair each quantity with a unit and compare supplier quotes.">{{ T('Prepare a measured list for flooring and paint, pair each quantity with a unit and compare supplier quotes.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -550,7 +546,7 @@
           href="/features/room-scan-to-plan">
           <img src="{{ url_for('static', filename='img/real-photos/small-top-down-apartment-plan.jpg') }}" alt="Room Reference to Floor Plan" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Room Reference to Floor Plan</strong><small>Use a floor-plan image as a reference, trace walls at a known scale and inspect the layout in 3D.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Room Reference to Floor Plan">{{ T('Room Reference to Floor Plan') }}</strong><small data-i18n="Use a floor-plan image as a reference, trace walls at a known scale and inspect the layout in 3D.">{{ T('Use a floor-plan image as a reference, trace walls at a known scale and inspect the layout in 3D.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -559,7 +555,7 @@
           href="/features/room-planner">
           <img src="{{ url_for('static', filename='img/real-photos/3d-floor-plan-top-view-three-bedroom-house.jpg') }}" alt="3D Room Planner" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>3D Room Planner</strong><small>Arrange furniture inside a model and compare room access as you refine the layout.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="3D Room Planner">{{ T('3D Room Planner') }}</strong><small data-i18n="Arrange furniture inside a model and compare room access as you refine the layout.">{{ T('Arrange furniture inside a model and compare room access as you refine the layout.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -568,7 +564,7 @@
           href="/features/floor-plan-editor">
           <img src="{{ url_for('static', filename='img/real-photos/2d-floor-plan-two-bedroom-house.jpg') }}" alt="Floor Plan Editor" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Floor Plan Editor</strong><small>Draw walls and furniture at a measured scale, reopen a saved drawing, and export a plan.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Floor Plan Editor">{{ T('Floor Plan Editor') }}</strong><small data-i18n="Draw walls and furniture at a measured scale, reopen a saved drawing, and export a plan.">{{ T('Draw walls and furniture at a measured scale, reopen a saved drawing, and export a plan.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -577,7 +573,7 @@
           href="/features/sketch-to-floor-plan">
           <img src="{{ url_for('static', filename='img/collections/single-floor-house-design.webp') }}" alt="Sketch to Floor Plan" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Sketch to Floor Plan</strong><small>Convert a measured sketch into editable lines using a trace of the original plan.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Sketch to Floor Plan">{{ T('Sketch to Floor Plan') }}</strong><small data-i18n="Convert a measured sketch into editable lines using a trace of the original plan.">{{ T('Convert a measured sketch into editable lines using a trace of the original plan.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -586,17 +582,17 @@
           href="/features/image-to-cad">
           <img src="{{ url_for('static', filename='img/real-photos/2d-floor-plan-house-garage-garden.jpg') }}" alt="Image to CAD" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong>Image to CAD</strong><small>Trace a reference image and export measured drawing lines to DXF or DWG from the Plan Studio.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Feat</span><span class="hd-search-t"><strong data-i18n="Image to CAD">{{ T('Image to CAD') }}</strong><small data-i18n="Trace a reference image and export measured drawing lines to DXF or DWG from the Plan Studio.">{{ T('Trace a reference image and export measured drawing lines to DXF or DWG from the Plan Studio.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
-        <p class="hd-search-h" data-group="solution">Solutions</p>
+        <p class="hd-search-h" data-group="solution" data-i18n="nav_solutions">{{ T('nav_solutions') }}</p>
         <a class="hd-search-item" data-group="solution"
           data-text="homeowners compare a remodel in your own room before committing to furniture and finishes. solution"
           href="/solutions/homeowners">
           <img src="{{ url_for('static', filename='img/house-white.webp') }}" alt="Homeowners" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Homeowners</strong><small>Compare a remodel in your own room before committing to furniture and finishes.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Homeowners">{{ T('Homeowners') }}</strong><small data-i18n="Compare a remodel in your own room before committing to furniture and finishes.">{{ T('Compare a remodel in your own room before committing to furniture and finishes.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -605,7 +601,7 @@
           href="/solutions/interior-designers">
           <img src="{{ url_for('static', filename='img/features/interior-design-after-480.webp') }}" alt="Interior Designers" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Interior Designers</strong><small>Prepare two design directions clients can compare against the same brief.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Interior Designers">{{ T('Interior Designers') }}</strong><small data-i18n="Prepare two design directions clients can compare against the same brief.">{{ T('Prepare two design directions clients can compare against the same brief.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -614,7 +610,7 @@
           href="/solutions/architects">
           <img src="{{ url_for('static', filename='img/real-photos/2d-floor-plan-3d-interior-split-view.jpg') }}" alt="Architects" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Architects</strong><small>Explore early layout alternatives and document the questions that need technical review.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Architects">{{ T('Architects') }}</strong><small data-i18n="Explore early layout alternatives and document the questions that need technical review.">{{ T('Explore early layout alternatives and document the questions that need technical review.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -623,7 +619,7 @@
           href="/solutions/real-estate-agents">
           <img src="{{ url_for('static', filename='img/real-photos/3d-apartment-living-dining-bedrooms.jpg') }}" alt="Real Estate Agents" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Real Estate Agents</strong><small>Show how a vacant listing could be furnished and give buyers context about room scale.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Real Estate Agents">{{ T('Real Estate Agents') }}</strong><small data-i18n="Show how a vacant listing could be furnished and give buyers context about room scale.">{{ T('Show how a vacant listing could be furnished and give buyers context about room scale.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -632,7 +628,7 @@
           href="/solutions/home-builders-renovators">
           <img src="{{ url_for('static', filename='img/build-stage-2.webp') }}" alt="Home Builders &amp; Renovators" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Home Builders &amp; Renovators</strong><small>Turn a client conversation into a visual brief and an initial scope of work.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Home Builders &amp; Renovators">{{ T('Home Builders & Renovators') }}</strong><small data-i18n="Turn a client conversation into a visual brief and an initial scope of work.">{{ T('Turn a client conversation into a visual brief and an initial scope of work.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -641,7 +637,7 @@
           href="/solutions/landscapers">
           <img src="{{ url_for('static', filename='img/real-photos/aerial-3d-floor-plan-modern-house-garden.jpg') }}" alt="Landscapers" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Landscapers</strong><small>Compare outdoor layouts while preserving trees, drainage paths and practical access.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Landscapers">{{ T('Landscapers') }}</strong><small data-i18n="Compare outdoor layouts while preserving trees, drainage paths and practical access.">{{ T('Compare outdoor layouts while preserving trees, drainage paths and practical access.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -650,7 +646,7 @@
           href="/solutions/design-enthusiasts">
           <img src="{{ url_for('static', filename='img/house-dusk.webp') }}" alt="Design Enthusiasts &amp; Students" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Design Enthusiasts &amp; Students</strong><small>Use one design brief to practice explaining layout, lighting and material decisions.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Design Enthusiasts &amp; Students">{{ T('Design Enthusiasts & Students') }}</strong><small data-i18n="Use one design brief to practice explaining layout, lighting and material decisions.">{{ T('Use one design brief to practice explaining layout, lighting and material decisions.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -659,7 +655,7 @@
           href="/solutions/furniture-retailers">
           <img src="{{ url_for('static', filename='img/tools/user-furniture-living-new.webp') }}" alt="Furniture Retailers &amp; Stagers" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Furniture Retailers &amp; Stagers</strong><small>Show how real product dimensions affect a customer&#x27;s room layout.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Furniture Retailers &amp; Stagers">{{ T('Furniture Retailers & Stagers') }}</strong><small data-i18n="Show how real product dimensions affect a customer&#x27;s room layout.">{{ T('Show how real product dimensions affect a customer\'s room layout.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -668,7 +664,7 @@
           href="/solutions/self-builders">
           <img src="{{ url_for('static', filename='img/builder-preview.webp') }}" alt="Self-Builders" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Self-Builders</strong><small>Organize site measurements, concept drawings and cost questions before commissioning a build.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Self-Builders">{{ T('Self-Builders') }}</strong><small data-i18n="Organize site measurements, concept drawings and cost questions before commissioning a build.">{{ T('Organize site measurements, concept drawings and cost questions before commissioning a build.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -677,7 +673,7 @@
           href="/solutions/property-developers">
           <img src="{{ url_for('static', filename='img/real-photos/modern-house-exterior-pool-3d-render.webp') }}" alt="Property Developers" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Property Developers</strong><small>Compare early house or unit concepts and communicate the assumptions behind each option.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Property Developers">{{ T('Property Developers') }}</strong><small data-i18n="Compare early house or unit concepts and communicate the assumptions behind each option.">{{ T('Compare early house or unit concepts and communicate the assumptions behind each option.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -686,27 +682,27 @@
           href="/solutions/renters">
           <img src="{{ url_for('static', filename='img/features/interior-design-after-480.webp') }}" alt="Renters" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong>Renters</strong><small>Improve a room with movable furnishings, lighting and reversible decor.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Sol</span><span class="hd-search-t"><strong data-i18n="Renters">{{ T('Renters') }}</strong><small data-i18n="Improve a room with movable furnishings, lighting and reversible decor.">{{ T('Improve a room with movable furnishings, lighting and reversible decor.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
-        <p class="hd-search-h" data-group="pricing">Pricing</p>
+        <p class="hd-search-h" data-group="pricing" data-i18n="nav_pricing">{{ T('nav_pricing') }}</p>
         <a class="hd-search-item" data-group="pricing"
           data-text="pricing price plans free cost"
           href="/pricing">
           <img src="{{ url_for('static', filename='img/feature-ai.webp') }}" alt="AI House Design pricing" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">₹</span><span class="hd-search-t"><strong>AI House Design Pricing</strong><small>Free browser tools, photo studio and construction budget</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">₹</span><span class="hd-search-t"><strong data-i18n="AI House Design Pricing">{{ T('AI House Design Pricing') }}</strong><small data-i18n="Free browser tools, photo studio and construction budget">{{ T('Free browser tools, photo studio and construction budget') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
-        <p class="hd-search-h" data-group="interior">Interiors & room ideas</p>
+        <p class="hd-search-h" data-group="interior" data-i18n="search_group_interior">{{ T('search_group_interior') }}</p>
         <a class="hd-search-item" data-group="interior"
           data-text="kitchen keep the sink and range fixed. check counter space between the sink and cooking area, then sketch appliance doors open across the main aisle. interior room design ideas"
           href="/resources/room-ideas/kitchen">
           <img src="{{ url_for('static', filename='img/real-photos/isometric-3d-interior-kitchen-living-room.jpg') }}" alt="Kitchen Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Kitchen Design Ideas</strong><small>Keep the sink and range fixed. Check counter space between the sink and cooking area, then sketch appliance doors open across the main aisle.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Kitchen Design Ideas">{{ T('Kitchen Design Ideas') }}</strong><small data-i18n="Keep the sink and range fixed. Check counter space between the sink and cooking area, then sketch appliance doors open across the main aisle.">{{ T('Keep the sink and range fixed. Check counter space between the sink and cooking area, then sketch appliance doors open across the main aisle.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -715,7 +711,7 @@
           href="/resources/room-ideas/bathroom">
           <img src="{{ url_for('static', filename='img/real-photos/white-minimalist-apartment-3d-plan.jpg') }}" alt="Bathroom Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Bathroom Design Ideas</strong><small>Keep the pipe locations visible on the plan. Compare the door swing with the basin and check how you step out of the shower.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Bathroom Design Ideas">{{ T('Bathroom Design Ideas') }}</strong><small data-i18n="Keep the pipe locations visible on the plan. Compare the door swing with the basin and check how you step out of the shower.">{{ T('Keep the pipe locations visible on the plan. Compare the door swing with the basin and check how you step out of the shower.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -724,7 +720,7 @@
           href="/resources/room-ideas/bedroom">
           <img src="{{ url_for('static', filename='img/real-photos/angular-modern-house-trees-top-view.jpg') }}" alt="Bedroom Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Bedroom Design Ideas</strong><small>Set the bed size and check how a wardrobe door opens. Try wall lights if bedside tables leave too little walking space.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Bedroom Design Ideas">{{ T('Bedroom Design Ideas') }}</strong><small data-i18n="Set the bed size and check how a wardrobe door opens. Try wall lights if bedside tables leave too little walking space.">{{ T('Set the bed size and check how a wardrobe door opens. Try wall lights if bedside tables leave too little walking space.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -733,7 +729,7 @@
           href="/resources/room-ideas/living-room">
           <img src="{{ url_for('static', filename='img/tools/user-living-renovated.webp') }}" alt="Living Room Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Living Room Design Ideas</strong><small>Position seating for conversation first. Check the passage between the door and adjoining rooms before placing a side table or media unit.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Living Room Design Ideas">{{ T('Living Room Design Ideas') }}</strong><small data-i18n="Position seating for conversation first. Check the passage between the door and adjoining rooms before placing a side table or media unit.">{{ T('Position seating for conversation first. Check the passage between the door and adjoining rooms before placing a side table or media unit.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -742,7 +738,7 @@
           href="/resources/room-ideas/closet">
           <img src="{{ url_for('static', filename='img/features/interior-design-before-480.webp') }}" alt="Closet Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Closet Design Ideas</strong><small>Separate short hanging, long hanging and shelves. Measure the deepest item and keep the drawer travel clear of the entrance.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Closet Design Ideas">{{ T('Closet Design Ideas') }}</strong><small data-i18n="Separate short hanging, long hanging and shelves. Measure the deepest item and keep the drawer travel clear of the entrance.">{{ T('Separate short hanging, long hanging and shelves. Measure the deepest item and keep the drawer travel clear of the entrance.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -751,7 +747,7 @@
           href="/resources/room-ideas/office">
           <img src="{{ url_for('static', filename='img/real-photos/small-top-down-apartment-plan.jpg') }}" alt="Home Office Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Home Office Design Ideas</strong><small>Place the screen to limit glare from the window. Measure chair travel and leave room to reach outlets and storage.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Home Office Design Ideas">{{ T('Home Office Design Ideas') }}</strong><small data-i18n="Place the screen to limit glare from the window. Measure chair travel and leave room to reach outlets and storage.">{{ T('Place the screen to limit glare from the window. Measure chair travel and leave room to reach outlets and storage.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -760,7 +756,7 @@
           href="/resources/room-ideas/backyard">
           <img src="{{ url_for('static', filename='img/real-photos/large-house-pool-top-down-cutaway-garden.jpg') }}" alt="Backyard Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Backyard Design Ideas</strong><small>Mark trees, drainage and the route from the back door. Place seating out of the main path and note where shade moves during the day.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Backyard Design Ideas">{{ T('Backyard Design Ideas') }}</strong><small data-i18n="Mark trees, drainage and the route from the back door. Place seating out of the main path and note where shade moves during the day.">{{ T('Mark trees, drainage and the route from the back door. Place seating out of the main path and note where shade moves during the day.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -769,7 +765,7 @@
           href="/resources/room-ideas/balcony">
           <img src="{{ url_for('static', filename='img/real-photos/modern-villa-swimming-pool-terrace-3d.jpg') }}" alt="Balcony Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Balcony Design Ideas</strong><small>Keep a clear route to the door. Use movable planters suited to the sunlight and confirm load and railing requirements before installing anything heavy.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Balcony Design Ideas">{{ T('Balcony Design Ideas') }}</strong><small data-i18n="Keep a clear route to the door. Use movable planters suited to the sunlight and confirm load and railing requirements before installing anything heavy.">{{ T('Keep a clear route to the door. Use movable planters suited to the sunlight and confirm load and railing requirements before installing anything heavy.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -778,7 +774,7 @@
           href="/resources/room-ideas/pooja-room">
           <img src="{{ url_for('static', filename='img/features/interior-design-after-480.webp') }}" alt="Pooja Room Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Pooja Room Design Ideas</strong><small>Choose a quiet position with space to sit, store supplies and reach the shelves. Allow ventilation and follow fire-safe placement for lamps.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Pooja Room Design Ideas">{{ T('Pooja Room Design Ideas') }}</strong><small data-i18n="Choose a quiet position with space to sit, store supplies and reach the shelves. Allow ventilation and follow fire-safe placement for lamps.">{{ T('Choose a quiet position with space to sit, store supplies and reach the shelves. Allow ventilation and follow fire-safe placement for lamps.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
@@ -787,12 +783,11 @@
           href="/resources/room-ideas/kids-room">
           <img src="{{ url_for('static', filename='img/real-photos/3d-apartment-living-dining-bedrooms.jpg') }}" alt="Kids’ Room Design Ideas" width="64" height="64"
             loading="lazy" decoding="async">
-          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong>Kids’ Room Design Ideas</strong><small>Reserve an unobstructed play area. Set storage at a reachable height and confirm that tall furniture can be securely installed.</small></span><svg class="ic hd-search-go" aria-hidden="true">
+          <span class="hd-search-tag">Room</span><span class="hd-search-t"><strong data-i18n="Kids’ Room Design Ideas">{{ T('Kids’ Room Design Ideas') }}</strong><small data-i18n="Reserve an unobstructed play area. Set storage at a reachable height and confirm that tall furniture can be securely installed.">{{ T('Reserve an unobstructed play area. Set storage at a reachable height and confirm that tall furniture can be securely installed.') }}</small></span><svg class="ic hd-search-go" aria-hidden="true">
             <use href="#i-arrow" />
           </svg>
         </a>
-        <p class="hd-search-empty" id="hdSearchEmpty" hidden>No matching plans, features, solutions or stages. Press Enter to search all
-          house designs.</p>
+        <p class="hd-search-empty" id="hdSearchEmpty" hidden data-i18n="search_empty">{{ T('search_empty') }}</p>
       </div>
     </div>
   </div>
@@ -810,25 +805,25 @@
           </ul>
         </nav>
         <nav class="foot-col" aria-label="Tools and guides">
-          <h2 class="foot-h">Tools &amp; Guides</h2>
+          <h2 class="foot-h" data-i18n="foot_tools">{{ T('foot_tools') }}</h2>
           <ul>
-            {% for label, path in SEO_LINKS %}<li><a href="{{ path }}">{{ label }}</a></li>
+            {% for label, path in SEO_LINKS %}<li><a href="{{ path }}" data-i18n="{{ label }}">{{ T(label) }}</a></li>
             {% endfor %}
-            <li><a href="{{ url_for('guides') }}">Guides &amp; Prompts</a></li>
-            <li><a href="{{ url_for('design_resources') }}">Design tools and resources</a></li>
+            <li><a href="{{ url_for('guides') }}" data-i18n="foot_guides">{{ T('foot_guides') }}</a></li>
+            <li><a href="{{ url_for('design_resources') }}" data-i18n="res_title">{{ T('res_title') }}</a></li>
           </ul>
         </nav>
         <nav class="foot-col" aria-label="Company and legal">
-          <h2 class="foot-h">Company &amp; Legal</h2>
+          <h2 class="foot-h" data-i18n="foot_company">{{ T('foot_company') }}</h2>
           <ul>
-            <li><a href="{{ url_for('methodology') }}">Methodology</a></li>
-            <li><a href="{{ url_for('house_stats') }}">House design statistics</a></li>
+            <li><a href="{{ url_for('methodology') }}" data-i18n="foot_methodology">{{ T('foot_methodology') }}</a></li>
+            <li><a href="{{ url_for('house_stats') }}" data-i18n="foot_stats">{{ T('foot_stats') }}</a></li>
             <li><a href="{{ url_for('faq') }}" data-i18n="foot_faq">{{ T('foot_faq') }}</a></li>
             <li><a href="{{ url_for('contact') }}" data-i18n="foot_contact">{{ T('foot_contact') }}</a></li>
             <li><a href="{{ url_for('terms') }}" data-i18n="foot_terms">{{ T('foot_terms') }}</a></li>
             <li><a href="{{ url_for('privacy') }}" data-i18n="foot_privacy">{{ T('foot_privacy') }}</a></li>
             <li><a href="{{ url_for('cookies') }}" data-i18n="foot_cookies">{{ T('foot_cookies') }}</a></li>
-            <li><a href="#" data-cookie-settings>Cookie settings</a></li>
+            <li><a href="#" data-cookie-settings data-i18n="foot_cookie_settings">{{ T('foot_cookie_settings') }}</a></li>
           </ul>
         </nav>
       </div>
@@ -839,11 +834,10 @@
               loading="lazy">
             <span>{{ SITE_NAME }}</span>
           </a>
-          <p class="foot-tagline" lang="en" dir="ltr">Empowering your dream home journey with instant 2D/3D layouts and
-            AI-powered architectural concepts.</p>
+          <p class="foot-tagline" data-i18n="foot_empower">{{ T('foot_empower') }}</p>
         </div>
         <p class="foot-disclaimer" data-i18n="footer">{{ T('footer') }}</p>
-        <p class="foot-copy" lang="en" dir="ltr">&copy; {{ YEAR }} {{ SITE_NAME }}. All rights reserved.</p>
+        <p class="foot-copy">&copy; {{ YEAR }} {{ SITE_NAME }}. <span data-i18n="foot_rights">{{ T('foot_rights') }}</span></p>
       </div>
     </div>
   </footer>

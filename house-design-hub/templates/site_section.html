@@ -1624,7 +1624,7 @@
       <h2 id="section-faq">Frequently asked <span>questions</span></h2>
       <div class="faq-stuck-card">
         <p class="faq-stuck-label">Still stuck?</p>
-        <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
+        <a class="btn primary" href="{{ url_for('designer') }}"><span data-i18n="start_designing">{{ T('start_designing') }}</span></a>
       </div>
     </div>
     <div class="faq-split-list">
@@ -1641,21 +1641,21 @@
      the linked page's own title and summary. Solutions keep this grid
      (their only explore navigation); no photo cards, since solutions
      have no workbench data. #}
-  <section aria-labelledby="related-section"{% if not workbench %} class="doc-section"{% endif %}><h2 id="related-section">Continue exploring</h2>
+  <section aria-labelledby="related-section"{% if not workbench %} class="doc-section"{% endif %}><h2 id="related-section" data-i18n="continue_exploring">{{ T('continue_exploring') }}</h2>
     <div class="explore-grid">{% for href in page.related if href != path %}
       {% set related_page = SECTION_NAV.PAGES.get(href) %}
       {% set _hub = SECTION_NAV.HUBS.get(href) %}
       {% set _title = related_page.title if related_page else (_hub[0] if _hub else href.strip('/').replace('-', ' ')|title) %}
       {% set _summary = related_page.summary if related_page else (_hub[1] if _hub else '') %}
-      <article class="explore-card"><div><h3>{{ _title }}</h3>{% if _summary %}<p>{{ _summary }}</p>{% endif %}<a href="{{ href }}">Open {{ _title }} <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="explore-card"><div><h3 data-i18n="{{ _title }}">{{ T(_title) }}</h3>{% if _summary %}<p data-i18n="{{ _summary }}">{{ T(_summary) }}</p>{% endif %}<a href="{{ href }}"><span data-i18n="open_link">{{ T('open_link') }}</span> {{ T(_title) }} <span class="arr-r" aria-hidden="true">&rarr;</span></a></div></article>
     {% endfor %}</div>
   </section>
   {% endif %}
 
   <p class="section-guide-actions">
     <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
-    <a class="btn" href="{{ url_for('gallery') }}">Browse house plans</a>
-    {% if path != '/pricing' %}<a class="btn" href="/pricing">See pricing</a>{% endif %}
+    <a class="btn" href="{{ url_for('gallery') }}"><span data-i18n="browse_plans">{{ T('browse_plans') }}</span></a>
+    {% if path != '/pricing' %}<a class="btn" href="/pricing"><span data-i18n="see_pricing">{{ T('see_pricing') }}</span></a>{% endif %}
   </p>
 </article>
 {% endblock %}
