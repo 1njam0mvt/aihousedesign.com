@@ -596,15 +596,17 @@ html:root[data-theme] .reference-final-hero .hero-v4-eyebrow {
     align-items: center;
     gap: 8px;
     margin: 0 0 20px;
-    padding: 0 !important;
-    font-size: .75rem;
+    padding: 6px 16px !important;
+    font-size: .8rem;
     font-weight: 700;
     letter-spacing: .083em;
     text-transform: uppercase;
     color: #d92d20 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important
+    background: rgba(255, 255, 255, 0.16) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 9999px !important
 }
 
 html:root[data-theme] .reference-final-hero .hero-v4-eyebrow .ic {
@@ -1740,10 +1742,10 @@ section.doc-section h3 {
    mode — without it the red word would turn white. */
 .reference-final-hero h1 { font-family: var(--ds-sans); font-weight: 800 !important; }
 .reference-final-hero h1 .h1-b { display: block; white-space: nowrap; }
-.reference-final-hero .hero-v4-eyebrow { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 0 !important; color: #d92d20 !important; }
-.reference-final-hero .hero-v4-eyebrow .ic { color: #d92d20; }
-html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow { background: transparent !important; border: none !important; color: #d92d20 !important; }
-html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow .ic { color: #d92d20; }
+.reference-final-hero .hero-v4-eyebrow { background: rgba(255, 255, 255, 0.16) !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; border-radius: 9999px !important; padding: 6px 16px !important; color: #d92d20 !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.reference-final-hero .hero-v4-eyebrow .ic { color: #ffffff; }
+html:root[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow { background: rgba(30, 41, 59, 0.35) !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; border-radius: 9999px !important; padding: 6px 16px !important; color: #d92d20 !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow .ic { color: #ffffff; }
 html[data-theme="dark"] .reference-final-hero h1 .cap-red { color: #d92d20 !important; }
 
 /* Design resources hub header (26 Dec 2026): red eyebrow above the hub
