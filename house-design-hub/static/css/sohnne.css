@@ -760,21 +760,21 @@ html:root[data-theme] .reference-final-hero .hero-v4-stage-menu {
 html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     padding: 7px 16px 7px 8px !important;
     font-size: .875rem;
-    font-weight: 400;
+    font-weight: 600;
     color: #fff !important;
     background: rgba(255, 255, 255, .12) !important;
     border: 1px solid rgba(255, 255, 255, .5) !important;
     border-radius: 999px !important;
     box-shadow: none !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     transform: none !important
 }
 
-html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button span {
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button span:first-child {
     display: grid;
     place-items: center;
     width: 22px;
@@ -800,9 +800,9 @@ html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button[aria-pres
     font-weight: 600
 }
 
-html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.is-active span,
-html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.on span,
-html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span {
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.is-active span:first-child,
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button.on span:first-child,
+html:root[data-theme] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span:first-child {
     background: #000 !important;
     color: #fff !important
 }

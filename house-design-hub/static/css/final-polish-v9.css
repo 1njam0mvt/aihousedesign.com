@@ -742,7 +742,7 @@ main.wrap>.reference-final-hero {
         padding: 5px 6px
     }
 
-    .reference-final-hero .hero-v4-stage-menu button span {
+    .reference-final-hero .hero-v4-stage-menu button span:first-child {
         width: 20px;
         height: 20px;
         flex-shrink: 0

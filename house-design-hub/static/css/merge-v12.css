@@ -1671,11 +1671,13 @@ html[data-theme="dark"] .hero-v4-form input {
 }
 
 html[data-theme="dark"] .hero-v4-eyebrow {
-  background: rgb(27 27 27 / 82%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
-  backdrop-filter: blur(18px) saturate(1.25);
-  border-color: rgb(255 255 255 / 25%) !important;
-  color: #d92d20 !important
+  background: rgba(30, 41, 59, 0.35) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #d92d20 !important;
+  padding: 6px 16px;
+  border-radius: 9999px
 }
 
 html[data-theme="dark"] .reference-final-hero h1 em,
@@ -2034,12 +2036,12 @@ html[data-theme="dark"] .site-header .theme-switch-v4 .sun {
   color: #8a8a8a
 }
 
-html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button span {
+html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button span:first-child {
   color: #1b1b1b !important
 }
 
-html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span,
-html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button.is-active span {
+html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span:first-child,
+html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button.is-active span:first-child {
   color: var(--ds-btn) !important
 }
 
@@ -2292,7 +2294,7 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-scene {
   transform: translateX(2px)
 }
 
-.reference-final-hero .hero-v4-stage-menu button span {
+.reference-final-hero .hero-v4-stage-menu button span:first-child {
   background: rgba(255, 255, 255, .92) !important;
   color: #000 !important;
   box-shadow: 0 1px 3px rgba(27, 27, 27, .18)
@@ -2308,9 +2310,9 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-scene {
   box-shadow: 0 8px 20px rgba(6, 78, 59, .45) !important
 }
 
-.reference-final-hero .hero-v4-stage-menu button.is-active span,
-.reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span,
-.reference-final-hero .hero-v4-stage-menu button.on span {
+.reference-final-hero .hero-v4-stage-menu button.is-active span:first-child,
+.reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span:first-child,
+.reference-final-hero .hero-v4-stage-menu button.on span:first-child {
   background: #fff !important;
   color: var(--ds-btn) !important
 }
@@ -2331,7 +2333,7 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button:hover {
   background: rgba(30, 41, 59, .78) !important
 }
 
-html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button span {
+html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button span:first-child {
   background: rgba(255, 255, 255, .95) !important;
   color: #1b1b1b !important
 }
@@ -2343,8 +2345,8 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pr
   color: #fff !important
 }
 
-html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button.is-active span,
-html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span {
+html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button.is-active span:first-child,
+html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pressed="true"] span:first-child {
   background: #fff !important;
   color: var(--ds-btn) !important
 }
@@ -2366,10 +2368,12 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pr
   display: inline-flex !important;
   align-items: center;
   gap: 8px;
-  background: rgb(255 255 255 / 84%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
-  backdrop-filter: blur(18px) saturate(1.25);
-  border: 1px solid rgb(255 255 255 / 65%);
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   color: #d92d20 !important
 }
 
@@ -2377,11 +2381,11 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pr
   width: 17px;
   height: 17px;
   stroke-width: 2.2;
-  color: #d92d20
+  color: #ffffff
 }
 
 html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow .ic {
-  color: #d92d20
+  color: #ffffff
 }
 
 .reference-final-hero .hero-v4-trust {
