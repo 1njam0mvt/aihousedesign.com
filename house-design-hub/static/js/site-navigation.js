@@ -51,6 +51,11 @@
             closeMenus();
             if (nav.classList.contains('open') && nav.contains(event.target)) document.getElementById('menuBtn').click();
         }
+        // Tap anywhere outside the open mobile menu closes it, so the
+        // three-dot button does not have to be tapped again to dismiss it.
+        if (nav.classList.contains('open') && !nav.contains(event.target) && !document.getElementById('menuBtn').contains(event.target)) {
+            document.getElementById('menuBtn').click();
+        }
     });
     document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;

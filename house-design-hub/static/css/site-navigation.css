@@ -393,37 +393,18 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
     }
 }
 
-/* Mobile header search box, step 1 (2026-12-30): a full-width search row in
-   the header on phones, brand text kept. Desktop hidden. */
-.header-search-box { display: none; }
+/* Mobile header, step 2 (2026-12-30): brand text hidden on phones, search is
+   the magnifier icon only (it opens the original pop-up), EN box untouched.
+   Features panel gets its own bottom-to-top scroll and sits a little lower. */
 @media (max-width: 760px) {
-    .site-header .bar { flex-wrap: wrap; }
-    .header-search-box {
-        display: flex;
-        flex: 1 1 100%;
-        align-items: center;
-        gap: 8px;
-        padding-bottom: 10px;
-        box-sizing: border-box;
-    }
-    .header-search-box .ic { flex: none; width: 20px; height: 20px; color: var(--muted); }
-    .header-search-box input {
-        flex: 1;
-        min-width: 0;
-        height: 40px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--surface-2);
-        color: var(--ink);
-        font: inherit;
-        font-size: 1rem;
-    }
-    .header-search-box input::placeholder { color: var(--muted); }
-    /* The nav sheet sits below the taller (two-row) header now. */
-    .site-header #nav {
-        top: 100%;
-        max-height: calc(100vh - 108px);
-        max-height: calc(100dvh - 108px);
+    .site-header .brand-text { display: none; }
+    /* Search icon sits left of the tools; EN / theme / hamburger pushed right. */
+    .site-header .tools .header-search { margin-inline-end: auto; }
+    /* Features panel: scrollable within itself, shifted down a little. */
+    .site-header .features-panel {
+        margin-top: 8px;
+        max-height: calc(100vh - 180px);
+        max-height: calc(100dvh - 180px);
+        overflow-y: auto;
     }
 }
