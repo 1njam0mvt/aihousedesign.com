@@ -424,3 +424,27 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
 html[data-theme="dark"] .hd-search-box {
     background: rgb(27 27 27 / 82%);
 }
+
+/* Mobile header + three-dot pop-up: same frosted-glass notification look
+   as the search pop-up (slightly reduced opacity + blur). Mobile only. */
+@media (max-width: 760px) {
+    .site-header {
+        background: rgb(255 255 255 / 84%);
+        -webkit-backdrop-filter: blur(18px) saturate(1.25);
+        backdrop-filter: blur(18px) saturate(1.25);
+    }
+    .site-header #nav {
+        background: rgb(255 255 255 / 84%);
+        -webkit-backdrop-filter: blur(18px) saturate(1.25);
+        backdrop-filter: blur(18px) saturate(1.25);
+    }
+    /* Inner menu panels stay transparent so the pop-up reads as one
+       frosted surface, not solid blocks inside it. */
+    .site-header .site-menu-panel {
+        background: transparent;
+    }
+    html[data-theme="dark"] .site-header,
+    html[data-theme="dark"] .site-header #nav {
+        background: rgb(27 27 27 / 82%);
+    }
+}
