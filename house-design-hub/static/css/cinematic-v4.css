@@ -277,7 +277,7 @@ main.wrap>.hero-v4 {
     backdrop-filter: blur(10px)
 }
 
-.hero-v4-stage-menu button span {
+.hero-v4-stage-menu button span:first-child {
     display: grid;
     place-items: center;
     width: 25px;
@@ -292,7 +292,7 @@ main.wrap>.hero-v4 {
     color: white
 }
 
-.hero-v4-stage-menu button.active span {
+.hero-v4-stage-menu button.active span:first-child {
     color: #075f4a
 }
 
@@ -564,7 +564,7 @@ main.wrap>.hero-v4 {
         font-size: .65rem
     }
 
-    .hero-v4-stage-menu button span {
+    .hero-v4-stage-menu button span:first-child {
         width: 21px;
         height: 21px
     }
