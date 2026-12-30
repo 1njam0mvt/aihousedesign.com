@@ -1671,9 +1671,11 @@ html[data-theme="dark"] .hero-v4-form input {
 }
 
 html[data-theme="dark"] .hero-v4-eyebrow {
-  background: var(--ds-btn-ink) !important;
-  border-color: var(--ds-btn-h) !important;
-  color: var(--ds-soft) !important
+  background: rgb(27 27 27 / 82%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border-color: rgb(255 255 255 / 25%) !important;
+  color: #d92d20 !important
 }
 
 html[data-theme="dark"] .reference-final-hero h1 em,
@@ -2363,18 +2365,23 @@ html[data-theme="dark"] .reference-final-hero .hero-v4-stage-menu button[aria-pr
 .reference-final-hero .hero-v4-eyebrow {
   display: inline-flex !important;
   align-items: center;
-  gap: 8px
+  gap: 8px;
+  background: rgb(255 255 255 / 84%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgb(255 255 255 / 65%);
+  color: #d92d20 !important
 }
 
 .reference-final-hero .hero-v4-eyebrow .ic {
   width: 17px;
   height: 17px;
   stroke-width: 2.2;
-  color: var(--ds-btn-h)
+  color: #d92d20
 }
 
 html[data-theme="dark"] .reference-final-hero .hero-v4-eyebrow .ic {
-  color: var(--ds-soft)
+  color: #d92d20
 }
 
 .reference-final-hero .hero-v4-trust {

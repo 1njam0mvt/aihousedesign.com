@@ -8,7 +8,7 @@ No login. Browse {{ '{:,}'.format(stats.total) }} plans or build your own in 3D.
 <section class="hero hero-v4 reference-final-hero" aria-label="AI house design and construction preview">
   <div class="hero-v4-backdrop" aria-hidden="true"></div>
   <div class="hero-v4-copy">
-    <div class="eyebrow hero-v4-eyebrow" data-i18n="hero_eyebrow">{{ T('hero_eyebrow') }}</div>
+    <div class="eyebrow hero-v4-eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-home" /></svg><span data-i18n="hero_eyebrow">{{ T('hero_eyebrow') }}</span></div>
     <h1>{% if CURRENT_LANG == 'en' %}<span class="h1-a">Design your</span> <span class="h1-b"><span class="cap-red">dream</span> house</span>{% else %}{{ T('hero_title') }}{% endif %}</h1>
     <p class="lead" data-i18n="hero_lead">{{ T('hero_lead') }}</p>
     <form class="hero-v4-form" action="{{ url_for('designer') }}" method="get">
