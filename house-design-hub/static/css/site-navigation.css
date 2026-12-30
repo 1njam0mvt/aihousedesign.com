@@ -398,8 +398,8 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
    Features panel gets its own bottom-to-top scroll and sits a little lower. */
 @media (max-width: 760px) {
     .site-header .brand-text { display: none; }
-    /* Search icon sits left of the tools; EN / theme / hamburger pushed right. */
-    .site-header .tools .header-search { margin-inline-end: auto; }
+    /* Search icon sits right beside the EN language box. */
+    .site-header .tools .header-search { display: inline-flex; }
     /* Features panel: scrollable within itself, shifted down a little. */
     .site-header .features-panel {
         margin-top: 8px;
@@ -407,4 +407,15 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
         max-height: calc(100dvh - 180px);
         overflow-y: auto;
     }
+}
+
+/* Search pop-up: frosted-glass preview look (slightly reduced opacity +
+   blur), like a phone notification preview. Desktop and mobile. */
+.hd-search-box {
+    background: rgb(255 255 255 / 84%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.25);
+}
+html[data-theme="dark"] .hd-search-box {
+    background: rgb(27 27 27 / 82%);
 }
