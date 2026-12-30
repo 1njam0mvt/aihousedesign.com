@@ -12,7 +12,7 @@ from dataclasses import replace
 from functools import lru_cache
 from urllib.parse import urlencode
 from markupsafe import Markup, escape
-from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for
+from flask import Flask, send_from_directory, abort, jsonify, redirect, render_template, request, Response, url_for, g
 
 from core import ai, catalog, seo, topics, real_photos, site_sections
 from PIL import Image
@@ -35,6 +35,103 @@ app = Flask(__name__)
 app.config["JSON_SORT_KEYS"] = False
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 30  # long browser cache for /static (faster pages)
 EN = get_dict("en")["t"]
+
+# ---------- language-prefixed URLs (Dec 2026) ----------
+# English is the default and has NO prefix: "/" stays English exactly as it
+# is now. Every other supported language lives under its own prefix:
+# /hi/, /fr/, /es/ ... The prefix is stripped before Flask routes the
+# request, and the language is carried in the WSGI environ so templates
+# render in that language. /api, /static, /sitemap.xml, /robots.txt and the
+# other root files never take a prefix. An unknown prefix (e.g. /xx/) is
+# not a language, so it is left alone and 404s like any unknown page.
+LANG_CODES = [c for c, _, _ in LANGS]
+_LANG_SET = frozenset(LANG_CODES)
+_DICT_CACHE = {}
+
+
+def _dict_for(lang):
+    d = _DICT_CACHE.get(lang)
+    if d is None:
+        d = get_dict(lang)["t"]
+        _DICT_CACHE[lang] = d
+    return d
+
+
+def current_lang():
+    """Language for this request: the URL prefix, else English."""
+    try:
+        return getattr(g, "lang", "en") or "en"
+    except RuntimeError:
+        return "en"
+
+
+def current_dir():
+    try:
+        return getattr(g, "lang_dir", "ltr") or "ltr"
+    except RuntimeError:
+        return "ltr"
+
+
+def lang_prefix(lang=None):
+    """URL prefix for a language: '' for English, '/hi' for Hindi, ..."""
+    lang = lang or current_lang()
+    return "" if lang == "en" else "/" + lang
+
+
+def lang_url(path, lang=None):
+    """An internal path with the language prefix applied (English: unchanged)."""
+    p = lang_prefix(lang)
+    if not p:
+        return path
+    if path == "/":
+        return p + "/"
+    return p + path
+
+
+def _t(key):
+    """Template translation: current language, English fallback."""
+    d = _dict_for(current_lang())
+    return d.get(key, EN.get(key, key))
+
+
+class _LangPrefixMiddleware:
+    """Strip an optional /<lang>/ prefix before Flask routes the request."""
+
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
+
+    def __call__(self, environ, start_response):
+        path = environ.get("PATH_INFO", "/") or "/"
+        lang = None
+        if path != "/":
+            first = path.lstrip("/").split("/", 1)[0]
+            if first in _LANG_SET:
+                lang = first
+                rest = path[len(first) + 1:]
+                environ["PATH_INFO"] = rest if rest.startswith("/") else "/" + rest
+                environ["ahd.lang_path"] = path
+        environ["ahd.lang"] = lang or "en"
+        return self.wsgi_app(environ, start_response)
+
+
+app.wsgi_app = _LangPrefixMiddleware(app.wsgi_app)
+
+
+@app.before_request
+def _set_lang():
+    g.lang = request.environ.get("ahd.lang", "en")
+    g.lang_dir = get_dict(g.lang)["dir"]
+    orig = request.environ.get("ahd.lang_path")
+    if g.lang == "en" and orig and (orig == "/en" or orig.startswith("/en/")):
+        # Canonical English has no /en prefix: /en/... -> /...
+        target = orig[3:] or "/"
+        if not target.startswith("/"):
+            target = "/" + target
+        qs = request.query_string.decode("utf-8", "ignore")
+        if qs:
+            target += "?" + qs
+        return redirect(target, code=301)
+
 
 
 @lru_cache(maxsize=1024)
@@ -125,19 +222,38 @@ def art_img(style, hero=False):
     fn = img_manifest()["gallery"].get(style)
     if not fn:
         return ""
-    alt = f"{EN['style.' + style]} house design: front elevation and 3D exterior view"
+    alt = f"{_t('style.' + style)} house design: front elevation and 3D exterior view"
     load = 'loading="eager" fetchpriority="high"' if hero else 'loading="lazy"'
     return Markup(f'<img src="{escape(asset_url("gallery", fn))}" alt="{escape(alt)}" width="400" height="300" {load} decoding="async">')
+
+
+def _lang_url_for(endpoint, **values):
+    """url_for that keeps the visitor in the current language: internal page
+    links gain the /<lang>/ prefix, while /static, /api and root files do
+    not. English links are unchanged."""
+    url = url_for(endpoint, **values)
+    if (url.startswith("/static/") or url.startswith("/api/") or url in
+            ("/sitemap.xml", "/robots.txt", "/favicon.ico", "/ads.txt", "/llms.txt",
+             "/manifest.json", "/site.webmanifest", "/manifest.webmanifest",
+             "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png")):
+        return url
+    lang = current_lang()
+    if lang == "en":
+        return url
+    if url == "/":
+        return "/" + lang + "/"
+    return "/" + lang + url
 
 
 @app.context_processor
 def inject():
     return dict(MENU_PREVIEWS=MENU_PREVIEWS, SECTION_NAV=site_sections, FEATURE_GROUPS=FEATURE_GROUPS, SOLUTIONS=SOLUTIONS,
-                RESOURCE_LINKS=RESOURCE_LINKS, COMPARISONS=COMPARISONS, T=lambda k: EN.get(k, k), LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
-                total=len(catalog.DESIGNS), style_en=lambda k: EN["style." + k],
+                RESOURCE_LINKS=RESOURCE_LINKS, COMPARISONS=COMPARISONS, T=_t, LANGS=LANGS, TOPICS=topics.TOPICS, STYLE_KEYS=list(STYLES),
+                CURRENT_LANG=current_lang(), LANG_DIR=current_dir(), url_for=_lang_url_for,
+                total=len(catalog.DESIGNS), style_en=lambda k: _t("style." + k),
                 SITE_NAME=SITE_NAME, CONTACT_EMAIL=CONTACT_EMAIL, LEGAL_UPDATED=LEGAL_UPDATED,
                 YEAR=time.localtime().tm_year, IMG=img_manifest(), ASSET_BASE=ASSET_BASE_URL, art_img=art_img,
-                SITE_URL=seo.SITE_URL, canonical=seo.SITE_URL + request.path, site_ld=seo.site_ld(SITE_NAME),
+                SITE_URL=seo.SITE_URL, canonical=seo.SITE_URL + lang_url(request.path), site_ld=seo.site_ld(SITE_NAME),
                 SEO_LINKS=[(v["nav"], v["path"]) for v in seo.ALL_PAGES.values() if v["kind"] == "landing"],
                 BUILD_STAGES=BUILD_STAGES, BUILD_TOTAL_BUDGET=BUILD_TOTAL_BUDGET, BUILD_TOTAL_DAYS=BUILD_TOTAL_DAYS,
                 FIRST_DESIGN_ID=catalog.DESIGNS[0]["id"], SITE_UPDATED=seo.UPDATED, photo_for=collection_photo, style_photo=STYLE_PHOTO)
@@ -163,7 +279,8 @@ def index():
         photo = real_photos.BY_DESIGN.get(c["id"])
         if photo:
             c["photo"] = {"src": url_for("static", filename="img/real-photos/" + photo["file"]), "alt": photo["alt"]}
-    return render_template("index.html", featured=featured, stats=catalog.stats(), faqs=seo.HOME_FAQS, hero_photos=hero_photos(),
+    faqs_i18n = [(q, a, _t(q), _t(a)) for q, a in seo.HOME_FAQS]
+    return render_template("index.html", featured=featured, stats=catalog.stats(), faqs=faqs_i18n, hero_photos=hero_photos(),
                            real_photos=real_photos.REAL_PHOTOS, room_cards=real_photos.ROOM_CARDS,
                            renders=real_photos.RENDERS, before_after=real_photos.BEFORE_AFTER,
                            use_cases=real_photos.USE_CASES, design_sections=SECTIONS,
@@ -188,7 +305,7 @@ def design_resources(slug):
         # because this route matches first.
         target = site_sections.ALIASES.get("/design-resources/" + slug)
         if target:
-            return redirect(target, code=301)
+            return redirect(lang_url(target), code=301)
         abort(404)
     crumbs = [("Home", "/"), ("Design resources", url_for("design_resources"))]
     if section:
@@ -232,12 +349,12 @@ def design_studio():
     # longer exists, so old ?task=Room+cleaner links 301 to the canonical
     # page instead of rendering the studio with no preset.
     if old_task == "Room cleaner" and "preset" not in request.args:
-        return redirect("/features/declutter-empty-room#photo-studio", code=301)
+        return redirect(lang_url("/features/declutter-empty-room") + "#photo-studio", code=301)
     if old_task in group and "preset" not in request.args:
         key = group_key, old_task
         destination = site_sections.PHOTO_ENTRY_POINTS.get(key, site_sections.PHOTO_ROUTES[key])
         anchor = "#finish-preview" if destination in site_sections.FINISH_SURFACES and not os.getenv("POLLINATIONS_API_KEY") else "#photo-studio"
-        return redirect(destination + anchor, code=301)
+        return redirect(lang_url(destination) + anchor, code=301)
     task_name = request.args.get("preset", old_task)
     mode, prompt = group.get(task_name, ("generate", ""))
     return render_template("design_studio.html", photo_mode=mode, photo_prompt=prompt,
@@ -317,7 +434,7 @@ def _design_preview(topic):
 def _landing_view(key, use_canonical=False):
     def view():
         p = seo.ALL_PAGES[key]
-        canonical = seo.url(p["path"]) if use_canonical else None
+        canonical = seo.url(lang_url(p["path"])) if use_canonical else None
         cards, count, t = [], 0, None
         if p.get("topic"):
             t = topics.BY_SLUG[p["topic"]]
@@ -370,17 +487,17 @@ def example_plans():
 def section_page(page_path):
     path = "/" + page_path.rstrip("/")
     if path in site_sections.ALIASES:
-        return redirect(site_sections.ALIASES[path], code=301)
+        return redirect(lang_url(site_sections.ALIASES[path]), code=301)
     if path in site_sections.GUIDE_PATHS:
         if request.path != path:
-            return redirect(path, code=301)
+            return redirect(lang_url(path), code=301)
         return _landing_view(site_sections.GUIDE_PATHS[path], use_canonical=True)()
     page = site_sections.PAGES.get(path)
     hub = site_sections.HUBS.get(path)
     if page is None and hub is None:
         abort(404)
     if request.path != path:
-        return redirect(path, code=301)
+        return redirect(lang_url(path), code=301)
     if hub:
         overview = (
             ("Start with the output", "Use the designer for dimensioned concept plans, the Plan Studio to trace a measured sketch, or the photo studio to explore a visual idea."),
@@ -396,14 +513,19 @@ def section_page(page_path):
         # title feeds <title>, breadcrumbs and JSON-LD, so it stays plain.
         page = replace(page, title=re.sub(r"<[^>]+>", "", workbench.get("page_title") or workbench["hero_title"]),
                        summary=workbench.get("hero_lead", page.summary))
+    if not workbench:
+        # Translate the section title/summary for the current language.
+        # The English text itself is the dict key; _t() falls back to English
+        # when a string has no translation yet.
+        page = replace(page, title=_t(page.title), summary=_t(page.summary))
     parts = path.strip("/").split("/")
-    crumbs = [("Home", "/")]
+    crumbs = [(_t("Home"), "/")]
     for index in range(1, len(parts)):
         parent = "/" + "/".join(parts[:index])
         if parent in site_sections.HUBS:
-            crumbs.append((site_sections.HUBS[parent][0], parent))
+            crumbs.append((_t(site_sections.HUBS[parent][0]), parent))
         elif parent in site_sections.PAGES:
-            crumbs.append((site_sections.PAGES[parent].title, parent))
+            crumbs.append((_t(site_sections.PAGES[parent].title), parent))
     crumbs.append((page.title, path))
     faqs = tuple(workbench["faq"]) if workbench and workbench.get("faq") else site_sections.FAQ_ITEMS
     if path == "/resources/faq":
@@ -486,7 +608,7 @@ def section_page(page_path):
     if page.kind == "article":
         ld.append({**seo.article_ld({"h1": page.title, "desc": page.summary, "path": path}, SITE_NAME, image),
                    "datePublished": "2026-12-12", "dateModified": "2026-12-12"})
-    canonical = seo.url("/designer" if path in {"/login", "/signup", "/app"} else path)
+    canonical = seo.url(lang_url("/designer" if path in {"/login", "/signup", "/app"} else path))
     return render_template("site_section.html", page=page, path=path, crumbs=crumbs, faqs=faqs, ld=ld,
                            canonical=canonical, preview=(image, image_alt), image_size=resource_image_size(image_file),
                            comparison=comparison, photo_task=photo_task, photo_mode=photo_mode,

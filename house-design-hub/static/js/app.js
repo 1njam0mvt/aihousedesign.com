@@ -30,7 +30,9 @@
     scope = scope || document;
     scope.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
-      if (HD.dict[k] != null) el.textContent = HD.dict[k];
+      if (HD.dict[k] == null) return;
+      if (el.children.length) return; // element carries markup (icon / styled span): leave it; its text-only child span carries data-i18n
+      el.textContent = HD.dict[k];
     });
     scope.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       var k = el.getAttribute('data-i18n-ph');
@@ -87,8 +89,35 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('#langDd')) closeLang(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !langMenu.hidden) closeLang(true); });
   }
+  // Language-prefixed URLs: / stays English, /hi/ is Hindi, /fr/ is French,
+  // and so on. Picking a language navigates to the same page under that
+  // language's prefix (shareable / bookmarkable); the URL prefix is the
+  // source of truth and the server renders that language. localStorage
+  // remains as a fallback when there is no prefix in the URL.
+  HD.langCodes = function () {
+    return Array.prototype.map.call(document.querySelectorAll('.lang-btn'), function (b) { return b.dataset.lang; });
+  };
+  HD.langUrl = function (lang) {
+    var path = window.location.pathname;
+    var codes = HD.langCodes();
+    var first = path.replace(/^\//, '').split('/')[0];
+    if (codes.indexOf(first) >= 0) {
+      path = path.slice(first.length + 1) || '/';
+      if (path.charAt(0) !== '/') path = '/' + path;
+    }
+    if (lang === 'en') return path + window.location.search + window.location.hash;
+    return '/' + lang + (path === '/' ? '/' : path) + window.location.search + window.location.hash;
+  };
   document.querySelectorAll('.lang-btn').forEach(function (b) {
-    b.addEventListener('click', function () { HD.setLang(b.dataset.lang); closeLang(true); });
+    b.addEventListener('click', function () {
+      var lang = b.dataset.lang;
+      closeLang(true);
+      HD.setLang(lang);
+      var target = HD.langUrl(lang);
+      if (target !== window.location.pathname + window.location.search + window.location.hash) {
+        window.location.href = target;
+      }
+    });
   });
 
   // ---------- formatting helpers ----------
@@ -251,5 +280,7 @@
 
   var saved = 'en';
   try { saved = localStorage.getItem('hd-lang') || 'en'; } catch (e) { }
+  var urlLang = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
+  if (urlLang && HD.langCodes().indexOf(urlLang) >= 0) saved = urlLang;
   HD.ready = HD.setLang(saved);
 })();
