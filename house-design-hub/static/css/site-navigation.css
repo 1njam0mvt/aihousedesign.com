@@ -406,8 +406,13 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
    Features panel gets its own bottom-to-top scroll and sits a little lower. */
 @media (max-width: 760px) {
     .site-header .brand-text { display: none; }
-    /* Search icon sits right beside the EN language box. */
-    .site-header .tools .header-search { display: inline-flex; }
+    /* Search icon sits BETWEEN the EN language box and the theme toggle
+       (EN, search, theme) — not to the left of EN. */
+    .site-header .tools .lang-dd { order: 1; }
+    .site-header .tools .header-search { display: inline-flex; order: 2; }
+    .site-header .tools #themeBtn { order: 3; }
+    .site-header .tools .header-start-v4 { order: 4; }
+    .site-header .tools #menuBtn { order: 5; }
     /* Features panel: scrollable within itself, shifted down a little. */
     .site-header .features-panel {
         margin-top: 8px;
