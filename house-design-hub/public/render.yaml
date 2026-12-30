@@ -1,0 +1,50 @@
+# Render Blueprint for AI House Design (aihousesdesign.com)
+# ---------------------------------------------------------------------------
+# ADDITIONAL deploy path — the live site stays on Vercel
+# (house-design-hub/vercel.json). This blueprint deploys the same Flask app
+# as a Render web service from its Dockerfile.
+#
+# Layout (verified against 1njam0mvt/aihousedesign.com, ref main, 2026-12-30):
+# - This file lives at the repo root.
+# - The app lives in house-design-hub/ (app.py entrypoint, requirements.txt).
+# - The Dockerfile is house-design-hub/Dockerfile; rootDir makes Render
+#   treat house-design-hub/ as the service root, so dockerfilePath and
+#   dockerContext are relative to it (per Render's Blueprint docs).
+# - Start command is the Dockerfile CMD (no dockerCommand override):
+#   gunicorn -w 2 -b 0.0.0.0:${PORT:-8000} app:app
+#   (production command from house-design-hub/README.md).
+# - Health endpoint is the app's real route: GET /healthz -> "ok" (app.py).
+
+services:
+  - type: web
+    name: ai-house-design
+    runtime: docker
+    region: singapore
+    plan: starter
+    rootDir: house-design-hub
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      # Render injects its own PORT at runtime; 8000 is the fallback the
+      # Dockerfile uses when PORT is unset (matches the README's :8000).
+      - key: PORT
+        value: 8000
+      # Optional keys the app reads. No secret values are committed here:
+      # sync: false means "set the real value in the Render dashboard".
+      # SECRET_KEY: Flask signing key — use the same key across workers
+      #   and restarts (README.md). Required for sessions to survive.
+      - key: SECRET_KEY
+        sync: false
+      # POLLINATIONS_API_KEY: server key for AI image generation routes
+      #   (README.md). Without it the routes return an availability message.
+      - key: POLLINATIONS_API_KEY
+        sync: false
+      # DATABASE_URL: PostgreSQL connection string for the weekly design
+      #   challenges (README.md). Without it, challenge tables are not used.
+      - key: DATABASE_URL
+        sync: false
+      # AI_CRAWLERS: "allow" (default in app.py) or "block" to opt out of
+      # AI training crawlers in robots.txt. Leave unset to keep the default.
+      - key: AI_CRAWLERS
+        sync: false

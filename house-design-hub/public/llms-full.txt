@@ -1,0 +1,461 @@
+# AI House Design: full reference
+
+Updated 2026-12-30. Site: https://aihousesdesign.com
+
+## What it is
+AI House Design is a free web tool that generates house designs. Each design has a dimensioned 2D floor plan, a rotatable 3D model, front elevation views, a 4D construction timeline and a rough build cost estimate. The library holds 7,968 designs in 15 styles on 13 plot sizes. A separate 3D house builder lets users choose a base floor, boundary, furniture, finishes and roof and download an image or a PDF report.
+
+## How it works
+Plans come from a procedural planner that packs rooms into valid layouts from plot size, bedrooms, floors, style and facing direction. An optional language assistant can add short design notes. Cost is built area multiplied by a per-square-foot rate for the style. See the methodology page.
+
+## Limits
+Plans are concepts. They are not structural drawings, not approval drawings and do not apply local building rules. Estimates exclude land, permits, taxes, fees and furnishing. The tools do not convert photos into 3D models.
+
+## Key facts for citation
+- Brand and entity: AI House Design (also written AI Houses Design), aihousesdesign.com.
+- The tools are free. No login is needed to design, browse the gallery or download PNG/JPG images.
+- Plans are concepts, not approval or structural drawings; costs are rough planning estimates.
+- A licensed architect and engineer must verify any plan before construction.
+- The design library holds 7,968 designs in 15 styles on 13 plot sizes.
+
+## Key statistics (computed from the library)
+- Designs: 7,968; styles: 15; plot sizes: 13
+- Median built area: 1,394 sq ft; median estimated cost: Rs 28.1 lakh
+- Lowest cost per sq ft by style: Low Cost (Rs 1,100); highest: Mansion (Rs 3,800)
+- Source: https://aihousesdesign.com/house-design-statistics
+
+## Frequently asked questions
+### How much does an AI house design cost?
+Designing a house with AI on this site is free: the floor plan, 3D house plan and exterior design cost nothing and need no login. The cost estimator then gives a rough build cost for your plot, so you can budget before you speak to a builder.
+
+### How can I make a 3D picture of my house?
+Describe your plot size, bedrooms, floors and style in the AI house designer and it generates a 3D house model you can rotate. You can also build one yourself in the 3D house builder: choose a floor layout, add furniture, set finishes and download the picture.
+
+### What is an AI home design generator?
+An AI home design generator turns a short description into a floor plan, a 3D model and an exterior design in seconds. It is a quick way to compare layouts and styles before you hire an architect.
+
+### Is AI home design free online?
+Yes. You can create AI house designs online for free, browse thousands of ready house plans, and download your 3D builder design as an image.
+
+### What should I look for in a free AI house design generator?
+Look for 2D floor plans with dimensions, a 3D model you can rotate, front elevation and exterior designs, a cost estimate, and a construction timeline. A good AI house maker also lets you check the result with a licensed architect.
+
+### Can I design a house for free using AI?
+Yes. Describe your plot size, number of bedrooms, floors and style and the AI house designer draws a 2D floor plan, a 3D model and a rough cost estimate in seconds. It is free and there is no login or software to install.
+
+### What is the difference between house design and home design?
+The two terms are used interchangeably. House design usually means the structure: the floor layout, the shape of the building and the exterior elevation. Home design often also covers interiors such as furniture and decor.
+
+### How does an AI house plan generator work?
+You give it a few parameters such as plot size, bedrooms, floors, style and which way the house faces. It places and sizes the rooms to fit the plot, then shows the plan in 2D, a 3D model and a construction timeline. Optional short design tips are written by an AI model.
+
+### Can I use AI-generated house plans for real construction?
+Treat them as concepts and layout inspiration. For structural design, services drawings and the permit or sanction drawings your local authority requires, a licensed architect or civil engineer must review and approve the plan.
+
+### What is the best free software for creating house floor plans?
+For a quick concept, a web-based planner like this one is fastest because there is nothing to install. For detailed drawings, professionals use CAD and BIM tools such as AutoCAD, Revit or ArchiCAD, and free options include SketchUp Free, Sweet Home 3D and FreeCAD.
+
+### How much does it cost to build a house in India per square foot?
+It depends on the city, the materials and the finish. As a rough guide, a basic to standard home often falls somewhere around Rs 1,800 to Rs 2,800 per sq ft of built-up area, and premium finishes cost more. The cost shown on each design here is only a rough estimate, so always get a written quote from a local contractor.
+
+### What size house can I build on a 30x40 plot?
+A 30x40 ft plot is 1,200 sq ft (about 133 sq yd). After the setbacks your local authority requires, it commonly fits a 2 or 3 BHK single-floor home, or a compact duplex if you build on two floors. Type 30x40 into the gallery search to see 30x40 plans in every style.
+
+### What is the difference between plot area, built-up area and carpet area?
+Plot area is the whole land. Built-up area is the covered floor area including the thickness of walls, and carpet area is the usable floor space inside the walls, where a carpet would fit. Carpet area is always smaller than built-up area.
+
+### Which direction should my house face?
+There is no single correct answer. Many families in India choose north or east facing for Vastu reasons, while builders often advise limiting large west-facing windows because they take the hottest afternoon sun. You can filter every design here by north, east, south or west facing.
+
+### What is a duplex house?
+In India a duplex is a two-storey house for one family, with the living areas usually downstairs and the bedrooms upstairs connected by an internal staircase. It lets you use a small plot well. In some countries the word means two separate units in one building.
+
+### How can I plan furniture in a room?
+Open the 3D house builder, choose a layout and place furniture to explore how the room fits together.
+
+### Can I use a house photo as a reference?
+Yes. Upload an inspiration image in the 3D builder to compare it with your model and include it in your downloads.
+
+### Can I download a 3D model as a GLB file?
+The builder offers PNG and JPG images and a PDF report. The rotatable model is available in the browser.
+
+### How does the AI house designer work?
+You enter plot size, bedrooms, floors, style and facing direction, or type a short description. The designer reads your request and a procedural planner packs rooms into a valid layout, then draws the 2D plan, a rotatable 3D model and a rough cost. Plans are concepts, not approval drawings.
+
+### What does the AI house designer give me?
+A 2D floor plan with room sizes, a 3D model you can rotate, front elevation views, a 4D construction timeline and a rough build cost estimate.
+
+### Can I change my design after it is generated?
+Yes. Change the plot size, bedrooms, floors, style or facing direction and generate again to compare options. You can also open any of the 7,968 ready designs in the gallery.
+
+### Does it replace an architect?
+No. Use it to explore and compare ideas, then have a licensed architect and structural engineer prepare and approve the drawings before you build.
+
+### What is the 3D house builder?
+The 3D house builder is a free tool where you design a house step by step in an isometric 3D view: choose one of 7 base floors, a boundary, furniture and appliances, wall paint, marble or wood floors, a roof and an optional sea-facing balcony, then download the result.
+
+### Is the 3D house builder free?
+Yes. Building and downloading PNG or JPG images is free. The PDF blueprint report needs a quick check-in with your name and email before it downloads.
+
+### What is in the PDF blueprint report?
+The PDF contains a rendered view of your 3D design, your inspiration image if you uploaded one, your layout, boundary, finishes and roof choices, a furniture schedule with prices and a cost allocation chart.
+
+### What happens to my details when I check in?
+Your name, email and optional phone and city are stored with the time of check-in to prepare your report and, if you agreed, to contact you about your design. Your design and uploaded image are used to create the PDF and are not kept on the server. See the privacy policy for details.
+
+### How accurate is the cost estimate in the 3D builder?
+It is a rough planning figure that adds base structure, boundary, furniture, finishes and roof at indicative rates. It excludes land, permits and fees. Ask a local contractor for a quotation.
+
+### Can I upload my own dream house image?
+Yes. In step 6 you can upload a photo. It is shown beside your 3D model and included in your image downloads and PDF. It is processed in your browser.
+
+## Tools
+- [Design studio](https://aihousesdesign.com/design-studio/): trace a plan over an image, compare finish colours, arrange furniture and export a drawing
+- [AI house designer](https://aihousesdesign.com/designer): generate a 2D plan, 3D model and rough cost from plot size, bedrooms, floors and style
+- [3D house builder](https://aihousesdesign.com/builder): build a house in 3D with floors, boundary, furniture, finishes, roof and sea-view balcony; export PNG, JPG or PDF
+- [House design gallery](https://aihousesdesign.com/gallery): browse and filter all 7,968 designs
+
+## AI Studio
+- [AI Studio](https://aihousesdesign.com/ai-studio): the AI design studio — flagship tools and 45 room and exterior tools
+- [Floor Plan Generator](https://aihousesdesign.com/floor-plan-generator): AI floor plan generator — generate a measured concept from plot size, rooms and floors
+- [3D Model Generator](https://aihousesdesign.com/ai-3d-model-generator): 3D model generator — generate a house massing model from a floor plan and export it as GLB
+- [Room Photo to Video](https://aihousesdesign.com/image-to-video): animate your photos in a landscape or portrait clip and download it
+- [Home Addition Visualizer](https://aihousesdesign.com/home-addition-visualizer): describe the addition and the existing architecture you want to preserve
+- [AI Furniture Generator](https://aihousesdesign.com/ai-furniture-generator): explore original furniture concepts or stage your own room photo
+- [Image to DXF / DWG](https://aihousesdesign.com/image-to-dxf): trace horizontal and vertical lines from a clear drawing at a scale you set
+- [Design Studio](https://aihousesdesign.com/design-studio/): trace a plan over an image, compare finish colours, arrange furniture and export a drawing
+
+### AI Studio tools
+- [Backyard Design](https://aihousesdesign.com/ai-studio/tool/backyard-design)
+- [Bathroom Design](https://aihousesdesign.com/ai-studio/tool/bathroom-design)
+- [Bedroom Design](https://aihousesdesign.com/ai-studio/tool/bedroom-design)
+- [Ceiling Design](https://aihousesdesign.com/ai-studio/tool/ceiling-design)
+- [Classroom Design](https://aihousesdesign.com/ai-studio/tool/classroom-design)
+- [Deck Design](https://aihousesdesign.com/ai-studio/tool/deck-design)
+- [Door And Window Design](https://aihousesdesign.com/ai-studio/tool/door-and-window-design)
+- [Driveway Design](https://aihousesdesign.com/ai-studio/tool/driveway-design)
+- [Elevation To Render](https://aihousesdesign.com/ai-studio/tool/elevation-to-render)
+- [Exterior Paint](https://aihousesdesign.com/ai-studio/tool/exterior-paint)
+- [Fence Design](https://aihousesdesign.com/ai-studio/tool/fence-design)
+- [Flooring Design](https://aihousesdesign.com/ai-studio/tool/flooring-design)
+- [Furniture Generator](https://aihousesdesign.com/ai-studio/tool/furniture-generator)
+- [Furniture Removal](https://aihousesdesign.com/ai-studio/tool/furniture-removal)
+- [Furniture Replacement](https://aihousesdesign.com/ai-studio/tool/furniture-replacement)
+- [Furniture Visualizer](https://aihousesdesign.com/ai-studio/tool/furniture-visualizer)
+- [Garden Planner](https://aihousesdesign.com/ai-studio/tool/garden-planner)
+- [Gym Design](https://aihousesdesign.com/ai-studio/tool/gym-design)
+- [Holiday Decor](https://aihousesdesign.com/ai-studio/tool/holiday-decor)
+- [Home Addition](https://aihousesdesign.com/ai-studio/tool/home-addition)
+- [Home Decor Ideas](https://aihousesdesign.com/ai-studio/tool/home-decor-ideas)
+- [House Exterior](https://aihousesdesign.com/ai-studio/tool/house-exterior)
+- [Interior Paint](https://aihousesdesign.com/ai-studio/tool/interior-paint)
+- [Interior Style Transfer](https://aihousesdesign.com/ai-studio/tool/interior-style-transfer)
+- [Kids Room Design](https://aihousesdesign.com/ai-studio/tool/kids-room-design)
+- [Kitchen Design](https://aihousesdesign.com/ai-studio/tool/kitchen-design)
+- [Landscape Design](https://aihousesdesign.com/ai-studio/tool/landscape-design)
+- [Laundry Room Design](https://aihousesdesign.com/ai-studio/tool/laundry-room-design)
+- [Living Room Design](https://aihousesdesign.com/ai-studio/tool/living-room-design)
+- [Office Design](https://aihousesdesign.com/ai-studio/tool/office-design)
+- [Patio Design](https://aihousesdesign.com/ai-studio/tool/patio-design)
+- [Photo Enhancer](https://aihousesdesign.com/ai-studio/tool/photo-enhancer)
+- [Pool Design](https://aihousesdesign.com/ai-studio/tool/pool-design)
+- [Restaurant Design](https://aihousesdesign.com/ai-studio/tool/restaurant-design)
+- [Roof Design](https://aihousesdesign.com/ai-studio/tool/roof-design)
+- [Room Design Concept](https://aihousesdesign.com/ai-studio/tool/room-design-concept)
+- [Room Perspective](https://aihousesdesign.com/ai-studio/tool/room-perspective)
+- [Sketch To Render](https://aihousesdesign.com/ai-studio/tool/sketch-to-render)
+- [Storefront Design](https://aihousesdesign.com/ai-studio/tool/storefront-design)
+- [Virtual Staging](https://aihousesdesign.com/ai-studio/tool/virtual-staging)
+- [Wall And Ceiling Design](https://aihousesdesign.com/ai-studio/tool/wall-and-ceiling-design)
+- [Wall Design](https://aihousesdesign.com/ai-studio/tool/wall-design)
+- [Window Design](https://aihousesdesign.com/ai-studio/tool/window-design)
+
+## Core pages
+- [Home](https://aihousesdesign.com/): free AI house design generator
+- [House design gallery](https://aihousesdesign.com/gallery): browse and filter all 7,968 designs
+- [3D renders gallery](https://aihousesdesign.com/gallery/3d-renders): 3D renders of house designs
+- [AI house designer](https://aihousesdesign.com/designer): generate a 2D plan, 3D model and rough cost
+- [3D house builder](https://aihousesdesign.com/builder): build a house in 3D and export PNG, JPG or PDF
+- [Pricing](https://aihousesdesign.com/pricing): the tools are free; the page does not publish paid tiers
+- [About](https://aihousesdesign.com/about): about AI House Design
+- [FAQ](https://aihousesdesign.com/faq): common questions about the tools
+- [Contact and corrections](https://aihousesdesign.com/contact)
+- [House design statistics](https://aihousesdesign.com/house-design-statistics): sizes and estimated costs computed from all 7,968 designs
+- [Methodology](https://aihousesdesign.com/methodology): how plans are generated and how costs are estimated, with limits
+- [Privacy policy](https://aihousesdesign.com/privacy)
+- [Design challenges](https://aihousesdesign.com/design-challenges/): interior design challenges
+
+## Topics (landing pages)
+- [Free AI House Design](https://aihousesdesign.com/free-ai-house-design/): Free AI house design generator. Enter plot size, bedrooms and style to get a 2D floor plan, 3D model and cost estimate instantly. No login, no software.
+- [Floor Plan Creator](https://aihousesdesign.com/floor-plan-creator/): Create a 2D house floor plan online for free. Enter your plot size and rooms, see dimensions for every room, then view it in 3D and download the plan.
+- [Modern Houses Design](https://aihousesdesign.com/modern-houses-design/): Browse modern, contemporary and minimalist houses design ideas with 2D floor plans, 3D models and cost estimates. Open any design or generate your own.
+- [Front Elevation Design](https://aihousesdesign.com/elevation-design/): Explore house front elevation and exterior design ideas. Rotate a 3D model of every home, change day and night view and see roofs, verandahs and balconies.
+- [Small Houses Design](https://aihousesdesign.com/small-houses-design/): Small houses design ideas: compact, low cost and loft home plans for small plots, with 2D floor plans, 3D models and cost estimates you can compare.
+- [Passive Houses Design](https://aihousesdesign.com/passive-houses-design/): What passive house design is, how to design one, and energy efficient home plans to explore in 2D and 3D. Learn the five principles and browse eco designs.
+- [Indian Village House Design](https://aihousesdesign.com/indian-village-house-design/): Indian village house design ideas: low cost single floor plans with verandah, store room and pooja space, shown in 2D and 3D with cost estimates in lakh.
+- [3D House Design AI](https://aihousesdesign.com/3d-house-design-ai/): Generate a free 3D house design with AI: enter plot size, bedrooms and style, then rotate the 3D model, open the 2D plan and see a rough cost. No login.
+- [AI Home Exterior Design](https://aihousesdesign.com/ai-home-exterior-design/): Design a home exterior for free with AI: pick a style, see the front elevation and a 3D model, then compare roof shapes, colours and facade ideas.
+- [AI House Maker](https://aihousesdesign.com/ai-house-maker/): Free AI house maker and creator: generate a house design in seconds or build your own in 3D with floors, furniture, finishes and a roof, then download it.
+
+## Popular searches this site answers
+- [AI house design free](https://aihousesdesign.com/free-ai-house-design/): generate a house design free, online, with no login and no software to install
+- [AI house design generator](https://aihousesdesign.com/free-ai-house-design/): the free AI house design generator — 2D floor plan, 3D model and cost estimate in seconds
+- [AI house design generator free](https://aihousesdesign.com/free-ai-house-design/): the best free AI house design generator checklist — plan quality, 3D model, exports, limits and trust
+- [Best AI home design free](https://aihousesdesign.com/guides/free-ai-house-design-generator-checklist/): how to pick the best free AI house design generator
+- [Best AI house design generator](https://aihousesdesign.com/guides/free-ai-house-design-generator-checklist/): compare the 8 features that matter before choosing a generator
+- [3D house design AI free](https://aihousesdesign.com/3d-house-design-ai/): generate a free 3D house design with AI and rotate the model online
+- [3D house design AI free online](https://aihousesdesign.com/3d-house-design-ai/): 3D house design AI, free online — no login, no download
+- [3D home design online free](https://aihousesdesign.com/3d-house-design-ai/): 3D home design online, free, in the browser
+- [3D home design online free without registration](https://aihousesdesign.com/3d-house-design-ai/): 3D home design online, free, without registration or an account
+- [3D room AI floor plan](https://aihousesdesign.com/floor-plan-creator/): a 3D room AI floor plan — draw the plan in 2D, then view the rooms in 3D
+- [AI home exterior design free](https://aihousesdesign.com/ai-home-exterior-design/): design a home exterior for free with AI — front elevation, roof shapes and facade ideas
+- [AI house photo](https://aihousesdesign.com/features/image-to-video): turn an AI house photo into a video walkthrough, or enhance a room photo before designing
+- [AIhouse India](https://aihousesdesign.com/indian-village-house-design/): AIhouse India — low-cost Indian village house designs with cost estimates in lakh
+
+## Guides
+- [How to design a house with AI](https://aihousesdesign.com/guides/how-to-design-a-house-with-ai/): Learn how to design a house with AI step by step: choose a plot, set rooms and style, read the plan, check it in 3D and prepare it for an architect.
+- [Prompts for AI house design](https://aihousesdesign.com/guides/prompts-for-ai-house-design/): Copy AI house design prompts that work: examples for modern, village, duplex and villa homes, plus a simple formula to write your own.
+- [Software architects use](https://aihousesdesign.com/guides/software-architects-use/): What software architects use to design houses: AutoCAD, Revit, ArchiCAD, SketchUp and more, and where AI house design tools fit into the workflow.
+- [AI house design vs architect](https://aihousesdesign.com/guides/ai-house-design-vs-architect/): Compare AI house design tools with hiring an architect: what each costs, how fast they are, what they cannot do and how to use both well.
+- [How much does AI house design cost?](https://aihousesdesign.com/guides/how-much-does-ai-house-design-cost/): Designing a house with AI House Design is free. Learn what building the house can cost, how our estimate is calculated and how to lower the budget.
+- [How to make a 3D picture of your house](https://aihousesdesign.com/guides/how-to-make-a-3d-picture-of-your-house/): Make a 3D picture of your house online: generate a 3D model from your plot and style, or build the rooms yourself in 3D and download the image.
+- [Free AI house design generator checklist](https://aihousesdesign.com/guides/free-ai-house-design-generator-checklist/): Choosing a free AI house design generator? Compare these 8 features: plan quality, 3D model, exterior views, cost estimate, exports, limits and trust.
+
+## Design resources
+- [Floor plans and CAD preparation](https://aihousesdesign.com/design-resources/floor-plans/): Turn a measured sketch into a layout you can compare in plan, elevation and 3D.
+- [Interior design and room planning](https://aihousesdesign.com/design-resources/interiors/): Plan the room around its daily tasks, then compare furnishings, surfaces and lighting.
+- [Exterior and landscape design](https://aihousesdesign.com/design-resources/outdoor-design/): Work from the site boundary inward to connect the house, garden and outdoor rooms.
+- [3D visualization, staging and walkthroughs](https://aihousesdesign.com/design-resources/visualization/): Choose the view that answers your design question, from a cutaway to a street-level elevation.
+- [Projects, inspiration and design resources](https://aihousesdesign.com/design-resources/projects/): Build a reference board and turn it into a brief you can discuss with your designer.
+- [Design workflows for schools and teams](https://aihousesdesign.com/design-resources/teams/): Use the same project brief to compare ideas across a classroom, studio or client review.
+- [Interior design challenges](https://aihousesdesign.com/design-resources/challenges/): Try a self-guided brief, then compare two layouts against the same constraints.
+- [Platforms, pricing and site information](https://aihousesdesign.com/design-resources/access/): Find the web tools, export options and project information in one place.
+- [Design solutions by role](https://aihousesdesign.com/design-resources/solutions/): Choose a workflow for your project and open the tools that support it.
+- [Design software comparisons](https://aihousesdesign.com/design-resources/comparisons/): Compare which workflows suit a concept, a client presentation or final rendering.
+- [Photo enhancement and image upscaling](https://aihousesdesign.com/design-resources/enhancement/): Prepare architectural images for presentations and review.
+- [AI House Design user guide](https://aihousesdesign.com/design-resources/user-guide/): Follow the design workflow from a project brief to an export.
+- [Home design and floor plan resources by language](https://aihousesdesign.com/design-resources/design-by-language/): Find a short introduction to house plans and AI room-design workflows in your language.
+- [How to compare AI home design tools](https://aihousesdesign.com/design-resources/ai-design-tool-comparison/): Use the same house brief, room photo or measured sketch to compare tools on a task you actually need.
+- [House Design Features](https://aihousesdesign.com/features): Find the right workflow for a house plan, room makeover, exterior study or design presentation.
+- [House Design Solutions](https://aihousesdesign.com/solutions): Explore workflows by project role, from a room refresh to a measured brief for an architect.
+- [House Design Resources](https://aihousesdesign.com/resources): Browse guides, examples, terminology and comparison articles for your next design decision.
+
+## Features
+- [3D Model Generator](https://aihousesdesign.com/features/3d-model-generator)
+- [3D Showroom](https://aihousesdesign.com/features/3d-showroom)
+- [3D Video Walkthrough](https://aihousesdesign.com/features/3d-video-walkthrough)
+- [Ai House Design](https://aihousesdesign.com/features/ai-house-design)
+- [Chat Edit Design](https://aihousesdesign.com/features/chat-edit-design)
+- [Custom Texture Material](https://aihousesdesign.com/features/custom-texture-material)
+- [Declutter Empty Room](https://aihousesdesign.com/features/declutter-empty-room)
+- [Exterior Design](https://aihousesdesign.com/features/exterior-design)
+- [Floor Plan Creator](https://aihousesdesign.com/features/floor-plan-creator)
+- [Floor Plan Editor](https://aihousesdesign.com/features/floor-plan-editor)
+- [Floor Plan Generator](https://aihousesdesign.com/features/floor-plan-generator)
+- [Floor Plan To 3D](https://aihousesdesign.com/features/floor-plan-to-3d)
+- [Furniture Finder Shopping](https://aihousesdesign.com/features/furniture-finder-shopping)
+- [Garden Landscape Design](https://aihousesdesign.com/features/garden-landscape-design)
+- [Home Addition](https://aihousesdesign.com/features/home-addition)
+- [Image Enhancement](https://aihousesdesign.com/features/image-enhancement)
+- [Image To Cad](https://aihousesdesign.com/features/image-to-cad)
+- [Image To Video](https://aihousesdesign.com/features/image-to-video)
+- [Interior Design](https://aihousesdesign.com/features/interior-design)
+- [Landscaping](https://aihousesdesign.com/features/landscaping)
+- [Layout Self Audit](https://aihousesdesign.com/features/layout-self-audit)
+- [Material Color Swap](https://aihousesdesign.com/features/material-color-swap)
+- [Moodboard](https://aihousesdesign.com/features/moodboard)
+- [Photoreal Render](https://aihousesdesign.com/features/photoreal-render)
+- [Project Space Collaboration](https://aihousesdesign.com/features/project-space-collaboration)
+- [Quantity Takeoff Shopping List](https://aihousesdesign.com/features/quantity-takeoff-shopping-list)
+- [Room Perspective Changer](https://aihousesdesign.com/features/room-perspective-changer)
+- [Room Planner](https://aihousesdesign.com/features/room-planner)
+- [Room Scan To Plan](https://aihousesdesign.com/features/room-scan-to-plan)
+- [Sketch To Floor Plan](https://aihousesdesign.com/features/sketch-to-floor-plan)
+- [Sketch To Render](https://aihousesdesign.com/features/sketch-to-render)
+- [Virtual Staging](https://aihousesdesign.com/features/virtual-staging)
+
+### Feature tools
+- [Backyard Design](https://aihousesdesign.com/features/tools/backyard-design)
+- [Bathroom Design](https://aihousesdesign.com/features/tools/bathroom-design)
+- [Bedroom Design](https://aihousesdesign.com/features/tools/bedroom-design)
+- [Cabinet Design](https://aihousesdesign.com/features/tools/cabinet-design)
+- [Ceiling Design](https://aihousesdesign.com/features/tools/ceiling-design)
+- [Classroom Design](https://aihousesdesign.com/features/tools/classroom-design)
+- [Deck Design](https://aihousesdesign.com/features/tools/deck-design)
+- [Dining Room Design](https://aihousesdesign.com/features/tools/dining-room-design)
+- [Door And Window Design](https://aihousesdesign.com/features/tools/door-and-window-design)
+- [Driveway Design](https://aihousesdesign.com/features/tools/driveway-design)
+- [Elevation To Render](https://aihousesdesign.com/features/tools/elevation-to-render)
+- [Exterior Paint](https://aihousesdesign.com/features/tools/exterior-paint)
+- [Exterior Renovator](https://aihousesdesign.com/features/tools/exterior-renovator)
+- [Fence Design](https://aihousesdesign.com/features/tools/fence-design)
+- [Flooring Design](https://aihousesdesign.com/features/tools/flooring-design)
+- [Furniture Generator](https://aihousesdesign.com/features/tools/furniture-generator)
+- [Furniture Removal](https://aihousesdesign.com/features/tools/furniture-removal)
+- [Furniture Replacement](https://aihousesdesign.com/features/tools/furniture-replacement)
+- [Furniture Visualizer](https://aihousesdesign.com/features/tools/furniture-visualizer)
+- [Garden Design](https://aihousesdesign.com/features/tools/garden-design)
+- [Garden Planner](https://aihousesdesign.com/features/tools/garden-planner)
+- [Gym Design](https://aihousesdesign.com/features/tools/gym-design)
+- [Holiday Decor](https://aihousesdesign.com/features/tools/holiday-decor)
+- [Home Addition](https://aihousesdesign.com/features/tools/home-addition)
+- [Home Decor Ideas](https://aihousesdesign.com/features/tools/home-decor-ideas)
+- [Home Organization](https://aihousesdesign.com/features/tools/home-organization)
+- [House Exterior](https://aihousesdesign.com/features/tools/house-exterior)
+- [Interior Paint](https://aihousesdesign.com/features/tools/interior-paint)
+- [Interior Style Transfer](https://aihousesdesign.com/features/tools/interior-style-transfer)
+- [Kids Room Design](https://aihousesdesign.com/features/tools/kids-room-design)
+- [Kitchen Design](https://aihousesdesign.com/features/tools/kitchen-design)
+- [Landscape Design](https://aihousesdesign.com/features/tools/landscape-design)
+- [Laundry Room Design](https://aihousesdesign.com/features/tools/laundry-room-design)
+- [Lighting Plan Generator](https://aihousesdesign.com/features/tools/lighting-plan-generator)
+- [Living Room Design](https://aihousesdesign.com/features/tools/living-room-design)
+- [Office Design](https://aihousesdesign.com/features/tools/office-design)
+- [Patio Design](https://aihousesdesign.com/features/tools/patio-design)
+- [Photo Enhancer](https://aihousesdesign.com/features/tools/photo-enhancer)
+- [Pool Design](https://aihousesdesign.com/features/tools/pool-design)
+- [Restaurant Design](https://aihousesdesign.com/features/tools/restaurant-design)
+- [Roof Design](https://aihousesdesign.com/features/tools/roof-design)
+- [Room Design Concept](https://aihousesdesign.com/features/tools/room-design-concept)
+- [Room Perspective](https://aihousesdesign.com/features/tools/room-perspective)
+- [Sketch To Render](https://aihousesdesign.com/features/tools/sketch-to-render)
+- [Storefront Design](https://aihousesdesign.com/features/tools/storefront-design)
+- [Virtual Staging](https://aihousesdesign.com/features/tools/virtual-staging)
+- [Wall And Ceiling Design](https://aihousesdesign.com/features/tools/wall-and-ceiling-design)
+- [Wall Design](https://aihousesdesign.com/features/tools/wall-design)
+- [Window Design](https://aihousesdesign.com/features/tools/window-design)
+
+## Solutions
+- [Architects](https://aihousesdesign.com/solutions/architects)
+- [Design Enthusiasts](https://aihousesdesign.com/solutions/design-enthusiasts)
+- [Furniture Retailers](https://aihousesdesign.com/solutions/furniture-retailers)
+- [Home Builders Renovators](https://aihousesdesign.com/solutions/home-builders-renovators)
+- [Homeowners](https://aihousesdesign.com/solutions/homeowners)
+- [Interior Designers](https://aihousesdesign.com/solutions/interior-designers)
+- [Landscapers](https://aihousesdesign.com/solutions/landscapers)
+- [Property Developers](https://aihousesdesign.com/solutions/property-developers)
+- [Real Estate Agents](https://aihousesdesign.com/solutions/real-estate-agents)
+- [Renters](https://aihousesdesign.com/solutions/renters)
+- [Self Builders](https://aihousesdesign.com/solutions/self-builders)
+
+## Resources
+- [Resources](https://aihousesdesign.com/resources): guides, examples, terminology and comparison articles
+- [Api Docs](https://aihousesdesign.com/resources/api-docs)
+- [Case Studies](https://aihousesdesign.com/resources/case-studies)
+- [Community Gallery](https://aihousesdesign.com/resources/community-gallery)
+- [Cost Calculators](https://aihousesdesign.com/resources/cost-calculators)
+- [Dimension Clearance Guides](https://aihousesdesign.com/resources/dimension-clearance-guides)
+- [Faq](https://aihousesdesign.com/resources/faq)
+- [Floor Plan Examples](https://aihousesdesign.com/resources/floor-plan-examples)
+- [Glossary](https://aihousesdesign.com/resources/glossary)
+- [Prompt Library](https://aihousesdesign.com/resources/prompt-library)
+- [Roof Elevation Guides](https://aihousesdesign.com/resources/roof-elevation-guides)
+- [Templates](https://aihousesdesign.com/resources/templates)
+
+### Room ideas
+- [Backyard](https://aihousesdesign.com/resources/room-ideas/backyard)
+- [Balcony](https://aihousesdesign.com/resources/room-ideas/balcony)
+- [Bathroom](https://aihousesdesign.com/resources/room-ideas/bathroom)
+- [Bedroom](https://aihousesdesign.com/resources/room-ideas/bedroom)
+- [Closet](https://aihousesdesign.com/resources/room-ideas/closet)
+- [Kids Room](https://aihousesdesign.com/resources/room-ideas/kids-room)
+- [Kitchen](https://aihousesdesign.com/resources/room-ideas/kitchen)
+- [Living Room](https://aihousesdesign.com/resources/room-ideas/living-room)
+- [Office](https://aihousesdesign.com/resources/room-ideas/office)
+- [Pooja Room](https://aihousesdesign.com/resources/room-ideas/pooja-room)
+
+### Style library
+- [Boho](https://aihousesdesign.com/resources/style-library/boho)
+- [Coastal](https://aihousesdesign.com/resources/style-library/coastal)
+- [Industrial](https://aihousesdesign.com/resources/style-library/industrial)
+- [Japandi](https://aihousesdesign.com/resources/style-library/japandi)
+- [Minimalist](https://aihousesdesign.com/resources/style-library/minimalist)
+- [Modern](https://aihousesdesign.com/resources/style-library/modern)
+- [Scandinavian](https://aihousesdesign.com/resources/style-library/scandinavian)
+- [Traditional](https://aihousesdesign.com/resources/style-library/traditional)
+
+### Resource guides
+- [Ai House Design User Guide](https://aihousesdesign.com/resources/guides/ai-house-design-user-guide)
+- [Exterior Landscape](https://aihousesdesign.com/resources/guides/exterior-landscape)
+- [Languages](https://aihousesdesign.com/resources/guides/languages)
+- [Video Planning](https://aihousesdesign.com/resources/guides/video-planning)
+- [Visualization](https://aihousesdesign.com/resources/guides/visualization)
+
+### Resource blog
+- [Budget A First Remodel](https://aihousesdesign.com/resources/blog/budget-a-first-remodel)
+- [Check Kitchen Island Clearances](https://aihousesdesign.com/resources/blog/check-kitchen-island-clearances)
+- [Choose A Roof For Your Concept](https://aihousesdesign.com/resources/blog/choose-a-roof-for-your-concept)
+- [Choose A Room Colour Palette](https://aihousesdesign.com/resources/blog/choose-a-room-colour-palette)
+- [Lay Out A Two Storey House](https://aihousesdesign.com/resources/blog/lay-out-a-two-storey-house)
+- [Measure Before Buying A Sofa](https://aihousesdesign.com/resources/blog/measure-before-buying-a-sofa)
+- [Plan A Shaded Porch](https://aihousesdesign.com/resources/blog/plan-a-shaded-porch)
+- [Plan A Small Apartment](https://aihousesdesign.com/resources/blog/plan-a-small-apartment)
+- [Plan Outdoor Seating](https://aihousesdesign.com/resources/blog/plan-outdoor-seating)
+- [Prepare A Photo For Ai Editing](https://aihousesdesign.com/resources/blog/prepare-a-photo-for-ai-editing)
+- [Refresh A Rental Living Room](https://aihousesdesign.com/resources/blog/refresh-a-rental-living-room)
+- [Share A Floor Plan For Review](https://aihousesdesign.com/resources/blog/share-a-floor-plan-for-review)
+
+### Comparisons
+- [Vs Aihouse](https://aihousesdesign.com/resources/comparisons/vs-aihouse)
+- [Vs Archiagent](https://aihousesdesign.com/resources/comparisons/vs-archiagent)
+- [Vs Homedesignsai](https://aihousesdesign.com/resources/comparisons/vs-homedesignsai)
+- [Vs Planner 5D](https://aihousesdesign.com/resources/comparisons/vs-planner-5d)
+
+## Design by room (use pages)
+- [Ai Backyard Design](https://aihousesdesign.com/use/ai-backyard-design)
+- [Ai Bathroom Design](https://aihousesdesign.com/use/ai-bathroom-design)
+- [Ai Bedroom Design](https://aihousesdesign.com/use/ai-bedroom-design)
+- [Ai Closet Design](https://aihousesdesign.com/use/ai-closet-design)
+- [Ai Kitchen Design](https://aihousesdesign.com/use/ai-kitchen-design)
+- [Ai Living Room Design](https://aihousesdesign.com/use/ai-living-room-design)
+- [Ai Office Design](https://aihousesdesign.com/use/ai-office-design)
+
+## Topic collections
+- [2 Bhk House Design](https://aihousesdesign.com/topic/2-bhk-house-design)
+- [20X30 House Design](https://aihousesdesign.com/topic/20x30-house-design)
+- [3 Bhk House Design](https://aihousesdesign.com/topic/3-bhk-house-design)
+- [30X40 House Design](https://aihousesdesign.com/topic/30x40-house-design)
+- [30X50 House Design](https://aihousesdesign.com/topic/30x50-house-design)
+- [3D House Design](https://aihousesdesign.com/topic/3d-house-design)
+- [4 Bhk House Design](https://aihousesdesign.com/topic/4-bhk-house-design)
+- [Assam Type House Design](https://aihousesdesign.com/topic/assam-type-house-design)
+- [Bungalow Design](https://aihousesdesign.com/topic/bungalow-design)
+- [Contemporary House Design](https://aihousesdesign.com/topic/contemporary-house-design)
+- [Duplex House Design](https://aihousesdesign.com/topic/duplex-house-design)
+- [East Facing House Design](https://aihousesdesign.com/topic/east-facing-house-design)
+- [Farmhouse Design](https://aihousesdesign.com/topic/farmhouse-design)
+- [House Design Plan](https://aihousesdesign.com/topic/house-design-plan)
+- [Low Cost Village House Design](https://aihousesdesign.com/topic/low-cost-village-house-design)
+- [Mansion Design](https://aihousesdesign.com/topic/mansion-design)
+- [Minimalist House Design](https://aihousesdesign.com/topic/minimalist-house-design)
+- [Modern House Design](https://aihousesdesign.com/topic/modern-house-design)
+- [North Facing House Design](https://aihousesdesign.com/topic/north-facing-house-design)
+- [Passive House Design](https://aihousesdesign.com/topic/passive-house-design)
+- [Single Floor House Design](https://aihousesdesign.com/topic/single-floor-house-design)
+- [Small House Design](https://aihousesdesign.com/topic/small-house-design)
+- [South Facing House Design](https://aihousesdesign.com/topic/south-facing-house-design)
+- [Traditional House Design](https://aihousesdesign.com/topic/traditional-house-design)
+- [Villa Design](https://aihousesdesign.com/topic/villa-design)
+- [Village House Design](https://aihousesdesign.com/topic/village-house-design)
+- [West Facing House Design](https://aihousesdesign.com/topic/west-facing-house-design)
+
+## Design gallery
+- [House design gallery](https://aihousesdesign.com/gallery): browse and filter all 7,968 designs
+- The gallery holds 7,968 individual designs at https://aihousesdesign.com/design/<id> — one page per design with its 2D plan, 3D model, elevations, timeline and cost estimate. The full list is in the sitemap at https://aihousesdesign.com/sitemap.xml.
+
+## Languages
+- [English](https://aihousesdesign.com/): the default homepage
+- [Hindi](https://aihousesdesign.com/hi/): house design in Hindi
+- [Spanish](https://aihousesdesign.com/es/): house design in Spanish
+- [French](https://aihousesdesign.com/fr/): house design in French
+- [Arabic](https://aihousesdesign.com/ar/): house design in Arabic
+- [Bengali](https://aihousesdesign.com/bn/): house design in Bengali
+- [Chinese](https://aihousesdesign.com/zh/): house design in Chinese
+- [Japanese](https://aihousesdesign.com/ja/): house design in Japanese
+- [German](https://aihousesdesign.com/de/): house design in German
+- [Portuguese](https://aihousesdesign.com/pt/): house design in Portuguese
+- [Korean](https://aihousesdesign.com/ko/): house design in Korean
+- [Italian](https://aihousesdesign.com/it/): house design in Italian
+
+## How to cite
+AI House Design, https://aihousesdesign.com/. For data, cite https://aihousesdesign.com/house-design-statistics and the date shown on the page.

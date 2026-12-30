@@ -1,0 +1,71 @@
+# /api/ stays crawlable on purpose: gallery cards load from it and Google needs it to render the page.
+# AI search and answer engines are allowed on purpose.
+# AI training crawlers are allowed by default here. In the Flask app, setting AI_CRAWLERS=block
+# flips the seven training bots below (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended,
+# CCBot, Amazonbot, meta-externalagent) to Disallow: / .
+
+User-agent: *
+Allow: /
+Disallow: /api/builder/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/builder/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/builder/
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/builder/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/builder/
+
+Sitemap: https://aihousesdesign.com/sitemap.xml
