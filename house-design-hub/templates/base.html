@@ -295,6 +295,13 @@
         <a class="header-start-v4" href="{{ url_for('designer') }}">Start Designing <span class="arr-r" aria-hidden="true">→</span></a>
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
       </div>
+      <form class="header-search-box" action="{{ url_for('gallery') }}" method="get" role="search">
+        <svg class="ic" aria-hidden="true">
+          <use href="#i-search" />
+        </svg>
+        <input name="q" type="search" autocomplete="off" placeholder="Search plans, stages, 3D, styles, materials..."
+          aria-label="Search house designs">
+      </form>
     </div>
 
   </header>
