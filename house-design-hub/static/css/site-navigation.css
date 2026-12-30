@@ -408,6 +408,8 @@ html:root[data-theme="dark"] #ceSave .ic { color: currentColor !important; }
    Features panel gets its own bottom-to-top scroll and sits a little lower. */
 @media (max-width: 760px) {
     .site-header .brand-text { display: none; }
+    /* Search pop-up sits lower on mobile (not right at the top). */
+    .hd-search { padding-top: 110px; }
     /* Short "House Design" brand text fills the empty space beside the logo. */
     .site-header .brand-text-mobile { display: inline; }
     /* Search icon sits BETWEEN the EN language box and the theme toggle
